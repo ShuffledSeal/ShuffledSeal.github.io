@@ -7,7 +7,7 @@
   <meta name="description" content="Tier-driven roguelite recommendations for your low-hours Steam backlog, calculated locally by Rust WebAssembly.">
   <title>Library Next Run · General recommendations</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
   <script>
     window.engineError = function(error) {
       const show = () => {
@@ -28,7 +28,7 @@
     window.addEventListener('unhandledrejection', (event) => { if (!window.engineBooted) window.engineError(event.reason); });
     setTimeout(() => { if (!window.engineBooted) window.engineError('Startup timed out. Try again, or use a current Firefox/Chrome browser.'); }, 20000);
   </script>
-  <script type="module">import('./online.js?v=4').catch(window.engineError);</script>
+  <script type="module">import('./online.js?v=5').catch(window.engineError);</script>
 </head>
 <body data-mode="general">
   <div class="pixel-sky" aria-hidden="true"><span class="moon"></span><span class="star one"></span><span class="star two"></span><span class="star three"></span><div class="mountains"></div></div>
@@ -57,7 +57,7 @@
           <div class="section-heading"><div><p class="eyebrow">YOUR LOW-HOURS BACKLOG</p><h2 id="library-title" tabindex="-1">Explore your whole library</h2></div><span class="count" id="result-count" role="status" aria-live="polite" aria-atomic="true"></span></div>
           <form class="filters" id="filters">
             <div class="search-field"><label for="q">Search</label><input id="q" name="q" type="search" placeholder="Title or gameplay…" autocomplete="off"></div>
-            <div class="select-field"><label for="mood">Mood</label><select id="mood" name="mood"><option value="all">For you</option><option value="adventure">Adventure</option><option value="rpg">RPG</option><option value="strategy">Strategy</option><option value="puzzle">Puzzle</option><option value="shooter">Shooter</option><option value="cozy">Cozy</option><option value="horror">Horror</option><option value="platformer">Platformer</option><option value="simulation">Simulation</option><option value="story rich">Story rich</option><option value="open world">Open world</option></select></div>
+            <div class="select-field"><label for="mood">Mood</label><select id="mood" name="mood"><option value="all">For you</option><option value="deckbuilder">Deckbuilders</option><option value="co-op">Co-op</option><option value="short">Short games</option><option value="adventure">Adventure</option><option value="rpg">RPG</option><option value="strategy">Strategy</option><option value="puzzle">Puzzle</option><option value="shooter">Shooter</option><option value="cozy">Cozy</option><option value="horror">Horror</option><option value="platformer">Platformer</option><option value="simulation">Simulation</option><option value="story rich">Story rich</option><option value="open world">Open world</option></select></div>
             <div class="select-field"><label for="play">Progress</label><select id="play" name="play"><option value="all">All progress</option><option value="unplayed">Unplayed</option><option value="started">Started</option><option value="queue">Shortlisted</option></select></div>
             <div class="select-field"><label for="cap">Played less than</label><select id="cap" name="cap"><option value="2">2 hours</option><option value="5">5 hours</option><option value="10">10 hours</option></select></div>
             <div class="select-field"><label for="sort">Sort</label><select id="sort" name="sort"><option value="match">Best match</option><option value="rating">Highest rated</option><option value="least">Least played</option><option value="name">Name A–Z</option></select></div>
@@ -72,8 +72,8 @@
       </div>
     </main>
     <footer class="footer">
-      <section id="how-it-works"><details><summary>How general recommendations work</summary><div class="help-grid"><p><strong>1 · Engagement signals</strong> Games with two or more hours become anchors, with logarithmic weighting so one huge game cannot dominate.</p><p><strong>2 · Meaningful shared tags</strong> Rust compares Steam genres and community tags. Rare, specific tags matter more than broad labels such as Indie.</p><p><strong>3 · A cleaner backlog</strong> Only playable games below your chosen cap appear. Utilities, demos and public tests are excluded.</p></div></details></section>
-      <div class="library-update" id="update-library"><div><strong id="library-label">888-game Steam library</strong><small id="tier-label">General recommendations use Steam community tags and your engagement.</small></div><div class="online-imports"><label class="button ghost">Refresh CSV<input class="file-input" type="file" id="csv-file" accept=".csv,text/csv"></label></div></div>
+      <section id="how-it-works"><details><summary>How general recommendations work</summary><div class="help-grid"><p><strong>1 · Median-relative engagement</strong> Playtime is compared with each game’s global median. Every playable game with playtime contributes to an all-anchor profile, weighted by confidence and capped by series.</p><p><strong>2 · Weighted tags and references</strong> Rust weights Steam community tags by votes, rank and rarity, then combines the all-anchor profile with the nearest played reference and lists concrete shared tags.</p><p><strong>3 · Bayesian quality and MMR</strong> Community review quality is shrunk toward a library prior, while MMR diversifies the recommendation head. Only playable, deduplicated games below your chosen cap appear.</p></div></details></section>
+      <div class="library-update" id="update-library"><div><strong id="library-label">888-game Steam library</strong><small id="tier-label">General demo: median-relative engagement, weighted Steam tags, Bayesian quality and MMR diversity.</small></div><div class="online-imports"><label class="button ghost">Refresh CSV<input class="file-input" type="file" id="csv-file" accept=".csv,text/csv"></label></div></div>
       <div class="footer-bottom"><span>Rust → WebAssembly · local-first · no analytics</span><span><a href="tier-list.html">Main tier list</a> · <a href="../../portfolio.html">Portfolio</a></span></div>
     </footer>
   </div>

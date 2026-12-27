@@ -7,7 +7,7 @@
   <meta name="description" content="Tier-driven roguelite recommendations for your low-hours Steam backlog, calculated locally by Rust WebAssembly.">
   <title>Roguelite Next Run</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
   <script>
     window.engineError = function(error) {
       const show = () => {
@@ -28,7 +28,7 @@
     window.addEventListener('unhandledrejection', (event) => { if (!window.engineBooted) window.engineError(event.reason); });
     setTimeout(() => { if (!window.engineBooted) window.engineError('Startup timed out. Try again, or use a current Firefox/Chrome browser.'); }, 20000);
   </script>
-  <script type="module">import('./online.js?v=4').catch(window.engineError);</script>
+  <script type="module">import('./online.js?v=5').catch(window.engineError);</script>
 </head>
 <body>
   <div class="pixel-sky" aria-hidden="true"><span class="moon"></span><span class="star one"></span><span class="star two"></span><span class="star three"></span><div class="mountains"></div></div>

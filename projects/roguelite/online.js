@@ -1,9 +1,10 @@
-import init, { recommend_json, general_recommend_json, normalise_tiers_json, apply_csv_json } from './wasm/roguelite_engine_v4.js';
+import init, { recommend_json, general_recommend_json, normalise_tiers_json, apply_csv_json } from './wasm/roguelite_engine_v5.js';
 
 const TIER_KEY = 'roguelite-offline-board-v1';
 const PREF_KEY = 'roguelite-next-run-online-v1';
 const CSV_KEY = 'roguelite-next-run-steam-csv-v1';
 const GENERAL = document.body.dataset.mode === 'general';
+const GENERAL_URL_MOODS = {deckbuilding:'deckbuilder',coop:'co-op','online co-op':'co-op',quick:'short'};
 const PAGE_SIZE = 60;
 const $ = (selector) => document.querySelector(selector);
 const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -39,9 +40,11 @@ function preferenceNotice(message) {
 function filtersFromURL() {
   const p = new URLSearchParams(location.search);
   const cap = Number(p.get('cap') || 10);
+  const requestedMood = p.get('mood');
+  const mood = GENERAL ? GENERAL_URL_MOODS[requestedMood] || requestedMood : requestedMood;
   return {
     q: p.get('q') || '',
-    mood: ['all','action','deckbuilder','tactical','quick','coop','adventure','rpg','strategy','puzzle','shooter','cozy','horror','platformer','simulation','story rich','open world'].includes(p.get('mood')) ? p.get('mood') : 'all',
+    mood: ['all','action','deckbuilder','tactical','quick','coop','adventure','rpg','strategy','puzzle','shooter','cozy','horror','platformer','simulation','story rich','open world','short','co-op'].includes(mood) ? mood : 'all',
     play: ['all','unplayed','started','queue'].includes(p.get('play')) ? p.get('play') : 'all',
     sort: ['match','rating','least','name'].includes(p.get('sort')) ? p.get('sort') : 'match',
     cap: [2,5,10].includes(cap) ? cap : 10,
@@ -111,16 +114,16 @@ function completeButton(game, large = false) {
 function hero(recommendation) {
   if (!recommendation) return `<div class="hero empty-hero"><p class="eyebrow">NO MATCHES</p><h2>Nothing in this mood—yet.</h2><p>Try a broader playtime cap or choose For you.</p><button class="button primary" type="button" data-reset>Reset filters</button></div>`;
   const game = recommendation.game;
-  return `<article class="hero"><div class="hero-glow" aria-hidden="true"></div><div class="hero-art"><span class="fallback">${esc(game.name)}</span><img src="${cover(game)}" alt="${esc(game.name)} cover"><span class="match-badge"><strong>${recommendation.score}%</strong><small>MATCH</small></span></div><div class="hero-copy"><p class="eyebrow">YOUR #1 NEXT RUN</p><h2>${esc(game.name)}</h2><div class="trait-list">${traits(recommendation)}</div><p class="reason">${esc(recommendation.reason)}</p><p class="game-why">${esc(game.why)}</p><div class="game-stats">${stats(game)}</div><div class="hero-actions"><a class="button primary" href="${launchURL(game)}">Play on Steam</a>${shortlistButton(game, true)}${completeButton(game, true)}<button class="button ghost" type="button" data-detail="${esc(game.id)}">Why this?</button></div><p class="microcopy">${GENERAL ? 'Owned in your library · matched by community tags' : 'Owned in your library · ranked from your actual tiers'}</p></div></article>`;
+  return `<article class="hero"><div class="hero-glow" aria-hidden="true"></div><div class="hero-art"><span class="fallback">${esc(game.name)}</span><img src="${cover(game)}" alt="${esc(game.name)} cover"><span class="match-badge"><strong>${GENERAL ? `P${recommendation.score}` : `${recommendation.score}%`}</strong><small>${GENERAL ? 'LIBRARY PERCENTILE' : 'MATCH'}</small></span></div><div class="hero-copy"><p class="eyebrow">YOUR #1 NEXT RUN</p><h2>${esc(game.name)}</h2><div class="trait-list">${traits(recommendation)}</div><p class="reason">${esc(recommendation.reason)}</p><p class="game-why">${esc(game.why)}</p><div class="game-stats">${stats(game)}</div><div class="hero-actions"><a class="button primary" href="${launchURL(game)}">Play on Steam</a>${shortlistButton(game, true)}${completeButton(game, true)}<button class="button ghost" type="button" data-detail="${esc(game.id)}">Why this?</button></div><p class="microcopy">${GENERAL ? 'Owned in your library · matched by community tags' : 'Owned in your library · ranked from your actual tiers'}</p></div></article>`;
 }
 function profile(profile) {
   const leanings = profile.leanings.map(([name,value]) => `<div class="leaning"><span>${esc(name)}</span><div class="meter" aria-hidden="true"><span style="width:${value}%"></span></div></div>`).join('');
   const anchors = profile.anchors.map((entry) => `<li><span class="anchor-rank">${GENERAL ? '↻' : esc(entry.tier)}</span><div><strong>${esc(entry.game.name)}</strong><small>${esc(playtime(entry.game))}${GENERAL ? '' : ` · ranked ${esc(entry.tier)}`}</small></div></li>`).join('');
-  return `<p class="eyebrow">${GENERAL ? 'BUILT FROM YOUR LIBRARY HISTORY' : 'BUILT FROM YOUR TIER LIST'}</p><h2 id="profile-title">${GENERAL ? 'Your library profile' : 'Your ranked taste profile'}</h2><p class="muted">${GENERAL ? 'Games with two or more hours become signals, with logarithmic weighting. Rare shared community tags matter most.' : 'Your S and A tiers lead every recommendation. Lower tiers contribute less; F-tier games count against similar picks.'}</p><div class="leanings">${leanings}</div><h3>Strongest signals</h3><ol class="anchor-list">${anchors}</ol><a class="text-link" href="#how-it-works">How recommendations work ↓</a>`;
+  return `<p class="eyebrow">${GENERAL ? 'BUILT FROM YOUR LIBRARY HISTORY' : 'BUILT FROM YOUR TIER LIST'}</p><h2 id="profile-title">${GENERAL ? 'Your library profile' : 'Your ranked taste profile'}</h2><p class="muted">${GENERAL ? 'Playtime is compared with each game’s global median and weighted by confidence. All played games shape the profile; the nearest reference is never diluted.' : 'Your S and A tiers lead every recommendation. Lower tiers contribute less; F-tier games count against similar picks.'}</p><div class="leanings">${leanings}</div><h3>Strongest signals</h3><ol class="anchor-list">${anchors}</ol><a class="text-link" href="#how-it-works">How recommendations work ↓</a>`;
 }
 function contender(recommendation, rank) {
   const game = recommendation.game;
-  return `<a class="contender" href="${detailURL(game)}" data-detail="${esc(game.id)}"><div class="contender-art"><span class="fallback">${esc(game.name)}</span><img src="${cover(game)}" alt="" loading="lazy"></div><div class="contender-copy"><span class="rank-label">#${rank} · ${recommendation.score}% match</span><h3>${esc(game.name)}</h3><p>${esc(recommendation.reason)}</p><small>${esc(playtime(game))} · ${esc(steamRating(game))}</small></div><span class="arrow" aria-hidden="true">↗</span></a>`;
+  return `<a class="contender" href="${detailURL(game)}" data-detail="${esc(game.id)}"><div class="contender-art"><span class="fallback">${esc(game.name)}</span><img src="${cover(game)}" alt="" loading="lazy"></div><div class="contender-copy"><span class="rank-label">#${rank} · ${GENERAL ? `P${recommendation.score} library percentile` : `${recommendation.score}% match`}</span><h3>${esc(game.name)}</h3><p>${esc(recommendation.reason)}</p><small>${esc(playtime(game))} · ${esc(steamRating(game))}</small></div><span class="arrow" aria-hidden="true">↗</span></a>`;
 }
 function contrastCard(recommendation) {
   const game = recommendation.game;
@@ -128,7 +131,7 @@ function contrastCard(recommendation) {
 }
 function card(recommendation) {
   const game = recommendation.game;
-  return `<article class="game-card"><a class="card-art" href="${detailURL(game)}" data-detail="${esc(game.id)}" aria-label="About ${esc(game.name)}"><span class="fallback">${esc(game.name)}</span><img src="${cover(game)}" alt="" loading="lazy"><span class="card-match">${recommendation.score}%</span></a><div class="card-body"><div class="card-heading"><a href="${detailURL(game)}" data-detail="${esc(game.id)}"><h3>${esc(game.name)}</h3></a><span class="score" title="Wilson score from the Steam export">${game.score ?? '—'}</span></div><div class="trait-list small">${traits(recommendation)}</div><p class="card-reason">${esc(recommendation.reason)}</p><div class="card-footer"><small>${esc(playtime(game))}</small><div class="card-actions">${shortlistButton(game)}${completeButton(game)}</div></div></div></article>`;
+  return `<article class="game-card"><a class="card-art" href="${detailURL(game)}" data-detail="${esc(game.id)}" aria-label="About ${esc(game.name)}"><span class="fallback">${esc(game.name)}</span><img src="${cover(game)}" alt="" loading="lazy"><span class="card-match">${GENERAL ? `P${recommendation.score}` : `${recommendation.score}%`}</span></a><div class="card-body"><div class="card-heading"><a href="${detailURL(game)}" data-detail="${esc(game.id)}"><h3>${esc(game.name)}</h3></a><span class="score" title="Wilson score from the Steam export">${game.score ?? '—'}</span></div><div class="trait-list small">${traits(recommendation)}</div><p class="card-reason">${esc(recommendation.reason)}</p><div class="card-footer"><small>${esc(playtime(game))}</small><div class="card-actions">${shortlistButton(game)}${completeButton(game)}</div></div></div></article>`;
 }
 function showDetail(id, push = false) {
   const dialog = $('#detail-dialog');
@@ -143,7 +146,7 @@ function showDetail(id, push = false) {
   const game = recommendation.game;
   const dismissed = preferences.dismissed.includes(id);
   dialog.dataset.game = id;
-  $('#detail-content').innerHTML = `<button class="dialog-close" type="button" data-close aria-label="Close details">×</button><article class="detail-card"><div class="detail-art"><span class="fallback">${esc(game.name)}</span><img src="${cover(game)}" alt="${esc(game.name)} cover"></div><div class="detail-copy"><p class="eyebrow">${recommendation.score}% ${GENERAL ? 'LIBRARY MATCH' : 'TIER-BASED MATCH'}</p><h1 class="detail-title" id="detail-title">${esc(game.name)}</h1><div class="trait-list">${traits(recommendation)}</div><p class="reason">${esc(recommendation.reason)}</p><div class="game-stats">${stats(game)}</div><div class="detail-actions"><a class="button primary" href="${launchURL(game)}">Play on Steam</a>${shortlistButton(game, true)}${completeButton(game, true)}<a class="button ghost" href="${steamURL(game)}" target="_blank" rel="noreferrer">Steam page ↗</a></div><button class="text-button danger" type="button" data-dismiss="${esc(game.id)}">${dismissed ? 'Restore this recommendation' : 'Not for me — dismiss this game'}</button></div><div class="detail-description"><h2>Why it fits this list</h2><p>${esc(game.why)}</p><dl><div><dt>Category</dt><dd>${esc(game.group)}</dd></div><div><dt>Release date</dt><dd>${esc(game.release || 'Unknown')}</dd></div><div><dt>Steam app ID</dt><dd>${esc(game.id)}</dd></div><div><dt>Steam tags</dt><dd>${esc(game.tags.join(' · '))}</dd></div></dl><p class="microcopy">${GENERAL ? 'This score comes from your library history and Steam community tags, not sponsorship or a generic popularity list.' : 'This score comes from your tiers, not sponsorship or a generic popularity list.'}</p></div></article>`;
+  $('#detail-content').innerHTML = `<button class="dialog-close" type="button" data-close aria-label="Close details">×</button><article class="detail-card"><div class="detail-art"><span class="fallback">${esc(game.name)}</span><img src="${cover(game)}" alt="${esc(game.name)} cover"></div><div class="detail-copy"><p class="eyebrow">${GENERAL ? `P${recommendation.score} · LIBRARY PERCENTILE` : `${recommendation.score}% TIER-BASED MATCH`}</p><h1 class="detail-title" id="detail-title">${esc(game.name)}</h1><div class="trait-list">${traits(recommendation)}</div><p class="reason">${esc(recommendation.reason)}</p><div class="game-stats">${stats(game)}</div><div class="detail-actions"><a class="button primary" href="${launchURL(game)}">Play on Steam</a>${shortlistButton(game, true)}${completeButton(game, true)}<a class="button ghost" href="${steamURL(game)}" target="_blank" rel="noreferrer">Steam page ↗</a></div><button class="text-button danger" type="button" data-dismiss="${esc(game.id)}">${dismissed ? 'Restore this recommendation' : 'Not for me — dismiss this game'}</button></div><div class="detail-description"><h2>Why it fits this list</h2><p>${esc(game.why)}</p><dl><div><dt>Category</dt><dd>${esc(game.group)}</dd></div><div><dt>Release date</dt><dd>${esc(game.release || 'Unknown')}</dd></div><div><dt>Steam app ID</dt><dd>${esc(game.id)}</dd></div><div><dt>Steam tags</dt><dd>${esc(game.tags.join(' · '))}</dd></div></dl><p class="microcopy">${GENERAL ? 'Library percentiles compare picks within this library; they are not probabilities.' : 'This score comes from your tiers, not sponsorship or a generic popularity list.'}</p></div></article>`;
   if (!dialog.open) dialog.showModal();
   if (push) {
     if (changed) history.pushState(null, '', queryURL(id));
@@ -164,7 +167,7 @@ function render() {
   $('#hero').innerHTML = hero(result.recommendations[0]);
   $('#profile').innerHTML = profile(result.profile);
   const contenders = result.recommendations.slice(1,4);
-  $('#contenders').innerHTML = contenders.length ? `<div class="section-heading compact"><div><p class="eyebrow">ALSO WORTH A RUN</p><h2 id="contenders-title">Strong contenders</h2></div><p>${GENERAL ? 'Rarity-weighted community tags and engagement drive these picks.' : 'Close mechanical matches, weighted by tier and left-to-right position.'}</p></div><div class="contender-grid">${contenders.map((entry,index) => contender(entry,index+2)).join('')}</div>` : '';
+  $('#contenders').innerHTML = contenders.length ? `<div class="section-heading compact"><div><p class="eyebrow">ALSO WORTH A RUN</p><h2 id="contenders-title">Strong contenders</h2></div><p>${GENERAL ? 'Relative playtime, your full profile and nearest played references drive these picks.' : 'Close mechanical matches, weighted by tier and left-to-right position.'}</p></div><div class="contender-grid">${contenders.map((entry,index) => contender(entry,index+2)).join('')}</div>` : '';
   $('#contrast').innerHTML = !GENERAL && result.contrast ? `<div class="section-heading compact"><div><p class="eyebrow">OPPOSITE EXPERIENCE</p><h2>A deliberate change of pace</h2></div><p>High quality, unranked, and mechanically distant from your usual picks.</p></div>${contrastCard(result.contrast)}` : '';
   const total = result.visible.length;
   const shown = Math.min(visibleLimit, total);
@@ -208,7 +211,7 @@ function updateLibraryStatus(entries) {
 
 async function start() {
   let startupNotice = '';
-  await init('./wasm/roguelite_engine_v4_bg.wasm');
+  await init('./wasm/roguelite_engine_v5_bg.wasm');
   const catalogueResponse = await fetch(GENERAL ? 'data/general-library.json' : 'data/catalogue.json', {cache: 'no-store'});
   if (!catalogueResponse.ok) throw new Error('Could not load the bundled game catalogue.');
   games = await catalogueResponse.json();
