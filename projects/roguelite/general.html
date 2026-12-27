@@ -7,16 +7,19 @@
   <meta name="description" content="Tier-driven roguelite recommendations for your low-hours Steam backlog, calculated locally by Rust WebAssembly.">
   <title>Library Next Run · General recommendations</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
   <script>
     window.engineError = function(error) {
       const show = () => {
         const loading = document.getElementById('loading');
         if (!loading) return;
         loading.hidden = false;
+        loading.setAttribute('role', 'alert');
+        loading.tabIndex = -1;
         loading.innerHTML = '<h3>The recommendation engine could not start</h3><p></p><button class="button primary" type="button">Try again</button> <a class="button" href="tier-list.html">Open tier list</a>';
         loading.querySelector('p').textContent = String(error || 'The engine took too long to respond.');
         loading.querySelector('button').addEventListener('click', () => location.reload());
+        loading.focus({preventScroll: true});
       };
       if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', show, {once:true});
       else show();
@@ -25,7 +28,7 @@
     window.addEventListener('unhandledrejection', (event) => { if (!window.engineBooted) window.engineError(event.reason); });
     setTimeout(() => { if (!window.engineBooted) window.engineError('Startup timed out. Try again, or use a current Firefox/Chrome browser.'); }, 20000);
   </script>
-  <script type="module">import('./online.js?v=3').catch(window.engineError);</script>
+  <script type="module">import('./online.js?v=4').catch(window.engineError);</script>
 </head>
 <body data-mode="general">
   <div class="pixel-sky" aria-hidden="true"><span class="moon"></span><span class="star one"></span><span class="star two"></span><span class="star three"></span><div class="mountains"></div></div>
@@ -36,18 +39,22 @@
         <a href="tier-list.html">Tier list</a>
         <a href="./">Roguelite picks</a>
         <a href="?play=queue&cap=10&mood=all&sort=match" data-nav="shortlist">Shortlist <span class="nav-count" id="shortlist-count">0</span></a>
-        <a class="rust-badge" href="#update-library" title="Refresh both recommendation engines"><span></span> Update CSV</a>
+        <a class="rust-badge" href="#library-status" title="Update the Steam CSV used by both recommendation engines"><span></span> Update CSV</a>
       </nav>
     </header>
     <main>
-      <div class="notice" id="notice" role="status" hidden></div>
-      <div id="loading" class="empty"><h3>Reading your library…</h3><p>The Rust WebAssembly engine is starting locally in your browser.</p></div>
+      <section class="library-status" id="library-status" aria-label="Steam library data">
+        <div><strong id="library-status-title">Demo Steam library</strong><p id="library-status-copy">Bundled demo data is shown. Export your Steam library as CSV with game and id headers; hours and rating columns are optional.</p></div>
+        <div class="library-status-actions"><button class="button primary" type="button" data-file-target="csv-file" disabled>Update CSV</button><button class="text-button" id="reset-saved" type="button" title="Clear the saved CSV and online preferences on both pages">Reset saved data</button></div>
+      </section>
+      <div class="notice" id="notice" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+      <div id="loading" class="empty" role="status"><h3>Reading your library…</h3><p>The Rust WebAssembly engine is starting locally in your browser.</p></div>
       <div id="app" hidden>
         <section class="spotlight" aria-label="Your top recommendation"><div id="hero"></div><aside class="profile-panel" id="profile" aria-labelledby="profile-title"></aside></section>
         <section class="contenders" id="contenders" aria-labelledby="contenders-title"></section>
         <section class="contrast-section" id="contrast"></section>
         <section class="library" id="library" aria-labelledby="library-title">
-          <div class="section-heading"><div><p class="eyebrow">YOUR LOW-HOURS BACKLOG</p><h2 id="library-title">Explore your whole library</h2></div><span class="count" id="result-count"></span></div>
+          <div class="section-heading"><div><p class="eyebrow">YOUR LOW-HOURS BACKLOG</p><h2 id="library-title" tabindex="-1">Explore your whole library</h2></div><span class="count" id="result-count" role="status" aria-live="polite" aria-atomic="true"></span></div>
           <form class="filters" id="filters">
             <div class="search-field"><label for="q">Search</label><input id="q" name="q" type="search" placeholder="Title or gameplay…" autocomplete="off"></div>
             <div class="select-field"><label for="mood">Mood</label><select id="mood" name="mood"><option value="all">For you</option><option value="adventure">Adventure</option><option value="rpg">RPG</option><option value="strategy">Strategy</option><option value="puzzle">Puzzle</option><option value="shooter">Shooter</option><option value="cozy">Cozy</option><option value="horror">Horror</option><option value="platformer">Platformer</option><option value="simulation">Simulation</option><option value="story rich">Story rich</option><option value="open world">Open world</option></select></div>
@@ -57,19 +64,20 @@
             <button class="button primary apply" type="submit">Apply</button><button class="button ghost reset" id="reset" type="button">Reset</button>
           </form>
           <nav class="mood-shortcuts" id="moods" aria-label="Quick mood filters"><span>I want:</span></nav>
-          <div class="results-note"><span id="cap-note"></span><button class="text-button" id="restore" type="button" hidden></button></div>
+          <div class="results-note"><span id="cap-note"></span><div class="restore-actions"><button class="text-button" id="restore" type="button" hidden></button><button class="text-button" id="restore-completed" type="button" hidden></button></div></div>
           <div class="game-grid" id="games"></div>
-          <div class="empty" id="empty" hidden><h3>No games match this view</h3><p>Clear the search, change the play filter, or restore dismissed games.</p><button class="button" data-reset type="button">Clear all filters</button></div>
+          <button class="button load-more" id="load-more" type="button" aria-controls="games" hidden></button>
+          <div class="empty" id="empty" hidden><h3>No games match this view</h3><p>Clear the search, change the filters, or restore dismissed and completed games.</p><button class="button" data-reset type="button">Clear all filters</button></div>
         </section>
       </div>
     </main>
     <footer class="footer">
       <section id="how-it-works"><details><summary>How general recommendations work</summary><div class="help-grid"><p><strong>1 · Engagement signals</strong> Games with two or more hours become anchors, with logarithmic weighting so one huge game cannot dominate.</p><p><strong>2 · Meaningful shared tags</strong> Rust compares Steam genres and community tags. Rare, specific tags matter more than broad labels such as Indie.</p><p><strong>3 · A cleaner backlog</strong> Only playable games below your chosen cap appear. Utilities, demos and public tests are excluded.</p></div></details></section>
-      <div class="library-update" id="update-library"><div><strong id="library-label">888-game Steam library</strong><small id="tier-label">General recommendations use Steam community tags and your engagement.</small></div><div class="online-imports"><label class="button ghost">Refresh CSV<input type="file" id="csv-file" accept=".csv,text/csv" hidden></label></div></div>
+      <div class="library-update" id="update-library"><div><strong id="library-label">888-game Steam library</strong><small id="tier-label">General recommendations use Steam community tags and your engagement.</small></div><div class="online-imports"><label class="button ghost">Refresh CSV<input class="file-input" type="file" id="csv-file" accept=".csv,text/csv"></label></div></div>
       <div class="footer-bottom"><span>Rust → WebAssembly · local-first · no analytics</span><span><a href="tier-list.html">Main tier list</a> · <a href="../../portfolio.html">Portfolio</a></span></div>
     </footer>
   </div>
-  <dialog id="detail-dialog"><div id="detail-content"></div></dialog>
+  <dialog id="detail-dialog" aria-labelledby="detail-title"><div id="detail-content"></div></dialog>
   <noscript><style>#loading{display:none}</style><div class="empty">This online edition needs JavaScript to start the local Rust WebAssembly engine. The tier list itself still works without a server.</div></noscript>
 </body>
 </html>
