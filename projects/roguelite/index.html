@@ -7,8 +7,25 @@
   <meta name="description" content="Tier-driven roguelite recommendations for your low-hours Steam backlog, calculated locally by Rust WebAssembly.">
   <title>Roguelite Next Run</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
-  <script src="online.js" type="module"></script>
+  <link rel="stylesheet" href="style.css?v=3">
+  <script>
+    window.engineError = function(error) {
+      const show = () => {
+        const loading = document.getElementById('loading');
+        if (!loading) return;
+        loading.hidden = false;
+        loading.innerHTML = '<h3>The recommendation engine could not start</h3><p></p><button class="button primary" type="button">Try again</button> <a class="button" href="tier-list.html">Open tier list</a>';
+        loading.querySelector('p').textContent = String(error || 'The engine took too long to respond.');
+        loading.querySelector('button').addEventListener('click', () => location.reload());
+      };
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', show, {once:true});
+      else show();
+    };
+    window.addEventListener('error', (event) => { if (!window.engineBooted && event.message) window.engineError(event.message); });
+    window.addEventListener('unhandledrejection', (event) => { if (!window.engineBooted) window.engineError(event.reason); });
+    setTimeout(() => { if (!window.engineBooted) window.engineError('Startup timed out. Try again, or use a current Firefox/Chrome browser.'); }, 20000);
+  </script>
+  <script type="module">import('./online.js?v=3').catch(window.engineError);</script>
 </head>
 <body>
   <div class="pixel-sky" aria-hidden="true"><span class="moon"></span><span class="star one"></span><span class="star two"></span><span class="star three"></span><div class="mountains"></div></div>
@@ -53,6 +70,6 @@
     </footer>
   </div>
   <dialog id="detail-dialog"><div id="detail-content"></div></dialog>
-  <noscript><div class="empty">This online edition needs JavaScript to start the local Rust WebAssembly engine. The tier list itself still works without a server.</div></noscript>
+  <noscript><style>#loading{display:none}</style><div class="empty">This online edition needs JavaScript to start the local Rust WebAssembly engine. The tier list itself still works without a server.</div></noscript>
 </body>
 </html>

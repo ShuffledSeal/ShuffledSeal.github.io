@@ -1,4 +1,4 @@
-import init, { recommend_json, general_recommend_json, normalise_tiers_json, apply_csv_json } from './wasm/roguelite_engine.js';
+import init, { recommend_json, general_recommend_json, normalise_tiers_json, apply_csv_json } from './wasm/roguelite_engine_v3.js';
 
 const TIER_KEY = 'roguelite-offline-board-v1';
 const PREF_KEY = 'roguelite-next-run-online-v1';
@@ -131,16 +131,17 @@ function render() {
   updateURL();
   $('#loading').hidden = true;
   $('#app').hidden = false;
+  window.engineBooted = true;
 }
 function reset() { filters = {q:'',mood:'all',play:'all',sort:'match',cap:10}; render(); }
 
 async function start() {
-  await init();
-  const catalogueResponse = await fetch(GENERAL ? 'data/general-library.json' : 'data/catalogue.json');
+  await init('./wasm/roguelite_engine_v3_bg.wasm');
+  const catalogueResponse = await fetch(GENERAL ? 'data/general-library.json' : 'data/catalogue.json', {cache: 'no-store'});
   if (!catalogueResponse.ok) throw new Error('Could not load the bundled game catalogue.');
   games = await catalogueResponse.json();
   if (!GENERAL) {
-    const tiersResponse = await fetch('data/tiers.json');
+    const tiersResponse = await fetch('data/tiers.json', {cache: 'no-store'});
     if (!tiersResponse.ok) throw new Error('Could not load the tier list.');
     tiers = await tiersResponse.json();
     loadTiers();
@@ -220,6 +221,6 @@ window.addEventListener('storage', (event) => { if (event.key === TIER_KEY) { lo
 window.addEventListener('focus', () => { const before = JSON.stringify(tiers); loadTiers(); if (before !== JSON.stringify(tiers)) render(); });
 
 start().catch((error) => {
-  $('#loading').innerHTML = `<h3>Could not start the recommendation engine</h3><p>${esc(error)}</p><a class="button" href="tier-list.html">Open the tier list instead</a>`;
+  window.engineError(error);
   console.error(error);
 });
