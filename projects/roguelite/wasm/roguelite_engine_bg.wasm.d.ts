@@ -2,6 +2,7 @@
 /* eslint-disable */
 export const memory: WebAssembly.Memory;
 export const apply_csv_json: (a: number, b: number, c: number, d: number, e: number) => void;
+export const general_recommend_json: (a: number, b: number, c: number, d: number, e: number, f: number, g: number) => void;
 export const normalise_tiers_json: (a: number, b: number, c: number) => void;
 export const recommend_json: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number, i: number) => void;
 export const __wbindgen_externrefs: WebAssembly.Table;

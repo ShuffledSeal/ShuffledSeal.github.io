@@ -17,8 +17,9 @@
       <a class="brand" href="./" aria-label="Roguelite Next Run home"><img src="favicon.svg" width="52" height="52" alt=""><span><strong>Roguelite Next Run</strong><small>A sister site to your tier list</small></span></a>
       <nav class="top-nav" aria-label="Main navigation">
         <a href="tier-list.html">Tier list</a>
+        <a href="general.html">General picks</a>
         <a href="?play=queue&cap=10&mood=all&sort=match" data-nav="shortlist">Shortlist <span class="nav-count" id="shortlist-count">0</span></a>
-        <a class="rust-badge" href="https://github.com/ShuffledSeal/ShuffledSeal.github.io/tree/main/projects/roguelite" target="_blank" rel="noreferrer" title="Rust WebAssembly source"><span></span> Rust in browser</a>
+        <a class="rust-badge" href="#update-library" title="Refresh both recommendation engines"><span></span> Update CSV</a>
       </nav>
     </header>
     <main>
@@ -27,6 +28,7 @@
       <div id="app" hidden>
         <section class="spotlight" aria-label="Your top recommendation"><div id="hero"></div><aside class="profile-panel" id="profile" aria-labelledby="profile-title"></aside></section>
         <section class="contenders" id="contenders" aria-labelledby="contenders-title"></section>
+        <section class="contrast-section" id="contrast"></section>
         <section class="library" id="library" aria-labelledby="library-title">
           <div class="section-heading"><div><p class="eyebrow">YOUR LOW-HOURS BACKLOG</p><h2 id="library-title">Find your next run</h2></div><span class="count" id="result-count"></span></div>
           <form class="filters" id="filters">
@@ -46,7 +48,7 @@
     </main>
     <footer class="footer">
       <section id="how-it-works"><details><summary>How the tier-based recommender works</summary><div class="help-grid"><p><strong>1 · Your tiers lead</strong> S-tier games carry the most weight, then A, B and C. F-tier games penalise similar picks.</p><p><strong>2 · Rust compares mechanics</strong> The native app's exact recommendation engine runs as WebAssembly in your browser—no server or account needed.</p><p><strong>3 · Stay under ten hours</strong> Only owned games below your chosen playtime cap appear. Playtime and Steam reception merely break close calls.</p></div></details></section>
-      <div class="library-update"><div><strong id="library-label">888-game Steam library</strong><small id="tier-label">Tier list and library data stay in this browser.</small></div><div class="online-imports"><label class="button ghost">Refresh CSV<input type="file" id="csv-file" accept=".csv,text/csv" hidden></label><label class="button ghost">Import tier backup<input type="file" id="tier-file" accept=".json,application/json" hidden></label></div></div>
+      <div class="library-update" id="update-library"><div><strong id="library-label">888-game Steam library</strong><small id="tier-label">Tier list and library data stay in this browser.</small></div><div class="online-imports"><label class="button ghost">Refresh CSV<input type="file" id="csv-file" accept=".csv,text/csv" hidden></label><label class="button ghost">Import tier backup<input type="file" id="tier-file" accept=".json,application/json" hidden></label></div></div>
       <div class="footer-bottom"><span>Rust → WebAssembly · local-first · no analytics</span><span><a href="tier-list.html">Main tier list</a> · <a href="../../portfolio.html">Portfolio</a></span></div>
     </footer>
   </div>

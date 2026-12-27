@@ -7,6 +7,11 @@
 export function apply_csv_json(games_json: string, csv_text: string): string;
 
 /**
+ * General Steam recommendations using rarity-weighted genres and community tags.
+ */
+export function general_recommend_json(games_json: string, preferences_json: string, filters_json: string): string;
+
+/**
  * Read a JSON backup exported from the standalone tier list. Extra board
  * settings are intentionally ignored; only version and tier placements matter.
  */
@@ -23,6 +28,7 @@ export type InitInput = RequestInfo | URL | Response | BufferSource | WebAssembl
 export interface InitOutput {
     readonly memory: WebAssembly.Memory;
     readonly apply_csv_json: (a: number, b: number, c: number, d: number, e: number) => void;
+    readonly general_recommend_json: (a: number, b: number, c: number, d: number, e: number, f: number, g: number) => void;
     readonly normalise_tiers_json: (a: number, b: number, c: number) => void;
     readonly recommend_json: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number, i: number) => void;
     readonly __wbindgen_externrefs: WebAssembly.Table;
