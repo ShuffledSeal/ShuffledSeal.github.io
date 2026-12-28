@@ -504,6 +504,10 @@ async function mountPlay(engineClient, health) {
   }
   updateScopeTabs();
   updateLibraryStatus(health);
+  if (health.device_migration) {
+    const migration = health.device_migration;
+    byId("library-import-status").textContent = `Library migrated automatically from catalogue ${migration.from_revision} to ${migration.to_revision}: ${migration.files} files preserved, ${migration.resolved} resolved, ${migration.unknown} unknown, ${migration.added} works added and ${migration.removed} removed.`;
+  }
   byId("evidence-chip").textContent = health.preference_baseline ? "Public Steam-tag baseline" : health.synthetic_demo ? "Public synthetic demo" : "Local evidence";
   bindEvents();
   await Promise.all([loadRecommendations(), loadTaste(), loadLibrary(1)]);

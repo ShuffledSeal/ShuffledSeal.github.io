@@ -173,7 +173,7 @@ def run_suite(browser, base):
     def watch(page):
         page.set_default_timeout(30_000)
         page.on("pageerror", lambda error: errors.append(str(error)))
-        page.on("response", lambda response: wasm_responses.append((response.status, response.headers.get("content-type", ""))) if response.url.endswith("retro_engine_v1_bg.wasm") else None)
+        page.on("response", lambda response: wasm_responses.append((response.status, response.headers.get("content-type", ""))) if response.url.endswith("retro_engine_v2_bg.wasm") else None)
         page.on("request", lambda request: unexpected_requests.append(request.url) if urlparse(request.url).hostname != allowed_host and not request.url.startswith("blob:") else None)
 
     play = context.new_page()
@@ -185,6 +185,9 @@ def run_suite(browser, base):
     expect(play.locator(".recommendation-lead")).to_have_count(1)
     expect(play.locator(".primary-nav a")).to_have_count(2)
     expect(play.locator("#update-library-button")).to_be_visible()
+    engine_assets = play.evaluate("performance.getEntriesByType('resource').map(entry => entry.name).filter(name => name.includes('/assets/engine/'))")
+    assert any(name.endswith("retro_engine_v2_bg.wasm") for name in engine_assets)
+    assert not any("retro_engine_v1" in name for name in engine_assets)
     assert not list(DIST.rglob("*.csv")), "private CSV entered public dist"
     play.evaluate("localStorage.setItem('unrelated.sentinel', 'keep'); localStorage.setItem('roguelite.tiers', 'keep')")
     checks.append("automatic tag-only baseline, initial Discover hand, two-page navigation, and no public CSV")
@@ -285,6 +288,40 @@ def run_suite(browser, base):
         no_body_overflow(tiers)
     checks.append("tap-to-rank, reorder, undo/redo, path-free export, independent persistence, and mobile tiers")
 
+    # Reproduce the live 2026-12-27 restore failure using the actual committed
+    # backup, then add durable completed/tier evidence before a cold reload.
+    search_library(play, "Final Fantasy Type-0")
+    play.locator("#library-results [data-work-card='final-fantasy-type-0'] [data-state='completed']").click()
+    old_backup = play.evaluate("JSON.parse(localStorage.getItem('retro-next-run.recommendations.v1'))")
+    old_backup["device"]["catalogue_revision"] = "2026-12-27"
+    play.evaluate("backup => localStorage.setItem('retro-next-run.recommendations.v1', JSON.stringify(backup))", old_backup)
+    play.reload()
+    ready(play)
+    expect(play.locator("#library-import-status")).to_contain_text("migrated automatically from catalogue 2026-12-27 to 2026-12-28")
+    expect(play.locator("#library-import-status")).to_contain_text(f"{1126 if ACTUAL else 5} files preserved")
+    if ACTUAL:
+        expect(play.locator("#library-import-status")).to_contain_text("13 unknown")
+    play.locator("#session-time").select_option("0")
+    assert_psp(play, works, ACTUAL)
+    search_library(play, "Final Fantasy Type-0", "completed")
+    expect(play.locator("#library-results [data-work-card='final-fantasy-type-0']")).to_have_count(1)
+    tiers.reload()
+    ready(tiers)
+    expect(tiers.locator("#tier-count")).to_have_text("2 ranked")
+
+    play.reload()
+    ready(play)
+    expect(play.locator("#library-import-status")).not_to_contain_text("migrated automatically")
+    play.locator("#session-time").select_option("0")
+    assert_psp(play, works, ACTUAL)
+    upload(play, csv_payload, expected)
+    search_library(play, "Final Fantasy Type-0", "completed")
+    expect(play.locator("#library-results [data-work-card='final-fantasy-type-0']")).to_have_count(1)
+    tiers.reload()
+    ready(tiers)
+    expect(tiers.locator("#tier-count")).to_have_text("2 ranked")
+    checks.append("old 2026-12-27 backup auto-migrates with completed/tiers intact, reloads cleanly, and accepts current CSV")
+
     for width in [320, 390]:
         play.set_viewport_size({"width": width, "height": 850})
         no_body_overflow(play)
@@ -311,7 +348,7 @@ def run_suite(browser, base):
             route.fulfill(status=503, content_type="application/wasm", body=b"")
         else:
             route.continue_()
-    retry_context.route("**/assets/engine/retro_engine_v1_bg.wasm", fail_first_wasm)
+    retry_context.route("**/assets/engine/retro_engine_v2_bg.wasm", fail_first_wasm)
     retry_page = retry_context.new_page()
     watch(retry_page)
     retry_page.goto(base + "/index.html")
@@ -333,7 +370,7 @@ def run_suite(browser, base):
 
 def main():
     assert DIST.is_dir(), "Run tools/build_web.sh first"
-    assert (DIST / "assets/engine/retro_engine_v1_bg.wasm").stat().st_size > 0
+    assert (DIST / "assets/engine/retro_engine_v2_bg.wasm").stat().st_size > 0
     server = None
     base = BASE_URL
     if not base:

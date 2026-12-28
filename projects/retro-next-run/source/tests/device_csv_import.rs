@@ -222,6 +222,158 @@ fn public_baseline_is_aggregate_tag_only_and_native_psp_lane_is_not_empty() {
     assert!(!encoded.contains("relative_path"));
 }
 
+#[test]
+fn old_2026_resolution_migrates_atomically_with_exact_alias_and_state_parity() {
+    let catalogue_json = include_str!("../data/retro-catalogue.json");
+    let catalogue: retro_next_core::Catalogue = serde_json::from_str(catalogue_json).unwrap();
+    let mut psp_works: Vec<_> = catalogue
+        .works
+        .iter()
+        .filter(|work| {
+            work.id != "final-fantasy-type-0"
+                && work.recommendation_eligible
+                && work
+                    .releases
+                    .iter()
+                    .any(|release| release.platform == "psp")
+        })
+        .take(3)
+        .collect();
+    psp_works.insert(
+        0,
+        catalogue
+            .works
+            .iter()
+            .find(|work| work.id == "final-fantasy-type-0")
+            .unwrap(),
+    );
+    let mut csv = String::from("title,platform,filename,relative_path,work_id\n");
+    for (index, work) in psp_works.iter().enumerate() {
+        csv.push_str(&format!(
+            "{},psp,game-{index}.chd,synthetic/game-{index}.chd,{}\n",
+            work.title, work.id
+        ));
+    }
+    let mut original = Engine::from_catalogue(catalogue.clone()).unwrap();
+    original
+        .load_preference_baseline_json(include_str!("../data/preference-baseline.json"))
+        .unwrap();
+    let preview = original.preview_device_import_bytes(csv.as_bytes(), Some("retro-library.csv"));
+    original.commit_import(&preview.preview_id).unwrap();
+    original
+        .set_work_state(
+            psp_works[1].id.as_str(),
+            retro_next_core::ui::UiWorkState::Completed,
+        )
+        .unwrap();
+    original
+        .set_work_state(
+            psp_works[2].id.as_str(),
+            retro_next_core::ui::UiWorkState::Shortlist,
+        )
+        .unwrap();
+    original
+        .tier_action(retro_next_core::ui::TierAction::Rank {
+            work_id: "final-fantasy-type-0".into(),
+            tier_id: Tier::A,
+        })
+        .unwrap();
+    let expected_state = original.export_state_json().unwrap();
+    let original_backup = original.export_local_data().unwrap().json;
+    let mut old: serde_json::Value = serde_json::from_str(&original_backup).unwrap();
+    old["device"]["catalogue_revision"] = serde_json::json!("2026-12-27");
+    let old_entry = old["device"]["entries"]
+        .as_array_mut()
+        .unwrap()
+        .iter_mut()
+        .find(|entry| entry["canonical_work_id"] == "final-fantasy-type-0")
+        .unwrap();
+    old_entry["canonical_work_id"] = serde_json::json!("final-fantasy-reishiki");
+    old_entry["catalogue_work_id"] = serde_json::Value::Null;
+    old_entry["status"] = serde_json::json!("resolved_metadata_only");
+    old_entry["resolved_title"] = serde_json::json!("Final Fantasy Reishiki");
+    old_entry["recommendation_eligible"] = serde_json::json!(false);
+    old_entry["release"] = serde_json::Value::Null;
+    let old_json = old.to_string();
+
+    let mut restored = Engine::from_catalogue(catalogue.clone()).unwrap();
+    restored
+        .load_preference_baseline_json(include_str!("../data/preference-baseline.json"))
+        .unwrap();
+    restored.restore_local_data(&old_json).unwrap();
+    assert_eq!(restored.export_state_json().unwrap(), expected_state);
+    let device = restored.device().unwrap();
+    assert_eq!(device.catalogue_revision, "2026-12-28");
+    assert_eq!(device.entries.len(), 4);
+    let corrected = device
+        .entries
+        .iter()
+        .find(|entry| entry.catalogue_work_id.as_deref() == Some("final-fantasy-type-0"))
+        .unwrap();
+    assert_eq!(corrected.status, DeviceStatus::ResolvedCatalogue);
+    assert_eq!(
+        corrected.match_evidence.method.as_deref(),
+        Some("scanner-migration-exact-title-alias")
+    );
+    let migration = restored.health().device_migration.unwrap();
+    assert_eq!(migration.from_revision, "2026-12-27");
+    assert_eq!(migration.to_revision, "2026-12-28");
+    assert_eq!(
+        (migration.files, migration.resolved, migration.unknown),
+        (4, 4, 0)
+    );
+    assert_eq!((migration.added, migration.removed), (1, 0));
+    assert_eq!(restored.get_import_history().len(), 2);
+    assert_eq!(restored.get_import_history()[0].status, "migrated");
+    assert!(restored
+        .get_tier_board()
+        .tiers
+        .iter()
+        .find(|tier| tier.id == Tier::A)
+        .unwrap()
+        .items
+        .iter()
+        .any(|work| work.id == "final-fantasy-type-0"));
+    let picks = restored
+        .get_recommendations(&PlayRequest {
+            scope: PlayScope::Device,
+            platform: Some("psp".into()),
+            minutes: 0,
+            ..PlayRequest::default()
+        })
+        .unwrap();
+    assert!(picks.top.is_some());
+
+    // Native dispatch and direct migration return identical structured output.
+    let dispatched = restored
+        .dispatch_json(
+            &serde_json::json!({
+                "operation": "get_recommendations",
+                "request": {
+                    "scope": "device", "platform": "psp", "minutes": 0
+                }
+            })
+            .to_string(),
+        )
+        .unwrap();
+    assert_eq!(
+        serde_json::from_str::<serde_json::Value>(&dispatched).unwrap(),
+        serde_json::to_value(&picks).unwrap()
+    );
+
+    let current_backup = restored.export_local_data().unwrap().json;
+    let mut reloaded = Engine::from_catalogue(catalogue.clone()).unwrap();
+    reloaded.restore_local_data(&current_backup).unwrap();
+    assert!(reloaded.health().device_migration.is_none());
+    assert_eq!(reloaded.get_import_history().len(), 2);
+    assert_eq!(reloaded.export_state_json().unwrap(), expected_state);
+
+    let mut invalid: serde_json::Value = serde_json::from_str(&old_json).unwrap();
+    invalid["device"]["entries"][0]["content_verified"] = serde_json::json!(true);
+    assert!(original.restore_local_data(&invalid.to_string()).is_err());
+    assert_eq!(original.export_local_data().unwrap().json, original_backup);
+}
+
 /// Opt-in local-only verification. No private path or row is compiled into the
 /// test binary or public fixtures. Set RETRO_TEST_DEVICE_CSV to the audited
 /// 1126-row file; optional JSON/RESOLUTION variables check those actual files.
@@ -271,6 +423,38 @@ fn actual_local_device_files_when_supplied() {
             .iter()
             .any(|release| release.platform == "psp")
     }));
+
+    let mut old: serde_json::Value =
+        serde_json::from_str(&engine.export_local_data().unwrap().json).unwrap();
+    old["device"]["catalogue_revision"] = serde_json::json!("2026-12-27");
+    let mut migrated =
+        Engine::from_catalogue_json(include_str!("../data/retro-catalogue.json")).unwrap();
+    migrated
+        .load_preference_baseline_json(include_str!("../data/preference-baseline.json"))
+        .unwrap();
+    migrated.restore_local_data(&old.to_string()).unwrap();
+    let report = migrated.health().device_migration.unwrap();
+    assert_eq!((report.files, report.unknown), (1126, 13));
+    assert_eq!(
+        (report.from_revision.as_str(), report.to_revision.as_str()),
+        ("2026-12-27", "2026-12-28")
+    );
+    assert_eq!(migrated.device().unwrap().entries.len(), 1126);
+    assert!(migrated
+        .get_recommendations(&PlayRequest {
+            scope: PlayScope::Device,
+            platform: Some("psp".into()),
+            minutes: 0,
+            ..PlayRequest::default()
+        })
+        .unwrap()
+        .top
+        .is_some());
+    let current = migrated.export_local_data().unwrap().json;
+    let mut reloaded =
+        Engine::from_catalogue_json(include_str!("../data/retro-catalogue.json")).unwrap();
+    reloaded.restore_local_data(&current).unwrap();
+    assert!(reloaded.health().device_migration.is_none());
 
     for variable in ["RETRO_TEST_DEVICE_JSON", "RETRO_TEST_DEVICE_RESOLUTION"] {
         let Some(path) = std::env::var_os(variable) else {

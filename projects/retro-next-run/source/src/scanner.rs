@@ -133,6 +133,49 @@ fn resolve_title(
     None
 }
 
+fn resolve_title_for_migration(
+    global: &GlobalAliases,
+    scoped: &ScopedAliases,
+    title: &DeviceTitle,
+) -> Option<usize> {
+    if let Some(matched) = resolve_title(global, scoped, title) {
+        return Some(matched);
+    }
+    // Old resolved exports can lack the scanner's region metadata. During
+    // migration only, retry exact keys with region constraints relaxed, but
+    // require exactly one canonical owner. Competing regional works fail closed.
+    let platforms = platforms_for_system(&title.system)?;
+    let title_key = title
+        .metadata
+        .get("title_key")
+        .and_then(Value::as_str)
+        .unwrap_or(&title.title);
+    let mut keys = vec![normalize_title(title_key), normalize_title(&title.title)];
+    keys.retain(|key| !key.is_empty());
+    keys.dedup();
+    for key in keys {
+        for platform in platforms {
+            let lookup = ((*platform).to_owned(), key.clone());
+            if let Some(owners) = scoped.get(&lookup) {
+                let indices: BTreeSet<usize> =
+                    owners.iter().map(|owner| owner.work_index).collect();
+                if indices.len() == 1 {
+                    return indices.into_iter().next();
+                }
+                return None;
+            }
+        }
+        if let Some(owners) = global.get(&key) {
+            let indices: BTreeSet<usize> = owners.iter().map(|owner| owner.work_index).collect();
+            if indices.len() == 1 {
+                return indices.into_iter().next();
+            }
+            return None;
+        }
+    }
+    None
+}
+
 struct ExplicitWork {
     id: String,
     work_index: Option<usize>,
@@ -230,6 +273,14 @@ pub fn resolve_snapshot(
     catalogue: &Catalogue,
     snapshot: &DeviceSnapshot,
 ) -> Result<DeviceResolution> {
+    resolve_snapshot_with_policy(catalogue, snapshot, false)
+}
+
+fn resolve_snapshot_with_policy(
+    catalogue: &Catalogue,
+    snapshot: &DeviceSnapshot,
+    migrating: bool,
+) -> Result<DeviceResolution> {
     crate::validate::device_snapshot(snapshot)?;
     let (global, scoped) = alias_tables(catalogue);
     let mut entries = Vec::new();
@@ -240,9 +291,18 @@ pub fn resolve_snapshot(
     for title in titles {
         let explicit = explicit_work(catalogue, title)?;
         let matched = match explicit.as_ref() {
-            Some(explicit) => explicit.work_index,
+            Some(explicit) => explicit.work_index.or_else(|| {
+                migrating
+                    .then(|| resolve_title_for_migration(&global, &scoped, title))
+                    .flatten()
+            }),
             None => resolve_title(&global, &scoped, title),
         };
+        let migrated_title_match = migrating
+            && explicit
+                .as_ref()
+                .is_some_and(|explicit| explicit.work_index.is_none())
+            && matched.is_some();
         let work = matched.map(|index| &catalogue.works[index]);
         let metadata = &title.metadata;
         let modified = !string_values(metadata, "modifications").is_empty()
@@ -324,7 +384,9 @@ pub fn resolve_snapshot(
             },
             release,
             match_evidence: MatchEvidence {
-                method: if explicit.is_some() {
+                method: if migrated_title_match {
+                    Some("scanner-migration-exact-title-alias".into())
+                } else if explicit.is_some() {
                     Some(
                         if work.is_some() {
                             "scanner-explicit-catalogue-work-id"
@@ -347,7 +409,9 @@ pub fn resolve_snapshot(
                             .collect()
                     })
                     .unwrap_or_default(),
-                reason: if explicit.is_some() && work.is_some() {
+                reason: if migrated_title_match {
+                    "A missing legacy work ID was re-resolved by an exact current title/alias; no file contents were read.".into()
+                } else if explicit.is_some() && work.is_some() {
                     "Exact public work ID supplied by the import; no file contents were read."
                         .into()
                 } else if explicit.is_some() {
@@ -411,4 +475,117 @@ pub fn resolve_snapshot(
         present_work_ids,
         unresolved_entry_ids,
     })
+}
+
+fn snapshot_from_resolution(resolution: &DeviceResolution) -> DeviceSnapshot {
+    let mut systems: BTreeMap<String, DeviceSystem> = BTreeMap::new();
+    let mut titles = Vec::with_capacity(resolution.entries.len());
+    for entry in &resolution.entries {
+        let system = systems
+            .entry(entry.system.clone())
+            .or_insert_with(|| DeviceSystem {
+                name: entry.system.clone(),
+                source_root: "stored-resolution-migration".into(),
+                files: 0,
+                extensions: BTreeMap::new(),
+            });
+        system.files += 1;
+
+        let title = entry.resolved_title.clone().unwrap_or_else(|| {
+            entry
+                .original_filename
+                .rsplit_once('.')
+                .map(|(stem, _)| stem.to_owned())
+                .unwrap_or_else(|| entry.original_filename.clone())
+        });
+        let mut metadata = serde_json::json!({"title_key": normalize_title(&title)});
+        if let Some(work_id) = &entry.canonical_work_id {
+            metadata["work_id"] = serde_json::json!(work_id);
+        }
+        for (key, values) in [
+            ("regions", &entry.variant.regions),
+            ("languages", &entry.variant.languages),
+            (
+                "translation_languages",
+                &entry.variant.translation_languages,
+            ),
+            ("fan_translations", &entry.variant.fan_translations),
+            ("modifications", &entry.variant.modifications),
+            ("rom_flags", &entry.variant.rom_flags),
+        ] {
+            metadata[key] = serde_json::json!(values);
+        }
+        if entry.variant.kind == VariantKind::Hack
+            && !entry
+                .variant
+                .rom_flags
+                .iter()
+                .any(|flag| flag.eq_ignore_ascii_case("hack"))
+        {
+            metadata["rom_flags"] = serde_json::json!(["hack"]);
+        }
+        if let Some(disc_number) = entry.variant.disc_number {
+            metadata["disc_number"] = serde_json::json!(disc_number);
+        }
+        if let Some(revision) = &entry.variant.revision {
+            metadata["revision"] = serde_json::json!(revision);
+        }
+        if let Some(romset) = &entry.variant.mame_romset {
+            metadata["mame_romset"] = serde_json::json!(romset);
+        }
+        titles.push(DeviceTitle {
+            id: entry.device_entry_id.clone(),
+            title,
+            original_filename: entry.original_filename.clone(),
+            system: entry.system.clone(),
+            extension: String::new(),
+            relative_path: entry.relative_path.clone(),
+            title_source: "stored-resolution-migration".into(),
+            metadata,
+        });
+    }
+    DeviceSnapshot {
+        schema_version: "1.0".into(),
+        generated_at: String::new(),
+        source: serde_json::json!({"format": "stored-resolution-migration"}),
+        id_scheme: "preserve existing stable device_entry_id".into(),
+        summary: serde_json::json!({"files": resolution.entries.len()}),
+        systems,
+        titles,
+    }
+}
+
+/// Rebuild an old private join against the current public catalogue without
+/// dropping a file. Stable current IDs win; missing IDs receive one conservative
+/// exact-title/alias retry; otherwise the old canonical identity stays metadata-only.
+pub fn migrate_resolution(
+    catalogue: &Catalogue,
+    previous: &DeviceResolution,
+) -> Result<DeviceResolution> {
+    crate::validate::device_resolution(previous)?;
+    let snapshot = snapshot_from_resolution(previous);
+    let mut migrated = resolve_snapshot_with_policy(catalogue, &snapshot, true)?;
+    let old_ids: BTreeSet<_> = previous
+        .entries
+        .iter()
+        .map(|entry| entry.device_entry_id.as_str())
+        .collect();
+    let new_ids: BTreeSet<_> = migrated
+        .entries
+        .iter()
+        .map(|entry| entry.device_entry_id.as_str())
+        .collect();
+    if old_ids != new_ids || migrated.entries.len() != previous.entries.len() {
+        return Err(CoreError::new(
+            "device migration changed the installed-file set; restore was rejected without changing state",
+        ));
+    }
+    migrated.source_device_sha256 = previous.source_device_sha256.clone();
+    migrated.limitations = previous.limitations.clone();
+    migrated.limitations.push(format!(
+        "Re-resolved offline from stored filename/stable-ID evidence during catalogue migration from {} to {}.",
+        previous.catalogue_revision, catalogue.catalogue_revision
+    ));
+    crate::validate::device_for_catalogue(&migrated, catalogue)?;
+    Ok(migrated)
 }

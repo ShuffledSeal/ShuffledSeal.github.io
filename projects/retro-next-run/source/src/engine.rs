@@ -7,7 +7,7 @@ use crate::model::*;
 use crate::recommend::{
     self, PreparedCatalogue, RecommendationResponse, ScoreMode, ALGORITHM_VERSION,
 };
-use crate::ui::{ImportHistoryEntry, PendingImport, PendingTier};
+use crate::ui::{DeviceMigrationReport, ImportHistoryEntry, PendingImport, PendingTier};
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -28,6 +28,7 @@ pub struct Engine {
     pub(crate) prepared: PreparedCatalogue,
     pub(crate) state: UserState,
     pub(crate) device: Option<DeviceResolution>,
+    pub(crate) device_migration: Option<DeviceMigrationReport>,
     pub(crate) demo: Option<Demo>,
     pub(crate) pending_import: Option<PendingImport>,
     pub(crate) pending_tier: Option<PendingTier>,
@@ -52,6 +53,7 @@ impl Engine {
             prepared: PreparedCatalogue::new(catalogue)?,
             state: UserState::default(),
             device: None,
+            device_migration: None,
             demo: None,
             pending_import: None,
             pending_tier: None,
@@ -177,7 +179,55 @@ impl Engine {
         self.load_demo(serde_json::from_str(json)?)
     }
 
+    fn eligible_device_works(resolution: &DeviceResolution) -> BTreeSet<String> {
+        resolution
+            .entries
+            .iter()
+            .filter(|entry| entry.recommendation_eligible)
+            .filter_map(|entry| entry.catalogue_work_id.clone())
+            .collect()
+    }
+
+    pub(crate) fn prepare_device(
+        &self,
+        resolution: DeviceResolution,
+    ) -> Result<(DeviceResolution, Option<DeviceMigrationReport>)> {
+        if resolution.catalogue_revision == self.catalogue().catalogue_revision {
+            crate::validate::device_for_catalogue(&resolution, self.catalogue())?;
+            return Ok((resolution, None));
+        }
+        let previous = Self::eligible_device_works(&resolution);
+        let from_revision = resolution.catalogue_revision.clone();
+        let migrated = crate::scanner::migrate_resolution(self.catalogue(), &resolution)?;
+        let incoming = Self::eligible_device_works(&migrated);
+        let report = DeviceMigrationReport {
+            from_revision,
+            to_revision: self.catalogue().catalogue_revision.clone(),
+            files: migrated.entries.len(),
+            resolved: migrated
+                .entries
+                .iter()
+                .filter(|entry| entry.canonical_work_id.is_some())
+                .count(),
+            unknown: migrated
+                .entries
+                .iter()
+                .filter(|entry| entry.canonical_work_id.is_none())
+                .count(),
+            added: incoming.difference(&previous).count(),
+            removed: previous.difference(&incoming).count(),
+        };
+        Ok((migrated, Some(report)))
+    }
+
     pub fn preview_device(&self, resolution: &DeviceResolution) -> Result<DeviceImportPreview> {
+        let migrated;
+        let resolution = if resolution.catalogue_revision == self.catalogue().catalogue_revision {
+            resolution
+        } else {
+            migrated = self.prepare_device(resolution.clone())?.0;
+            &migrated
+        };
         crate::validate::device_for_catalogue(resolution, self.catalogue())?;
         let eligible: BTreeSet<String> = resolution
             .entries
@@ -233,8 +283,10 @@ impl Engine {
     }
 
     pub fn commit_device(&mut self, resolution: DeviceResolution) -> Result<DeviceImportPreview> {
+        let (resolution, _) = self.prepare_device(resolution)?;
         let preview = self.preview_device(&resolution)?;
         self.device = Some(resolution);
+        self.device_migration = None;
         // Deliberately no state/tier migration: removing or replacing filenames
         // cannot erase a user's independent retro judgments.
         Ok(preview)
@@ -251,6 +303,7 @@ impl Engine {
 
     pub fn remove_device(&mut self) {
         self.device = None;
+        self.device_migration = None;
     }
 
     pub fn export_state_json(&self) -> Result<String> {

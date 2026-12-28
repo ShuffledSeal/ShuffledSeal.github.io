@@ -9,6 +9,17 @@ use crate::scanner::resolve_snapshot;
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
 
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct DeviceMigrationReport {
+    pub from_revision: String,
+    pub to_revision: String,
+    pub files: usize,
+    pub resolved: usize,
+    pub unknown: usize,
+    pub added: usize,
+    pub removed: usize,
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Health {
     pub api_version: u32,
@@ -22,6 +33,8 @@ pub struct Health {
     pub device_files: usize,
     pub device_resolved: usize,
     pub device_unknown: usize,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub device_migration: Option<DeviceMigrationReport>,
     pub storage_available: bool,
     pub warnings: Vec<String>,
 }
@@ -462,6 +475,25 @@ impl Engine {
         self.storage_available = available;
     }
 
+    fn record_device_migration(&mut self, report: &DeviceMigrationReport) {
+        self.preview_counter += 1;
+        self.import_history.insert(
+            0,
+            ImportHistoryEntry {
+                id: format!("device-migration-{:08}", self.preview_counter),
+                kind: ImportKind::Device,
+                title: "Handheld catalogue migration".into(),
+                status: "migrated".into(),
+                completed_at: "Local session".into(),
+                summary_text: format!(
+                    "{} accepted; {} resolved; {} unknown; {} works added; {} works removed",
+                    report.files, report.resolved, report.unknown, report.added, report.removed
+                ),
+                error: None,
+            },
+        );
+    }
+
     pub fn health(&self) -> Health {
         let mut warnings = Vec::new();
         if !self.storage_available {
@@ -469,6 +501,17 @@ impl Engine {
         }
         if self.device.is_none() {
             warnings.push("No committed handheld CSV; device lane is empty and discovery absence is not currently verified.".into());
+        }
+        if let Some(migration) = &self.device_migration {
+            warnings.push(format!(
+                "Migrated {} handheld files from catalogue {} to {}: {} works added, {} removed, {} unknown.",
+                migration.files,
+                migration.from_revision,
+                migration.to_revision,
+                migration.added,
+                migration.removed,
+                migration.unknown
+            ));
         }
         let device_files = self
             .device
@@ -501,6 +544,7 @@ impl Engine {
             device_files,
             device_resolved,
             device_unknown: device_files.saturating_sub(device_resolved),
+            device_migration: self.device_migration.clone(),
             storage_available: self.storage_available,
             warnings,
         }
@@ -514,9 +558,14 @@ impl Engine {
         let mut candidate = self.clone();
         candidate.prepared = prepared;
         candidate.validate_state(&candidate.state)?;
-        if let Some(device) = &candidate.device {
-            crate::validate::device_for_catalogue(device, candidate.catalogue())?;
+        let previous_device = candidate.device.clone();
+        let mut migration = None;
+        if let Some(device) = previous_device {
+            let (migrated, report) = candidate.prepare_device(device)?;
+            candidate.device = Some(migrated);
+            migration = report;
         }
+        candidate.device_migration = migration.clone();
         if candidate.demo.is_some() || candidate.state.taste_anchors.is_empty() {
             candidate.state.taste_anchors = crate::import::anchors_from_demo(&demo);
             candidate.demo = Some(demo);
@@ -526,6 +575,9 @@ impl Engine {
         }
         candidate.pending_import = None;
         candidate.pending_tier = None;
+        if let Some(report) = migration {
+            candidate.record_device_migration(&report);
+        }
         *self = candidate;
         Ok(self.health())
     }
@@ -1451,8 +1503,7 @@ impl Engine {
                 DeviceInput::Snapshot(snapshot) => resolve_snapshot(self.catalogue(), &snapshot)?,
                 DeviceInput::Resolution(resolution) => resolution,
             };
-            crate::validate::device_for_catalogue(&resolution, self.catalogue())?;
-            Ok(resolution)
+            Ok(self.prepare_device(resolution)?.0)
         })();
         match result {
             Ok(resolution) => {
@@ -1639,11 +1690,18 @@ impl Engine {
         }
         let mut candidate = self.clone();
         candidate.validate_state(&backup.state)?;
-        if let Some(device) = &backup.device {
-            crate::validate::device_for_catalogue(device, candidate.catalogue())?;
-        }
+        let mut migration = None;
+        let device = match backup.device {
+            Some(device) => {
+                let (migrated, report) = candidate.prepare_device(device)?;
+                migration = report;
+                Some(migrated)
+            }
+            None => None,
+        };
         candidate.state = backup.state;
-        candidate.device = backup.device;
+        candidate.device = device;
+        candidate.device_migration = migration.clone();
         candidate.demo = backup.demo;
         candidate.import_history = backup.import_history;
         candidate.tier_undo = backup.tier_undo;
@@ -1651,6 +1709,9 @@ impl Engine {
         candidate.tier_revision = backup.tier_revision;
         candidate.pending_import = None;
         candidate.pending_tier = None;
+        if let Some(report) = migration {
+            candidate.record_device_migration(&report);
+        }
         *self = candidate;
         Ok(())
     }
@@ -1670,6 +1731,7 @@ impl Engine {
     pub fn delete_all_local_data(&mut self) -> MessageResponse {
         self.state = UserState::default();
         self.device = None;
+        self.device_migration = None;
         self.demo = None;
         self.pending_import = None;
         self.pending_tier = None;

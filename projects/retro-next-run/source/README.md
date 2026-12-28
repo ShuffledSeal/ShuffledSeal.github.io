@@ -11,6 +11,8 @@ A local-first retro recommendation page with a top pick, three contenders, a del
 
 That is the entire normal import flow: **one CSV, one file choice, no JSON conversion, no Steam upload, and no preview-confirmation maze**. A malformed, oversized, failed, or cancelled selection leaves the previous valid library and recommendations intact. The legacy `data.html` URL redirects to this control.
 
+Catalogue upgrades are also automatic. When a saved device join has an older revision, Rust re-resolves its stored filenames, stable work IDs and variant metadata against the current catalogue. Current stable IDs join directly; missing IDs receive one conservative exact-title/alias retry; unmatched files remain metadata-only rather than disappearing. The migration reports preserved files, resolved/unknown rows and added/removed eligible works, records local import history, and preserves shortlist/completed/dismissed state, Retro Tiers and tier history. Validation or persistence failure leaves the prior state and saved backup untouched.
+
 The public site never includes a personal CSV, scanner inventory, private resolution, backup, filename, or path. Browser imports are parsed by Rust and persisted only in the current browser profile under `retro-next-run.*`.
 
 ## Public data and automatic preference baseline
@@ -77,7 +79,7 @@ rustup target add wasm32-unknown-unknown
 python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
 ```
 
-Do not open through `file://`; modules and WASM require HTTP. `RETRO_ENGINE_DIR` can name a directory containing the exact prebuilt `retro_engine_v1.js` and `retro_engine_v1_bg.wasm` pair. There is no JavaScript scoring, CSV parsing, resolution, ranking, or production mock fallback.
+Do not open through `file://`; modules and WASM require HTTP. `RETRO_ENGINE_DIR` can name a directory containing the exact prebuilt `retro_engine_v2.js` and `retro_engine_v2_bg.wasm` pair. Engine API v2 and versioned v2 filenames are checked together, and the clean build ships exactly one pair so cached v1 HTML/JS/WASM cannot be mixed into the migration release. There is no JavaScript scoring, CSV parsing, resolution, ranking, or production mock fallback.
 
 ### Native executable
 

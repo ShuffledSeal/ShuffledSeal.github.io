@@ -56,6 +56,8 @@ Paths must use forward slashes and be relative. `.`/`..`, empty components, driv
 
 The preview/commit API reports `accepted`, `resolved`, and `unknown` as file-row counts; `added`, `removed`, and `unchanged` are unique eligible-work diffs. The simple UI consumes the validated commit immediately rather than presenting a separate review workflow. Existing scanner `titles[]` JSON and validated `DeviceResolution` JSON remain native/core compatibility inputs, with optional missing scanner `generated_at` defaulting to an empty marker rather than an invented time. Wrong JSON documents receive guidance to choose the scanner or handheld CSV.
 
+A restored `DeviceResolution` whose `catalogue_revision` differs is migrated automatically instead of rejected. The migration reconstructs filename evidence from every stored entry, preserves stable IDs/variants, and resolves against the current catalogue. Current IDs join directly; absent IDs may use a unique exact platform/title alias; otherwise their old canonical identity remains metadata-only. Entry-count and ID-set equality checks prohibit silent file loss. Restore/reload is atomic and leaves user state, tiers/history and import history intact. `Health.device_migration` reports `from_revision`, `to_revision`, `files`, `resolved`, `unknown`, `added`, and `removed`; a persistent migration entry is added to local import history. Current-revision restores do not repeat it.
+
 ## `preference-baseline.json`: exact public schema
 
 ```text

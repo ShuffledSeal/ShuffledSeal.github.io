@@ -1,11 +1,11 @@
 
 /*
- * Production browser adapter. Appended to wasm-bindgen's `retro_engine_v1.js`
+ * Production browser adapter. Appended to wasm-bindgen's `retro_engine_v2.js`
  * by tools/build_web.sh so the deployed engine is exactly one JS/WASM pair.
  * Domain work remains in Rust; this file only transports JSON, host assets,
  * local time and one atomic namespaced storage snapshot.
  */
-export const ENGINE_API_VERSION = 1;
+export const ENGINE_API_VERSION = 2;
 
 const RETRO_STORAGE_KEY = "recommendations.v1";
 const RETRO_STORAGE_NAMESPACE = "retro-next-run.";
@@ -21,13 +21,13 @@ function retroError(error, fallback) {
 
 export async function createEngine(host) {
   if (!host || host.apiVersion !== ENGINE_API_VERSION) {
-    throw new Error("Retro Next Run requires host API version 1.");
+    throw new Error("Retro Next Run requires host API version 2.");
   }
   if (host.storage?.namespace !== RETRO_STORAGE_NAMESPACE) {
     throw new Error("Retro Next Run storage must use only the retro-next-run. namespace.");
   }
 
-  await __wbg_init({ module_or_path: new URL("retro_engine_v1_bg.wasm", import.meta.url) });
+  await __wbg_init({ module_or_path: new URL("retro_engine_v2_bg.wasm", import.meta.url) });
   const [catalogue, demo, baseline] = await Promise.all([
     host.assets.read("catalogue"),
     host.assets.read("demo"),

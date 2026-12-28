@@ -56,10 +56,10 @@ if [[ "$MODE" == production ]]; then
     RUSTFLAGS="${RUSTFLAGS:+${RUSTFLAGS} }--remap-path-prefix=$ROOT=/retro-next-run --remap-path-prefix=$HOME/.cargo=/cargo --remap-path-prefix=$HOME/.rustup=/rustup" \
       cargo build --manifest-path "$ROOT/Cargo.toml" --target-dir "$TARGET_DIR" --release --target wasm32-unknown-unknown
     wasm-bindgen "$TARGET_DIR/wasm32-unknown-unknown/release/retro_next_core.wasm" \
-      --target web --out-dir "$ENGINE_DIR" --out-name retro_engine_v1
-    cat -- "$ROOT/web/engine-shim.js" >> "$ENGINE_DIR/retro_engine_v1.js"
+      --target web --out-dir "$ENGINE_DIR" --out-name retro_engine_v2
+    cat -- "$ROOT/web/engine-shim.js" >> "$ENGINE_DIR/retro_engine_v2.js"
   fi
-  for required in retro_engine_v1.js retro_engine_v1_bg.wasm; do
+  for required in retro_engine_v2.js retro_engine_v2_bg.wasm; do
     if [[ ! -s "$ENGINE_DIR/$required" ]]; then
       echo "Missing production Rust/WASM asset: $ENGINE_DIR/$required" >&2
       echo "Stage the current versioned pair there or set RETRO_ENGINE_DIR. Use --ui-test only for isolated UI tests." >&2
@@ -78,7 +78,7 @@ cp -- "$ROOT/data/retro-catalogue.json" "$ROOT/data/demo.json" "$ROOT/data/prefe
 : > "$OUTPUT/.nojekyll"
 
 if [[ "$MODE" == production ]]; then
-  cp -- "$ENGINE_DIR/retro_engine_v1.js" "$ENGINE_DIR/retro_engine_v1_bg.wasm" "$OUTPUT/assets/engine/"
+  cp -- "$ENGINE_DIR/retro_engine_v2.js" "$ENGINE_DIR/retro_engine_v2_bg.wasm" "$OUTPUT/assets/engine/"
 fi
 
 # Static smoke checks: no HTML rewriting, only validation.
@@ -91,7 +91,7 @@ done
 grep -q 'id="recommendation-content"' "$OUTPUT/index.html"
 grep -q 'id="tiers-board"' "$OUTPUT/tiers.html"
 grep -q 'id="import-preview"' "$OUTPUT/data.html"
-grep -q 'ENGINE_API_VERSION = 1' "$OUTPUT/engine.js"
+grep -q 'ENGINE_API_VERSION = 2' "$OUTPUT/engine.js"
 grep -q 'retro-next-run.' "$OUTPUT/engine.js"
 jq -e '.schema_version == "1.0" and (.works | length > 0)' "$OUTPUT/assets/data/retro-catalogue.json" >/dev/null
 jq -e '.schema_version == "1.0" and .synthetic == true and .anonymised == true' "$OUTPUT/assets/data/demo.json" >/dev/null
@@ -116,9 +116,9 @@ if [[ "$MODE" == production ]]; then
     echo "Expected one current engine JS/WASM pair; found ${#engine_js[@]} JS and ${#engine_wasm[@]} WASM files" >&2
     exit 4
   fi
-  test -s "$OUTPUT/assets/engine/retro_engine_v1_bg.wasm"
-  grep -q 'export const ENGINE_API_VERSION = 1' "$OUTPUT/assets/engine/retro_engine_v1.js"
-  grep -q 'export async function createEngine(host)' "$OUTPUT/assets/engine/retro_engine_v1.js"
+  test -s "$OUTPUT/assets/engine/retro_engine_v2_bg.wasm"
+  grep -q 'export const ENGINE_API_VERSION = 2' "$OUTPUT/assets/engine/retro_engine_v2.js"
+  grep -q 'export async function createEngine(host)' "$OUTPUT/assets/engine/retro_engine_v2.js"
   if grep -R -a -q -F -- "$HOME/" "$OUTPUT"; then
     echo "Local home-directory path found in public output; rebuild with path remapping" >&2
     exit 4
@@ -129,5 +129,5 @@ test -f "$OUTPUT/.nojekyll"
 printf 'Built %s (%s)\n' "$OUTPUT" "$MODE"
 printf 'Public data: %s works; aggregate baseline plus synthetic evaluation demo.\n' "$(jq '.works | length' "$OUTPUT/assets/data/retro-catalogue.json")"
 if [[ "$MODE" == ui-test ]]; then
-  echo 'UI-test output has no engine and no mock; intercept retro_engine_v1.js in the test runner.'
+  echo 'UI-test output has no engine and no mock; intercept retro_engine_v2.js in the test runner.'
 fi

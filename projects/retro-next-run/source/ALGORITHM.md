@@ -16,7 +16,9 @@ Device and scanner evidence joins to a canonical work. Direct CSV `work_id`
 slugs use the same projection: public IDs join curated works, while valid IDs
 absent from the public catalogue remain metadata-only and feature-free. Regions,
 translations, revisions, discs, and collection variants are display evidence for
-that one work, not separate candidates. A public compilation is never eligible. A
+that one work, not separate candidates. Catalogue migration re-resolves stored
+filename/stable-ID evidence without changing eligibility rules or dropping files;
+it does not alter any scoring term. A public compilation is never eligible. A
 compilation variant may support an already eligible ordinary canonical work;
 canonical deduplication prevents multiplication.
 

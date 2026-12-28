@@ -196,7 +196,10 @@ fn catalogue_device_and_state_validation_fail_closed() {
     let mut engine = Engine::from_catalogue(synthetic_catalogue()).unwrap();
     let mut wrong_device = retro_next_core::evaluation::synthetic_device(engine.catalogue());
     wrong_device.catalogue_revision = "mismatch".into();
-    assert!(engine.commit_device(wrong_device).is_err());
+    let entries = wrong_device.entries.len();
+    let migrated = engine.commit_device(wrong_device).unwrap();
+    assert_eq!(migrated.catalogue_revision, "synthetic-2026-01");
+    assert_eq!(engine.device().unwrap().entries.len(), entries);
 
     let mut duplicate = UserState::default();
     duplicate

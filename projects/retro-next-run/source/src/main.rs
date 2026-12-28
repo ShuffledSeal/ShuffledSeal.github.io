@@ -235,7 +235,7 @@ fn run() -> Result<()> {
         ))
     })?;
     if !root.join("index.html").is_file()
-        || !root.join("assets/engine/retro_engine_v1_bg.wasm").is_file()
+        || !root.join("assets/engine/retro_engine_v2_bg.wasm").is_file()
     {
         return Err(CoreError::new(
             "--dist must contain a production build with its current WASM engine",

@@ -1,7 +1,7 @@
-# Browser engine adapter contract — API v1
+# Browser engine adapter contract — API v2
 
 `web/engine.js` is the only production bootstrap. It dynamically imports exactly
-`./assets/engine/retro_engine_v1.js`; there is no JavaScript production fallback.
+`./assets/engine/retro_engine_v2.js`; there is no JavaScript production fallback.
 The JS shim is expected to instantiate the current Rust/WASM module, create one
 long-lived `Engine`, and prepare/validate the public catalogue before resolving.
 All methods below may return a value or a Promise. Errors reject/throw with a
@@ -10,7 +10,7 @@ readable message and must leave prior committed state unchanged.
 ## Module and host
 
 ```js
-export const ENGINE_API_VERSION = 1;
+export const ENGINE_API_VERSION = 2;
 export async function createEngine(host) { /* prepare and return Engine */ }
 ```
 
@@ -55,12 +55,17 @@ retro works only, never arbitrary titles supplied by a browser file.
 
 ```js
 {
-  api_version: 1,
+  api_version: 2,
   engine_version: string,
   catalogue_revision: string,
   catalogue_ready: true,
   work_count: number,
   synthetic_demo: boolean,
+  device_loaded: boolean,
+  device_files: number,
+  device_resolved: number,
+  device_unknown: number,
+  device_migration?: {from_revision, to_revision, files, resolved, unknown, added, removed},
   storage_available: boolean,
   warnings?: string[]
 }
@@ -196,6 +201,11 @@ metadata; failed previews need not persist, committed results do.
 
 ## Backup, reset and deletion
 
+- `restoreLocalData(json)` automatically migrates an older device catalogue
+  revision using all stored filename/stable-ID/variant evidence. It preserves
+  every entry and all user/tier/history state or fails atomically without
+  overwriting the saved backup. The health report and local import history expose
+  exact migration counts; a current-revision reload does not repeat migration.
 - `exportLocalData(): {filename, json}` includes private imported evidence and
   recommendation state; the download warning tells the user to protect it.
 - `resetRecommendations(): {message}` clears only work states. It does not reset

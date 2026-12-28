@@ -104,20 +104,23 @@ The tagged dispatcher uses snake-case operation names, for example:
 {"operation":"commit_import","preview_id":"device-preview-00000001"}
 ```
 
-## Production web API v1 shim
+## Production web API v2 shim
 
 `web/engine-shim.js` implements `web/ENGINE_CONTRACT.md`. The production build
-appends it to wasm-bindgen's module so `assets/engine/retro_engine_v1.js`
+appends it to wasm-bindgen's module so `assets/engine/retro_engine_v2.js`
 exports both `ENGINE_API_VERSION=1` and `createEngine(host)` alongside the raw
 WASM exports. The UI mock is not copied or used by production.
 
 The shim remains thin:
 
-1. Validate `host.apiVersion === 1` and read only `catalogue`, `baseline`, and
+1. Validate `host.apiVersion === 2` and read only `catalogue`, `baseline`, and
    the synthetic evaluation `demo` through `host.assets.read()`.
 2. Instantiate one raw WASM `Engine`, load the aggregate baseline, restore a
    validated local backup if present, migrate only an old synthetic-demo snapshot,
-   and retain the instance for the session.
+   and retain the instance for the session. Old device catalogue revisions are
+   re-resolved atomically from every stored filename/stable ID; entry-set checks,
+   current catalogue validation and a structured added/removed/unknown report are
+   required before replacement. User state, tiers and import history survive.
 3. Probe host storage and call `setStorageAvailable`; surface storage failures
    in health/actions instead of claiming a successful save.
 4. Adapt host method arguments/results to the JSON-string methods above. Device

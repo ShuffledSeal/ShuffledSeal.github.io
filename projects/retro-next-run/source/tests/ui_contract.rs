@@ -517,19 +517,20 @@ fn catalogue_reload_is_atomic_and_preserves_committed_evidence_rules() {
             engine.catalogue(),
         ))
         .unwrap();
-    let revision = engine.catalogue().catalogue_revision.clone();
-    assert!(engine
+    let entries = engine.device().unwrap().entries.len();
+    let health = engine
         .reload_catalogue(include_str!("../data/retro-catalogue.json"), demo_json)
-        .is_err());
-    assert_eq!(engine.catalogue().catalogue_revision, revision);
-    assert!(engine.device().is_some());
+        .unwrap();
+    assert_eq!(engine.catalogue().catalogue_revision, "2026-12-28");
+    assert_eq!(engine.device().unwrap().entries.len(), entries);
+    assert_eq!(health.device_migration.unwrap().files, entries);
 }
 
 #[test]
 fn dispatch_exposes_health_and_evaluation_without_private_fixtures() {
     let mut engine = Engine::from_catalogue(synthetic_catalogue()).unwrap();
     let health = engine.dispatch_json("{\"operation\":\"health\"}").unwrap();
-    assert!(health.contains("\"api_version\":1"));
+    assert!(health.contains("\"api_version\":2"));
     let evaluation = engine
         .dispatch_json("{\"operation\":\"evaluate\"}")
         .unwrap();
