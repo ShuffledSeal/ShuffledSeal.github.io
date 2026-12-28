@@ -1716,6 +1716,15 @@ impl Engine {
         Ok(())
     }
 
+    /// Non-destructive bootstrap fallback. The host retains the original backup
+    /// bytes; only the in-memory device projection is deferred while all valid
+    /// preferences, work states, tiers and import history remain available.
+    pub fn restore_unaffected_local_data(&mut self, json: &str) -> Result<()> {
+        let mut backup: LocalBackup = serde_json::from_str(json)?;
+        backup.device = None;
+        self.restore_local_data(&serde_json::to_string(&backup)?)
+    }
+
     pub fn reset_recommendations(&mut self) -> MessageResponse {
         self.state.work_states.clear();
         self.state.history.clear();

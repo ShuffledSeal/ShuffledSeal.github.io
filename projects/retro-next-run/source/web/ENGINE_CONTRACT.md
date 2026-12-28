@@ -1,7 +1,7 @@
-# Browser engine adapter contract — API v2
+# Browser engine adapter contract — API v3
 
 `web/engine.js` is the only production bootstrap. It dynamically imports exactly
-`./assets/engine/retro_engine_v2.js`; there is no JavaScript production fallback.
+`./assets/engine/retro_engine_v3.js`; there is no JavaScript production fallback.
 The JS shim is expected to instantiate the current Rust/WASM module, create one
 long-lived `Engine`, and prepare/validate the public catalogue before resolving.
 All methods below may return a value or a Promise. Errors reject/throw with a
@@ -10,7 +10,7 @@ readable message and must leave prior committed state unchanged.
 ## Module and host
 
 ```js
-export const ENGINE_API_VERSION = 2;
+export const ENGINE_API_VERSION = 3;
 export async function createEngine(host) { /* prepare and return Engine */ }
 ```
 
@@ -55,7 +55,7 @@ retro works only, never arbitrary titles supplied by a browser file.
 
 ```js
 {
-  api_version: 2,
+  api_version: 3,
   engine_version: string,
   catalogue_revision: string,
   catalogue_ready: true,
@@ -66,6 +66,8 @@ retro works only, never arbitrary titles supplied by a browser file.
   device_resolved: number,
   device_unknown: number,
   device_migration?: {from_revision, to_revision, files, resolved, unknown, added, removed},
+  repair_required?: boolean,
+  repair_error?: string,
   storage_available: boolean,
   warnings?: string[]
 }
@@ -183,6 +185,11 @@ The main page reports success/error and refreshes recommendations immediately.
 On device becomes the default after import unless an explicit scope choice needs
 to survive. Previous committed evidence survives read, parse, validation, storage,
 or cancelled-selection failure. Raw bytes and pending handles are not persisted.
+`repairLibrary()` retries a preserved backup without a new file. If bootstrap
+cannot restore the device, it starts with unaffected state, preserves the original
+backup verbatim, and sets health `repair_required`/`repair_error`; normal mutations
+are blocked while pending. Repair or a valid current CSV writes only after complete
+success. Startup itself never fails because of a saved-device migration error.
 
 Scanner `titles[]` JSON and validated existing `DeviceResolution` JSON remain
 compatibility inputs to `previewDeviceImport`/raw byte methods. A missing scanner

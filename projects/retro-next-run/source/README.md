@@ -13,6 +13,8 @@ That is the entire normal import flow: **one CSV, one file choice, no JSON conve
 
 Catalogue upgrades are also automatic. When a saved device join has an older revision, Rust re-resolves its stored filenames, stable work IDs and variant metadata against the current catalogue. Current stable IDs join directly; missing IDs receive one conservative exact-title/alias retry; unmatched files remain metadata-only rather than disappearing. The migration reports preserved files, resolved/unknown rows and added/removed eligible works, records local import history, and preserves shortlist/completed/dismissed state, Retro Tiers and tier history. Validation or persistence failure leaves the prior state and saved backup untouched.
 
+A saved-device restore problem never blocks application startup. `createEngine` catches it, restores valid unaffected preferences/work states/tiers/history, and preserves the original backup bytes without an automatic write. The main page exposes **Repair Library** to retry migration; choosing the current CSV is another explicit repair path. Normal mutations remain blocked during unresolved recovery rather than falsely claiming to persist. A successful repair preserves completed/shortlist/dismissed state and Retro Tiers; failed repair leaves the original storage byte-for-byte intact.
+
 The public site never includes a personal CSV, scanner inventory, private resolution, backup, filename, or path. Browser imports are parsed by Rust and persisted only in the current browser profile under `retro-next-run.*`.
 
 ## Public data and automatic preference baseline
@@ -79,7 +81,7 @@ rustup target add wasm32-unknown-unknown
 python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
 ```
 
-Do not open through `file://`; modules and WASM require HTTP. `RETRO_ENGINE_DIR` can name a directory containing the exact prebuilt `retro_engine_v2.js` and `retro_engine_v2_bg.wasm` pair. Engine API v2 and versioned v2 filenames are checked together, and the clean build ships exactly one pair so cached v1 HTML/JS/WASM cannot be mixed into the migration release. There is no JavaScript scoring, CSV parsing, resolution, ranking, or production mock fallback.
+Do not open through `file://`; modules and WASM require HTTP. `RETRO_ENGINE_DIR` can name a directory containing the exact prebuilt `retro_engine_v3.js` and `retro_engine_v3_bg.wasm` pair. Engine API v3 and versioned v3 filenames are checked together, and the clean build ships exactly one pair so cached v1/v2 HTML/JS/WASM cannot be mixed into the recovery release. There is no JavaScript scoring, CSV parsing, resolution, ranking, or production mock fallback.
 
 ### Native executable
 

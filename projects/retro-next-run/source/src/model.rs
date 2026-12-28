@@ -6,7 +6,7 @@ pub const STATE_NAMESPACE: &str = "retro-next-run.state.v1";
 pub const LOCAL_STORAGE_NAMESPACE: &str = "retro-next-run.";
 pub const RETRO_TIER_BACKUP_KIND: &str = "retro-next-run.retro-tiers";
 pub const LOCAL_BACKUP_KIND: &str = "retro-next-run.local-backup";
-pub const ENGINE_API_VERSION: u32 = 2;
+pub const ENGINE_API_VERSION: u32 = 3;
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Catalogue {

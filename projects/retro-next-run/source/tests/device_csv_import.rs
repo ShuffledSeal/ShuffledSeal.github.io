@@ -361,6 +361,22 @@ fn old_2026_resolution_migrates_atomically_with_exact_alias_and_state_parity() {
         serde_json::to_value(&picks).unwrap()
     );
 
+    let mut unaffected = Engine::from_catalogue(catalogue.clone()).unwrap();
+    unaffected.restore_unaffected_local_data(&old_json).unwrap();
+    assert!(unaffected.device().is_none());
+    assert_eq!(unaffected.export_state_json().unwrap(), expected_state);
+    assert_eq!(
+        unaffected
+            .get_tier_board()
+            .tiers
+            .iter()
+            .find(|tier| tier.id == Tier::A)
+            .unwrap()
+            .items
+            .len(),
+        1
+    );
+
     let current_backup = restored.export_local_data().unwrap().json;
     let mut reloaded = Engine::from_catalogue(catalogue.clone()).unwrap();
     reloaded.restore_local_data(&current_backup).unwrap();

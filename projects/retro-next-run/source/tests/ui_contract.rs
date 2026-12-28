@@ -530,7 +530,7 @@ fn catalogue_reload_is_atomic_and_preserves_committed_evidence_rules() {
 fn dispatch_exposes_health_and_evaluation_without_private_fixtures() {
     let mut engine = Engine::from_catalogue(synthetic_catalogue()).unwrap();
     let health = engine.dispatch_json("{\"operation\":\"health\"}").unwrap();
-    assert!(health.contains("\"api_version\":2"));
+    assert!(health.contains("\"api_version\":3"));
     let evaluation = engine
         .dispatch_json("{\"operation\":\"evaluate\"}")
         .unwrap();

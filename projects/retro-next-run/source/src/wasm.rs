@@ -307,6 +307,15 @@ impl WasmEngine {
         self.core.restore_local_data(json).map_err(js_error)
     }
 
+    pub fn restore_unaffected_local_data(
+        &mut self,
+        json: &str,
+    ) -> std::result::Result<(), JsValue> {
+        self.core
+            .restore_unaffected_local_data(json)
+            .map_err(js_error)
+    }
+
     pub fn reset_recommendations(&mut self) -> std::result::Result<String, JsValue> {
         to_json(&self.core.reset_recommendations())
     }

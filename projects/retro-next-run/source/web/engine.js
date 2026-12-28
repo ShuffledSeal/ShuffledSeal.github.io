@@ -1,8 +1,8 @@
 /*
- * Retro Next Run browser ↔ engine adapter, API version 2.
+ * Retro Next Run browser ↔ engine adapter, API version 3.
  *
  * Production always loads the Rust/WASM JS shim at:
- *   ./assets/engine/retro_engine_v2.js
+ *   ./assets/engine/retro_engine_v3.js
  *
  * The shim must export `createEngine(host)` and return a long-lived, prepared
  * engine implementing EngineClient's methods. See web/ENGINE_CONTRACT.md for
@@ -10,9 +10,9 @@
  * JavaScript recommendation/import/ranking fallback.
  */
 
-export const ENGINE_API_VERSION = 2;
+export const ENGINE_API_VERSION = 3;
 export const STORAGE_NAMESPACE = "retro-next-run.";
-const ENGINE_MODULE = "./assets/engine/retro_engine_v2.js";
+const ENGINE_MODULE = "./assets/engine/retro_engine_v3.js";
 const ASSET_URLS = Object.freeze({
   catalogue: "./assets/data/retro-catalogue.json",
   demo: "./assets/data/demo.json",
@@ -115,6 +115,7 @@ class EngineClient {
   previewSteamImport(input) { return this.#call("previewSteamImport", input); }
   previewDeviceImport(input) { return this.#call("previewDeviceImport", input); }
   importDevice(input) { return this.#call("importDevice", input); }
+  repairLibrary() { return this.#call("repairLibrary"); }
   commitImport(previewId) { return this.#call("commitImport", previewId); }
   getImportHistory() { return this.#call("getImportHistory"); }
 

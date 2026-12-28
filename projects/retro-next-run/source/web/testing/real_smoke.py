@@ -173,7 +173,7 @@ def run_suite(browser, base):
     def watch(page):
         page.set_default_timeout(30_000)
         page.on("pageerror", lambda error: errors.append(str(error)))
-        page.on("response", lambda response: wasm_responses.append((response.status, response.headers.get("content-type", ""))) if response.url.endswith("retro_engine_v2_bg.wasm") else None)
+        page.on("response", lambda response: wasm_responses.append((response.status, response.headers.get("content-type", ""))) if response.url.endswith("retro_engine_v3_bg.wasm") else None)
         page.on("request", lambda request: unexpected_requests.append(request.url) if urlparse(request.url).hostname != allowed_host and not request.url.startswith("blob:") else None)
 
     play = context.new_page()
@@ -186,8 +186,8 @@ def run_suite(browser, base):
     expect(play.locator(".primary-nav a")).to_have_count(2)
     expect(play.locator("#update-library-button")).to_be_visible()
     engine_assets = play.evaluate("performance.getEntriesByType('resource').map(entry => entry.name).filter(name => name.includes('/assets/engine/'))")
-    assert any(name.endswith("retro_engine_v2_bg.wasm") for name in engine_assets)
-    assert not any("retro_engine_v1" in name for name in engine_assets)
+    assert any(name.endswith("retro_engine_v3_bg.wasm") for name in engine_assets)
+    assert not any("retro_engine_v1" in name or "retro_engine_v2" in name for name in engine_assets)
     assert not list(DIST.rglob("*.csv")), "private CSV entered public dist"
     play.evaluate("localStorage.setItem('unrelated.sentinel', 'keep'); localStorage.setItem('roguelite.tiers', 'keep')")
     checks.append("automatic tag-only baseline, initial Discover hand, two-page navigation, and no public CSV")
@@ -322,6 +322,62 @@ def run_suite(browser, base):
     expect(tiers.locator("#tier-count")).to_have_text("2 ranked")
     checks.append("old 2026-12-27 backup auto-migrates with completed/tiers intact, reloads cleanly, and accepts current CSV")
 
+    # Fresh context + seed on a static same-origin asset: the next navigation is
+    # the first createEngine/bootstrap call, not a post-boot repair method test.
+    cold_context = browser.new_context(viewport={"width": 1280, "height": 900})
+    cold = cold_context.new_page()
+    watch(cold)
+    cold.goto(base + "/assets/data/demo.json")
+    cold.evaluate("backup => localStorage.setItem('retro-next-run.recommendations.v1', JSON.stringify(backup))", old_backup)
+    cold.goto(base + "/index.html")
+    ready(cold)
+    expect(cold.locator("#library-import-status")).to_contain_text("migrated automatically from catalogue 2026-12-27 to 2026-12-28")
+    cold.locator("#session-time").select_option("0")
+    assert_psp(cold, works, ACTUAL)
+    search_library(cold, "Final Fantasy Type-0", "completed")
+    expect(cold.locator("#library-results [data-work-card='final-fantasy-type-0']")).to_have_count(1)
+    cold_tiers = cold_context.new_page()
+    watch(cold_tiers)
+    cold_tiers.goto(base + "/tiers.html")
+    ready(cold_tiers)
+    expect(cold_tiers.locator("#tier-count")).to_have_text("2 ranked")
+    cold_context.close()
+    checks.append("exact first-createEngine boot migrates old 2026-12-27 storage with PSP/completed/tier state")
+
+    recovery_context = browser.new_context(viewport={"width": 1280, "height": 900})
+    recovery = recovery_context.new_page()
+    watch(recovery)
+    bad_backup = json.loads(json.dumps(old_backup))
+    bad_backup["device"]["entries"][0]["content_verified"] = True
+    preserved_raw = json.dumps(bad_backup)
+    recovery.goto(base + "/assets/data/demo.json")
+    recovery.evaluate("raw => localStorage.setItem('retro-next-run.recommendations.v1', raw)", preserved_raw)
+    recovery.goto(base + "/index.html")
+    ready(recovery)
+    expect(recovery.locator("#repair-library")).to_be_visible()
+    expect(recovery.locator("#library-status-title")).to_have_text("Saved library needs repair")
+    expect(recovery.locator("#library-import-status")).to_contain_text("No storage was overwritten")
+    assert recovery.evaluate("localStorage.getItem('retro-next-run.recommendations.v1')") == preserved_raw
+    search_library(recovery, "Final Fantasy Type-0", "completed")
+    expect(recovery.locator("#library-results [data-work-card='final-fantasy-type-0']")).to_have_count(1)
+    recovery_tiers = recovery_context.new_page()
+    watch(recovery_tiers)
+    recovery_tiers.goto(base + "/tiers.html")
+    ready(recovery_tiers)
+    expect(recovery_tiers.locator("#tier-count")).to_have_text("2 ranked")
+    recovery.locator("#repair-library").click()
+    expect(recovery.locator("#library-import-status")).to_contain_text("Repair failed:")
+    assert recovery.evaluate("localStorage.getItem('retro-next-run.recommendations.v1')") == preserved_raw
+    upload(recovery, csv_payload, expected)
+    search_library(recovery, "Final Fantasy Type-0", "completed")
+    expect(recovery.locator("#library-results [data-work-card='final-fantasy-type-0']")).to_have_count(1)
+    expect(recovery.locator("#repair-library")).not_to_be_visible()
+    recovery_tiers.reload()
+    ready(recovery_tiers)
+    expect(recovery_tiers.locator("#tier-count")).to_have_text("2 ranked")
+    recovery_context.close()
+    checks.append("failed boot migration still starts with unaffected state/Repair, preserves original bytes, and current CSV completes recovery")
+
     for width in [320, 390]:
         play.set_viewport_size({"width": width, "height": 850})
         no_body_overflow(play)
@@ -348,7 +404,7 @@ def run_suite(browser, base):
             route.fulfill(status=503, content_type="application/wasm", body=b"")
         else:
             route.continue_()
-    retry_context.route("**/assets/engine/retro_engine_v2_bg.wasm", fail_first_wasm)
+    retry_context.route("**/assets/engine/retro_engine_v3_bg.wasm", fail_first_wasm)
     retry_page = retry_context.new_page()
     watch(retry_page)
     retry_page.goto(base + "/index.html")
@@ -370,7 +426,7 @@ def run_suite(browser, base):
 
 def main():
     assert DIST.is_dir(), "Run tools/build_web.sh first"
-    assert (DIST / "assets/engine/retro_engine_v2_bg.wasm").stat().st_size > 0
+    assert (DIST / "assets/engine/retro_engine_v3_bg.wasm").stat().st_size > 0
     server = None
     base = BASE_URL
     if not base:

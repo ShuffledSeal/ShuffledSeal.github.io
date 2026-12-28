@@ -26,7 +26,7 @@
   <main id="main" class="page-main" aria-busy="true" hidden>
     <section class="library-status" id="update-library" aria-labelledby="library-status-title">
       <div><p class="micro-label muted">Your handheld / one CSV</p><h2 id="library-status-title">No handheld library saved</h2><p id="library-status-copy">Choose retro-library.csv once. Rust reads it locally; there is no JSON conversion, Steam upload or confirmation maze.</p><p id="library-import-status" class="small" role="status" aria-live="polite"></p></div>
-      <div class="library-status-actions"><button id="update-library-button" class="button button--primary" type="button" data-file-target="device-csv">Update Library</button><button id="view-device" class="button" type="button" data-action="view-device">View on-device picks</button><input id="device-csv" class="file-input" type="file" accept=".csv,text/csv" tabindex="-1" aria-label="Choose retro-library.csv"></div>
+      <div class="library-status-actions"><button id="update-library-button" class="button button--primary" type="button" data-file-target="device-csv">Update Library</button><button id="repair-library" class="button button--danger" type="button" data-action="repair-library" hidden>Repair Library</button><button id="view-device" class="button" type="button" data-action="view-device">View on-device picks</button><input id="device-csv" class="file-input" type="file" accept=".csv,text/csv" tabindex="-1" aria-label="Choose retro-library.csv"></div>
     </section>
 
     <div class="page-heading">

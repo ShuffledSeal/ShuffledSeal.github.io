@@ -363,12 +363,27 @@ function setScope(nextScope, focus = false, explicit = true) {
 }
 
 function updateLibraryStatus(health) {
-  byId("library-status-title").textContent = health.device_loaded
-    ? `${health.device_files ?? 0} handheld files saved locally`
-    : "No handheld library saved";
-  byId("library-status-copy").textContent = health.device_loaded
-    ? `${health.device_resolved ?? 0} files have resolved identities; ${health.device_unknown ?? 0} remain unknown/unresolved. Update with retro-library.csv; unknown files never receive invented genres.`
-    : "Choose retro-library.csv once. Rust reads it locally; there is no JSON conversion, Steam upload or confirmation maze.";
+  byId("repair-library").hidden = !health.repair_required;
+  byId("library-status-title").textContent = health.repair_required
+    ? "Saved library needs repair"
+    : health.device_loaded
+      ? `${health.device_files ?? 0} handheld files saved locally`
+      : "No handheld library saved";
+  byId("library-status-copy").textContent = health.repair_required
+    ? "The app is running with your unaffected preferences and tiers. The original library backup is preserved; retry migration or choose the current retro-library.csv."
+    : health.device_loaded
+      ? `${health.device_resolved ?? 0} files have resolved identities; ${health.device_unknown ?? 0} remain unknown/unresolved. Update with retro-library.csv; unknown files never receive invented genres.`
+      : "Choose retro-library.csv once. Rust reads it locally; there is no JSON conversion, Steam upload or confirmation maze.";
+}
+
+function updateLibraryHealth(health) {
+  updateLibraryStatus(health);
+  if (health.repair_required) {
+    byId("library-import-status").textContent = `Repair needed: ${health.repair_error} No storage was overwritten.`;
+  } else if (health.device_migration) {
+    const migration = health.device_migration;
+    byId("library-import-status").textContent = `Library migrated automatically from catalogue ${migration.from_revision} to ${migration.to_revision}: ${migration.files} files preserved, ${migration.resolved} resolved, ${migration.unknown} unknown, ${migration.added} works added and ${migration.removed} removed.`;
+  }
 }
 
 async function importDeviceCsv(file) {
@@ -413,6 +428,24 @@ async function importDeviceCsv(file) {
   button.textContent = "Update Library";
   byId("device-csv").value = "";
   importInProgress = false;
+}
+
+async function repairSavedLibrary(button) {
+  await runAction(button, async () => {
+    try {
+      await engine.repairLibrary();
+      const health = await engine.health();
+      sessionAvoid.clear();
+      if (!scopeChosen && health.device_loaded) scope = "device";
+      updateScopeTabs();
+      updateLibraryHealth(health);
+      await Promise.all([loadRecommendations(), loadTaste(), loadLibrary(1)]);
+      showNotice("Saved library repaired successfully. Preferences, completed states and Retro Tiers were preserved.", "success");
+    } catch (error) {
+      byId("library-import-status").textContent = `Repair failed: ${error.message} The original saved library, preferences and tiers remain preserved.`;
+      throw error;
+    }
+  }, { busyLabel: "Repairing…" });
 }
 
 function bindEvents() {
@@ -463,7 +496,9 @@ function bindEvents() {
     const button = event.target.closest("button[data-action]");
     if (!button) return;
     const action = button.dataset.action;
-    if (action === "view-device") {
+    if (action === "repair-library") {
+      repairSavedLibrary(button);
+    } else if (action === "view-device") {
       setScope("device", false, true);
       byId("recommendations").scrollIntoView({ block: "start" });
     } else if (action === "another") {
@@ -503,11 +538,7 @@ async function mountPlay(engineClient, health) {
     scope = health.device_loaded ? "device" : "discover";
   }
   updateScopeTabs();
-  updateLibraryStatus(health);
-  if (health.device_migration) {
-    const migration = health.device_migration;
-    byId("library-import-status").textContent = `Library migrated automatically from catalogue ${migration.from_revision} to ${migration.to_revision}: ${migration.files} files preserved, ${migration.resolved} resolved, ${migration.unknown} unknown, ${migration.added} works added and ${migration.removed} removed.`;
-  }
+  updateLibraryHealth(health);
   byId("evidence-chip").textContent = health.preference_baseline ? "Public Steam-tag baseline" : health.synthetic_demo ? "Public synthetic demo" : "Local evidence";
   bindEvents();
   await Promise.all([loadRecommendations(), loadTaste(), loadLibrary(1)]);
