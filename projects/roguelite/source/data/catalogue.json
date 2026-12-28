@@ -1,0 +1,2626 @@
+[
+  {
+    "id": "1966900",
+    "name": "20 Minutes Till Dawn",
+    "mins": 750,
+    "group": "core",
+    "why": "Outlast the horde with a weapon, character and upgrade path chosen for one night.",
+    "tags": [
+      "Action Roguelike",
+      "Roguelite"
+    ],
+    "score": 91,
+    "positive": 91,
+    "reviews": 12972,
+    "release": "2023-06-08"
+  },
+  {
+    "id": "322110",
+    "name": "20XX",
+    "mins": 105,
+    "group": "core",
+    "why": "New stage layouts, boss routes and power-ups change each platforming run.",
+    "tags": [
+      "Action Roguelike",
+      "Roguelike",
+      "Roguelite"
+    ],
+    "score": 91,
+    "positive": 92,
+    "reviews": 2706,
+    "release": "2017-08-16"
+  },
+  {
+    "id": "2784470",
+    "name": "9 Kings",
+    "mins": 142,
+    "group": "core",
+    "why": "Each reign starts with a king and a fresh set of cards to build a kingdom.",
+    "tags": [
+      "Roguelike",
+      "Roguelike Deckbuilder",
+      "Roguelite"
+    ],
+    "score": 92,
+    "positive": 92,
+    "reviews": 11767,
+    "release": "2026-11-12"
+  },
+  {
+    "id": "1815570",
+    "name": "Aces & Adventures",
+    "mins": 0,
+    "group": "core",
+    "why": "Draft poker hands and combat abilities on a generated journey alongside the story campaigns.",
+    "source": "https://acesandadventures.backerkit.com/hosted_preorders/project_updates",
+    "tags": [
+      "Action Roguelike",
+      "Roguelike",
+      "Roguelite"
+    ],
+    "score": 86,
+    "positive": 88,
+    "reviews": 636,
+    "release": "2023-02-23"
+  },
+  {
+    "id": "1336490",
+    "name": "Against the Storm",
+    "mins": 95,
+    "group": "core",
+    "why": "Build settlements before the storm wipes the map. Citadel upgrades carry into later cycles.",
+    "tags": [
+      "Roguelite"
+    ],
+    "score": 95,
+    "positive": 95,
+    "reviews": 19518,
+    "release": "2023-12-08"
+  },
+  {
+    "id": "1056840",
+    "name": "Arcanium: Rise of Akhan",
+    "mins": 46,
+    "group": "core",
+    "why": "Build three heroes’ decks as you route through an open map before corruption takes over.",
+    "tags": [
+      "Roguelike",
+      "Roguelite"
+    ],
+    "score": 78,
+    "positive": 81,
+    "reviews": 676,
+    "release": "2020-12-08"
+  },
+  {
+    "id": "1280930",
+    "name": "Astral Ascent",
+    "mins": 11,
+    "group": "core",
+    "why": "Build a spell rotation on each escape attempt and unlock options between runs.",
+    "tags": [
+      "Action Roguelike",
+      "Roguelike",
+      "Roguelite"
+    ],
+    "score": 93,
+    "positive": 94,
+    "reviews": 1896,
+    "release": "2023-11-14"
+  },
+  {
+    "id": "1755830",
+    "name": "Astrea: Six-Sided Oracles",
+    "mins": 0,
+    "group": "core",
+    "why": "Draft a pool of dice to balance purification and corruption on a new route each time.",
+    "tags": [
+      "Roguelike",
+      "Roguelike Deckbuilder",
+      "Roguelite"
+    ],
+    "score": 93,
+    "positive": 94,
+    "reviews": 1065,
+    "release": "2023-09-21"
+  },
+  {
+    "id": "1234940",
+    "name": "Astronarch",
+    "mins": 1,
+    "group": "core",
+    "why": "Recruit an auto-battling party and choose a route, equipment and synergies for each attempt.",
+    "tags": [
+      "Roguelike",
+      "Roguelite"
+    ],
+    "score": 88,
+    "positive": 90,
+    "reviews": 825,
+    "release": "2021-01-22"
+  },
+  {
+    "id": "757320",
+    "name": "Atomicrops",
+    "mins": 251,
+    "group": "core",
+    "why": "Each year is a new run of farming, looting and defending mutated crops.",
+    "tags": [
+      "Action Roguelike",
+      "Roguelike",
+      "Roguelite"
+    ],
+    "score": 92,
+    "positive": 93,
+    "reviews": 2637,
+    "release": "2020-09-17"
+  },
+  {
+    "id": "924970",
+    "name": "Back 4 Blood",
+    "mins": 0,
+    "group": "hybrid",
+    "why": "Cards, corruption modifiers and limited continues change a co-op campaign run. The story stages stay familiar.",
+    "tags": [
+      "Roguelite"
+    ],
+    "score": 72,
+    "positive": 72,
+    "reviews": 25556,
+    "release": "2021-10-12"
+  },
+  {
+    "id": "1970580",
+    "name": "Backpack Hero",
+    "mins": 0,
+    "group": "core",
+    "why": "Arrange randomly found gear in a growing backpack. Position changes how items interact.",
+    "tags": [
+      "Roguelike",
+      "Roguelike Deckbuilder",
+      "Roguelite"
+    ],
+    "score": 86,
+    "positive": 87,
+    "reviews": 4139,
+    "release": "2023-11-14"
+  },
+  {
+    "id": "688420",
+    "name": "Bad North: Jotunn Edition",
+    "mins": 309,
+    "group": "core",
+    "why": "Defend a changing chain of islands and keep commanders alive through an entire retreat.",
+    "tags": [
+      "Action Roguelike",
+      "Roguelike",
+      "Roguelite"
+    ],
+    "score": 93,
+    "positive": 94,
+    "reviews": 5785,
+    "release": "2018-11-16"
+  },
+  {
+    "id": "2379780",
+    "name": "Balatro",
+    "mins": 9843,
+    "group": "core",
+    "why": "Draft Jokers and modify a poker deck to beat increasingly expensive blinds.",
+    "tags": [
+      "Roguelike",
+      "Roguelike Deckbuilder",
+      "Roguelite"
+    ],
+    "score": 98,
+    "positive": 98,
+    "reviews": 106489,
+    "release": "2024-02-20"
+  },
+  {
+    "id": "2062430",
+    "name": "BALL x PIT",
+    "mins": 3186,
+    "group": "core",
+    "why": "Fuse bouncing projectiles during a descent and spend the proceeds on a permanent settlement.",
+    "tags": [
+      "Action Roguelike",
+      "Roguelike",
+      "Roguelite"
+    ],
+    "score": 95,
+    "positive": 95,
+    "reviews": 16308,
+    "release": "2025-10-15"
+  },
+  {
+    "id": "371970",
+    "name": "Barony",
+    "mins": 22,
+    "group": "core",
+    "why": "Explore first-person dungeon layouts with random loot and permadeath, alone or in co-op.",
+    "tags": [
+      "Action Roguelike",
+      "Roguelike"
+    ],
+    "score": 91,
+    "positive": 91,
+    "reviews": 10635,
+    "release": "2015-06-23"
+  },
+  {
+    "id": "1072640",
+    "name": "Beat Blast",
+    "mins": 10,
+    "group": "core",
+    "why": "Build a musical sequence whose notes become attacks as you clear rooms.",
+    "tags": [
+      "Action Roguelike",
+      "Roguelike"
+    ],
+    "score": 86,
+    "positive": 89,
+    "reviews": 388,
+    "release": "2021-08-25"
+  },
+  {
+    "id": "585710",
+    "name": "Blazing Beaks",
+    "mins": 5,
+    "group": "core",
+    "why": "Carry dangerous artefacts for a potential payout in a new run of shooting and dodging.",
+    "tags": [
+      "Action Roguelike",
+      "Roguelike",
+      "Roguelite"
+    ],
+    "score": 81,
+    "positive": 83,
+    "reviews": 693,
+    "release": "2019-05-10"
+  },
+  {
+    "id": "1944570",
+    "name": "Boneraiser Minions",
+    "mins": 2057,
+    "group": "core",
+    "why": "Use bones to raise a different army of minions each run and unlock permanent perks.",
+    "tags": [
+      "Action Roguelike",
+      "Roguelike",
+      "Roguelite"
+    ],
+    "score": 95,
+    "positive": 96,
+    "reviews": 4041,
+    "release": "2023-03-09"
+  },
+  {
+    "id": "943370",
+    "name": "Bravery and Greed",
+    "mins": 0,
+    "group": "core",
+    "why": "Fight through shifting dungeons with a mix of brawler combat, loot and upgrade paths.",
+    "tags": [
+      "Action Roguelike",
+      "Roguelike",
+      "Roguelite"
+    ],
+    "score": 75,
+    "positive": 78,
+    "reviews": 649,
+    "release": "2022-11-15"
+  },
+  {
+    "id": "274500",
+    "name": "Brigador: Up-Armored Edition",
+    "mins": 1,
+    "group": "core",
+    "why": "Freelance operations chain destructive missions together with a chosen mech and a single life.",
+    "tags": [
+      "Action Roguelike",
+      "Roguelite"
+    ],
+    "score": 93,
+    "positive": 94,
+    "reviews": 3962,
+    "release": "2016-06-02"
+  },
+  {
+    "id": "1942280",
+    "name": "Brotato",
+    "mins": 819,
+    "group": "core",
+    "why": "Survive waves by buying weapons and combining items between rounds. A new attempt resets the build.",
+    "tags": [
+      "Action Roguelike",
+      "Roguelike",
+      "Roguelite"
+    ],
+    "score": 96,
+    "positive": 96,
+    "reviews": 33914,
+    "release": "2023-06-23"
+  },
+  {
+    "id": "1734320",
+    "name": "Brutal Orchestra",
+    "mins": 29,
+    "group": "core",
+    "why": "Recruit unlikely allies, manage pigment and plan around enemy turns on a journey through Purgatory.",
+    "tags": [
+      "Roguelike",
+      "Roguelite"
+    ],
+    "score": 96,
+    "positive": 97,
+    "reviews": 1913,
+    "release": "2021-12-17"
+  },
+  {
+    "id": "452060",
+    "name": "Caveblazers",
+    "mins": 1,
+    "group": "core",
+    "why": "A new cave, a fresh set of equipment and a single life per descent.",
+    "tags": [
+      "Action Roguelike",
+      "Roguelike",
+      "Roguelite"
+    ],
+    "score": 85,
+    "positive": 86,
+    "reviews": 1581,
+    "release": "2017-05-24"
+  },
+  {
+    "id": "330020",
+    "name": "Children of Morta",
+    "mins": 148,
+    "group": "core",
+    "why": "The Bergson family shares unlocks across repeated expeditions into shifting dungeons.",
+    "tags": [
+      "Action Roguelike",
+      "Roguelike",
+      "Roguelite"
+    ],
+    "score": 87,
+    "positive": 88,
+    "reviews": 7685,
+    "release": "2019-09-03"
+  },
+  {
+    "id": "2179850",
+    "name": "Cobalt Core",
+    "mins": 0,
+    "group": "core",
+    "why": "Draft cards, assemble a crew and steer a ship through a new sequence of encounters.",
+    "tags": [
+      "Roguelike",
+      "Roguelike Deckbuilder"
+    ],
+    "score": 95,
+    "positive": 96,
+    "reviews": 3501,
+    "release": "2023-11-08"
+  },
+  {
+    "id": "1597200",
+    "name": "ConnecTank",
+    "mins": 0,
+    "group": "hybrid",
+    "why": "Branching delivery routes, repair stops and tank unlocks give the conveyor-belt battles a run structure.",
+    "source": "https://www.thexboxhub.com/connectank-review/",
+    "tags": [],
+    "score": 83,
+    "positive": 100,
+    "reviews": 13,
+    "release": "2021-09-28"
+  },
+  {
+    "id": "2289390",
+    "name": "Crab God",
+    "mins": 0,
+    "group": "hybrid",
+    "why": "Different perks and blessings shape a colony’s migration as it protects an egg.",
+    "source": "https://twinfinite.net/guides/crab-god-best-perks-blessings/",
+    "tags": [
+      "Roguelike"
+    ],
+    "score": 76,
+    "positive": 80,
+    "reviews": 294,
+    "release": "2024-06-20"
+  },
+  {
+    "id": "2348090",
+    "name": "Crop Rotation",
+    "mins": 0,
+    "group": "core",
+    "why": "Draft automated farm cards and reroll for combinations that pay the loan before it comes due.",
+    "tags": [
+      "Roguelike",
+      "Roguelike Deckbuilder"
+    ],
+    "score": 92,
+    "positive": 94,
+    "reviews": 506,
+    "release": "2023-09-15"
+  },
+  {
+    "id": "873940",
+    "name": "Crying Suns",
+    "mins": 7,
+    "group": "core",
+    "why": "Command a fleet through changing star sectors with limited fuel and crew.",
+    "tags": [
+      "Roguelike",
+      "Roguelite"
+    ],
+    "score": 83,
+    "positive": 84,
+    "reviews": 1947,
+    "release": "2019-09-18"
+  },
+  {
+    "id": "247080",
+    "name": "Crypt of the NecroDancer",
+    "mins": 70,
+    "group": "core",
+    "why": "Move and attack to the beat as fresh dungeon floors and equipment change each descent.",
+    "tags": [
+      "Roguelike",
+      "Roguelite"
+    ],
+    "score": 95,
+    "positive": 95,
+    "reviews": 12618,
+    "release": "2015-04-23"
+  },
+  {
+    "id": "1313140",
+    "name": "Cult of the Lamb",
+    "mins": 1110,
+    "group": "core",
+    "why": "Choose paths, tarot cards and weapons on short crusades that feed a persistent settlement.",
+    "tags": [
+      "Action Roguelike",
+      "Roguelite"
+    ],
+    "score": 96,
+    "positive": 96,
+    "reviews": 62186,
+    "release": "2022-08-11"
+  },
+  {
+    "id": "718670",
+    "name": "Cultist Simulator",
+    "mins": 11,
+    "group": "core",
+    "why": "Run a secret society through cards and timed choices. New legacies open up after a failed life.",
+    "tags": [
+      "Roguelike",
+      "Roguelite"
+    ],
+    "score": 78,
+    "positive": 79,
+    "reviews": 5367,
+    "release": "2018-05-31"
+  },
+  {
+    "id": "1123770",
+    "name": "Curse of the Dead Gods",
+    "mins": 15,
+    "group": "core",
+    "why": "Trade health or corruption for weapons and relics on branching temple expeditions.",
+    "tags": [
+      "Action Roguelike",
+      "Roguelike",
+      "Roguelite"
+    ],
+    "score": 82,
+    "positive": 83,
+    "reviews": 3800,
+    "release": "2021-02-23"
+  },
+  {
+    "id": "1169740",
+    "name": "Danger Scavenger",
+    "mins": 0,
+    "group": "core",
+    "why": "Choose a rooftop route and assemble a loadout while fighting through robot-filled skyscrapers.",
+    "tags": [
+      "Action Roguelike",
+      "Roguelike",
+      "Roguelite"
+    ],
+    "score": 67,
+    "positive": 71,
+    "reviews": 342,
+    "release": "2021-03-25"
+  },
+  {
+    "id": "262060",
+    "name": "Darkest Dungeon",
+    "mins": 65,
+    "group": "core",
+    "why": "Recruit heroes for changing expeditions where death is permanent and the estate carries on.",
+    "tags": [
+      "Roguelike",
+      "Roguelite"
+    ],
+    "score": 90,
+    "positive": 90,
+    "reviews": 57800,
+    "release": "2016-01-19"
+  },
+  {
+    "id": "1868140",
+    "name": "DAVE THE DIVER",
+    "mins": 82,
+    "group": "hybrid",
+    "why": "Each dive changes the available loot and terrain. A failed dive costs most of the catch, while the restaurant persists.",
+    "tags": [
+      "Roguelite"
+    ],
+    "score": 96,
+    "positive": 96,
+    "reviews": 52175,
+    "release": "2023-06-28"
+  },
+  {
+    "id": "588650",
+    "name": "Dead Cells",
+    "mins": 5745,
+    "group": "core",
+    "why": "Choose biomes and assemble a fresh weapon build through a shifting castle. Blueprints persist.",
+    "tags": [
+      "Action Roguelike",
+      "Roguelike",
+      "Roguelite"
+    ],
+    "score": 96,
+    "positive": 96,
+    "reviews": 45035,
+    "release": "2018-08-06"
+  },
+  {
+    "id": "1484720",
+    "name": "Dead Estate",
+    "mins": 72,
+    "group": "core",
+    "why": "Search a rearranged mansion for weapons and items while a monster pursues you across floors.",
+    "tags": [
+      "Action Roguelike",
+      "Roguelike"
+    ],
+    "score": 93,
+    "positive": 94,
+    "reviews": 4087,
+    "release": "2021-10-19"
+  },
+  {
+    "id": "252610",
+    "name": "Death Road to Canada",
+    "mins": 1,
+    "group": "core",
+    "why": "Random stops, recruits and calamities determine how far your survivors get on the road north.",
+    "tags": [
+      "Action Roguelike",
+      "Roguelike",
+      "Roguelite"
+    ],
+    "score": 95,
+    "positive": 95,
+    "reviews": 6461,
+    "release": "2016-07-21"
+  },
+  {
+    "id": "2870340",
+    "name": "Decktamer",
+    "mins": 18,
+    "group": "core",
+    "why": "Tame enemies to add them to a deck on successive trips into the abyss.",
+    "tags": [
+      "Roguelike",
+      "Roguelike Deckbuilder"
+    ],
+    "score": 87,
+    "positive": 89,
+    "reviews": 960,
+    "release": "2025-10-27"
+  },
+  {
+    "id": "325090",
+    "name": "Deep Dungeons of Doom",
+    "mins": 205,
+    "group": "hybrid",
+    "why": "Short dungeon attempts risk carried equipment on death. Individual dungeon progression persists.",
+    "source": "https://steamcommunity.com/app/325090/positivereviews/",
+    "tags": [
+      "Roguelike",
+      "Roguelite"
+    ],
+    "score": 85,
+    "positive": 89,
+    "reviews": 248,
+    "release": "2014-10-14"
+  },
+  {
+    "id": "2321470",
+    "name": "Deep Rock Galactic: Survivor",
+    "mins": 400,
+    "group": "core",
+    "why": "Mine resources and evolve a weapon build while surviving alien swarms during a dive.",
+    "tags": [
+      "Action Roguelike",
+      "Roguelike",
+      "Roguelite"
+    ],
+    "score": 87,
+    "positive": 87,
+    "reviews": 24413,
+    "release": "2025-09-17"
+  },
+  {
+    "id": "1552080",
+    "name": "Deepest Chamber: Resurrection",
+    "mins": 0,
+    "group": "core",
+    "why": "Rebuild a party’s card synergies over a series of increasingly dangerous descents.",
+    "tags": [
+      "Roguelike"
+    ],
+    "score": 75,
+    "positive": 78,
+    "reviews": 426,
+    "release": "2023-10-24"
+  },
+  {
+    "id": "1996430",
+    "name": "Dicefolk",
+    "mins": 0,
+    "group": "core",
+    "why": "Choose monsters and customise dice to control both sides of a turn-based fight.",
+    "tags": [
+      "Roguelike",
+      "Roguelike Deckbuilder",
+      "Roguelite"
+    ],
+    "score": 87,
+    "positive": 89,
+    "reviews": 874,
+    "release": "2024-02-27"
+  },
+  {
+    "id": "861540",
+    "name": "Dicey Dungeons",
+    "mins": 532,
+    "group": "core",
+    "why": "Roll dice into equipment slots and rebuild a loadout across a string of dungeon floors.",
+    "tags": [
+      "Roguelike",
+      "Roguelike Deckbuilder",
+      "Roguelite"
+    ],
+    "score": 88,
+    "positive": 89,
+    "reviews": 6335,
+    "release": "2019-08-13"
+  },
+  {
+    "id": "1637320",
+    "name": "Dome Keeper",
+    "mins": 0,
+    "group": "core",
+    "why": "Split each attempt between mining, upgrading and returning to defend your dome.",
+    "tags": [
+      "Roguelike"
+    ],
+    "score": 93,
+    "positive": 93,
+    "reviews": 12085,
+    "release": "2022-09-27"
+  },
+  {
+    "id": "219740",
+    "name": "Don't Starve",
+    "mins": 128,
+    "group": "hybrid",
+    "why": "A generated wilderness, lethal mistakes and a fresh world after permanent death give survival a run structure.",
+    "tags": [
+      "Roguelike"
+    ],
+    "score": 96,
+    "positive": 96,
+    "reviews": 33160,
+    "release": "2013-04-23"
+  },
+  {
+    "id": "322330",
+    "name": "Don't Starve Together",
+    "mins": 1725,
+    "group": "hybrid",
+    "why": "In Survival mode a full team wipe can reset the world. Other server rules allow more forgiving revivals.",
+    "tags": [
+      "Roguelike"
+    ],
+    "score": 95,
+    "positive": 95,
+    "reviews": 83131,
+    "release": "2016-04-21"
+  },
+  {
+    "id": "1865780",
+    "name": "Downfall (Slay the Spire)",
+    "mins": 122,
+    "group": "core",
+    "why": "A separate Steam entry for the fan expansion. Build a deck as a boss and travel down the Spire.",
+    "tags": [
+      "Roguelike",
+      "Roguelike Deckbuilder"
+    ],
+    "score": 96,
+    "positive": 97,
+    "reviews": 2260,
+    "release": "2022-03-25"
+  },
+  {
+    "id": "1040420",
+    "name": "Dreamscaper",
+    "mins": 16,
+    "group": "core",
+    "why": "Each night brings a new dungeon and loadout. Daytime relationships support later attempts.",
+    "tags": [
+      "Action Roguelike",
+      "Roguelike",
+      "Roguelite"
+    ],
+    "score": 90,
+    "positive": 91,
+    "reviews": 1344,
+    "release": "2021-08-05"
+  },
+  {
+    "id": "2525310",
+    "name": "Drop Duchy",
+    "mins": 0,
+    "group": "core",
+    "why": "Drop terrain blocks and draft cards to raise an army for a single campaign.",
+    "tags": [
+      "Roguelike",
+      "Roguelite"
+    ],
+    "score": 89,
+    "positive": 90,
+    "reviews": 1670,
+    "release": "2025-05-05"
+  },
+  {
+    "id": "1824580",
+    "name": "Dungeon Drafters",
+    "mins": 0,
+    "group": "core",
+    "why": "Explore tiled ruins, collect spell cards and choose when to leave with your haul.",
+    "tags": [
+      "Roguelite"
+    ],
+    "score": 73,
+    "positive": 76,
+    "reviews": 567,
+    "release": "2023-04-27"
+  },
+  {
+    "id": "2400510",
+    "name": "Dungeons & Degenerate Gamblers",
+    "mins": 28,
+    "group": "core",
+    "why": "Alter the rules of blackjack by filling a fresh deck with unusual cards as you climb the tavern.",
+    "tags": [
+      "Roguelike",
+      "Roguelike Deckbuilder",
+      "Roguelite"
+    ],
+    "score": 83,
+    "positive": 84,
+    "reviews": 2313,
+    "release": "2024-08-08"
+  },
+  {
+    "id": "753420",
+    "name": "Dungreed",
+    "mins": 160,
+    "group": "core",
+    "why": "Return to town between expeditions into a changing dungeon, gathering gear and eating for upgrades.",
+    "tags": [
+      "Action Roguelike",
+      "Roguelike",
+      "Roguelite"
+    ],
+    "score": 91,
+    "positive": 92,
+    "reviews": 2513,
+    "release": "2018-02-14"
+  },
+  {
+    "id": "252630",
+    "name": "Eldritch",
+    "mins": 209,
+    "group": "core",
+    "why": "Sneak, fight or improvise your way through randomised, Lovecraftian first-person dungeons.",
+    "tags": [
+      "Action Roguelike",
+      "Roguelike",
+      "Roguelite"
+    ],
+    "score": 87,
+    "positive": 88,
+    "reviews": 1700,
+    "release": "2013-10-21"
+  },
+  {
+    "id": "311690",
+    "name": "Enter the Gungeon",
+    "mins": 1200,
+    "group": "core",
+    "why": "Dodge through shuffled rooms while collecting a new arsenal of guns, passives and synergies.",
+    "tags": [
+      "Action Roguelike",
+      "Roguelike",
+      "Roguelite"
+    ],
+    "score": 95,
+    "positive": 95,
+    "reviews": 39412,
+    "release": "2016-04-05"
+  },
+  {
+    "id": "1039360",
+    "name": "Eyes in the Dark",
+    "mins": 0,
+    "group": "core",
+    "why": "Rebuild a flashlight and choose your route as the rooms of a dark mansion rearrange.",
+    "tags": [
+      "Action Roguelike",
+      "Roguelike",
+      "Roguelite"
+    ],
+    "score": 71,
+    "positive": 78,
+    "reviews": 113,
+    "release": "2022-07-14"
+  },
+  {
+    "id": "1265820",
+    "name": "Fights in Tight Spaces",
+    "mins": 0,
+    "group": "core",
+    "why": "Draft movement and attack cards to fight through a gauntlet of tightly packed encounters.",
+    "tags": [
+      "Roguelike",
+      "Roguelike Deckbuilder",
+      "Roguelite"
+    ],
+    "score": 90,
+    "positive": 91,
+    "reviews": 2484,
+    "release": "2021-12-02"
+  },
+  {
+    "id": "399640",
+    "name": "Flamebreak",
+    "mins": 364,
+    "group": "core",
+    "why": "A randomly assembled hero changes your abilities and combat strategy on every journey.",
+    "tags": [
+      "Action Roguelike",
+      "Roguelike",
+      "Roguelite"
+    ],
+    "score": 91,
+    "positive": 93,
+    "reviews": 447,
+    "release": "2016-03-15"
+  },
+  {
+    "id": "527230",
+    "name": "For The King",
+    "mins": 3,
+    "group": "core",
+    "why": "Guide a party across a generated board with limited lives, random events and unlocks for future campaigns.",
+    "tags": [
+      "Roguelike",
+      "Roguelite"
+    ],
+    "score": 87,
+    "positive": 88,
+    "reviews": 11738,
+    "release": "2018-04-19"
+  },
+  {
+    "id": "1676840",
+    "name": "For The King II",
+    "mins": 0,
+    "group": "core",
+    "why": "Build a new party for tabletop-style campaigns with changing world maps, gear and encounters.",
+    "tags": [
+      "Roguelike",
+      "Roguelite"
+    ],
+    "score": 79,
+    "positive": 80,
+    "reviews": 5578,
+    "release": "2023-11-02"
+  },
+  {
+    "id": "212680",
+    "name": "FTL: Faster Than Light",
+    "mins": 36,
+    "group": "core",
+    "why": "Route a ship through new sectors, recruit crew and patch damage before the rebel fleet catches you.",
+    "tags": [
+      "Roguelike",
+      "Roguelite"
+    ],
+    "score": 95,
+    "positive": 95,
+    "reviews": 47253,
+    "release": "2012-09-14"
+  },
+  {
+    "id": "465200",
+    "name": "Fury Unleashed",
+    "mins": 68,
+    "group": "core",
+    "why": "Fight through remixed comic panels, collect weapons and improve your hero across attempts.",
+    "tags": [
+      "Roguelike",
+      "Roguelite"
+    ],
+    "score": 86,
+    "positive": 88,
+    "reviews": 628,
+    "release": "2020-05-08"
+  },
+  {
+    "id": "1154810",
+    "name": "Going Under",
+    "mins": 28,
+    "group": "core",
+    "why": "Swing disposable office equipment and collect skills during expeditions through failed startups.",
+    "tags": [
+      "Action Roguelike",
+      "Roguelike",
+      "Roguelite"
+    ],
+    "score": 91,
+    "positive": 92,
+    "reviews": 2180,
+    "release": "2020-09-24"
+  },
+  {
+    "id": "1245430",
+    "name": "Golden Light",
+    "mins": 0,
+    "group": "core",
+    "why": "Explore shifting floors, improvise with strange weapons and work out which objects are alive.",
+    "tags": [
+      "Roguelike",
+      "Roguelite"
+    ],
+    "score": 90,
+    "positive": 91,
+    "reviews": 1965,
+    "release": "2022-03-11"
+  },
+  {
+    "id": "1579020",
+    "name": "Golfie",
+    "mins": 0,
+    "group": "core",
+    "why": "Build a deck of trick shots over a procedural 18-hole minigolf course.",
+    "tags": [
+      "Roguelike",
+      "Roguelite"
+    ],
+    "score": 60,
+    "positive": 65,
+    "reviews": 281,
+    "release": "2023-01-19"
+  },
+  {
+    "id": "601840",
+    "name": "Griftlands",
+    "mins": 12,
+    "group": "core",
+    "why": "Develop separate combat and negotiation decks as changing alliances shape a campaign.",
+    "tags": [
+      "Roguelike",
+      "Roguelike Deckbuilder",
+      "Roguelite"
+    ],
+    "score": 92,
+    "positive": 93,
+    "reviews": 5307,
+    "release": "2021-06-01"
+  },
+  {
+    "id": "1217060",
+    "name": "Gunfire Reborn",
+    "mins": 6893,
+    "group": "core",
+    "why": "Combine random weapon inscriptions, scrolls and hero abilities on each co-op or solo run.",
+    "tags": [
+      "Action Roguelike",
+      "Roguelike",
+      "Roguelite"
+    ],
+    "score": 95,
+    "positive": 95,
+    "reviews": 36954,
+    "release": "2021-11-17"
+  },
+  {
+    "id": "1260590",
+    "name": "Hadean Tactics",
+    "mins": 0,
+    "group": "core",
+    "why": "Draft cards to direct an auto-battling party through a shifting route across the underworld.",
+    "tags": [
+      "Roguelike",
+      "Roguelike Deckbuilder",
+      "Roguelite"
+    ],
+    "score": 88,
+    "positive": 89,
+    "reviews": 1744,
+    "release": "2023-08-24"
+  },
+  {
+    "id": "1145360",
+    "name": "Hades",
+    "mins": 2997,
+    "group": "core",
+    "why": "Choose divine boons on each escape attempt and spend resources at home between runs.",
+    "tags": [
+      "Action Roguelike",
+      "Roguelike",
+      "Roguelite"
+    ],
+    "score": 98,
+    "positive": 98,
+    "reviews": 143827,
+    "release": "2020-09-17"
+  },
+  {
+    "id": "2218750",
+    "name": "Halls of Torment",
+    "mins": 2314,
+    "group": "core",
+    "why": "Survive timed hordes, draft abilities and bring equipment back for future attempts.",
+    "tags": [
+      "Action Roguelike",
+      "Roguelike",
+      "Roguelite"
+    ],
+    "score": 95,
+    "positive": 95,
+    "reviews": 21552,
+    "release": "2024-09-24"
+  },
+  {
+    "id": "456670",
+    "name": "Hand of Fate 2",
+    "mins": 362,
+    "group": "core",
+    "why": "The Dealer deals out an encounter deck for each quest, mixing equipment, decisions and real-time fights.",
+    "tags": [
+      "Action Roguelike",
+      "Roguelike",
+      "Roguelike Deckbuilder",
+      "Roguelite"
+    ],
+    "score": 82,
+    "positive": 83,
+    "reviews": 2074,
+    "release": "2017-11-07"
+  },
+  {
+    "id": "1796470",
+    "name": "Haste",
+    "mins": 92,
+    "group": "core",
+    "why": "Race across chains of generated worlds. Items and limited lives link the levels within each shard.",
+    "tags": [
+      "Action Roguelike",
+      "Roguelite"
+    ],
+    "score": 93,
+    "positive": 93,
+    "reviews": 9329,
+    "release": "2025-04-01"
+  },
+  {
+    "id": "268130",
+    "name": "Heat Signature",
+    "mins": 1529,
+    "group": "hybrid",
+    "why": "Procedural ship infiltrations put individual characters at risk while the wider galaxy keeps its progress.",
+    "tags": [
+      "Action Roguelike",
+      "Roguelike",
+      "Roguelite"
+    ],
+    "score": 93,
+    "positive": 94,
+    "reviews": 6224,
+    "release": "2017-09-21"
+  },
+  {
+    "id": "1695480",
+    "name": "Hellblusser",
+    "mins": 0,
+    "group": "core",
+    "why": "Take a sword and fire magic through fresh first-person descents into hell.",
+    "tags": [
+      "Action Roguelike"
+    ],
+    "score": 84,
+    "positive": 91,
+    "reviews": 74,
+    "release": "2021-08-10"
+  },
+  {
+    "id": "957960",
+    "name": "Inkulinati",
+    "mins": 3,
+    "group": "core",
+    "why": "Journey mode strings tactical battles together with new beasts, talents and random events.",
+    "tags": [
+      "Roguelite"
+    ],
+    "score": 84,
+    "positive": 86,
+    "reviews": 743,
+    "release": "2024-02-22"
+  },
+  {
+    "id": "1092790",
+    "name": "Inscryption",
+    "mins": 770,
+    "group": "core",
+    "why": "The cabin mixes card drafts, sacrifices and branching routes. Kaycee’s Mod expands the replayable run format.",
+    "tags": [
+      "Roguelike",
+      "Roguelite"
+    ],
+    "score": 96,
+    "positive": 96,
+    "reviews": 77562,
+    "release": "2021-10-19"
+  },
+  {
+    "id": "590380",
+    "name": "Into the Breach",
+    "mins": 1,
+    "group": "core",
+    "why": "Attempt another timeline with a new squad of mechs and carry a pilot through defeat.",
+    "tags": [
+      "Roguelike",
+      "Roguelite"
+    ],
+    "score": 93,
+    "positive": 93,
+    "reviews": 12791,
+    "release": "2018-02-27"
+  },
+  {
+    "id": "811320",
+    "name": "Jupiter Hell",
+    "mins": 14,
+    "group": "classic",
+    "why": "Grid movement, turn-based gunfights, procedural floors and permadeath follow the traditional roguelike format.",
+    "tags": [
+      "Roguelike",
+      "Traditional Roguelike"
+    ],
+    "score": 90,
+    "positive": 91,
+    "reviews": 1811,
+    "release": "2021-08-05"
+  },
+  {
+    "id": "1661630",
+    "name": "KarmaZoo",
+    "mins": 0,
+    "group": "hybrid",
+    "why": "The Loop shuffles co-op stages and offers a team vote on bonuses. Karma unlocks forms for future attempts.",
+    "source": "https://www.digitaltrends.com/gaming/karmazoo-hands-on-impressions-first-look/",
+    "tags": [],
+    "score": 86,
+    "positive": 88,
+    "reviews": 960,
+    "release": "2023-11-14"
+  },
+  {
+    "id": "368230",
+    "name": "Kingdom: Classic",
+    "mins": 125,
+    "group": "core",
+    "why": "Grow a kingdom on a side-scrolling map and survive the nightly attacks. Losing the crown ends the reign.",
+    "source": "https://store.steampowered.com/news/posts/?appids=701160&enddate=1574791206&feed=steam_community_announcements",
+    "tags": [],
+    "score": 87,
+    "positive": 88,
+    "reviews": 9360,
+    "release": "2015-10-21"
+  },
+  {
+    "id": "2111090",
+    "name": "Let's! Revolution!",
+    "mins": 0,
+    "group": "core",
+    "why": "Reveal tiles to hunt the king across changing boards, adapting to skills and enemy positions.",
+    "tags": [
+      "Roguelike",
+      "Roguelite"
+    ],
+    "score": 89,
+    "positive": 92,
+    "reviews": 321,
+    "release": "2023-07-19"
+  },
+  {
+    "id": "1966720",
+    "name": "Lethal Company",
+    "mins": 784,
+    "group": "hybrid",
+    "why": "A crew buys equipment over a string of salvage trips. Missing the rising quota resets the company run.",
+    "source": "https://blog.playerauctions.com/lethal-company/does-lethal-company-have-an-ending/",
+    "tags": [],
+    "score": 97,
+    "positive": 97,
+    "reviews": 277137,
+    "release": "2023-10-23"
+  },
+  {
+    "id": "1282730",
+    "name": "Loop Hero",
+    "mins": 202,
+    "group": "core",
+    "why": "Place terrain and enemies around a loop, gather gear and decide when to retreat with resources.",
+    "tags": [
+      "Roguelike",
+      "Roguelite"
+    ],
+    "score": 91,
+    "positive": 91,
+    "reviews": 16164,
+    "release": "2021-03-04"
+  },
+  {
+    "id": "1404850",
+    "name": "Luck be a Landlord",
+    "mins": 18,
+    "group": "core",
+    "why": "Draft symbols into a slot machine to keep up with rent. Miss a payment and the run ends.",
+    "tags": [
+      "Roguelike",
+      "Roguelike Deckbuilder",
+      "Roguelite"
+    ],
+    "score": 93,
+    "positive": 94,
+    "reviews": 5366,
+    "release": "2023-01-06"
+  },
+  {
+    "id": "1073320",
+    "name": "Meteorfall: Krumit's Tale",
+    "mins": 0,
+    "group": "core",
+    "why": "Use cards to clear a grid of enemies, equipment and spells, then improve the deck for the next dungeon.",
+    "tags": [
+      "Roguelike",
+      "Roguelike Deckbuilder",
+      "Roguelite"
+    ],
+    "score": 88,
+    "positive": 90,
+    "reviews": 756,
+    "release": "2020-07-22"
+  },
+  {
+    "id": "1102190",
+    "name": "Monster Train",
+    "mins": 2866,
+    "group": "core",
+    "why": "Draft units and upgrades across branching routes to defend the Pyre on three floors.",
+    "tags": [
+      "Roguelike",
+      "Roguelike Deckbuilder",
+      "Roguelite"
+    ],
+    "score": 96,
+    "positive": 96,
+    "reviews": 12287,
+    "release": "2020-05-21"
+  },
+  {
+    "id": "2742830",
+    "name": "Monster Train 2",
+    "mins": 3076,
+    "group": "core",
+    "why": "Mix two clans, room effects and equipment for a fresh series of multi-floor battles.",
+    "tags": [
+      "Roguelike",
+      "Roguelike Deckbuilder"
+    ],
+    "score": 94,
+    "positive": 95,
+    "reviews": 5203,
+    "release": "2025-05-21"
+  },
+  {
+    "id": "320040",
+    "name": "Moon Hunters",
+    "mins": 0,
+    "group": "hybrid",
+    "why": "Short, replayable journeys across a changing overworld turn choices into a lasting constellation.",
+    "tags": [
+      "Action Roguelike",
+      "Roguelike",
+      "Roguelite"
+    ],
+    "score": 75,
+    "positive": 77,
+    "reviews": 1745,
+    "release": "2016-03-10"
+  },
+  {
+    "id": "606150",
+    "name": "Moonlighter",
+    "mins": 1,
+    "group": "core",
+    "why": "Risk collected loot on each dungeon dive and invest the proceeds in a permanent shop.",
+    "tags": [
+      "Action Roguelike",
+      "Roguelike",
+      "Roguelite"
+    ],
+    "score": 79,
+    "positive": 80,
+    "reviews": 7346,
+    "release": "2018-05-29"
+  },
+  {
+    "id": "1494810",
+    "name": "Mortal Sin",
+    "mins": 84,
+    "group": "core",
+    "why": "Build around melee weapons and spells while dismembering enemies in procedural dungeons.",
+    "tags": [
+      "Action Roguelike",
+      "Roguelike",
+      "Roguelite"
+    ],
+    "score": 93,
+    "positive": 94,
+    "reviews": 4614,
+    "release": "2025-08-29"
+  },
+  {
+    "id": "1625450",
+    "name": "Muck",
+    "mins": 64,
+    "group": "core",
+    "why": "Gather resources and assemble a build to survive nights on a new island with each attempt.",
+    "tags": [
+      "Action Roguelike",
+      "Roguelike"
+    ],
+    "score": 93,
+    "positive": 93,
+    "reviews": 103023,
+    "release": "2021-06-05"
+  },
+  {
+    "id": "788100",
+    "name": "Neon Abyss",
+    "mins": 19,
+    "group": "core",
+    "why": "Stack item synergies while shooting through changing floors and unlocking new room types.",
+    "tags": [
+      "Action Roguelike",
+      "Roguelike",
+      "Roguelite"
+    ],
+    "score": 85,
+    "positive": 86,
+    "reviews": 3349,
+    "release": "2020-07-14"
+  },
+  {
+    "id": "1051690",
+    "name": "Nightmare Reaper",
+    "mins": 92,
+    "group": "hybrid",
+    "why": "Procedural levels and random weapon modifiers refresh the shooter while upgrades and stage progress persist.",
+    "tags": [
+      "Roguelite"
+    ],
+    "score": 92,
+    "positive": 93,
+    "reviews": 3003,
+    "release": "2022-03-28"
+  },
+  {
+    "id": "881100",
+    "name": "Noita",
+    "mins": 22,
+    "group": "core",
+    "why": "Combine spells in wands and experiment with simulated materials in a world that resets on death.",
+    "tags": [
+      "Action Roguelike",
+      "Roguelike",
+      "Roguelite"
+    ],
+    "score": 95,
+    "positive": 95,
+    "reviews": 48123,
+    "release": "2020-10-15"
+  },
+  {
+    "id": "858210",
+    "name": "Nova Drift",
+    "mins": 155,
+    "group": "core",
+    "why": "Turn one ship into a specialised build by choosing from changing weapon, shield and body upgrades.",
+    "tags": [
+      "Action Roguelike",
+      "Roguelike",
+      "Roguelite"
+    ],
+    "score": 96,
+    "positive": 96,
+    "reviews": 9194,
+    "release": "2024-08-12"
+  },
+  {
+    "id": "3191030",
+    "name": "Nubby's Number Factory",
+    "mins": 1163,
+    "group": "core",
+    "why": "Combine perks, items and pegboard tricks to reach steadily rising production targets.",
+    "tags": [
+      "Roguelike",
+      "Roguelite"
+    ],
+    "score": 97,
+    "positive": 97,
+    "reviews": 17288,
+    "release": "2025-03-07"
+  },
+  {
+    "id": "242680",
+    "name": "Nuclear Throne",
+    "mins": 402,
+    "group": "core",
+    "why": "Fight through procedural wastelands and choose mutations to complement the weapons you find.",
+    "tags": [
+      "Action Roguelike",
+      "Roguelike",
+      "Roguelite"
+    ],
+    "score": 96,
+    "positive": 96,
+    "reviews": 9902,
+    "release": "2015-12-05"
+  },
+  {
+    "id": "1348690",
+    "name": "Oaken",
+    "mins": 0,
+    "group": "core",
+    "why": "Choose a route across a random map and upgrade a deck of spirits for tactical hex battles.",
+    "tags": [
+      "Roguelite"
+    ],
+    "score": 73,
+    "positive": 78,
+    "reviews": 241,
+    "release": "2023-07-20"
+  },
+  {
+    "id": "1373260",
+    "name": "Obsidian Prince",
+    "mins": 0,
+    "group": "core",
+    "why": "Manage a hero’s inspiration cards and gear on successive tactical dungeon expeditions.",
+    "tags": [
+      "Roguelike",
+      "Roguelike Deckbuilder",
+      "Roguelite"
+    ],
+    "score": 70,
+    "positive": 77,
+    "reviews": 103,
+    "release": "2022-05-24"
+  },
+  {
+    "id": "960690",
+    "name": "One Step From Eden",
+    "mins": 4,
+    "group": "core",
+    "why": "Assemble a deck of real-time spells while dodging attacks on a grid along a branching route.",
+    "tags": [
+      "Action Roguelike",
+      "Roguelike",
+      "Roguelite"
+    ],
+    "score": 94,
+    "positive": 95,
+    "reviews": 3734,
+    "release": "2020-03-26"
+  },
+  {
+    "id": "1608640",
+    "name": "OTXO",
+    "mins": 0,
+    "group": "core",
+    "why": "Select drinks for powerful modifiers and fight through a reshuffled mansion in slow motion.",
+    "tags": [
+      "Action Roguelike",
+      "Roguelike",
+      "Roguelite"
+    ],
+    "score": 93,
+    "positive": 94,
+    "reviews": 1877,
+    "release": "2023-04-20"
+  },
+  {
+    "id": "1347970",
+    "name": "Patch Quest",
+    "mins": 36,
+    "group": "core",
+    "why": "Tame temporary mounts and discover shortcuts across a shuffling jungle maze on repeated expeditions.",
+    "tags": [
+      "Action Roguelike",
+      "Roguelike",
+      "Roguelite"
+    ],
+    "score": 94,
+    "positive": 95,
+    "reviews": 1059,
+    "release": "2023-03-02"
+  },
+  {
+    "id": "1142080",
+    "name": "Pawnbarian",
+    "mins": 3,
+    "group": "core",
+    "why": "Use a deck of chess moves to survive small puzzle rooms and upgrade between floors.",
+    "tags": [
+      "Roguelike",
+      "Roguelike Deckbuilder",
+      "Roguelite"
+    ],
+    "score": 89,
+    "positive": 91,
+    "reviews": 454,
+    "release": "2021-09-24"
+  },
+  {
+    "id": "1240050",
+    "name": "Pendragon: Narrative Tactics",
+    "mins": 0,
+    "group": "core",
+    "why": "Choose a leader, face a random tactical journey and unlock heroes for later retellings of Arthur’s last days.",
+    "source": "https://www.inklestudios.com/pendragon/",
+    "tags": [],
+    "score": 60,
+    "positive": 67,
+    "reviews": 116,
+    "release": "2020-09-22"
+  },
+  {
+    "id": "1046300",
+    "name": "Pirates Outlaws",
+    "mins": 69,
+    "group": "core",
+    "why": "Sail between islands, balancing ammunition cards and a changing crew deck across a sea voyage.",
+    "tags": [
+      "Roguelike",
+      "Roguelike Deckbuilder",
+      "Roguelite"
+    ],
+    "score": 77,
+    "positive": 80,
+    "reviews": 732,
+    "release": "2019-08-28"
+  },
+  {
+    "id": "1599600",
+    "name": "PlateUp!",
+    "mins": 8,
+    "group": "core",
+    "why": "Run a kitchen until service fails. Random blueprints and new customer rules reshape each restaurant.",
+    "tags": [
+      "Action Roguelike",
+      "Roguelike",
+      "Roguelite"
+    ],
+    "score": 96,
+    "positive": 96,
+    "reviews": 12851,
+    "release": "2022-08-04"
+  },
+  {
+    "id": "349730",
+    "name": "Popup Dungeon",
+    "mins": 0,
+    "group": "core",
+    "why": "Lead a party through tabletop-style dungeon encounters with custom abilities and equipment.",
+    "tags": [
+      "Roguelike",
+      "Roguelite"
+    ],
+    "score": 76,
+    "positive": 79,
+    "reviews": 605,
+    "release": "2020-08-12"
+  },
+  {
+    "id": "1285670",
+    "name": "Post Void",
+    "mins": 31,
+    "group": "core",
+    "why": "Keep moving to refill a draining skull and choose one upgrade after each frantic floor.",
+    "tags": [
+      "Action Roguelike"
+    ],
+    "score": 97,
+    "positive": 97,
+    "reviews": 8044,
+    "release": "2020-08-06"
+  },
+  {
+    "id": "3241660",
+    "name": "R.E.P.O.",
+    "mins": 1281,
+    "group": "hybrid",
+    "why": "A crew buys upgrades between salvage jobs. Failing the run means starting the haul again.",
+    "tags": [
+      "Action Roguelike"
+    ],
+    "score": 96,
+    "positive": 96,
+    "reviews": 144397,
+    "release": "2025-02-26"
+  },
+  {
+    "id": "70400",
+    "name": "Recettear: An Item Shop's Tale",
+    "mins": 25,
+    "group": "hybrid",
+    "why": "A failed dungeon trip forfeits most of the haul, while the shop and character levels persist.",
+    "source": "https://rpgamer.com/review/recettear-an-item-shops-tale-review/",
+    "wide": true,
+    "tags": [],
+    "score": 96,
+    "positive": 96,
+    "reviews": 5555,
+    "release": "2010-10-15"
+  },
+  {
+    "id": "382490",
+    "name": "Relic Hunters Zero: Remix",
+    "mins": 84,
+    "group": "hybrid",
+    "why": "Relic collecting, survival stages and random daily challenges add run-based play to the shooter.",
+    "tags": [
+      "Action Roguelike",
+      "Roguelike"
+    ],
+    "score": 91,
+    "positive": 92,
+    "reviews": 2973,
+    "release": "2015-08-18"
+  },
+  {
+    "id": "1175460",
+    "name": "Revita",
+    "mins": 17,
+    "group": "core",
+    "why": "Trade your own health for upgrades as you climb the ever-changing clocktower.",
+    "tags": [
+      "Action Roguelike",
+      "Roguelike",
+      "Roguelite"
+    ],
+    "score": 81,
+    "positive": 83,
+    "reviews": 1751,
+    "release": "2022-04-21"
+  },
+  {
+    "id": "998740",
+    "name": "Ring of Pain",
+    "mins": 174,
+    "group": "core",
+    "why": "A ring of cards sets the enemies and loot in front of you. Choose a direction and build around what you find.",
+    "tags": [
+      "Roguelike",
+      "Roguelike Deckbuilder",
+      "Roguelite"
+    ],
+    "score": 91,
+    "positive": 92,
+    "reviews": 1511,
+    "release": "2020-10-15"
+  },
+  {
+    "id": "632360",
+    "name": "Risk of Rain 2",
+    "mins": 4120,
+    "group": "core",
+    "why": "Stack items and choose routes while difficulty rises with time. Death resets the build.",
+    "tags": [
+      "Action Roguelike",
+      "Roguelike",
+      "Roguelite"
+    ],
+    "score": 95,
+    "positive": 95,
+    "reviews": 166204,
+    "release": "2020-08-11"
+  },
+  {
+    "id": "1337520",
+    "name": "Risk of Rain Returns",
+    "mins": 1591,
+    "group": "core",
+    "why": "Explore changing 2D stages and combine items against a steadily increasing difficulty clock.",
+    "tags": [
+      "Action Roguelike",
+      "Roguelike"
+    ],
+    "score": 94,
+    "positive": 94,
+    "reviews": 16799,
+    "release": "2023-11-08"
+  },
+  {
+    "id": "692890",
+    "name": "Roboquest",
+    "mins": 375,
+    "group": "core",
+    "why": "Blast through shifting levels, combine class perks and weapons and upgrade the base between attempts.",
+    "tags": [
+      "Action Roguelike",
+      "Roguelike",
+      "Roguelite"
+    ],
+    "score": 95,
+    "positive": 95,
+    "reviews": 13865,
+    "release": "2023-11-07"
+  },
+  {
+    "id": "1092630",
+    "name": "Rogue Glitch Ultra",
+    "mins": 13,
+    "group": "core",
+    "why": "Chain jumps and combine weapons through procedural platforming rooms.",
+    "tags": [
+      "Action Roguelike",
+      "Roguelike",
+      "Roguelite"
+    ],
+    "score": 87,
+    "positive": 91,
+    "reviews": 169,
+    "release": "2021-03-10"
+  },
+  {
+    "id": "1253920",
+    "name": "Rogue Legacy 2",
+    "mins": 129,
+    "group": "core",
+    "why": "A new heir inherits the family’s permanent upgrades but has a different class and traits.",
+    "tags": [
+      "Action Roguelike",
+      "Roguelike",
+      "Roguelite"
+    ],
+    "score": 90,
+    "positive": 91,
+    "reviews": 7755,
+    "release": "2022-04-28"
+  },
+  {
+    "id": "1076200",
+    "name": "Roguebook",
+    "mins": 41,
+    "group": "core",
+    "why": "Reveal a map with ink and combine two heroes’ cards into one evolving deck.",
+    "tags": [
+      "Roguelike",
+      "Roguelike Deckbuilder",
+      "Roguelite"
+    ],
+    "score": 83,
+    "positive": 84,
+    "reviews": 2015,
+    "release": "2021-06-17"
+  },
+  {
+    "id": "848030",
+    "name": "Roundguard",
+    "mins": 19,
+    "group": "core",
+    "why": "Bounce through a randomised castle and choose gear that changes the next pinball encounter.",
+    "tags": [
+      "Action Roguelike",
+      "Roguelike",
+      "Roguelite"
+    ],
+    "score": 76,
+    "positive": 79,
+    "reviews": 454,
+    "release": "2020-03-13"
+  },
+  {
+    "id": "1557740",
+    "name": "ROUNDS",
+    "mins": 330,
+    "group": "hybrid",
+    "why": "The losing player drafts an upgrade each round. Both builds last for a single duel.",
+    "tags": [
+      "Roguelike Deckbuilder",
+      "Roguelite"
+    ],
+    "score": 96,
+    "positive": 96,
+    "reviews": 27049,
+    "release": "2021-04-01"
+  },
+  {
+    "id": "1037020",
+    "name": "ScourgeBringer",
+    "mins": 36,
+    "group": "core",
+    "why": "Chain aerial attacks across shifting chambers and buy lasting upgrades between attempts.",
+    "tags": [
+      "Action Roguelike",
+      "Roguelike",
+      "Roguelite"
+    ],
+    "score": 86,
+    "positive": 88,
+    "reviews": 1251,
+    "release": "2020-10-21"
+  },
+  {
+    "id": "1093790",
+    "name": "Seals of the Bygone",
+    "mins": 0,
+    "group": "core",
+    "why": "Build a class around item drops and fight progressively tougher waves of void creatures.",
+    "tags": [
+      "Roguelike",
+      "Roguelite"
+    ],
+    "score": 74,
+    "positive": 83,
+    "reviews": 68,
+    "release": "2020-03-13"
+  },
+  {
+    "id": "2084000",
+    "name": "Shogun Showdown",
+    "mins": 222,
+    "group": "core",
+    "why": "Plan a queue of attacks and upgrade tiles as a new turn-based journey unfolds.",
+    "tags": [
+      "Roguelike",
+      "Roguelike Deckbuilder",
+      "Roguelite"
+    ],
+    "score": 96,
+    "positive": 97,
+    "reviews": 3586,
+    "release": "2024-09-05"
+  },
+  {
+    "id": "1972440",
+    "name": "Shotgun King: The Final Checkmate",
+    "mins": 3,
+    "group": "core",
+    "why": "After each floor, choose a pair of cards that improves both your shotgun king and the opposing army.",
+    "tags": [
+      "Action Roguelike",
+      "Roguelike",
+      "Roguelite"
+    ],
+    "score": 92,
+    "positive": 93,
+    "reviews": 3895,
+    "release": "2022-05-12"
+  },
+  {
+    "id": "1184760",
+    "name": "Shovel Knight Pocket Dungeon",
+    "mins": 0,
+    "group": "core",
+    "why": "Match enemy clusters, collect relics and escape a changing sequence of puzzle rooms.",
+    "tags": [
+      "Roguelike",
+      "Roguelite"
+    ],
+    "score": 89,
+    "positive": 91,
+    "reviews": 523,
+    "release": "2021-12-13"
+  },
+  {
+    "id": "2138710",
+    "name": "Sifu",
+    "mins": 36,
+    "group": "hybrid",
+    "why": "The stages are fixed, but age, shrine choices and permanent skill unlocks connect repeated attempts.",
+    "source": "https://blog.playstation.com/?p=356878",
+    "tags": [
+      "Action Roguelike",
+      "Roguelike"
+    ],
+    "score": 92,
+    "positive": 92,
+    "reviews": 8689,
+    "release": "2023-03-28"
+  },
+  {
+    "id": "1492070",
+    "name": "Sker Ritual",
+    "mins": 0,
+    "group": "hybrid",
+    "why": "A survival match offers random Miracle choices that shape weapons and abilities until the run ends.",
+    "tags": [],
+    "score": 83,
+    "positive": 84,
+    "reviews": 4025,
+    "release": "2024-04-18"
+  },
+  {
+    "id": "308600",
+    "name": "Skillshot City",
+    "mins": 0,
+    "group": "hybrid",
+    "why": "Draft random skills as you level up during a multiplayer match. The build resets for the next contest.",
+    "tags": [
+      "Action Roguelike",
+      "Roguelike",
+      "Roguelite"
+    ],
+    "score": 88,
+    "positive": 89,
+    "reviews": 2081,
+    "release": "2017-05-23"
+  },
+  {
+    "id": "1147560",
+    "name": "Skul: The Hero Slayer",
+    "mins": 216,
+    "group": "core",
+    "why": "Swap skulls for new movesets and combine them with items on each rescue attempt.",
+    "tags": [
+      "Action Roguelike",
+      "Roguelike",
+      "Roguelite"
+    ],
+    "score": 92,
+    "positive": 92,
+    "reviews": 9730,
+    "release": "2021-01-20"
+  },
+  {
+    "id": "646570",
+    "name": "Slay the Spire",
+    "mins": 10561,
+    "group": "core",
+    "why": "Choose a path up the Spire and build a deck around card rewards, relics and events.",
+    "tags": [
+      "Roguelike",
+      "Roguelike Deckbuilder",
+      "Roguelite"
+    ],
+    "score": 97,
+    "positive": 97,
+    "reviews": 77792,
+    "release": "2019-01-23"
+  },
+  {
+    "id": "915310",
+    "name": "SNKRX",
+    "mins": 351,
+    "group": "core",
+    "why": "Recruit heroes to a snake-shaped party, combining class bonuses across waves.",
+    "tags": [
+      "Action Roguelike",
+      "Roguelite"
+    ],
+    "score": 93,
+    "positive": 94,
+    "reviews": 3623,
+    "release": "2021-05-17"
+  },
+  {
+    "id": "1176710",
+    "name": "Space Crew: Legendary Edition",
+    "mins": 0,
+    "group": "hybrid",
+    "why": "Ship and crew losses can permanently change a squad, even as the wider space campaign continues.",
+    "tags": [
+      "Roguelike",
+      "Roguelite"
+    ],
+    "score": 75,
+    "positive": 77,
+    "reviews": 1693,
+    "release": "2020-10-15"
+  },
+  {
+    "id": "1144910",
+    "name": "Space Gladiators",
+    "mins": 0,
+    "group": "core",
+    "why": "Choose arenas and collect weapons and perks while escaping a procedurally arranged prison.",
+    "tags": [
+      "Action Roguelike",
+      "Roguelike",
+      "Roguelite"
+    ],
+    "score": 87,
+    "positive": 90,
+    "reviews": 433,
+    "release": "2021-03-10"
+  },
+  {
+    "id": "418530",
+    "name": "Spelunky 2",
+    "mins": 548,
+    "group": "core",
+    "why": "A new cave layout, limited resources and permanent death turn each expedition into a fresh puzzle.",
+    "tags": [
+      "Action Roguelike",
+      "Roguelike",
+      "Roguelite"
+    ],
+    "score": 93,
+    "positive": 93,
+    "reviews": 14292,
+    "release": "2020-09-29"
+  },
+  {
+    "id": "1078200",
+    "name": "Spirits Abyss",
+    "mins": 15,
+    "group": "core",
+    "why": "Blast through destructible caves and gather a new set of weapons and relics on every descent.",
+    "tags": [
+      "Action Roguelike",
+      "Roguelike",
+      "Roguelite"
+    ],
+    "score": 94,
+    "positive": 96,
+    "reviews": 420,
+    "release": "2020-08-27"
+  },
+  {
+    "id": "2097570",
+    "name": "StarVaders",
+    "mins": 0,
+    "group": "core",
+    "why": "Draft a mech deck and spend energy carefully to stop an alien invasion across a sequence of grids.",
+    "tags": [
+      "Roguelike",
+      "Roguelike Deckbuilder",
+      "Roguelite"
+    ],
+    "score": 97,
+    "positive": 98,
+    "reviews": 2286,
+    "release": "2025-04-30"
+  },
+  {
+    "id": "512900",
+    "name": "Streets of Rogue",
+    "mins": 5884,
+    "group": "core",
+    "why": "Complete missions in a procedurally generated city with a chosen class, improvised tools and new traits.",
+    "tags": [
+      "Action Roguelike",
+      "Roguelike",
+      "Roguelite"
+    ],
+    "score": 96,
+    "positive": 96,
+    "reviews": 8443,
+    "release": "2019-07-12"
+  },
+  {
+    "id": "1714040",
+    "name": "Super Auto Pets",
+    "mins": 874,
+    "group": "hybrid",
+    "why": "Random shops and limited lives shape each Arena team. The team resets when that Arena run ends.",
+    "source": "https://superautopets.wiki.gg/wiki/The_Basics",
+    "tags": [
+      "Roguelike"
+    ],
+    "score": 91,
+    "positive": 91,
+    "reviews": 25136,
+    "release": "2021-09-24"
+  },
+  {
+    "id": "224820",
+    "name": "Super House of Dead Ninjas",
+    "mins": 10,
+    "group": "core",
+    "why": "Race a short timer down a randomly generated tower, collecting power-ups and unlocking weapons.",
+    "tags": [
+      "Action Roguelike",
+      "Roguelike",
+      "Roguelite"
+    ],
+    "score": 95,
+    "positive": 96,
+    "reviews": 1476,
+    "release": "2013-02-18"
+  },
+  {
+    "id": "606140",
+    "name": "Survived By",
+    "mins": 0,
+    "group": "core",
+    "why": "A descendant inherited part of each fallen character’s legacy. The original online service has closed.",
+    "source": "https://www.pcgamingwiki.com/wiki/Survived_By",
+    "wide": true,
+    "archived": true,
+    "tags": [
+      "Roguelike"
+    ],
+    "score": 60,
+    "positive": 62,
+    "reviews": 1233,
+    "release": "2018-12-05"
+  },
+  {
+    "id": "528230",
+    "name": "SYNTHETIK: Legion Rising",
+    "mins": 152,
+    "group": "core",
+    "why": "Mix guns, attachments and class abilities through a chain of hostile machine-filled floors.",
+    "tags": [
+      "Action Roguelike",
+      "Roguelike",
+      "Roguelite"
+    ],
+    "score": 95,
+    "positive": 95,
+    "reviews": 7830,
+    "release": "2018-03-15"
+  },
+  {
+    "id": "259680",
+    "name": "Tales of Maj'Eyal",
+    "mins": 150,
+    "group": "classic",
+    "why": "A traditional turn-based dungeon RPG with generated areas, deep class builds and optional permanent death.",
+    "tags": [
+      "Roguelike",
+      "Traditional Roguelike"
+    ],
+    "score": 93,
+    "positive": 94,
+    "reviews": 4352,
+    "release": "2012-12-31"
+  },
+  {
+    "id": "2996040",
+    "name": "Teenage Mutant Ninja Turtles: Splintered Fate",
+    "mins": 64,
+    "group": "core",
+    "why": "Choose powers and combine elemental effects on repeated attempts to rescue Splinter.",
+    "tags": [
+      "Action Roguelike",
+      "Roguelite"
+    ],
+    "score": 84,
+    "positive": 85,
+    "reviews": 2625,
+    "release": "2024-11-06"
+  },
+  {
+    "id": "250900",
+    "name": "The Binding of Isaac: Rebirth",
+    "mins": 43663,
+    "group": "core",
+    "why": "Random basement floors, boss rewards and stacking item combinations make each descent different.",
+    "tags": [
+      "Action Roguelike",
+      "Roguelike",
+      "Roguelite"
+    ],
+    "score": 96,
+    "positive": 96,
+    "reviews": 170057,
+    "release": "2014-11-04"
+  },
+  {
+    "id": "1359120",
+    "name": "The Dungeon Beneath",
+    "mins": 1,
+    "group": "core",
+    "why": "Recruit and position an auto-battling party as you descend through a chain of rooms.",
+    "tags": [
+      "Roguelike",
+      "Roguelite"
+    ],
+    "score": 86,
+    "positive": 88,
+    "reviews": 756,
+    "release": "2020-10-23"
+  },
+  {
+    "id": "318600",
+    "name": "The Flame in the Flood",
+    "mins": 168,
+    "group": "core",
+    "why": "Follow a changing river, ration supplies and choose when to risk going ashore.",
+    "tags": [
+      "Action Roguelike",
+      "Roguelike",
+      "Roguelite"
+    ],
+    "score": 76,
+    "positive": 78,
+    "reviews": 1303,
+    "release": "2016-02-24"
+  },
+  {
+    "id": "1053710",
+    "name": "The Red Lantern",
+    "mins": 0,
+    "group": "core",
+    "why": "Choose a sled team and manage supplies through different encounters on repeated journeys home.",
+    "tags": [
+      "Roguelite"
+    ],
+    "score": 81,
+    "positive": 83,
+    "reviews": 979,
+    "release": "2021-12-08"
+  },
+  {
+    "id": "790060",
+    "name": "The Void Rains Upon Her Heart",
+    "mins": 258,
+    "group": "core",
+    "why": "Choose a path through bullet-hell boss fights and combine gifts for the rest of the run.",
+    "tags": [
+      "Action Roguelike",
+      "Roguelike",
+      "Roguelite"
+    ],
+    "score": 97,
+    "positive": 98,
+    "reviews": 1711,
+    "release": "2018-02-14"
+  },
+  {
+    "id": "2088570",
+    "name": "Tiny Rogues",
+    "mins": 92,
+    "group": "core",
+    "why": "Choose room rewards and combine weapons, traits and gear on a new bullet-hell descent.",
+    "tags": [
+      "Action Roguelike",
+      "Roguelike",
+      "Roguelite"
+    ],
+    "score": 96,
+    "positive": 96,
+    "reviews": 7741,
+    "release": "2022-09-23"
+  },
+  {
+    "id": "516110",
+    "name": "ToeJam & Earl: Back in the Groove!",
+    "mins": 7,
+    "group": "core",
+    "why": "Search randomised islands for ship parts and discover what the presents do during each outing.",
+    "tags": [
+      "Roguelike",
+      "Roguelite"
+    ],
+    "score": 87,
+    "positive": 89,
+    "reviews": 728,
+    "release": "2019-02-28"
+  },
+  {
+    "id": "1245540",
+    "name": "Touhou Endless Dream",
+    "mins": 82,
+    "group": "core",
+    "why": "Dodge bullet patterns and stack items in a different build each run.",
+    "tags": [
+      "Action Roguelike",
+      "Roguelike",
+      "Roguelite"
+    ],
+    "score": 92,
+    "positive": 93,
+    "reviews": 1704,
+    "release": "2021-11-01"
+  },
+  {
+    "id": "656350",
+    "name": "UnderMine",
+    "mins": 22,
+    "group": "core",
+    "why": "Mine gold, combine relics and send the next peasant underground with permanent improvements.",
+    "tags": [
+      "Action Roguelike",
+      "Roguelike",
+      "Roguelite"
+    ],
+    "score": 88,
+    "positive": 89,
+    "reviews": 4402,
+    "release": "2020-08-06"
+  },
+  {
+    "id": "323220",
+    "name": "Vagante",
+    "mins": 7,
+    "group": "core",
+    "why": "Permanent death, fresh platforming layouts and unidentified gear change every descent.",
+    "tags": [
+      "Action Roguelike",
+      "Roguelike",
+      "Roguelite"
+    ],
+    "score": 88,
+    "positive": 89,
+    "reviews": 2541,
+    "release": "2018-02-21"
+  },
+  {
+    "id": "1794680",
+    "name": "Vampire Survivors",
+    "mins": 8079,
+    "group": "core",
+    "why": "Survive the timer by drafting weapons and passives that evolve into stronger combinations.",
+    "tags": [
+      "Action Roguelike",
+      "Roguelike",
+      "Roguelite"
+    ],
+    "score": 98,
+    "positive": 98,
+    "reviews": 129380,
+    "release": "2022-10-20"
+  },
+  {
+    "id": "1135810",
+    "name": "Vault of the Void",
+    "mins": 7,
+    "group": "core",
+    "why": "Reconfigure a small deck and socket cards with Void Stones between battles on a branching route.",
+    "tags": [
+      "Roguelike",
+      "Roguelike Deckbuilder",
+      "Roguelite"
+    ],
+    "score": 92,
+    "positive": 93,
+    "reviews": 1421,
+    "release": "2022-10-04"
+  },
+  {
+    "id": "857980",
+    "name": "Void Bastards",
+    "mins": 0,
+    "group": "core",
+    "why": "Salvage ships to craft tools. If a prisoner dies, a different inmate takes over the mission.",
+    "tags": [
+      "Action Roguelike",
+      "Roguelike",
+      "Roguelite"
+    ],
+    "score": 86,
+    "positive": 87,
+    "reviews": 2746,
+    "release": "2019-05-28"
+  },
+  {
+    "id": "1304680",
+    "name": "Voidigo",
+    "mins": 40,
+    "group": "core",
+    "why": "Hunt bosses through connected rooms with unusual weapons, stomps and power-ups.",
+    "tags": [
+      "Action Roguelike",
+      "Roguelike",
+      "Roguelite"
+    ],
+    "score": 95,
+    "positive": 96,
+    "reviews": 2789,
+    "release": "2023-06-08"
+  },
+  {
+    "id": "1016790",
+    "name": "West of Dead",
+    "mins": 6,
+    "group": "core",
+    "why": "Pick cover, weapons and abilities while shooting through rearranged rooms in the underworld.",
+    "tags": [
+      "Action Roguelike",
+      "Roguelike",
+      "Roguelite"
+    ],
+    "score": 73,
+    "positive": 75,
+    "reviews": 1304,
+    "release": "2020-06-18"
+  },
+  {
+    "id": "1953230",
+    "name": "Whisper Mountain Outbreak",
+    "mins": 0,
+    "group": "hybrid",
+    "why": "Missions reuse locations, but puzzle solutions, skill offers and a limited number of revivals change each attempt.",
+    "source": "https://steamcommunity.com/app/1953230/discussions/0/529855118245595573/",
+    "tags": [
+      "Action Roguelike"
+    ],
+    "score": 86,
+    "positive": 88,
+    "reviews": 1193,
+    "release": "2025-08-11"
+  },
+  {
+    "id": "1811990",
+    "name": "Wildfrost",
+    "mins": 2,
+    "group": "core",
+    "why": "Recruit companions and modify cards with charms across a branching journey through the snow.",
+    "tags": [
+      "Roguelike",
+      "Roguelike Deckbuilder",
+      "Roguelite"
+    ],
+    "score": 90,
+    "positive": 91,
+    "reviews": 5385,
+    "release": "2023-04-12"
+  },
+  {
+    "id": "2006140",
+    "name": "Withering Rooms",
+    "mins": 32,
+    "group": "hybrid",
+    "why": "Death regenerates parts of the mansion and removes unprotected items. The larger story persists.",
+    "source": "https://www.witheringrooms.com/faq.html",
+    "tags": [
+      "Action Roguelike",
+      "Roguelite"
+    ],
+    "score": 95,
+    "positive": 96,
+    "reviews": 1287,
+    "release": "2024-04-05"
+  },
+  {
+    "id": "445980",
+    "name": "Wizard of Legend",
+    "mins": 16,
+    "group": "core",
+    "why": "Choose spells, fight through random trials and unlock more arcana for future attempts.",
+    "tags": [
+      "Action Roguelike",
+      "Roguelike",
+      "Roguelite"
+    ],
+    "score": 90,
+    "positive": 91,
+    "reviews": 7364,
+    "release": "2018-05-15"
+  },
+  {
+    "id": "1434540",
+    "name": "Zoeti",
+    "mins": 0,
+    "group": "core",
+    "why": "Form poker hands to trigger skills and improve a character’s abilities throughout an adventure.",
+    "tags": [
+      "Roguelike",
+      "Roguelike Deckbuilder",
+      "Roguelite"
+    ],
+    "score": 67,
+    "positive": 76,
+    "reviews": 82,
+    "release": "2023-04-20"
+  },
+  {
+    "id": "915230",
+    "name": "Zombie Rollerz: Pinball Heroes",
+    "mins": 21,
+    "group": "core",
+    "why": "Use pinball shots and random power-ups to survive a new map of zombie encounters.",
+    "tags": [
+      "Action Roguelike",
+      "Roguelike",
+      "Roguelite"
+    ],
+    "score": 77,
+    "positive": 81,
+    "reviews": 318,
+    "release": "2022-03-02"
+  },
+  {
+    "id": "1296830",
+    "name": "Warm Snow",
+    "mins": 133,
+    "group": "core",
+    "why": "Combine sword techniques, relics and sect abilities on a fresh route through a snowbound world.",
+    "tags": [
+      "Action Roguelike",
+      "Roguelike",
+      "Roguelite"
+    ],
+    "score": 93,
+    "positive": 94,
+    "reviews": 1316,
+    "release": "2022-01-18"
+  },
+  {
+    "name": "Slay the Spire 2",
+    "id": "2868840",
+    "mins": 30,
+    "group": "core",
+    "tags": [
+      "Roguelike",
+      "Roguelike Deckbuilder",
+      "Roguelite"
+    ],
+    "why": "Build a fresh deck from card rewards, relics and events on each climb, alone or in co-op.",
+    "score": 93,
+    "positive": 93,
+    "reviews": 86236,
+    "release": "2026-03-05"
+  },
+  {
+    "id": "3405340",
+    "name": "Megabonk",
+    "mins": 138,
+    "group": "core",
+    "why": "Survive enemy hordes, level up and stack weapons and items into a new build on each run.",
+    "tags": [
+      "Action Roguelike",
+      "Roguelike",
+      "Roguelite"
+    ],
+    "score": 93,
+    "positive": 93,
+    "reviews": 59250,
+    "release": "2025-09-18"
+  }
+]

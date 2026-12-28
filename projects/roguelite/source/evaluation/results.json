@@ -1,0 +1,872 @@
+{
+  "schema": "roguelite-next-run-evaluation-1",
+  "fixture": "roguelite-synthetic-evaluation-1.0",
+  "synthetic_works": 24,
+  "profiles": 3,
+  "algorithms": {
+    "general": "general-v2",
+    "roguelite": "roguelite-tier-v1"
+  },
+  "engines": {
+    "general": {
+      "variants": {
+        "full": {
+          "metrics": {
+            "ndcg_at_10": 0.821238,
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "mrr": 1.0,
+            "intra_list_similarity": 0.174912,
+            "recommendation_coverage": 1.0,
+            "explanation_coverage": 1.0,
+            "anchor_explanation_coverage": 1.0,
+            "contrast_distance": 0.0,
+            "contrast_coverage": 0.0
+          },
+          "queries": [
+            {
+              "profile": "deck-profile",
+              "ranked_ids": [
+                "synthetic-deck-d",
+                "synthetic-story-b",
+                "synthetic-deck-c",
+                "synthetic-tactical-b",
+                "synthetic-puzzle-b",
+                "synthetic-story-a",
+                "synthetic-tactical-a",
+                "synthetic-puzzle-a",
+                "synthetic-action-b",
+                "synthetic-tactical-d",
+                "synthetic-platform-b",
+                "synthetic-tactical-c",
+                "synthetic-action-a",
+                "synthetic-platform-a",
+                "synthetic-story-d",
+                "synthetic-action-c",
+                "synthetic-platform-c",
+                "synthetic-puzzle-d",
+                "synthetic-action-d",
+                "synthetic-platform-d"
+              ],
+              "contrast_id": null
+            },
+            {
+              "profile": "tactical-profile",
+              "ranked_ids": [
+                "synthetic-tactical-d",
+                "synthetic-story-b",
+                "synthetic-tactical-c",
+                "synthetic-puzzle-b",
+                "synthetic-story-a",
+                "synthetic-deck-b",
+                "synthetic-action-b",
+                "synthetic-puzzle-a",
+                "synthetic-platform-b",
+                "synthetic-deck-a",
+                "synthetic-deck-d",
+                "synthetic-action-a",
+                "synthetic-deck-c",
+                "synthetic-platform-a",
+                "synthetic-story-d",
+                "synthetic-action-c",
+                "synthetic-platform-c",
+                "synthetic-puzzle-d",
+                "synthetic-action-d",
+                "synthetic-platform-d"
+              ],
+              "contrast_id": null
+            },
+            {
+              "profile": "action-profile",
+              "ranked_ids": [
+                "synthetic-action-d",
+                "synthetic-story-b",
+                "synthetic-action-c",
+                "synthetic-puzzle-b",
+                "synthetic-story-a",
+                "synthetic-platform-b",
+                "synthetic-puzzle-a",
+                "synthetic-tactical-b",
+                "synthetic-platform-a",
+                "synthetic-platform-c",
+                "synthetic-story-d",
+                "synthetic-platform-d",
+                "synthetic-deck-b",
+                "synthetic-tactical-a",
+                "synthetic-puzzle-d",
+                "synthetic-deck-a",
+                "synthetic-tactical-c",
+                "synthetic-deck-c",
+                "synthetic-tactical-d",
+                "synthetic-deck-d"
+              ],
+              "contrast_id": null
+            }
+          ]
+        },
+        "no_mmr": {
+          "metrics": {
+            "ndcg_at_10": 0.913402,
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "mrr": 1.0,
+            "intra_list_similarity": 0.199647,
+            "recommendation_coverage": 1.0,
+            "explanation_coverage": 1.0,
+            "anchor_explanation_coverage": 1.0,
+            "contrast_distance": 0.0,
+            "contrast_coverage": 0.0
+          },
+          "queries": [
+            {
+              "profile": "deck-profile",
+              "ranked_ids": [
+                "synthetic-deck-d",
+                "synthetic-deck-c",
+                "synthetic-story-b",
+                "synthetic-tactical-b",
+                "synthetic-story-a",
+                "synthetic-tactical-a",
+                "synthetic-puzzle-b",
+                "synthetic-puzzle-a",
+                "synthetic-tactical-d",
+                "synthetic-tactical-c",
+                "synthetic-action-b",
+                "synthetic-platform-b",
+                "synthetic-action-a",
+                "synthetic-platform-a",
+                "synthetic-story-d",
+                "synthetic-action-c",
+                "synthetic-platform-c",
+                "synthetic-puzzle-d",
+                "synthetic-action-d",
+                "synthetic-platform-d"
+              ],
+              "contrast_id": null
+            },
+            {
+              "profile": "tactical-profile",
+              "ranked_ids": [
+                "synthetic-tactical-d",
+                "synthetic-tactical-c",
+                "synthetic-story-b",
+                "synthetic-story-a",
+                "synthetic-puzzle-b",
+                "synthetic-deck-b",
+                "synthetic-puzzle-a",
+                "synthetic-deck-a",
+                "synthetic-action-b",
+                "synthetic-platform-b",
+                "synthetic-deck-d",
+                "synthetic-action-a",
+                "synthetic-deck-c",
+                "synthetic-platform-a",
+                "synthetic-story-d",
+                "synthetic-action-c",
+                "synthetic-platform-c",
+                "synthetic-puzzle-d",
+                "synthetic-action-d",
+                "synthetic-platform-d"
+              ],
+              "contrast_id": null
+            },
+            {
+              "profile": "action-profile",
+              "ranked_ids": [
+                "synthetic-action-d",
+                "synthetic-action-c",
+                "synthetic-story-b",
+                "synthetic-story-a",
+                "synthetic-puzzle-b",
+                "synthetic-puzzle-a",
+                "synthetic-platform-b",
+                "synthetic-platform-a",
+                "synthetic-platform-c",
+                "synthetic-tactical-b",
+                "synthetic-story-d",
+                "synthetic-platform-d",
+                "synthetic-tactical-a",
+                "synthetic-deck-b",
+                "synthetic-puzzle-d",
+                "synthetic-deck-a",
+                "synthetic-tactical-c",
+                "synthetic-deck-c",
+                "synthetic-tactical-d",
+                "synthetic-deck-d"
+              ],
+              "contrast_id": null
+            }
+          ]
+        },
+        "no_nearest": {
+          "metrics": {
+            "ndcg_at_10": 0.804972,
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "mrr": 1.0,
+            "intra_list_similarity": 0.26067,
+            "recommendation_coverage": 1.0,
+            "explanation_coverage": 1.0,
+            "anchor_explanation_coverage": 1.0,
+            "contrast_distance": 0.0,
+            "contrast_coverage": 0.0
+          },
+          "queries": [
+            {
+              "profile": "deck-profile",
+              "ranked_ids": [
+                "synthetic-deck-d",
+                "synthetic-tactical-b",
+                "synthetic-deck-c",
+                "synthetic-tactical-a",
+                "synthetic-story-b",
+                "synthetic-tactical-c",
+                "synthetic-tactical-d",
+                "synthetic-action-b",
+                "synthetic-puzzle-b",
+                "synthetic-story-a",
+                "synthetic-action-a",
+                "synthetic-puzzle-a",
+                "synthetic-story-d",
+                "synthetic-platform-b",
+                "synthetic-action-c",
+                "synthetic-action-d",
+                "synthetic-puzzle-d",
+                "synthetic-platform-a",
+                "synthetic-platform-c",
+                "synthetic-platform-d"
+              ],
+              "contrast_id": null
+            },
+            {
+              "profile": "tactical-profile",
+              "ranked_ids": [
+                "synthetic-tactical-d",
+                "synthetic-deck-b",
+                "synthetic-tactical-c",
+                "synthetic-deck-a",
+                "synthetic-story-b",
+                "synthetic-deck-c",
+                "synthetic-deck-d",
+                "synthetic-puzzle-b",
+                "synthetic-action-b",
+                "synthetic-story-a",
+                "synthetic-puzzle-a",
+                "synthetic-platform-b",
+                "synthetic-story-d",
+                "synthetic-action-a",
+                "synthetic-puzzle-d",
+                "synthetic-action-c",
+                "synthetic-platform-a",
+                "synthetic-action-d",
+                "synthetic-platform-c",
+                "synthetic-platform-d"
+              ],
+              "contrast_id": null
+            },
+            {
+              "profile": "action-profile",
+              "ranked_ids": [
+                "synthetic-action-d",
+                "synthetic-platform-b",
+                "synthetic-story-b",
+                "synthetic-action-c",
+                "synthetic-puzzle-b",
+                "synthetic-platform-a",
+                "synthetic-story-a",
+                "synthetic-platform-c",
+                "synthetic-platform-d",
+                "synthetic-tactical-b",
+                "synthetic-puzzle-a",
+                "synthetic-story-d",
+                "synthetic-deck-b",
+                "synthetic-puzzle-d",
+                "synthetic-tactical-a",
+                "synthetic-deck-a",
+                "synthetic-tactical-c",
+                "synthetic-tactical-d",
+                "synthetic-deck-c",
+                "synthetic-deck-d"
+              ],
+              "contrast_id": null
+            }
+          ]
+        },
+        "quality": {
+          "metrics": {
+            "ndcg_at_10": 0.045217,
+            "recall_at_5": 0.0,
+            "recall_at_10": 0.166667,
+            "mrr": 0.071711,
+            "intra_list_similarity": 0.198765,
+            "recommendation_coverage": 1.0,
+            "explanation_coverage": 1.0,
+            "anchor_explanation_coverage": 1.0,
+            "contrast_distance": 0.0,
+            "contrast_coverage": 0.0
+          },
+          "queries": [
+            {
+              "profile": "deck-profile",
+              "ranked_ids": [
+                "synthetic-story-b",
+                "synthetic-story-a",
+                "synthetic-puzzle-b",
+                "synthetic-story-d",
+                "synthetic-puzzle-a",
+                "synthetic-puzzle-d",
+                "synthetic-platform-b",
+                "synthetic-action-b",
+                "synthetic-platform-a",
+                "synthetic-action-a",
+                "synthetic-platform-d",
+                "synthetic-action-d",
+                "synthetic-platform-c",
+                "synthetic-tactical-b",
+                "synthetic-action-c",
+                "synthetic-tactical-a",
+                "synthetic-tactical-d",
+                "synthetic-tactical-c",
+                "synthetic-deck-d",
+                "synthetic-deck-c"
+              ],
+              "contrast_id": null
+            },
+            {
+              "profile": "tactical-profile",
+              "ranked_ids": [
+                "synthetic-story-b",
+                "synthetic-story-a",
+                "synthetic-puzzle-b",
+                "synthetic-story-d",
+                "synthetic-puzzle-a",
+                "synthetic-puzzle-d",
+                "synthetic-platform-b",
+                "synthetic-action-b",
+                "synthetic-platform-a",
+                "synthetic-action-a",
+                "synthetic-platform-d",
+                "synthetic-action-d",
+                "synthetic-platform-c",
+                "synthetic-action-c",
+                "synthetic-deck-b",
+                "synthetic-tactical-d",
+                "synthetic-deck-a",
+                "synthetic-tactical-c",
+                "synthetic-deck-d",
+                "synthetic-deck-c"
+              ],
+              "contrast_id": null
+            },
+            {
+              "profile": "action-profile",
+              "ranked_ids": [
+                "synthetic-story-b",
+                "synthetic-story-a",
+                "synthetic-puzzle-b",
+                "synthetic-story-d",
+                "synthetic-puzzle-a",
+                "synthetic-puzzle-d",
+                "synthetic-platform-b",
+                "synthetic-platform-a",
+                "synthetic-platform-d",
+                "synthetic-action-d",
+                "synthetic-platform-c",
+                "synthetic-tactical-b",
+                "synthetic-action-c",
+                "synthetic-tactical-a",
+                "synthetic-deck-b",
+                "synthetic-tactical-d",
+                "synthetic-deck-a",
+                "synthetic-tactical-c",
+                "synthetic-deck-d",
+                "synthetic-deck-c"
+              ],
+              "contrast_id": null
+            }
+          ]
+        },
+        "seeded_random": {
+          "metrics": {
+            "ndcg_at_10": 0.333333,
+            "recall_at_5": 0.333333,
+            "recall_at_10": 0.333333,
+            "mrr": 0.378655,
+            "intra_list_similarity": 0.308995,
+            "recommendation_coverage": 1.0,
+            "explanation_coverage": 1.0,
+            "anchor_explanation_coverage": 1.0,
+            "contrast_distance": 0.0,
+            "contrast_coverage": 0.0
+          },
+          "queries": [
+            {
+              "profile": "deck-profile",
+              "ranked_ids": [
+                "synthetic-deck-c",
+                "synthetic-deck-d",
+                "synthetic-platform-d",
+                "synthetic-platform-b",
+                "synthetic-platform-c",
+                "synthetic-platform-a",
+                "synthetic-puzzle-d",
+                "synthetic-puzzle-b",
+                "synthetic-puzzle-a",
+                "synthetic-story-d",
+                "synthetic-story-a",
+                "synthetic-story-b",
+                "synthetic-tactical-d",
+                "synthetic-tactical-a",
+                "synthetic-tactical-b",
+                "synthetic-tactical-c",
+                "synthetic-action-a",
+                "synthetic-action-c",
+                "synthetic-action-b",
+                "synthetic-action-d"
+              ],
+              "contrast_id": null
+            },
+            {
+              "profile": "tactical-profile",
+              "ranked_ids": [
+                "synthetic-deck-d",
+                "synthetic-deck-a",
+                "synthetic-deck-b",
+                "synthetic-deck-c",
+                "synthetic-story-a",
+                "synthetic-story-b",
+                "synthetic-story-d",
+                "synthetic-action-d",
+                "synthetic-action-a",
+                "synthetic-action-c",
+                "synthetic-action-b",
+                "synthetic-tactical-c",
+                "synthetic-tactical-d",
+                "synthetic-puzzle-b",
+                "synthetic-puzzle-a",
+                "synthetic-puzzle-d",
+                "synthetic-platform-b",
+                "synthetic-platform-c",
+                "synthetic-platform-a",
+                "synthetic-platform-d"
+              ],
+              "contrast_id": null
+            },
+            {
+              "profile": "action-profile",
+              "ranked_ids": [
+                "synthetic-deck-c",
+                "synthetic-deck-b",
+                "synthetic-deck-a",
+                "synthetic-deck-d",
+                "synthetic-story-a",
+                "synthetic-story-b",
+                "synthetic-story-d",
+                "synthetic-tactical-d",
+                "synthetic-tactical-c",
+                "synthetic-tactical-b",
+                "synthetic-tactical-a",
+                "synthetic-platform-a",
+                "synthetic-platform-c",
+                "synthetic-platform-b",
+                "synthetic-platform-d",
+                "synthetic-puzzle-d",
+                "synthetic-puzzle-a",
+                "synthetic-puzzle-b",
+                "synthetic-action-c",
+                "synthetic-action-d"
+              ],
+              "contrast_id": null
+            }
+          ]
+        }
+      }
+    },
+    "roguelite": {
+      "variants": {
+        "full": {
+          "metrics": {
+            "ndcg_at_10": 0.451966,
+            "recall_at_5": 0.333333,
+            "recall_at_10": 1.0,
+            "mrr": 0.251323,
+            "intra_list_similarity": 0.68,
+            "recommendation_coverage": 1.0,
+            "explanation_coverage": 1.0,
+            "anchor_explanation_coverage": 0.5,
+            "contrast_distance": 0.933333,
+            "contrast_coverage": 1.0
+          },
+          "queries": [
+            {
+              "profile": "deck-profile",
+              "ranked_ids": [
+                "synthetic-action-b",
+                "synthetic-action-a",
+                "synthetic-tactical-b",
+                "synthetic-action-c",
+                "synthetic-tactical-a",
+                "synthetic-action-d",
+                "synthetic-tactical-c",
+                "synthetic-tactical-d",
+                "synthetic-deck-c",
+                "synthetic-deck-d",
+                "synthetic-story-b",
+                "synthetic-story-a",
+                "synthetic-puzzle-b",
+                "synthetic-puzzle-a",
+                "synthetic-story-d",
+                "synthetic-platform-b",
+                "synthetic-platform-a",
+                "synthetic-puzzle-d",
+                "synthetic-platform-c",
+                "synthetic-platform-d"
+              ],
+              "contrast_id": "synthetic-platform-b"
+            },
+            {
+              "profile": "tactical-profile",
+              "ranked_ids": [
+                "synthetic-action-b",
+                "synthetic-action-a",
+                "synthetic-action-c",
+                "synthetic-deck-b",
+                "synthetic-action-d",
+                "synthetic-deck-a",
+                "synthetic-tactical-c",
+                "synthetic-tactical-d",
+                "synthetic-deck-c",
+                "synthetic-deck-d",
+                "synthetic-story-b",
+                "synthetic-story-a",
+                "synthetic-puzzle-b",
+                "synthetic-puzzle-a",
+                "synthetic-story-d",
+                "synthetic-platform-b",
+                "synthetic-platform-a",
+                "synthetic-puzzle-d",
+                "synthetic-platform-c",
+                "synthetic-platform-d"
+              ],
+              "contrast_id": "synthetic-story-a"
+            },
+            {
+              "profile": "action-profile",
+              "ranked_ids": [
+                "synthetic-tactical-b",
+                "synthetic-action-c",
+                "synthetic-tactical-a",
+                "synthetic-deck-b",
+                "synthetic-action-d",
+                "synthetic-deck-a",
+                "synthetic-tactical-c",
+                "synthetic-tactical-d",
+                "synthetic-deck-c",
+                "synthetic-deck-d",
+                "synthetic-story-b",
+                "synthetic-story-a",
+                "synthetic-puzzle-b",
+                "synthetic-puzzle-a",
+                "synthetic-story-d",
+                "synthetic-platform-b",
+                "synthetic-platform-a",
+                "synthetic-puzzle-d",
+                "synthetic-platform-c",
+                "synthetic-platform-d"
+              ],
+              "contrast_id": "synthetic-story-a"
+            }
+          ]
+        },
+        "no_tiers": {
+          "metrics": {
+            "ndcg_at_10": 0.0,
+            "recall_at_5": 0.0,
+            "recall_at_10": 0.0,
+            "mrr": 0.067455,
+            "intra_list_similarity": 0.405556,
+            "recommendation_coverage": 1.0,
+            "explanation_coverage": 1.0,
+            "anchor_explanation_coverage": 0.0,
+            "contrast_distance": 0.0,
+            "contrast_coverage": 0.0
+          },
+          "queries": [
+            {
+              "profile": "deck-profile",
+              "ranked_ids": [
+                "synthetic-story-b",
+                "synthetic-story-a",
+                "synthetic-puzzle-b",
+                "synthetic-puzzle-a",
+                "synthetic-story-d",
+                "synthetic-platform-b",
+                "synthetic-action-b",
+                "synthetic-platform-a",
+                "synthetic-puzzle-d",
+                "synthetic-action-a",
+                "synthetic-platform-c",
+                "synthetic-tactical-b",
+                "synthetic-action-c",
+                "synthetic-tactical-a",
+                "synthetic-platform-d",
+                "synthetic-action-d",
+                "synthetic-tactical-c",
+                "synthetic-tactical-d",
+                "synthetic-deck-c",
+                "synthetic-deck-d"
+              ],
+              "contrast_id": null
+            },
+            {
+              "profile": "tactical-profile",
+              "ranked_ids": [
+                "synthetic-story-b",
+                "synthetic-story-a",
+                "synthetic-puzzle-b",
+                "synthetic-puzzle-a",
+                "synthetic-story-d",
+                "synthetic-platform-b",
+                "synthetic-action-b",
+                "synthetic-platform-a",
+                "synthetic-puzzle-d",
+                "synthetic-action-a",
+                "synthetic-platform-c",
+                "synthetic-action-c",
+                "synthetic-platform-d",
+                "synthetic-deck-b",
+                "synthetic-action-d",
+                "synthetic-deck-a",
+                "synthetic-tactical-c",
+                "synthetic-tactical-d",
+                "synthetic-deck-c",
+                "synthetic-deck-d"
+              ],
+              "contrast_id": null
+            },
+            {
+              "profile": "action-profile",
+              "ranked_ids": [
+                "synthetic-story-b",
+                "synthetic-story-a",
+                "synthetic-puzzle-b",
+                "synthetic-puzzle-a",
+                "synthetic-story-d",
+                "synthetic-platform-b",
+                "synthetic-platform-a",
+                "synthetic-puzzle-d",
+                "synthetic-platform-c",
+                "synthetic-tactical-b",
+                "synthetic-action-c",
+                "synthetic-tactical-a",
+                "synthetic-platform-d",
+                "synthetic-deck-b",
+                "synthetic-action-d",
+                "synthetic-deck-a",
+                "synthetic-tactical-c",
+                "synthetic-tactical-d",
+                "synthetic-deck-c",
+                "synthetic-deck-d"
+              ],
+              "contrast_id": null
+            }
+          ]
+        },
+        "quality": {
+          "metrics": {
+            "ndcg_at_10": 0.045217,
+            "recall_at_5": 0.0,
+            "recall_at_10": 0.166667,
+            "mrr": 0.071711,
+            "intra_list_similarity": 0.405556,
+            "recommendation_coverage": 1.0,
+            "explanation_coverage": 1.0,
+            "anchor_explanation_coverage": 0.5,
+            "contrast_distance": 0.0,
+            "contrast_coverage": 0.0
+          },
+          "queries": [
+            {
+              "profile": "deck-profile",
+              "ranked_ids": [
+                "synthetic-story-b",
+                "synthetic-story-a",
+                "synthetic-puzzle-b",
+                "synthetic-story-d",
+                "synthetic-puzzle-a",
+                "synthetic-puzzle-d",
+                "synthetic-platform-b",
+                "synthetic-action-b",
+                "synthetic-platform-a",
+                "synthetic-action-a",
+                "synthetic-platform-d",
+                "synthetic-action-d",
+                "synthetic-platform-c",
+                "synthetic-tactical-b",
+                "synthetic-action-c",
+                "synthetic-tactical-a",
+                "synthetic-tactical-d",
+                "synthetic-tactical-c",
+                "synthetic-deck-d",
+                "synthetic-deck-c"
+              ],
+              "contrast_id": null
+            },
+            {
+              "profile": "tactical-profile",
+              "ranked_ids": [
+                "synthetic-story-b",
+                "synthetic-story-a",
+                "synthetic-puzzle-b",
+                "synthetic-story-d",
+                "synthetic-puzzle-a",
+                "synthetic-puzzle-d",
+                "synthetic-platform-b",
+                "synthetic-action-b",
+                "synthetic-platform-a",
+                "synthetic-action-a",
+                "synthetic-platform-d",
+                "synthetic-action-d",
+                "synthetic-platform-c",
+                "synthetic-action-c",
+                "synthetic-deck-b",
+                "synthetic-tactical-d",
+                "synthetic-deck-a",
+                "synthetic-tactical-c",
+                "synthetic-deck-d",
+                "synthetic-deck-c"
+              ],
+              "contrast_id": null
+            },
+            {
+              "profile": "action-profile",
+              "ranked_ids": [
+                "synthetic-story-b",
+                "synthetic-story-a",
+                "synthetic-puzzle-b",
+                "synthetic-story-d",
+                "synthetic-puzzle-a",
+                "synthetic-puzzle-d",
+                "synthetic-platform-b",
+                "synthetic-platform-a",
+                "synthetic-platform-d",
+                "synthetic-action-d",
+                "synthetic-platform-c",
+                "synthetic-tactical-b",
+                "synthetic-action-c",
+                "synthetic-tactical-a",
+                "synthetic-deck-b",
+                "synthetic-tactical-d",
+                "synthetic-deck-a",
+                "synthetic-tactical-c",
+                "synthetic-deck-d",
+                "synthetic-deck-c"
+              ],
+              "contrast_id": null
+            }
+          ]
+        },
+        "seeded_random": {
+          "metrics": {
+            "ndcg_at_10": 0.333333,
+            "recall_at_5": 0.333333,
+            "recall_at_10": 0.333333,
+            "mrr": 0.378655,
+            "intra_list_similarity": 0.447407,
+            "recommendation_coverage": 1.0,
+            "explanation_coverage": 1.0,
+            "anchor_explanation_coverage": 0.5,
+            "contrast_distance": 0.0,
+            "contrast_coverage": 0.0
+          },
+          "queries": [
+            {
+              "profile": "deck-profile",
+              "ranked_ids": [
+                "synthetic-deck-c",
+                "synthetic-deck-d",
+                "synthetic-platform-d",
+                "synthetic-platform-b",
+                "synthetic-platform-c",
+                "synthetic-platform-a",
+                "synthetic-puzzle-d",
+                "synthetic-puzzle-b",
+                "synthetic-puzzle-a",
+                "synthetic-story-d",
+                "synthetic-story-a",
+                "synthetic-story-b",
+                "synthetic-tactical-d",
+                "synthetic-tactical-a",
+                "synthetic-tactical-b",
+                "synthetic-tactical-c",
+                "synthetic-action-a",
+                "synthetic-action-c",
+                "synthetic-action-b",
+                "synthetic-action-d"
+              ],
+              "contrast_id": null
+            },
+            {
+              "profile": "tactical-profile",
+              "ranked_ids": [
+                "synthetic-deck-d",
+                "synthetic-deck-a",
+                "synthetic-deck-b",
+                "synthetic-deck-c",
+                "synthetic-story-a",
+                "synthetic-story-b",
+                "synthetic-story-d",
+                "synthetic-action-d",
+                "synthetic-action-a",
+                "synthetic-action-c",
+                "synthetic-action-b",
+                "synthetic-tactical-c",
+                "synthetic-tactical-d",
+                "synthetic-puzzle-b",
+                "synthetic-puzzle-a",
+                "synthetic-puzzle-d",
+                "synthetic-platform-b",
+                "synthetic-platform-c",
+                "synthetic-platform-a",
+                "synthetic-platform-d"
+              ],
+              "contrast_id": null
+            },
+            {
+              "profile": "action-profile",
+              "ranked_ids": [
+                "synthetic-deck-c",
+                "synthetic-deck-b",
+                "synthetic-deck-a",
+                "synthetic-deck-d",
+                "synthetic-story-a",
+                "synthetic-story-b",
+                "synthetic-story-d",
+                "synthetic-tactical-d",
+                "synthetic-tactical-c",
+                "synthetic-tactical-b",
+                "synthetic-tactical-a",
+                "synthetic-platform-a",
+                "synthetic-platform-c",
+                "synthetic-platform-b",
+                "synthetic-platform-d",
+                "synthetic-puzzle-d",
+                "synthetic-puzzle-a",
+                "synthetic-puzzle-b",
+                "synthetic-action-c",
+                "synthetic-action-d"
+              ],
+              "contrast_id": null
+            }
+          ]
+        }
+      }
+    }
+  },
+  "checks": {
+    "completed_dismissed_and_cap": true,
+    "left_order_changes_anchor_priority": true,
+    "repeat_determinism": true,
+    "shortlist_is_score_neutral": true
+  }
+}

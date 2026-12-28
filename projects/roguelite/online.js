@@ -86,7 +86,14 @@ function compact(number) {
   if (number >= 1000) return `${(number / 1000).toFixed(1)}k`;
   return String(number);
 }
-function cover(game) { return `${GENERAL ? 'general-covers' : 'covers'}/${encodeURIComponent(game.id)}.jpg`; }
+function cover(game) {
+  if (GENERAL && !game.general) return '';
+  return `${GENERAL ? 'general-covers' : 'covers'}/${encodeURIComponent(game.id)}.jpg`;
+}
+function coverImage(game, alt = '', eager = false) {
+  const src = cover(game);
+  return src ? `<img src="${src}" alt="${esc(alt)}"${eager ? '' : ' loading="lazy"'}>` : '';
+}
 function detailURL(game) { return queryURL(game.id); }
 function steamURL(game) { return `https://store.steampowered.com/app/${encodeURIComponent(game.id)}/`; }
 function launchURL(game) { return `steam://run/${encodeURIComponent(game.id)}`; }
@@ -114,7 +121,7 @@ function completeButton(game, large = false) {
 function hero(recommendation) {
   if (!recommendation) return `<div class="hero empty-hero"><p class="eyebrow">NO MATCHES</p><h2>Nothing in this mood—yet.</h2><p>Try a broader playtime cap or choose For you.</p><button class="button primary" type="button" data-reset>Reset filters</button></div>`;
   const game = recommendation.game;
-  return `<article class="hero"><div class="hero-glow" aria-hidden="true"></div><div class="hero-art"><span class="fallback">${esc(game.name)}</span><img src="${cover(game)}" alt="${esc(game.name)} cover"><span class="match-badge"><strong>${GENERAL ? `P${recommendation.score}` : `${recommendation.score}%`}</strong><small>${GENERAL ? 'LIBRARY PERCENTILE' : 'MATCH'}</small></span></div><div class="hero-copy"><p class="eyebrow">YOUR #1 NEXT RUN</p><h2>${esc(game.name)}</h2><div class="trait-list">${traits(recommendation)}</div><p class="reason">${esc(recommendation.reason)}</p><p class="game-why">${esc(game.why)}</p><div class="game-stats">${stats(game)}</div><div class="hero-actions"><a class="button primary" href="${launchURL(game)}">Play on Steam</a>${shortlistButton(game, true)}${completeButton(game, true)}<button class="button ghost" type="button" data-detail="${esc(game.id)}">Why this?</button></div><p class="microcopy">${GENERAL ? 'Owned in your library · matched by community tags' : 'Owned in your library · ranked from your actual tiers'}</p></div></article>`;
+  return `<article class="hero"><div class="hero-glow" aria-hidden="true"></div><div class="hero-art"><span class="fallback">${esc(game.name)}</span>${coverImage(game, game.name + ' cover', true)}<span class="match-badge"><strong>${GENERAL ? `P${recommendation.score}` : `${recommendation.score}%`}</strong><small>${GENERAL ? 'LIBRARY PERCENTILE' : 'MATCH'}</small></span></div><div class="hero-copy"><p class="eyebrow">YOUR #1 NEXT RUN</p><h2>${esc(game.name)}</h2><div class="trait-list">${traits(recommendation)}</div><p class="reason">${esc(recommendation.reason)}</p><p class="game-why">${esc(game.why)}</p><div class="game-stats">${stats(game)}</div><div class="hero-actions"><a class="button primary" href="${launchURL(game)}">Play on Steam</a>${shortlistButton(game, true)}${completeButton(game, true)}<button class="button ghost" type="button" data-detail="${esc(game.id)}">Why this?</button></div><p class="microcopy">${GENERAL ? 'Owned in your library · matched by community tags' : 'Owned in your library · ranked from your actual tiers'}</p></div></article>`;
 }
 function profile(profile) {
   const leanings = profile.leanings.map(([name,value]) => `<div class="leaning"><span>${esc(name)}</span><div class="meter" aria-hidden="true"><span style="width:${value}%"></span></div></div>`).join('');
@@ -123,15 +130,15 @@ function profile(profile) {
 }
 function contender(recommendation, rank) {
   const game = recommendation.game;
-  return `<a class="contender" href="${detailURL(game)}" data-detail="${esc(game.id)}"><div class="contender-art"><span class="fallback">${esc(game.name)}</span><img src="${cover(game)}" alt="" loading="lazy"></div><div class="contender-copy"><span class="rank-label">#${rank} · ${GENERAL ? `P${recommendation.score} library percentile` : `${recommendation.score}% match`}</span><h3>${esc(game.name)}</h3><p>${esc(recommendation.reason)}</p><small>${esc(playtime(game))} · ${esc(steamRating(game))}</small></div><span class="arrow" aria-hidden="true">↗</span></a>`;
+  return `<a class="contender" href="${detailURL(game)}" data-detail="${esc(game.id)}"><div class="contender-art"><span class="fallback">${esc(game.name)}</span>${coverImage(game)}</div><div class="contender-copy"><span class="rank-label">#${rank} · ${GENERAL ? `P${recommendation.score} library percentile` : `${recommendation.score}% match`}</span><h3>${esc(game.name)}</h3><p>${esc(recommendation.reason)}</p><small>${esc(playtime(game))} · ${esc(steamRating(game))}</small></div><span class="arrow" aria-hidden="true">↗</span></a>`;
 }
 function contrastCard(recommendation) {
   const game = recommendation.game;
-  return `<a class="contender contrast" href="${detailURL(game)}" data-detail="${esc(game.id)}"><div class="contender-art"><span class="fallback">${esc(game.name)}</span><img src="${cover(game)}" alt="" loading="lazy"></div><div class="contender-copy"><span class="rank-label">${recommendation.score}% CONTRAST</span><h3>${esc(game.name)}</h3><p>${esc(recommendation.reason)}</p><small>${esc(playtime(game))} · ${esc(steamRating(game))}</small></div><span class="arrow" aria-hidden="true">↗</span></a>`;
+  return `<a class="contender contrast" href="${detailURL(game)}" data-detail="${esc(game.id)}"><div class="contender-art"><span class="fallback">${esc(game.name)}</span>${coverImage(game)}</div><div class="contender-copy"><span class="rank-label">${recommendation.score}% CONTRAST</span><h3>${esc(game.name)}</h3><p>${esc(recommendation.reason)}</p><small>${esc(playtime(game))} · ${esc(steamRating(game))}</small></div><span class="arrow" aria-hidden="true">↗</span></a>`;
 }
 function card(recommendation) {
   const game = recommendation.game;
-  return `<article class="game-card"><a class="card-art" href="${detailURL(game)}" data-detail="${esc(game.id)}" aria-label="About ${esc(game.name)}"><span class="fallback">${esc(game.name)}</span><img src="${cover(game)}" alt="" loading="lazy"><span class="card-match">${GENERAL ? `P${recommendation.score}` : `${recommendation.score}%`}</span></a><div class="card-body"><div class="card-heading"><a href="${detailURL(game)}" data-detail="${esc(game.id)}"><h3>${esc(game.name)}</h3></a><span class="score" title="Wilson score from the Steam export">${game.score ?? '—'}</span></div><div class="trait-list small">${traits(recommendation)}</div><p class="card-reason">${esc(recommendation.reason)}</p><div class="card-footer"><small>${esc(playtime(game))}</small><div class="card-actions">${shortlistButton(game)}${completeButton(game)}</div></div></div></article>`;
+  return `<article class="game-card"><a class="card-art" href="${detailURL(game)}" data-detail="${esc(game.id)}" aria-label="About ${esc(game.name)}"><span class="fallback">${esc(game.name)}</span>${coverImage(game)}<span class="card-match">${GENERAL ? `P${recommendation.score}` : `${recommendation.score}%`}</span></a><div class="card-body"><div class="card-heading"><a href="${detailURL(game)}" data-detail="${esc(game.id)}"><h3>${esc(game.name)}</h3></a><span class="score" title="Wilson score from the Steam export">${game.score ?? '—'}</span></div><div class="trait-list small">${traits(recommendation)}</div><p class="card-reason">${esc(recommendation.reason)}</p><div class="card-footer"><small>${esc(playtime(game))}</small><div class="card-actions">${shortlistButton(game)}${completeButton(game)}</div></div></div></article>`;
 }
 function showDetail(id, push = false) {
   const dialog = $('#detail-dialog');
@@ -146,7 +153,7 @@ function showDetail(id, push = false) {
   const game = recommendation.game;
   const dismissed = preferences.dismissed.includes(id);
   dialog.dataset.game = id;
-  $('#detail-content').innerHTML = `<button class="dialog-close" type="button" data-close aria-label="Close details">×</button><article class="detail-card"><div class="detail-art"><span class="fallback">${esc(game.name)}</span><img src="${cover(game)}" alt="${esc(game.name)} cover"></div><div class="detail-copy"><p class="eyebrow">${GENERAL ? `P${recommendation.score} · LIBRARY PERCENTILE` : `${recommendation.score}% TIER-BASED MATCH`}</p><h1 class="detail-title" id="detail-title">${esc(game.name)}</h1><div class="trait-list">${traits(recommendation)}</div><p class="reason">${esc(recommendation.reason)}</p><div class="game-stats">${stats(game)}</div><div class="detail-actions"><a class="button primary" href="${launchURL(game)}">Play on Steam</a>${shortlistButton(game, true)}${completeButton(game, true)}<a class="button ghost" href="${steamURL(game)}" target="_blank" rel="noreferrer">Steam page ↗</a></div><button class="text-button danger" type="button" data-dismiss="${esc(game.id)}">${dismissed ? 'Restore this recommendation' : 'Not for me — dismiss this game'}</button></div><div class="detail-description"><h2>Why it fits this list</h2><p>${esc(game.why)}</p><dl><div><dt>Category</dt><dd>${esc(game.group)}</dd></div><div><dt>Release date</dt><dd>${esc(game.release || 'Unknown')}</dd></div><div><dt>Steam app ID</dt><dd>${esc(game.id)}</dd></div><div><dt>Steam tags</dt><dd>${esc(game.tags.join(' · '))}</dd></div></dl><p class="microcopy">${GENERAL ? 'Library percentiles compare picks within this library; they are not probabilities.' : 'This score comes from your tiers, not sponsorship or a generic popularity list.'}</p></div></article>`;
+  $('#detail-content').innerHTML = `<button class="dialog-close" type="button" data-close aria-label="Close details">×</button><article class="detail-card"><div class="detail-art"><span class="fallback">${esc(game.name)}</span>${coverImage(game, game.name + ' cover', true)}</div><div class="detail-copy"><p class="eyebrow">${GENERAL ? `P${recommendation.score} · LIBRARY PERCENTILE` : `${recommendation.score}% TIER-BASED MATCH`}</p><h1 class="detail-title" id="detail-title">${esc(game.name)}</h1><div class="trait-list">${traits(recommendation)}</div><p class="reason">${esc(recommendation.reason)}</p><div class="game-stats">${stats(game)}</div><div class="detail-actions"><a class="button primary" href="${launchURL(game)}">Play on Steam</a>${shortlistButton(game, true)}${completeButton(game, true)}<a class="button ghost" href="${steamURL(game)}" target="_blank" rel="noreferrer">Steam page ↗</a></div><button class="text-button danger" type="button" data-dismiss="${esc(game.id)}">${dismissed ? 'Restore this recommendation' : 'Not for me — dismiss this game'}</button></div><div class="detail-description"><h2>Why it fits this list</h2><p>${esc(game.why)}</p><dl><div><dt>Category</dt><dd>${esc(game.group)}</dd></div><div><dt>Release date</dt><dd>${esc(game.release || 'Unknown')}</dd></div><div><dt>Steam app ID</dt><dd>${esc(game.id)}</dd></div><div><dt>Steam tags</dt><dd>${esc(game.tags.join(' · '))}</dd></div></dl><p class="microcopy">${GENERAL ? 'Library percentiles compare picks within this library; they are not probabilities.' : 'This score comes from your tiers, not sponsorship or a generic popularity list.'}</p></div></article>`;
   if (!dialog.open) dialog.showModal();
   if (push) {
     if (changed) history.pushState(null, '', queryURL(id));
@@ -186,7 +193,7 @@ function render() {
   $('#restore-completed').textContent = `Restore ${completed.length} completed`;
   $('#load-more').hidden = shown >= total;
   $('#load-more').textContent = `Show ${Math.min(PAGE_SIZE, total - shown)} more`;
-  $('#tier-label').textContent = GENERAL ? `Shared CSV · ${result.engine} · no uploads` : `${result.ranked_games} ranked games · ${result.engine} · no uploads`;
+  $('#tier-label').textContent = GENERAL ? `Shared CSV · ${result.engine} · no uploads` : `${result.ranked_games} ranked ${result.ranked_games === 1 ? 'game' : 'games'} · ${result.engine} · no uploads`;
   syncForm();
   updateURL();
   $('#loading').hidden = true;

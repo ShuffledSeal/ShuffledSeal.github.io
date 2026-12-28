@@ -1,0 +1,65 @@
+{
+  "schema": "roguelite-next-run-browser-validation-1",
+  "browsers": {
+    "chromium": {
+      "browser_version": "156.0.8078.4",
+      "native_wasm_parity": true,
+      "console_or_page_errors": 0,
+      "mobile_widths": [
+        320,
+        390
+      ],
+      "workflows": [
+        "native-wasm-recommendation-parity",
+        "native-wasm-csv-parity",
+        "tier-backup-normalisation-parity",
+        "completed-and-restore",
+        "shortlist-queue-and-restore",
+        "detail-deep-link-reload-and-close",
+        "dismiss-and-restore",
+        "shared-csv-between-engines",
+        "general-completed-and-deep-link",
+        "reset-saved-data-preserves-tiers-and-unrelated-keys",
+        "tier-backup-import-persistence",
+        "standalone-rank-persistence",
+        "standalone-backup-restore",
+        "standalone-seeded-shuffle-reload",
+        "native-completed-restore",
+        "native-shortlist",
+        "native-deep-link",
+        "native-csv-and-standalone-route",
+        "mobile-320-390-all-pages-and-native"
+      ]
+    },
+    "firefox": {
+      "browser_version": "157.0",
+      "native_wasm_parity": true,
+      "console_or_page_errors": 0,
+      "mobile_widths": [
+        320,
+        390
+      ],
+      "workflows": [
+        "native-wasm-recommendation-parity",
+        "native-wasm-csv-parity",
+        "tier-backup-normalisation-parity",
+        "completed-and-restore",
+        "shortlist-queue-and-restore",
+        "detail-deep-link-reload-and-close",
+        "dismiss-and-restore",
+        "shared-csv-between-engines",
+        "general-completed-and-deep-link",
+        "reset-saved-data-preserves-tiers-and-unrelated-keys",
+        "tier-backup-import-persistence",
+        "standalone-rank-persistence",
+        "standalone-backup-restore",
+        "standalone-seeded-shuffle-reload",
+        "native-completed-restore",
+        "native-shortlist",
+        "native-deep-link",
+        "native-csv-and-standalone-route",
+        "mobile-320-390-all-pages-and-native"
+      ]
+    }
+  }
+}

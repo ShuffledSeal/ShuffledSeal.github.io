@@ -1,0 +1,51 @@
+name: source-release-ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Rust with WASM and lint components
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+          targets: wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@v2
+      - name: Install matching wasm-bindgen CLI
+        run: cargo install wasm-bindgen-cli --version 0.2.131 --locked
+      - name: Install Python release-test dependencies
+        run: python3 -m pip install --user Pillow playwright
+      - name: Install Chromium and Firefox
+        run: python3 -m playwright install --with-deps chromium firefox
+      - name: Format
+        run: cargo fmt --all -- --check
+      - name: Native and library tests
+        run: cargo test --all-targets
+      - name: Clippy
+        run: cargo clippy --all-targets --all-features -- -D warnings
+      - name: Native release build
+        run: cargo build --release --bin roguelite-next-run
+      - name: WASM release check
+        run: cargo build --release --lib --target wasm32-unknown-unknown
+      - name: Deterministic synthetic evaluation and native parity fixture
+        run: cargo run --example evaluation -- --check
+      - name: Build current static/WASM package
+        run: ./tools/build_web.sh
+      - name: Chromium production browser smoke
+        run: python3 tools/browser_smoke.py --browser chromium
+      - name: Firefox production browser smoke
+        run: python3 tools/browser_smoke.py --browser firefox
+      - name: Deterministic complete web rebuild
+        run: python3 tools/check_rebuild.py
+      - name: Stage and inspect public source release
+        run: |
+          python3 tools/stage_release.py
+          python3 tools/validate_release.py release-staging

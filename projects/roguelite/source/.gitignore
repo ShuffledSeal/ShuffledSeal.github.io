@@ -1,0 +1,21 @@
+# Native/WASM and static build output.
+/target/
+/dist/
+/static/wasm/
+/release-staging/
+
+# Personal runtime inputs and local overrides: never publish these.
+/data/state.json
+/data/state.json.tmp
+/data/tiers.json
+/data/steam-library.csv
+/data/steam-library.csv.tmp
+/data/*.csv
+/data/metadata-cache/
+/data/general-metadata.json
+/private/
+
+# Tool caches and logs.
+__pycache__/
+*.py[cod]
+*.log
