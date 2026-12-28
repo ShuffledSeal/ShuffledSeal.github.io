@@ -1,0 +1,602 @@
+{
+  "fixture_version": "synthetic-evaluation-1.0",
+  "algorithm_version": "retro-next-algorithm-1.0",
+  "fixture_notice": "Entirely synthetic and permission-free. Numeric anchor IDs are fictional, app counts and personal history are not measured.",
+  "profiles": 3,
+  "candidate_works": 27,
+  "seeded_random_seed": 1592598566,
+  "metric_definitions": {
+    "contrast_coverage": "Fraction of queries with an eligible non-main contrast.",
+    "contrast_distance": "Mean one-minus-mechanic-cosine for supplied contrasts; zero when no contrast exists.",
+    "distinct_genres_at_10": "Mean count of distinct genres in each top ten.",
+    "distinct_platforms_at_10": "Mean count of distinct release platforms in each top ten.",
+    "distinct_series_at_10": "Mean count of distinct series in each top ten.",
+    "explanation_coverage": "Fraction of results with availability, finite score, versions, caveats and any expected nearest-anchor evidence.",
+    "intra_list_similarity": "Mean pairwise curated-mechanic cosine inside each top ten; lower is more diverse, not necessarily better relevance.",
+    "mrr": "Mean reciprocal rank of the first relevant result.",
+    "ndcg_at_10": "Mean graded nDCG over three synthetic profiles.",
+    "pairwise_relevance_accuracy": "Relevant-only pairs ordered by relevance; two unranked items count as a half-correct tie.",
+    "recall_at_10": "Mean fraction of profile-relevant works returned in the first ten.",
+    "recall_at_5": "Mean fraction of profile-relevant works returned in the first five.",
+    "recommendation_coverage": "Mean returned count divided by min(10, eligible candidates).",
+    "relevance_loss": "One minus unweighted top-ten relevance divided by ideal top-ten relevance."
+  },
+  "variants": [
+    {
+      "variant": "full",
+      "metrics": {
+        "ndcg_at_10": 0.878744,
+        "recall_at_5": 0.650794,
+        "recall_at_10": 0.698413,
+        "mrr": 1.0,
+        "pairwise_relevance_accuracy": 0.8,
+        "intra_list_similarity": 0.06012,
+        "distinct_genres_at_10": 8.0,
+        "distinct_platforms_at_10": 8.666667,
+        "distinct_series_at_10": 9.0,
+        "relevance_loss": 0.240769,
+        "recommendation_coverage": 1.0,
+        "explanation_coverage": 1.0,
+        "contrast_distance": 1.0,
+        "contrast_coverage": 1.0
+      },
+      "queries": [
+        {
+          "profile": "shmup-and-score",
+          "main_work_ids": [
+            "beta-shmup",
+            "gamma-shmup",
+            "gamma-bullet",
+            "gamma-platformer",
+            "alpha-puzzle",
+            "beta-deck",
+            "beta-racing",
+            "beta-survival",
+            "beta-tactics",
+            "alpha-brawler"
+          ],
+          "contrast_work_id": "beta-metroid",
+          "contrast_distance": 1.0
+        },
+        {
+          "profile": "grid-and-deck",
+          "main_work_ids": [
+            "gamma-tactics",
+            "beta-deck",
+            "alpha-rpg",
+            "gamma-deck",
+            "beta-tactics",
+            "beta-puzzle",
+            "beta-racing",
+            "alpha-brawler",
+            "delta-run-gun",
+            "gamma-bullet"
+          ],
+          "contrast_work_id": "beta-metroid",
+          "contrast_distance": 1.0
+        },
+        {
+          "profile": "explore-and-survive",
+          "main_work_ids": [
+            "beta-metroid",
+            "beta-survival",
+            "alpha-rpg",
+            "beta-deck",
+            "beta-puzzle",
+            "beta-racing",
+            "alpha-brawler",
+            "delta-run-gun",
+            "gamma-rts",
+            "gamma-bullet"
+          ],
+          "contrast_work_id": "delta-tower",
+          "contrast_distance": 1.0
+        }
+      ]
+    },
+    {
+      "variant": "editorial_quality",
+      "metrics": {
+        "ndcg_at_10": 0.391807,
+        "recall_at_5": 0.206349,
+        "recall_at_10": 0.412698,
+        "mrr": 0.733333,
+        "pairwise_relevance_accuracy": 0.575,
+        "intra_list_similarity": 0.049439,
+        "distinct_genres_at_10": 8.0,
+        "distinct_platforms_at_10": 8.333333,
+        "distinct_series_at_10": 8.0,
+        "relevance_loss": 0.574994,
+        "recommendation_coverage": 1.0,
+        "explanation_coverage": 1.0,
+        "contrast_distance": 1.0,
+        "contrast_coverage": 1.0
+      },
+      "queries": [
+        {
+          "profile": "shmup-and-score",
+          "main_work_ids": [
+            "beta-deck",
+            "beta-metroid",
+            "beta-puzzle",
+            "beta-racing",
+            "beta-shmup",
+            "beta-survival",
+            "beta-tactics",
+            "alpha-brawler",
+            "alpha-deck",
+            "alpha-metroid"
+          ],
+          "contrast_work_id": "alpha-puzzle",
+          "contrast_distance": 1.0
+        },
+        {
+          "profile": "grid-and-deck",
+          "main_work_ids": [
+            "beta-deck",
+            "beta-metroid",
+            "beta-puzzle",
+            "beta-racing",
+            "beta-shmup",
+            "beta-survival",
+            "beta-tactics",
+            "alpha-brawler",
+            "alpha-metroid",
+            "alpha-puzzle"
+          ],
+          "contrast_work_id": "alpha-racing",
+          "contrast_distance": 1.0
+        },
+        {
+          "profile": "explore-and-survive",
+          "main_work_ids": [
+            "beta-deck",
+            "beta-metroid",
+            "beta-puzzle",
+            "beta-racing",
+            "beta-shmup",
+            "beta-survival",
+            "beta-tactics",
+            "alpha-brawler",
+            "alpha-deck",
+            "alpha-puzzle"
+          ],
+          "contrast_work_id": "alpha-racing",
+          "contrast_distance": 1.0
+        }
+      ]
+    },
+    {
+      "variant": "seeded_random",
+      "metrics": {
+        "ndcg_at_10": 0.264451,
+        "recall_at_5": 0.198413,
+        "recall_at_10": 0.293651,
+        "mrr": 0.5,
+        "pairwise_relevance_accuracy": 0.475,
+        "intra_list_similarity": 0.085579,
+        "distinct_genres_at_10": 5.333333,
+        "distinct_platforms_at_10": 7.666667,
+        "distinct_series_at_10": 6.333333,
+        "relevance_loss": 0.700789,
+        "recommendation_coverage": 1.0,
+        "explanation_coverage": 1.0,
+        "contrast_distance": 1.0,
+        "contrast_coverage": 1.0
+      },
+      "queries": [
+        {
+          "profile": "shmup-and-score",
+          "main_work_ids": [
+            "beta-shmup",
+            "epsilon-twin",
+            "alpha-metroid",
+            "gamma-rts",
+            "alpha-puzzle",
+            "alpha-deck",
+            "gamma-bullet",
+            "beta-puzzle",
+            "delta-tower",
+            "beta-racing"
+          ],
+          "contrast_work_id": "delta-puzzle",
+          "contrast_distance": 1.0
+        },
+        {
+          "profile": "grid-and-deck",
+          "main_work_ids": [
+            "beta-shmup",
+            "epsilon-twin",
+            "alpha-metroid",
+            "gamma-rts",
+            "alpha-puzzle",
+            "gamma-bullet",
+            "beta-puzzle",
+            "delta-tower",
+            "beta-racing",
+            "delta-puzzle"
+          ],
+          "contrast_work_id": "beta-tactics",
+          "contrast_distance": 1.0
+        },
+        {
+          "profile": "explore-and-survive",
+          "main_work_ids": [
+            "beta-shmup",
+            "epsilon-twin",
+            "gamma-rts",
+            "alpha-puzzle",
+            "alpha-deck",
+            "gamma-bullet",
+            "beta-puzzle",
+            "delta-tower",
+            "beta-racing",
+            "delta-puzzle"
+          ],
+          "contrast_work_id": "beta-tactics",
+          "contrast_distance": 1.0
+        }
+      ]
+    },
+    {
+      "variant": "unweighted_feature_cosine",
+      "metrics": {
+        "ndcg_at_10": 0.913682,
+        "recall_at_5": 0.595238,
+        "recall_at_10": 0.793651,
+        "mrr": 1.0,
+        "pairwise_relevance_accuracy": 0.9125,
+        "intra_list_similarity": 0.105674,
+        "distinct_genres_at_10": 7.333333,
+        "distinct_platforms_at_10": 6.666667,
+        "distinct_series_at_10": 7.666667,
+        "relevance_loss": 0.16934,
+        "recommendation_coverage": 1.0,
+        "explanation_coverage": 1.0,
+        "contrast_distance": 0.0,
+        "contrast_coverage": 0.0
+      },
+      "queries": [
+        {
+          "profile": "shmup-and-score",
+          "main_work_ids": [
+            "beta-shmup",
+            "gamma-shmup",
+            "gamma-bullet",
+            "alpha-puzzle",
+            "epsilon-twin",
+            "gamma-platformer",
+            "alpha-brawler",
+            "alpha-deck",
+            "alpha-metroid",
+            "alpha-racing"
+          ],
+          "contrast_work_id": null,
+          "contrast_distance": null
+        },
+        {
+          "profile": "grid-and-deck",
+          "main_work_ids": [
+            "gamma-tactics",
+            "beta-deck",
+            "gamma-deck",
+            "beta-tactics",
+            "alpha-rpg",
+            "alpha-brawler",
+            "alpha-metroid",
+            "alpha-puzzle",
+            "alpha-racing",
+            "alpha-shmup"
+          ],
+          "contrast_work_id": null,
+          "contrast_distance": null
+        },
+        {
+          "profile": "explore-and-survive",
+          "main_work_ids": [
+            "beta-metroid",
+            "beta-survival",
+            "alpha-rpg",
+            "delta-tower",
+            "gamma-deck",
+            "gamma-rts",
+            "alpha-brawler",
+            "alpha-deck",
+            "alpha-puzzle",
+            "alpha-racing"
+          ],
+          "contrast_work_id": null,
+          "contrast_distance": null
+        }
+      ]
+    },
+    {
+      "variant": "steam_only",
+      "metrics": {
+        "ndcg_at_10": 0.887406,
+        "recall_at_5": 0.595238,
+        "recall_at_10": 0.698413,
+        "mrr": 1.0,
+        "pairwise_relevance_accuracy": 0.85,
+        "intra_list_similarity": 0.07191,
+        "distinct_genres_at_10": 8.0,
+        "distinct_platforms_at_10": 8.0,
+        "distinct_series_at_10": 9.0,
+        "relevance_loss": 0.240769,
+        "recommendation_coverage": 1.0,
+        "explanation_coverage": 1.0,
+        "contrast_distance": 0.5,
+        "contrast_coverage": 0.333333
+      },
+      "queries": [
+        {
+          "profile": "shmup-and-score",
+          "main_work_ids": [
+            "beta-shmup",
+            "gamma-shmup",
+            "gamma-bullet",
+            "gamma-platformer",
+            "alpha-puzzle",
+            "alpha-deck",
+            "beta-racing",
+            "beta-survival",
+            "alpha-brawler",
+            "alpha-tactics"
+          ],
+          "contrast_work_id": "epsilon-twin",
+          "contrast_distance": 0.5
+        },
+        {
+          "profile": "grid-and-deck",
+          "main_work_ids": [
+            "gamma-tactics",
+            "gamma-deck",
+            "beta-deck",
+            "beta-tactics",
+            "alpha-rpg",
+            "alpha-brawler",
+            "alpha-puzzle",
+            "beta-racing",
+            "gamma-bullet",
+            "delta-run-gun"
+          ],
+          "contrast_work_id": null,
+          "contrast_distance": null
+        },
+        {
+          "profile": "explore-and-survive",
+          "main_work_ids": [
+            "beta-metroid",
+            "beta-survival",
+            "alpha-rpg",
+            "gamma-rts",
+            "gamma-deck",
+            "alpha-brawler",
+            "alpha-puzzle",
+            "beta-racing",
+            "gamma-bullet",
+            "delta-run-gun"
+          ],
+          "contrast_work_id": null,
+          "contrast_distance": null
+        }
+      ]
+    },
+    {
+      "variant": "tier_only",
+      "metrics": {
+        "ndcg_at_10": 0.911631,
+        "recall_at_5": 0.650794,
+        "recall_at_10": 0.753968,
+        "mrr": 1.0,
+        "pairwise_relevance_accuracy": 0.8375,
+        "intra_list_similarity": 0.060799,
+        "distinct_genres_at_10": 8.0,
+        "distinct_platforms_at_10": 8.333333,
+        "distinct_series_at_10": 8.666667,
+        "relevance_loss": 0.180163,
+        "recommendation_coverage": 1.0,
+        "explanation_coverage": 1.0,
+        "contrast_distance": 0.5,
+        "contrast_coverage": 0.333333
+      },
+      "queries": [
+        {
+          "profile": "shmup-and-score",
+          "main_work_ids": [
+            "beta-shmup",
+            "gamma-shmup",
+            "gamma-bullet",
+            "gamma-platformer",
+            "alpha-puzzle",
+            "alpha-deck",
+            "beta-racing",
+            "beta-survival",
+            "alpha-brawler",
+            "alpha-tactics"
+          ],
+          "contrast_work_id": "epsilon-twin",
+          "contrast_distance": 0.5
+        },
+        {
+          "profile": "grid-and-deck",
+          "main_work_ids": [
+            "gamma-tactics",
+            "beta-deck",
+            "alpha-rpg",
+            "gamma-deck",
+            "beta-tactics",
+            "alpha-brawler",
+            "alpha-puzzle",
+            "beta-racing",
+            "gamma-bullet",
+            "delta-run-gun"
+          ],
+          "contrast_work_id": null,
+          "contrast_distance": null
+        },
+        {
+          "profile": "explore-and-survive",
+          "main_work_ids": [
+            "beta-metroid",
+            "beta-survival",
+            "alpha-rpg",
+            "gamma-platformer",
+            "alpha-brawler",
+            "beta-deck",
+            "beta-puzzle",
+            "beta-racing",
+            "gamma-bullet",
+            "gamma-rts"
+          ],
+          "contrast_work_id": null,
+          "contrast_distance": null
+        }
+      ]
+    },
+    {
+      "variant": "no_nearest",
+      "metrics": {
+        "ndcg_at_10": 0.885509,
+        "recall_at_5": 0.650794,
+        "recall_at_10": 0.698413,
+        "mrr": 1.0,
+        "pairwise_relevance_accuracy": 0.825,
+        "intra_list_similarity": 0.06012,
+        "distinct_genres_at_10": 8.0,
+        "distinct_platforms_at_10": 8.666667,
+        "distinct_series_at_10": 9.0,
+        "relevance_loss": 0.240769,
+        "recommendation_coverage": 1.0,
+        "explanation_coverage": 1.0,
+        "contrast_distance": 1.0,
+        "contrast_coverage": 1.0
+      },
+      "queries": [
+        {
+          "profile": "shmup-and-score",
+          "main_work_ids": [
+            "beta-shmup",
+            "gamma-shmup",
+            "gamma-bullet",
+            "gamma-platformer",
+            "alpha-puzzle",
+            "beta-deck",
+            "beta-racing",
+            "beta-survival",
+            "beta-tactics",
+            "alpha-brawler"
+          ],
+          "contrast_work_id": "beta-metroid",
+          "contrast_distance": 1.0
+        },
+        {
+          "profile": "grid-and-deck",
+          "main_work_ids": [
+            "gamma-tactics",
+            "beta-deck",
+            "beta-tactics",
+            "alpha-rpg",
+            "gamma-deck",
+            "beta-puzzle",
+            "beta-racing",
+            "alpha-brawler",
+            "delta-run-gun",
+            "gamma-bullet"
+          ],
+          "contrast_work_id": "beta-metroid",
+          "contrast_distance": 1.0
+        },
+        {
+          "profile": "explore-and-survive",
+          "main_work_ids": [
+            "beta-metroid",
+            "beta-survival",
+            "alpha-rpg",
+            "beta-deck",
+            "beta-puzzle",
+            "beta-racing",
+            "alpha-brawler",
+            "delta-run-gun",
+            "gamma-bullet",
+            "gamma-rts"
+          ],
+          "contrast_work_id": "delta-tower",
+          "contrast_distance": 1.0
+        }
+      ]
+    },
+    {
+      "variant": "no_mmr",
+      "metrics": {
+        "ndcg_at_10": 0.935538,
+        "recall_at_5": 0.650794,
+        "recall_at_10": 0.753968,
+        "mrr": 1.0,
+        "pairwise_relevance_accuracy": 0.925,
+        "intra_list_similarity": 0.104564,
+        "distinct_genres_at_10": 6.666667,
+        "distinct_platforms_at_10": 7.666667,
+        "distinct_series_at_10": 7.0,
+        "relevance_loss": 0.156353,
+        "recommendation_coverage": 1.0,
+        "explanation_coverage": 1.0,
+        "contrast_distance": 1.0,
+        "contrast_coverage": 1.0
+      },
+      "queries": [
+        {
+          "profile": "shmup-and-score",
+          "main_work_ids": [
+            "beta-shmup",
+            "gamma-shmup",
+            "gamma-bullet",
+            "alpha-puzzle",
+            "gamma-platformer",
+            "epsilon-twin",
+            "beta-deck",
+            "beta-metroid",
+            "beta-puzzle",
+            "beta-racing"
+          ],
+          "contrast_work_id": "beta-survival",
+          "contrast_distance": 1.0
+        },
+        {
+          "profile": "grid-and-deck",
+          "main_work_ids": [
+            "gamma-tactics",
+            "beta-deck",
+            "gamma-deck",
+            "beta-tactics",
+            "alpha-rpg",
+            "beta-metroid",
+            "beta-puzzle",
+            "beta-racing",
+            "beta-shmup",
+            "beta-survival"
+          ],
+          "contrast_work_id": "alpha-brawler",
+          "contrast_distance": 1.0
+        },
+        {
+          "profile": "explore-and-survive",
+          "main_work_ids": [
+            "beta-metroid",
+            "beta-survival",
+            "alpha-rpg",
+            "gamma-platformer",
+            "delta-tower",
+            "gamma-deck",
+            "gamma-rts",
+            "beta-deck",
+            "beta-puzzle",
+            "beta-racing"
+          ],
+          "contrast_work_id": "beta-shmup",
+          "contrast_distance": 1.0
+        }
+      ]
+    }
+  ]
+}

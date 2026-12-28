@@ -1,0 +1,126 @@
+#!/usr/bin/env bash
+# Build the static site. Production requires the current Rust/WASM JS shim.
+# --ui-test omits engine binaries for isolated request-interception tests only;
+# it never copies web/testing/ or installs a mock/fallback.
+set -euo pipefail
+
+ROOT=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
+MODE=production
+if [[ "${1:-}" == "--ui-test" ]]; then
+  MODE=ui-test
+  shift
+fi
+if [[ "${1:-}" == "--help" || "${1:-}" == "-h" ]]; then
+  cat <<'USAGE'
+Usage: tools/build_web.sh [--ui-test] [output-directory]
+
+Production (default):
+  Builds the release WASM with Cargo/wasm-bindgen, appends the thin production
+  adapter, and produces ./dist with exactly one current JS/WASM engine pair.
+  Set RETRO_ENGINE_DIR only to use a prebuilt pair with those exact filenames.
+
+Isolated UI test:
+  --ui-test omits the engine so Playwright can intercept its module request.
+  web/testing/ is never copied. The result is not a deployable production site.
+USAGE
+  exit 0
+fi
+
+OUTPUT=${1:-"$ROOT/dist"}
+if command -v realpath >/dev/null 2>&1; then
+  OUTPUT=$(realpath -m -- "$OUTPUT")
+fi
+case "$OUTPUT" in
+  /|"$HOME"|"$ROOT"|"$ROOT/data"|"$ROOT/private"|"$ROOT/web"|"$ROOT/static"|"$ROOT/tools")
+    echo "Refusing unsafe output directory: $OUTPUT" >&2
+    exit 2
+    ;;
+esac
+
+ENGINE_DIR=${RETRO_ENGINE_DIR:-}
+if [[ "$MODE" == production ]]; then
+  if [[ -z "$ENGINE_DIR" ]]; then
+    if [[ -f "$HOME/.cargo/env" ]]; then source "$HOME/.cargo/env"; fi
+    for tool in cargo wasm-bindgen; do
+      if ! command -v "$tool" >/dev/null 2>&1; then
+        echo "Production build requires $tool and the wasm32-unknown-unknown target." >&2
+        exit 3
+      fi
+    done
+    TARGET_DIR=${CARGO_TARGET_DIR:-"$ROOT/target"}
+    if [[ "$TARGET_DIR" != /* ]]; then TARGET_DIR="$ROOT/$TARGET_DIR"; fi
+    ENGINE_DIR="$TARGET_DIR/web-engine-v1"
+    rm -rf -- "$ENGINE_DIR"
+    mkdir -p "$ENGINE_DIR"
+    cargo build --manifest-path "$ROOT/Cargo.toml" --target-dir "$TARGET_DIR" --release --target wasm32-unknown-unknown
+    wasm-bindgen "$TARGET_DIR/wasm32-unknown-unknown/release/retro_next_core.wasm" \
+      --target web --out-dir "$ENGINE_DIR" --out-name retro_engine_v1
+    cat -- "$ROOT/web/engine-shim.js" >> "$ENGINE_DIR/retro_engine_v1.js"
+  fi
+  for required in retro_engine_v1.js retro_engine_v1_bg.wasm; do
+    if [[ ! -s "$ENGINE_DIR/$required" ]]; then
+      echo "Missing production Rust/WASM asset: $ENGINE_DIR/$required" >&2
+      echo "Stage the current versioned pair there or set RETRO_ENGINE_DIR. Use --ui-test only for isolated UI tests." >&2
+      exit 3
+    fi
+  done
+fi
+
+rm -rf -- "$OUTPUT"
+mkdir -p "$OUTPUT/assets/data" "$OUTPUT/assets/engine"
+
+cp -- "$ROOT"/web/index.html "$ROOT"/web/tiers.html "$ROOT"/web/data.html "$OUTPUT"/
+cp -- "$ROOT"/web/app.js "$ROOT"/web/engine.js "$ROOT"/web/ui.js "$ROOT"/web/play.js "$ROOT"/web/tiers.js "$ROOT"/web/data.js "$OUTPUT"/
+cp -R -- "$ROOT/static/." "$OUTPUT/assets/"
+cp -- "$ROOT/data/retro-catalogue.json" "$ROOT/data/demo.json" "$OUTPUT/assets/data/"
+: > "$OUTPUT/.nojekyll"
+
+if [[ "$MODE" == production ]]; then
+  cp -- "$ENGINE_DIR/retro_engine_v1.js" "$ENGINE_DIR/retro_engine_v1_bg.wasm" "$OUTPUT/assets/engine/"
+fi
+
+# Static smoke checks: no HTML rewriting, only validation.
+for file in index.html tiers.html data.html; do
+  grep -q 'id="main"' "$OUTPUT/$file"
+  grep -q 'id="retry-engine"' "$OUTPUT/$file"
+  grep -q 'id="live-region"' "$OUTPUT/$file"
+  grep -q 'href="./assets/styles.css"' "$OUTPUT/$file"
+done
+grep -q 'id="recommendation-content"' "$OUTPUT/index.html"
+grep -q 'id="tiers-board"' "$OUTPUT/tiers.html"
+grep -q 'id="import-preview"' "$OUTPUT/data.html"
+grep -q 'ENGINE_API_VERSION = 1' "$OUTPUT/engine.js"
+grep -q 'retro-next-run.' "$OUTPUT/engine.js"
+jq -e '.schema_version == "1.0" and (.works | length > 0)' "$OUTPUT/assets/data/retro-catalogue.json" >/dev/null
+jq -e '.schema_version == "1.0" and .synthetic == true and .anonymised == true' "$OUTPUT/assets/data/demo.json" >/dev/null
+
+if grep -Eiq "<(script|img|iframe|source|link)[^>]+(src|href)=['\"]https?://" "$OUTPUT"/*.html; then
+  echo "External executable/image/style hotlink found in HTML" >&2
+  exit 4
+fi
+if find "$OUTPUT" -type f \( -iname '*.csv' -o -name 'device-library.json' -o -name 'steam-library.json' -o -name 'device-resolution.json' -o -name 'validation-report.json' \) | grep -q .; then
+  echo "Private import or derived inventory found in output" >&2
+  exit 4
+fi
+if find "$OUTPUT" -type f -path '*/testing/*' | grep -q .; then
+  echo "Test-only files found in output" >&2
+  exit 4
+fi
+if [[ "$MODE" == production ]]; then
+  mapfile -t engine_js < <(find "$OUTPUT/assets/engine" -maxdepth 1 -type f -name '*.js')
+  mapfile -t engine_wasm < <(find "$OUTPUT/assets/engine" -maxdepth 1 -type f -name '*.wasm')
+  if [[ ${#engine_js[@]} -ne 1 || ${#engine_wasm[@]} -ne 1 ]]; then
+    echo "Expected one current engine JS/WASM pair; found ${#engine_js[@]} JS and ${#engine_wasm[@]} WASM files" >&2
+    exit 4
+  fi
+  test -s "$OUTPUT/assets/engine/retro_engine_v1_bg.wasm"
+  grep -q 'export const ENGINE_API_VERSION = 1' "$OUTPUT/assets/engine/retro_engine_v1.js"
+  grep -q 'export async function createEngine(host)' "$OUTPUT/assets/engine/retro_engine_v1.js"
+fi
+test -f "$OUTPUT/.nojekyll"
+
+printf 'Built %s (%s)\n' "$OUTPUT" "$MODE"
+printf 'Public data: %s works; synthetic demo only.\n' "$(jq '.works | length' "$OUTPUT/assets/data/retro-catalogue.json")"
+if [[ "$MODE" == ui-test ]]; then
+  echo 'UI-test output has no engine and no mock; intercept retro_engine_v1.js in the test runner.'
+fi

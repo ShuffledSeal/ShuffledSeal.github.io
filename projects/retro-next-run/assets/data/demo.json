@@ -1,0 +1,80 @@
+{
+  "anonymised": true,
+  "example_candidate_work_ids": [
+    "mega-man-battle-network",
+    "advance-wars",
+    "ikaruga",
+    "super-metroid",
+    "final-fight",
+    "survival-kids"
+  ],
+  "notice": "Entirely fictional demonstration data. No device inventory, Steam app IDs, personal hours, rankings or imported history.",
+  "profile": {
+    "display_name": "Demo Player",
+    "id": "synthetic:player"
+  },
+  "schema_version": "1.0",
+  "synthetic": true,
+  "taste_anchor_evidence": [
+    {
+      "anchor_id": "synthetic:deck",
+      "label": "Example Deck Expedition",
+      "preference_tags": [
+        "deckbuilding",
+        "roguelike",
+        "turn-based"
+      ],
+      "synthetic_playtime_minutes": 940
+    },
+    {
+      "anchor_id": "synthetic:tactics",
+      "label": "Example Grid Command",
+      "preference_tags": [
+        "tactical rpg",
+        "turn-based strategy",
+        "grid-based movement"
+      ],
+      "synthetic_playtime_minutes": 610
+    },
+    {
+      "anchor_id": "synthetic:shmup",
+      "label": "Example Star Barrage",
+      "preference_tags": [
+        "shoot 'em up",
+        "score attack",
+        "arcade"
+      ],
+      "synthetic_playtime_minutes": 275
+    },
+    {
+      "anchor_id": "synthetic:explore",
+      "label": "Example Underground Map",
+      "preference_tags": [
+        "exploration",
+        "metroidvania",
+        "atmospheric"
+      ],
+      "synthetic_playtime_minutes": 1320
+    },
+    {
+      "anchor_id": "synthetic:coop",
+      "label": "Example Couch Quest",
+      "preference_tags": [
+        "local co-op",
+        "co-op campaign",
+        "action"
+      ],
+      "synthetic_playtime_minutes": 480
+    },
+    {
+      "anchor_id": "synthetic:survival",
+      "label": "Example Winter Stores",
+      "preference_tags": [
+        "survival",
+        "resource management",
+        "crafting"
+      ],
+      "synthetic_playtime_minutes": 350
+    }
+  ]
+}

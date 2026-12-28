@@ -1,0 +1,15 @@
+# Personal imports and private derived joins: never publish these.
+data/device-library.json
+data/steam-library.json
+private/
+*.csv
+
+# Offline build caches may contain large third-party DAT/XML metadata.
+.cache/
+
+# Python and native/web build artifacts.
+__pycache__/
+*.py[cod]
+target/
+dist/
+pkg/

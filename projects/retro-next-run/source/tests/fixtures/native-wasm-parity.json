@@ -1,0 +1,2516 @@
+{
+  "fixture_version": "synthetic-evaluation-1.0",
+  "catalogue": {
+    "schema_version": "1.0",
+    "catalogue_revision": "synthetic-2026-01",
+    "title": "Synthetic recommendation evaluation catalogue",
+    "deterministic": true,
+    "license": {
+      "spdx": "CC0-1.0",
+      "url": "https://example.invalid/synthetic-license",
+      "attribution": "No real persons, games, play histories or inventories."
+    },
+    "scope": {
+      "minimum_original_year": 1975,
+      "maximum_original_year": 2011,
+      "rule": "Synthetic retro-scoped works.",
+      "recommendation_rule": "Only eligible synthetic games.",
+      "ownership_rule": "Synthetic device entries prove nothing."
+    },
+    "sources": {
+      "synthetic-editorial": {
+        "type": "original-editorial",
+        "revision": "synthetic-1",
+        "url": null,
+        "license": "CC0-1.0",
+        "notes": "Entirely synthetic evaluation fixture; no personal or third-party records."
+      }
+    },
+    "platforms": {
+      "arcade": {
+        "name": "Synthetic arcade",
+        "kind": "console"
+      },
+      "gb": {
+        "name": "Synthetic gb",
+        "kind": "handheld"
+      },
+      "gba": {
+        "name": "Synthetic gba",
+        "kind": "handheld"
+      },
+      "gbc": {
+        "name": "Synthetic gbc",
+        "kind": "handheld"
+      },
+      "gc": {
+        "name": "Synthetic gc",
+        "kind": "console"
+      },
+      "genesis": {
+        "name": "Synthetic genesis",
+        "kind": "console"
+      },
+      "ms-dos": {
+        "name": "Synthetic ms-dos",
+        "kind": "console"
+      },
+      "ngpc": {
+        "name": "Synthetic ngpc",
+        "kind": "handheld"
+      },
+      "psp": {
+        "name": "Synthetic psp",
+        "kind": "handheld"
+      },
+      "psx": {
+        "name": "Synthetic psx",
+        "kind": "console"
+      },
+      "snes": {
+        "name": "Synthetic snes",
+        "kind": "console"
+      }
+    },
+    "taxonomy": {
+      "genres": [
+        "action",
+        "card-game",
+        "platformer",
+        "puzzle",
+        "racing",
+        "role-playing",
+        "shooter",
+        "strategy",
+        "survival-horror"
+      ],
+      "mechanics": {
+        "action-horror": "Synthetic definition of action-horror.",
+        "arcade-difficulty": "Synthetic definition of arcade-difficulty.",
+        "beat-em-up": "Synthetic definition of beat-em-up.",
+        "bullet-hell": "Synthetic definition of bullet-hell.",
+        "co-op-campaign": "Synthetic definition of co-op-campaign.",
+        "deck-construction": "Synthetic definition of deck-construction.",
+        "exploration": "Synthetic definition of exploration.",
+        "grid-tactics": "Synthetic definition of grid-tactics.",
+        "local-co-op": "Synthetic definition of local-co-op.",
+        "management": "Synthetic definition of management.",
+        "nonlinear-exploration": "Synthetic definition of nonlinear-exploration.",
+        "party-rpg": "Synthetic definition of party-rpg.",
+        "precision-platforming": "Synthetic definition of precision-platforming.",
+        "puzzle": "Synthetic definition of puzzle.",
+        "racing": "Synthetic definition of racing.",
+        "real-time-strategy": "Synthetic definition of real-time-strategy.",
+        "run-and-gun": "Synthetic definition of run-and-gun.",
+        "score-chasing": "Synthetic definition of score-chasing.",
+        "shmup": "Synthetic definition of shmup.",
+        "survival-horror": "Synthetic definition of survival-horror.",
+        "survival-resource-management": "Synthetic definition of survival-resource-management.",
+        "time-attack": "Synthetic definition of time-attack.",
+        "tower-defense": "Synthetic definition of tower-defense.",
+        "turn-based-rpg": "Synthetic definition of turn-based-rpg.",
+        "turn-based-strategy": "Synthetic definition of turn-based-strategy.",
+        "twin-stick-shooter": "Synthetic definition of twin-stick-shooter.",
+        "vehicle-combat": "Synthetic definition of vehicle-combat."
+      },
+      "session_shapes": {
+        "campaign": "Synthetic campaign.",
+        "levels": "Synthetic levels.",
+        "missions": "Synthetic missions.",
+        "rounds": "Synthetic rounds."
+      },
+      "interruption_tolerance": {
+        "high": "Synthetic high.",
+        "low": "Synthetic low.",
+        "medium": "Synthetic medium."
+      },
+      "handheld_fit": {
+        "conditional": "Synthetic conditional.",
+        "excellent": "Synthetic excellent.",
+        "good": "Synthetic good."
+      }
+    },
+    "works": [
+      {
+        "id": "alpha-brawler",
+        "title": "Synthetic alpha brawler",
+        "kind": "game",
+        "series": "Streets",
+        "aliases": [],
+        "releases": [
+          {
+            "platform": "arcade",
+            "year": 1991,
+            "title": "Synthetic alpha-brawler",
+            "source_ids": [
+              "synthetic-editorial"
+            ],
+            "confidence": "high"
+          }
+        ],
+        "genres": [
+          "action"
+        ],
+        "mechanics": [
+          "beat-em-up",
+          "local-co-op"
+        ],
+        "description": "Permission-free synthetic description for alpha-brawler.",
+        "session_fit": {
+          "session": "rounds",
+          "interruption_tolerance": "medium",
+          "handheld_fit": "good",
+          "note": "Synthetic fit label for deterministic evaluation."
+        },
+        "included_work_ids": [],
+        "recommendation_eligible": true,
+        "confidence": "high",
+        "provenance": [
+          {
+            "source_id": "synthetic-editorial",
+            "fields": [
+              "genres",
+              "mechanics",
+              "session_fit"
+            ],
+            "confidence": "high"
+          }
+        ],
+        "artwork": {
+          "kind": "generated-placeholder",
+          "uri": null
+        }
+      },
+      {
+        "id": "alpha-deck",
+        "title": "Synthetic alpha deck",
+        "kind": "game",
+        "series": "Cards",
+        "aliases": [],
+        "releases": [
+          {
+            "platform": "psx",
+            "year": 1999,
+            "title": "Synthetic alpha-deck",
+            "source_ids": [
+              "synthetic-editorial"
+            ],
+            "confidence": "high"
+          }
+        ],
+        "genres": [
+          "card-game"
+        ],
+        "mechanics": [
+          "deck-construction",
+          "turn-based-rpg"
+        ],
+        "description": "Permission-free synthetic description for alpha-deck.",
+        "session_fit": {
+          "session": "campaign",
+          "interruption_tolerance": "high",
+          "handheld_fit": "good",
+          "note": "Synthetic fit label for deterministic evaluation."
+        },
+        "included_work_ids": [],
+        "recommendation_eligible": true,
+        "confidence": "high",
+        "provenance": [
+          {
+            "source_id": "synthetic-editorial",
+            "fields": [
+              "genres",
+              "mechanics",
+              "session_fit"
+            ],
+            "confidence": "high"
+          }
+        ],
+        "artwork": {
+          "kind": "generated-placeholder",
+          "uri": null
+        }
+      },
+      {
+        "id": "alpha-metroid",
+        "title": "Synthetic alpha metroid",
+        "kind": "game",
+        "series": "Labyrinth",
+        "aliases": [],
+        "releases": [
+          {
+            "platform": "snes",
+            "year": 1994,
+            "title": "Synthetic alpha-metroid",
+            "source_ids": [
+              "synthetic-editorial"
+            ],
+            "confidence": "high"
+          }
+        ],
+        "genres": [
+          "platformer"
+        ],
+        "mechanics": [
+          "nonlinear-exploration",
+          "exploration",
+          "precision-platforming"
+        ],
+        "description": "Permission-free synthetic description for alpha-metroid.",
+        "session_fit": {
+          "session": "campaign",
+          "interruption_tolerance": "medium",
+          "handheld_fit": "good",
+          "note": "Synthetic fit label for deterministic evaluation."
+        },
+        "included_work_ids": [],
+        "recommendation_eligible": true,
+        "confidence": "high",
+        "provenance": [
+          {
+            "source_id": "synthetic-editorial",
+            "fields": [
+              "genres",
+              "mechanics",
+              "session_fit"
+            ],
+            "confidence": "high"
+          }
+        ],
+        "artwork": {
+          "kind": "generated-placeholder",
+          "uri": null
+        }
+      },
+      {
+        "id": "alpha-puzzle",
+        "title": "Synthetic alpha puzzle",
+        "kind": "game",
+        "series": "Blocks",
+        "aliases": [],
+        "releases": [
+          {
+            "platform": "gb",
+            "year": 1989,
+            "title": "Synthetic alpha-puzzle",
+            "source_ids": [
+              "synthetic-editorial"
+            ],
+            "confidence": "high"
+          }
+        ],
+        "genres": [
+          "puzzle"
+        ],
+        "mechanics": [
+          "puzzle",
+          "score-chasing"
+        ],
+        "description": "Permission-free synthetic description for alpha-puzzle.",
+        "session_fit": {
+          "session": "rounds",
+          "interruption_tolerance": "high",
+          "handheld_fit": "excellent",
+          "note": "Synthetic fit label for deterministic evaluation."
+        },
+        "included_work_ids": [],
+        "recommendation_eligible": true,
+        "confidence": "high",
+        "provenance": [
+          {
+            "source_id": "synthetic-editorial",
+            "fields": [
+              "genres",
+              "mechanics",
+              "session_fit"
+            ],
+            "confidence": "high"
+          }
+        ],
+        "artwork": {
+          "kind": "generated-placeholder",
+          "uri": null
+        }
+      },
+      {
+        "id": "alpha-racing",
+        "title": "Synthetic alpha racing",
+        "kind": "game",
+        "series": "Circuit",
+        "aliases": [],
+        "releases": [
+          {
+            "platform": "arcade",
+            "year": 1988,
+            "title": "Synthetic alpha-racing",
+            "source_ids": [
+              "synthetic-editorial"
+            ],
+            "confidence": "high"
+          }
+        ],
+        "genres": [
+          "racing"
+        ],
+        "mechanics": [
+          "racing",
+          "time-attack"
+        ],
+        "description": "Permission-free synthetic description for alpha-racing.",
+        "session_fit": {
+          "session": "rounds",
+          "interruption_tolerance": "low",
+          "handheld_fit": "conditional",
+          "note": "Synthetic fit label for deterministic evaluation."
+        },
+        "included_work_ids": [],
+        "recommendation_eligible": true,
+        "confidence": "high",
+        "provenance": [
+          {
+            "source_id": "synthetic-editorial",
+            "fields": [
+              "genres",
+              "mechanics",
+              "session_fit"
+            ],
+            "confidence": "high"
+          }
+        ],
+        "artwork": {
+          "kind": "generated-placeholder",
+          "uri": null
+        }
+      },
+      {
+        "id": "alpha-rpg",
+        "title": "Synthetic alpha rpg",
+        "kind": "game",
+        "series": "Chronicle",
+        "aliases": [],
+        "releases": [
+          {
+            "platform": "snes",
+            "year": 1995,
+            "title": "Synthetic alpha-rpg",
+            "source_ids": [
+              "synthetic-editorial"
+            ],
+            "confidence": "high"
+          }
+        ],
+        "genres": [
+          "role-playing"
+        ],
+        "mechanics": [
+          "turn-based-rpg",
+          "party-rpg",
+          "exploration"
+        ],
+        "description": "Permission-free synthetic description for alpha-rpg.",
+        "session_fit": {
+          "session": "campaign",
+          "interruption_tolerance": "high",
+          "handheld_fit": "good",
+          "note": "Synthetic fit label for deterministic evaluation."
+        },
+        "included_work_ids": [],
+        "recommendation_eligible": true,
+        "confidence": "high",
+        "provenance": [
+          {
+            "source_id": "synthetic-editorial",
+            "fields": [
+              "genres",
+              "mechanics",
+              "session_fit"
+            ],
+            "confidence": "high"
+          }
+        ],
+        "artwork": {
+          "kind": "generated-placeholder",
+          "uri": null
+        }
+      },
+      {
+        "id": "alpha-shmup",
+        "title": "Synthetic alpha shmup",
+        "kind": "game",
+        "series": "Vector",
+        "aliases": [],
+        "releases": [
+          {
+            "platform": "arcade",
+            "year": 1987,
+            "title": "Synthetic alpha-shmup",
+            "source_ids": [
+              "synthetic-editorial"
+            ],
+            "confidence": "high"
+          }
+        ],
+        "genres": [
+          "shooter"
+        ],
+        "mechanics": [
+          "shmup",
+          "score-chasing",
+          "arcade-difficulty"
+        ],
+        "description": "Permission-free synthetic description for alpha-shmup.",
+        "session_fit": {
+          "session": "rounds",
+          "interruption_tolerance": "medium",
+          "handheld_fit": "excellent",
+          "note": "Synthetic fit label for deterministic evaluation."
+        },
+        "included_work_ids": [],
+        "recommendation_eligible": true,
+        "confidence": "high",
+        "provenance": [
+          {
+            "source_id": "synthetic-editorial",
+            "fields": [
+              "genres",
+              "mechanics",
+              "session_fit"
+            ],
+            "confidence": "high"
+          }
+        ],
+        "artwork": {
+          "kind": "generated-placeholder",
+          "uri": null
+        }
+      },
+      {
+        "id": "alpha-survival",
+        "title": "Synthetic alpha survival",
+        "kind": "game",
+        "series": "Night",
+        "aliases": [],
+        "releases": [
+          {
+            "platform": "psx",
+            "year": 1999,
+            "title": "Synthetic alpha-survival",
+            "source_ids": [
+              "synthetic-editorial"
+            ],
+            "confidence": "high"
+          }
+        ],
+        "genres": [
+          "survival-horror"
+        ],
+        "mechanics": [
+          "survival-horror",
+          "survival-resource-management",
+          "exploration"
+        ],
+        "description": "Permission-free synthetic description for alpha-survival.",
+        "session_fit": {
+          "session": "campaign",
+          "interruption_tolerance": "low",
+          "handheld_fit": "conditional",
+          "note": "Synthetic fit label for deterministic evaluation."
+        },
+        "included_work_ids": [],
+        "recommendation_eligible": true,
+        "confidence": "high",
+        "provenance": [
+          {
+            "source_id": "synthetic-editorial",
+            "fields": [
+              "genres",
+              "mechanics",
+              "session_fit"
+            ],
+            "confidence": "high"
+          }
+        ],
+        "artwork": {
+          "kind": "generated-placeholder",
+          "uri": null
+        }
+      },
+      {
+        "id": "alpha-tactics",
+        "title": "Synthetic alpha tactics",
+        "kind": "game",
+        "series": "Command",
+        "aliases": [],
+        "releases": [
+          {
+            "platform": "snes",
+            "year": 1994,
+            "title": "Synthetic alpha-tactics",
+            "source_ids": [
+              "synthetic-editorial"
+            ],
+            "confidence": "high"
+          }
+        ],
+        "genres": [
+          "strategy"
+        ],
+        "mechanics": [
+          "grid-tactics",
+          "turn-based-strategy"
+        ],
+        "description": "Permission-free synthetic description for alpha-tactics.",
+        "session_fit": {
+          "session": "missions",
+          "interruption_tolerance": "high",
+          "handheld_fit": "good",
+          "note": "Synthetic fit label for deterministic evaluation."
+        },
+        "included_work_ids": [],
+        "recommendation_eligible": true,
+        "confidence": "high",
+        "provenance": [
+          {
+            "source_id": "synthetic-editorial",
+            "fields": [
+              "genres",
+              "mechanics",
+              "session_fit"
+            ],
+            "confidence": "high"
+          }
+        ],
+        "artwork": {
+          "kind": "generated-placeholder",
+          "uri": null
+        }
+      },
+      {
+        "id": "beta-brawler",
+        "title": "Synthetic beta brawler",
+        "kind": "game",
+        "series": "Streets",
+        "aliases": [],
+        "releases": [
+          {
+            "platform": "genesis",
+            "year": 1993,
+            "title": "Synthetic beta-brawler",
+            "source_ids": [
+              "synthetic-editorial"
+            ],
+            "confidence": "high"
+          }
+        ],
+        "genres": [
+          "action"
+        ],
+        "mechanics": [
+          "beat-em-up",
+          "co-op-campaign"
+        ],
+        "description": "Permission-free synthetic description for beta-brawler.",
+        "session_fit": {
+          "session": "levels",
+          "interruption_tolerance": "medium",
+          "handheld_fit": "good",
+          "note": "Synthetic fit label for deterministic evaluation."
+        },
+        "included_work_ids": [],
+        "recommendation_eligible": true,
+        "confidence": "high",
+        "provenance": [
+          {
+            "source_id": "synthetic-editorial",
+            "fields": [
+              "genres",
+              "mechanics",
+              "session_fit"
+            ],
+            "confidence": "high"
+          }
+        ],
+        "artwork": {
+          "kind": "generated-placeholder",
+          "uri": null
+        }
+      },
+      {
+        "id": "beta-deck",
+        "title": "Synthetic beta deck",
+        "kind": "game",
+        "series": "Cards",
+        "aliases": [],
+        "releases": [
+          {
+            "platform": "ngpc",
+            "year": 2000,
+            "title": "Synthetic beta-deck",
+            "source_ids": [
+              "synthetic-editorial"
+            ],
+            "confidence": "high"
+          }
+        ],
+        "genres": [
+          "card-game"
+        ],
+        "mechanics": [
+          "deck-construction",
+          "grid-tactics"
+        ],
+        "description": "Permission-free synthetic description for beta-deck.",
+        "session_fit": {
+          "session": "rounds",
+          "interruption_tolerance": "high",
+          "handheld_fit": "excellent",
+          "note": "Synthetic fit label for deterministic evaluation."
+        },
+        "included_work_ids": [],
+        "recommendation_eligible": true,
+        "confidence": "high",
+        "provenance": [
+          {
+            "source_id": "synthetic-editorial",
+            "fields": [
+              "genres",
+              "mechanics",
+              "session_fit"
+            ],
+            "confidence": "high"
+          }
+        ],
+        "artwork": {
+          "kind": "generated-placeholder",
+          "uri": null
+        }
+      },
+      {
+        "id": "beta-metroid",
+        "title": "Synthetic beta metroid",
+        "kind": "game",
+        "series": "Labyrinth",
+        "aliases": [],
+        "releases": [
+          {
+            "platform": "gba",
+            "year": 2003,
+            "title": "Synthetic beta-metroid",
+            "source_ids": [
+              "synthetic-editorial"
+            ],
+            "confidence": "high"
+          }
+        ],
+        "genres": [
+          "platformer"
+        ],
+        "mechanics": [
+          "nonlinear-exploration",
+          "exploration"
+        ],
+        "description": "Permission-free synthetic description for beta-metroid.",
+        "session_fit": {
+          "session": "campaign",
+          "interruption_tolerance": "medium",
+          "handheld_fit": "excellent",
+          "note": "Synthetic fit label for deterministic evaluation."
+        },
+        "included_work_ids": [],
+        "recommendation_eligible": true,
+        "confidence": "high",
+        "provenance": [
+          {
+            "source_id": "synthetic-editorial",
+            "fields": [
+              "genres",
+              "mechanics",
+              "session_fit"
+            ],
+            "confidence": "high"
+          }
+        ],
+        "artwork": {
+          "kind": "generated-placeholder",
+          "uri": null
+        }
+      },
+      {
+        "id": "beta-puzzle",
+        "title": "Synthetic beta puzzle",
+        "kind": "game",
+        "series": "Blocks",
+        "aliases": [],
+        "releases": [
+          {
+            "platform": "psp",
+            "year": 2005,
+            "title": "Synthetic beta-puzzle",
+            "source_ids": [
+              "synthetic-editorial"
+            ],
+            "confidence": "high"
+          }
+        ],
+        "genres": [
+          "puzzle"
+        ],
+        "mechanics": [
+          "puzzle",
+          "time-attack"
+        ],
+        "description": "Permission-free synthetic description for beta-puzzle.",
+        "session_fit": {
+          "session": "rounds",
+          "interruption_tolerance": "high",
+          "handheld_fit": "excellent",
+          "note": "Synthetic fit label for deterministic evaluation."
+        },
+        "included_work_ids": [],
+        "recommendation_eligible": true,
+        "confidence": "high",
+        "provenance": [
+          {
+            "source_id": "synthetic-editorial",
+            "fields": [
+              "genres",
+              "mechanics",
+              "session_fit"
+            ],
+            "confidence": "high"
+          }
+        ],
+        "artwork": {
+          "kind": "generated-placeholder",
+          "uri": null
+        }
+      },
+      {
+        "id": "beta-racing",
+        "title": "Synthetic beta racing",
+        "kind": "game",
+        "series": "Circuit",
+        "aliases": [],
+        "releases": [
+          {
+            "platform": "gc",
+            "year": 2002,
+            "title": "Synthetic beta-racing",
+            "source_ids": [
+              "synthetic-editorial"
+            ],
+            "confidence": "high"
+          }
+        ],
+        "genres": [
+          "racing"
+        ],
+        "mechanics": [
+          "racing",
+          "vehicle-combat"
+        ],
+        "description": "Permission-free synthetic description for beta-racing.",
+        "session_fit": {
+          "session": "rounds",
+          "interruption_tolerance": "medium",
+          "handheld_fit": "good",
+          "note": "Synthetic fit label for deterministic evaluation."
+        },
+        "included_work_ids": [],
+        "recommendation_eligible": true,
+        "confidence": "high",
+        "provenance": [
+          {
+            "source_id": "synthetic-editorial",
+            "fields": [
+              "genres",
+              "mechanics",
+              "session_fit"
+            ],
+            "confidence": "high"
+          }
+        ],
+        "artwork": {
+          "kind": "generated-placeholder",
+          "uri": null
+        }
+      },
+      {
+        "id": "beta-shmup",
+        "title": "Synthetic beta shmup",
+        "kind": "game",
+        "series": "Vector",
+        "aliases": [],
+        "releases": [
+          {
+            "platform": "snes",
+            "year": 1992,
+            "title": "Synthetic beta-shmup",
+            "source_ids": [
+              "synthetic-editorial"
+            ],
+            "confidence": "high"
+          }
+        ],
+        "genres": [
+          "shooter"
+        ],
+        "mechanics": [
+          "shmup",
+          "score-chasing"
+        ],
+        "description": "Permission-free synthetic description for beta-shmup.",
+        "session_fit": {
+          "session": "levels",
+          "interruption_tolerance": "medium",
+          "handheld_fit": "good",
+          "note": "Synthetic fit label for deterministic evaluation."
+        },
+        "included_work_ids": [],
+        "recommendation_eligible": true,
+        "confidence": "high",
+        "provenance": [
+          {
+            "source_id": "synthetic-editorial",
+            "fields": [
+              "genres",
+              "mechanics",
+              "session_fit"
+            ],
+            "confidence": "high"
+          }
+        ],
+        "artwork": {
+          "kind": "generated-placeholder",
+          "uri": null
+        }
+      },
+      {
+        "id": "beta-survival",
+        "title": "Synthetic beta survival",
+        "kind": "game",
+        "series": "Night",
+        "aliases": [],
+        "releases": [
+          {
+            "platform": "gbc",
+            "year": 2000,
+            "title": "Synthetic beta-survival",
+            "source_ids": [
+              "synthetic-editorial"
+            ],
+            "confidence": "high"
+          }
+        ],
+        "genres": [
+          "survival-horror"
+        ],
+        "mechanics": [
+          "survival-resource-management",
+          "management"
+        ],
+        "description": "Permission-free synthetic description for beta-survival.",
+        "session_fit": {
+          "session": "missions",
+          "interruption_tolerance": "high",
+          "handheld_fit": "excellent",
+          "note": "Synthetic fit label for deterministic evaluation."
+        },
+        "included_work_ids": [],
+        "recommendation_eligible": true,
+        "confidence": "high",
+        "provenance": [
+          {
+            "source_id": "synthetic-editorial",
+            "fields": [
+              "genres",
+              "mechanics",
+              "session_fit"
+            ],
+            "confidence": "high"
+          }
+        ],
+        "artwork": {
+          "kind": "generated-placeholder",
+          "uri": null
+        }
+      },
+      {
+        "id": "beta-tactics",
+        "title": "Synthetic beta tactics",
+        "kind": "game",
+        "series": "Command",
+        "aliases": [],
+        "releases": [
+          {
+            "platform": "gba",
+            "year": 2002,
+            "title": "Synthetic beta-tactics",
+            "source_ids": [
+              "synthetic-editorial"
+            ],
+            "confidence": "high"
+          }
+        ],
+        "genres": [
+          "strategy"
+        ],
+        "mechanics": [
+          "grid-tactics",
+          "turn-based-rpg",
+          "party-rpg"
+        ],
+        "description": "Permission-free synthetic description for beta-tactics.",
+        "session_fit": {
+          "session": "missions",
+          "interruption_tolerance": "high",
+          "handheld_fit": "excellent",
+          "note": "Synthetic fit label for deterministic evaluation."
+        },
+        "included_work_ids": [],
+        "recommendation_eligible": true,
+        "confidence": "high",
+        "provenance": [
+          {
+            "source_id": "synthetic-editorial",
+            "fields": [
+              "genres",
+              "mechanics",
+              "session_fit"
+            ],
+            "confidence": "high"
+          }
+        ],
+        "artwork": {
+          "kind": "generated-placeholder",
+          "uri": null
+        }
+      },
+      {
+        "id": "delta-puzzle",
+        "title": "Synthetic delta puzzle",
+        "kind": "game",
+        "series": "Blocks",
+        "aliases": [],
+        "releases": [
+          {
+            "platform": "gbc",
+            "year": 1999,
+            "title": "Synthetic delta-puzzle",
+            "source_ids": [
+              "synthetic-editorial"
+            ],
+            "confidence": "medium"
+          }
+        ],
+        "genres": [
+          "puzzle"
+        ],
+        "mechanics": [
+          "puzzle"
+        ],
+        "description": "Permission-free synthetic description for delta-puzzle.",
+        "session_fit": {
+          "session": "levels",
+          "interruption_tolerance": "high",
+          "handheld_fit": "excellent",
+          "note": "Synthetic fit label for deterministic evaluation."
+        },
+        "included_work_ids": [],
+        "recommendation_eligible": true,
+        "confidence": "medium",
+        "provenance": [
+          {
+            "source_id": "synthetic-editorial",
+            "fields": [
+              "genres",
+              "mechanics",
+              "session_fit"
+            ],
+            "confidence": "medium"
+          }
+        ],
+        "artwork": {
+          "kind": "generated-placeholder",
+          "uri": null
+        }
+      },
+      {
+        "id": "delta-run-gun",
+        "title": "Synthetic delta run gun",
+        "kind": "game",
+        "series": "Vector",
+        "aliases": [],
+        "releases": [
+          {
+            "platform": "genesis",
+            "year": 1993,
+            "title": "Synthetic delta-run-gun",
+            "source_ids": [
+              "synthetic-editorial"
+            ],
+            "confidence": "high"
+          }
+        ],
+        "genres": [
+          "action"
+        ],
+        "mechanics": [
+          "run-and-gun",
+          "score-chasing"
+        ],
+        "description": "Permission-free synthetic description for delta-run-gun.",
+        "session_fit": {
+          "session": "levels",
+          "interruption_tolerance": "medium",
+          "handheld_fit": "good",
+          "note": "Synthetic fit label for deterministic evaluation."
+        },
+        "included_work_ids": [],
+        "recommendation_eligible": true,
+        "confidence": "high",
+        "provenance": [
+          {
+            "source_id": "synthetic-editorial",
+            "fields": [
+              "genres",
+              "mechanics",
+              "session_fit"
+            ],
+            "confidence": "high"
+          }
+        ],
+        "artwork": {
+          "kind": "generated-placeholder",
+          "uri": null
+        }
+      },
+      {
+        "id": "delta-tower",
+        "title": "Synthetic delta tower",
+        "kind": "game",
+        "series": "Command",
+        "aliases": [],
+        "releases": [
+          {
+            "platform": "gbc",
+            "year": 2000,
+            "title": "Synthetic delta-tower",
+            "source_ids": [
+              "synthetic-editorial"
+            ],
+            "confidence": "high"
+          }
+        ],
+        "genres": [
+          "strategy"
+        ],
+        "mechanics": [
+          "tower-defense",
+          "management"
+        ],
+        "description": "Permission-free synthetic description for delta-tower.",
+        "session_fit": {
+          "session": "levels",
+          "interruption_tolerance": "high",
+          "handheld_fit": "excellent",
+          "note": "Synthetic fit label for deterministic evaluation."
+        },
+        "included_work_ids": [],
+        "recommendation_eligible": true,
+        "confidence": "high",
+        "provenance": [
+          {
+            "source_id": "synthetic-editorial",
+            "fields": [
+              "genres",
+              "mechanics",
+              "session_fit"
+            ],
+            "confidence": "high"
+          }
+        ],
+        "artwork": {
+          "kind": "generated-placeholder",
+          "uri": null
+        }
+      },
+      {
+        "id": "epsilon-twin",
+        "title": "Synthetic epsilon twin",
+        "kind": "game",
+        "series": "Nebula",
+        "aliases": [],
+        "releases": [
+          {
+            "platform": "gc",
+            "year": 2001,
+            "title": "Synthetic epsilon-twin",
+            "source_ids": [
+              "synthetic-editorial"
+            ],
+            "confidence": "medium"
+          }
+        ],
+        "genres": [
+          "shooter"
+        ],
+        "mechanics": [
+          "twin-stick-shooter",
+          "score-chasing"
+        ],
+        "description": "Permission-free synthetic description for epsilon-twin.",
+        "session_fit": {
+          "session": "rounds",
+          "interruption_tolerance": "medium",
+          "handheld_fit": "good",
+          "note": "Synthetic fit label for deterministic evaluation."
+        },
+        "included_work_ids": [],
+        "recommendation_eligible": true,
+        "confidence": "medium",
+        "provenance": [
+          {
+            "source_id": "synthetic-editorial",
+            "fields": [
+              "genres",
+              "mechanics",
+              "session_fit"
+            ],
+            "confidence": "medium"
+          }
+        ],
+        "artwork": {
+          "kind": "generated-placeholder",
+          "uri": null
+        }
+      },
+      {
+        "id": "gamma-bullet",
+        "title": "Synthetic gamma bullet",
+        "kind": "game",
+        "series": "Nebula",
+        "aliases": [],
+        "releases": [
+          {
+            "platform": "arcade",
+            "year": 1997,
+            "title": "Synthetic gamma-bullet",
+            "source_ids": [
+              "synthetic-editorial"
+            ],
+            "confidence": "high"
+          }
+        ],
+        "genres": [
+          "shooter"
+        ],
+        "mechanics": [
+          "bullet-hell",
+          "shmup",
+          "arcade-difficulty"
+        ],
+        "description": "Permission-free synthetic description for gamma-bullet.",
+        "session_fit": {
+          "session": "rounds",
+          "interruption_tolerance": "low",
+          "handheld_fit": "conditional",
+          "note": "Synthetic fit label for deterministic evaluation."
+        },
+        "included_work_ids": [],
+        "recommendation_eligible": true,
+        "confidence": "high",
+        "provenance": [
+          {
+            "source_id": "synthetic-editorial",
+            "fields": [
+              "genres",
+              "mechanics",
+              "session_fit"
+            ],
+            "confidence": "high"
+          }
+        ],
+        "artwork": {
+          "kind": "generated-placeholder",
+          "uri": null
+        }
+      },
+      {
+        "id": "gamma-deck",
+        "title": "Synthetic gamma deck",
+        "kind": "game",
+        "series": "Cards",
+        "aliases": [],
+        "releases": [
+          {
+            "platform": "gbc",
+            "year": 2001,
+            "title": "Synthetic gamma-deck",
+            "source_ids": [
+              "synthetic-editorial"
+            ],
+            "confidence": "medium"
+          }
+        ],
+        "genres": [
+          "card-game"
+        ],
+        "mechanics": [
+          "deck-construction",
+          "management"
+        ],
+        "description": "Permission-free synthetic description for gamma-deck.",
+        "session_fit": {
+          "session": "campaign",
+          "interruption_tolerance": "high",
+          "handheld_fit": "excellent",
+          "note": "Synthetic fit label for deterministic evaluation."
+        },
+        "included_work_ids": [],
+        "recommendation_eligible": true,
+        "confidence": "medium",
+        "provenance": [
+          {
+            "source_id": "synthetic-editorial",
+            "fields": [
+              "genres",
+              "mechanics",
+              "session_fit"
+            ],
+            "confidence": "medium"
+          }
+        ],
+        "artwork": {
+          "kind": "generated-placeholder",
+          "uri": null
+        }
+      },
+      {
+        "id": "gamma-platformer",
+        "title": "Synthetic gamma platformer",
+        "kind": "game",
+        "series": "Labyrinth",
+        "aliases": [],
+        "releases": [
+          {
+            "platform": "genesis",
+            "year": 1992,
+            "title": "Synthetic gamma-platformer",
+            "source_ids": [
+              "synthetic-editorial"
+            ],
+            "confidence": "high"
+          }
+        ],
+        "genres": [
+          "platformer"
+        ],
+        "mechanics": [
+          "precision-platforming",
+          "score-chasing"
+        ],
+        "description": "Permission-free synthetic description for gamma-platformer.",
+        "session_fit": {
+          "session": "levels",
+          "interruption_tolerance": "medium",
+          "handheld_fit": "good",
+          "note": "Synthetic fit label for deterministic evaluation."
+        },
+        "included_work_ids": [],
+        "recommendation_eligible": true,
+        "confidence": "high",
+        "provenance": [
+          {
+            "source_id": "synthetic-editorial",
+            "fields": [
+              "genres",
+              "mechanics",
+              "session_fit"
+            ],
+            "confidence": "high"
+          }
+        ],
+        "artwork": {
+          "kind": "generated-placeholder",
+          "uri": null
+        }
+      },
+      {
+        "id": "gamma-rts",
+        "title": "Synthetic gamma rts",
+        "kind": "game",
+        "series": "Command",
+        "aliases": [],
+        "releases": [
+          {
+            "platform": "ms-dos",
+            "year": 1995,
+            "title": "Synthetic gamma-rts",
+            "source_ids": [
+              "synthetic-editorial"
+            ],
+            "confidence": "medium"
+          }
+        ],
+        "genres": [
+          "strategy"
+        ],
+        "mechanics": [
+          "real-time-strategy",
+          "management"
+        ],
+        "description": "Permission-free synthetic description for gamma-rts.",
+        "session_fit": {
+          "session": "campaign",
+          "interruption_tolerance": "low",
+          "handheld_fit": "conditional",
+          "note": "Synthetic fit label for deterministic evaluation."
+        },
+        "included_work_ids": [],
+        "recommendation_eligible": true,
+        "confidence": "medium",
+        "provenance": [
+          {
+            "source_id": "synthetic-editorial",
+            "fields": [
+              "genres",
+              "mechanics",
+              "session_fit"
+            ],
+            "confidence": "medium"
+          }
+        ],
+        "artwork": {
+          "kind": "generated-placeholder",
+          "uri": null
+        }
+      },
+      {
+        "id": "gamma-shmup",
+        "title": "Synthetic gamma shmup",
+        "kind": "game",
+        "series": "Nebula",
+        "aliases": [],
+        "releases": [
+          {
+            "platform": "gb",
+            "year": 1991,
+            "title": "Synthetic gamma-shmup",
+            "source_ids": [
+              "synthetic-editorial"
+            ],
+            "confidence": "high"
+          }
+        ],
+        "genres": [
+          "shooter"
+        ],
+        "mechanics": [
+          "shmup",
+          "score-chasing"
+        ],
+        "description": "Permission-free synthetic description for gamma-shmup.",
+        "session_fit": {
+          "session": "rounds",
+          "interruption_tolerance": "high",
+          "handheld_fit": "excellent",
+          "note": "Synthetic fit label for deterministic evaluation."
+        },
+        "included_work_ids": [],
+        "recommendation_eligible": true,
+        "confidence": "high",
+        "provenance": [
+          {
+            "source_id": "synthetic-editorial",
+            "fields": [
+              "genres",
+              "mechanics",
+              "session_fit"
+            ],
+            "confidence": "high"
+          }
+        ],
+        "artwork": {
+          "kind": "generated-placeholder",
+          "uri": null
+        }
+      },
+      {
+        "id": "gamma-tactics",
+        "title": "Synthetic gamma tactics",
+        "kind": "game",
+        "series": "Command",
+        "aliases": [],
+        "releases": [
+          {
+            "platform": "psx",
+            "year": 1998,
+            "title": "Synthetic gamma-tactics",
+            "source_ids": [
+              "synthetic-editorial"
+            ],
+            "confidence": "high"
+          }
+        ],
+        "genres": [
+          "strategy"
+        ],
+        "mechanics": [
+          "grid-tactics",
+          "turn-based-strategy"
+        ],
+        "description": "Permission-free synthetic description for gamma-tactics.",
+        "session_fit": {
+          "session": "campaign",
+          "interruption_tolerance": "high",
+          "handheld_fit": "good",
+          "note": "Synthetic fit label for deterministic evaluation."
+        },
+        "included_work_ids": [],
+        "recommendation_eligible": true,
+        "confidence": "high",
+        "provenance": [
+          {
+            "source_id": "synthetic-editorial",
+            "fields": [
+              "genres",
+              "mechanics",
+              "session_fit"
+            ],
+            "confidence": "high"
+          }
+        ],
+        "artwork": {
+          "kind": "generated-placeholder",
+          "uri": null
+        }
+      }
+    ],
+    "discovery_pool": [
+      {
+        "work_id": "beta-shmup",
+        "reason": "Synthetic editorial coverage marker.",
+        "absence_evidence": "work-level-exclusion-passed"
+      },
+      {
+        "work_id": "beta-tactics",
+        "reason": "Synthetic editorial coverage marker.",
+        "absence_evidence": "work-level-exclusion-passed"
+      },
+      {
+        "work_id": "beta-metroid",
+        "reason": "Synthetic editorial coverage marker.",
+        "absence_evidence": "work-level-exclusion-passed"
+      },
+      {
+        "work_id": "beta-survival",
+        "reason": "Synthetic editorial coverage marker.",
+        "absence_evidence": "work-level-exclusion-passed"
+      },
+      {
+        "work_id": "beta-deck",
+        "reason": "Synthetic editorial coverage marker.",
+        "absence_evidence": "work-level-exclusion-passed"
+      },
+      {
+        "work_id": "beta-puzzle",
+        "reason": "Synthetic editorial coverage marker.",
+        "absence_evidence": "work-level-exclusion-passed"
+      },
+      {
+        "work_id": "beta-racing",
+        "reason": "Synthetic editorial coverage marker.",
+        "absence_evidence": "work-level-exclusion-passed"
+      }
+    ]
+  },
+  "state": {
+    "schema_version": "1.0",
+    "state_namespace": "retro-next-run.state.v1",
+    "revision": 0,
+    "taste_anchors": [
+      {
+        "id": "steam:900101",
+        "source": "steam",
+        "label": "Synthetic Anchor 900101",
+        "playtime_minutes": 900,
+        "preference_tags": [
+          "shoot 'em up",
+          "score attack"
+        ],
+        "enabled": true
+      },
+      {
+        "id": "steam:900102",
+        "source": "steam",
+        "label": "Synthetic Anchor 900102",
+        "playtime_minutes": 240,
+        "preference_tags": [
+          "bullet hell",
+          "arcade"
+        ],
+        "enabled": true
+      }
+    ],
+    "owned_elsewhere": [],
+    "work_states": {
+      "alpha-shmup": {
+        "status": "completed"
+      },
+      "delta-run-gun": {
+        "status": "completed"
+      }
+    },
+    "retro_tiers": {
+      "S": [
+        "alpha-shmup"
+      ],
+      "A": [
+        "delta-run-gun"
+      ]
+    },
+    "history": []
+  },
+  "request": {
+    "limit": 10,
+    "availability": [
+      "on_device"
+    ],
+    "session": {
+      "shapes": [],
+      "minimum_interruption_tolerance": null
+    },
+    "handheld": {
+      "required": false,
+      "minimum_fit": null
+    },
+    "include_contrast": true,
+    "platform": null,
+    "mood": "any",
+    "minutes": 0,
+    "request_kind": "another",
+    "avoid_work_ids": [],
+    "day_key": null
+  },
+  "expected": {
+    "algorithm_version": "retro-next-algorithm-1.0",
+    "catalogue_revision": "synthetic-2026-01",
+    "cold_start": false,
+    "eligible_candidates": 25,
+    "excluded": {
+      "completed": 2
+    },
+    "main": [
+      {
+        "work": {
+          "id": "beta-shmup",
+          "title": "Synthetic beta shmup",
+          "series": "Vector",
+          "genres": [
+            "shooter"
+          ],
+          "mechanics": [
+            "shmup",
+            "score-chasing"
+          ],
+          "description": "Permission-free synthetic description for beta-shmup.",
+          "releases": [
+            {
+              "platform": "snes",
+              "platform_name": "Synthetic snes",
+              "year": 1992
+            }
+          ],
+          "session_fit": {
+            "session": "levels",
+            "interruption_tolerance": "medium",
+            "handheld_fit": "good",
+            "note": "Synthetic fit label for deterministic evaluation."
+          },
+          "artwork": {
+            "kind": "generated-placeholder",
+            "uri": null
+          }
+        },
+        "explanation": {
+          "algorithm_version": "retro-next-algorithm-1.0",
+          "catalogue_revision": "synthetic-2026-01",
+          "availability": {
+            "scope": "on_device",
+            "label": "on_device",
+            "evidence": "Resolved filename/metadata join on the loaded device; not proof of purchase, ownership, contents or playability.",
+            "regions": [
+              "Synthetic"
+            ],
+            "device_variant_count": 1
+          },
+          "shared_mechanics": [
+            "score-chasing",
+            "shmup"
+          ],
+          "anchors": [
+            {
+              "id": "steam:900101",
+              "label": "Synthetic Anchor 900101",
+              "kind": "steam",
+              "similarity": 1.0,
+              "shared_mechanics": [
+                "score-chasing",
+                "shmup"
+              ],
+              "playtime_minutes": 900
+            },
+            {
+              "id": "alpha-shmup",
+              "label": "Synthetic alpha shmup",
+              "kind": "retro",
+              "similarity": 0.816496580928,
+              "shared_mechanics": [
+                "score-chasing",
+                "shmup"
+              ],
+              "tier": "S"
+            }
+          ],
+          "score": {
+            "preference_p": 0.439964105811,
+            "steam_affinity": 0.366618807748,
+            "nearest_steam_similarity": 1.0,
+            "broader_steam_similarity": 0.792049771108,
+            "steam_reliability": 0.386723624296,
+            "editorial_prior": 0.66,
+            "retro_utility_r": 0.324812805954,
+            "nearest_retro_similarity": 0.816496580928,
+            "broader_retro_utility": 0.798638316754,
+            "retro_reliability": 0.4,
+            "alpha": 0.333333333333,
+            "session_fit": 0.822,
+            "handheld_fit": 0.8,
+            "direct_tier": null,
+            "left_to_right_bonus": 0.0,
+            "match_index": 0.401580339192
+          },
+          "caveats": [
+            "Match index is a heuristic, not a calibrated probability.",
+            "Evidence uses 2 curated mechanics; unknown mechanics are not inferred.",
+            "On-device evidence is filename-only and is not purchase ownership."
+          ]
+        }
+      },
+      {
+        "work": {
+          "id": "gamma-shmup",
+          "title": "Synthetic gamma shmup",
+          "series": "Nebula",
+          "genres": [
+            "shooter"
+          ],
+          "mechanics": [
+            "shmup",
+            "score-chasing"
+          ],
+          "description": "Permission-free synthetic description for gamma-shmup.",
+          "releases": [
+            {
+              "platform": "gb",
+              "platform_name": "Synthetic gb",
+              "year": 1991
+            }
+          ],
+          "session_fit": {
+            "session": "rounds",
+            "interruption_tolerance": "high",
+            "handheld_fit": "excellent",
+            "note": "Synthetic fit label for deterministic evaluation."
+          },
+          "artwork": {
+            "kind": "generated-placeholder",
+            "uri": null
+          }
+        },
+        "explanation": {
+          "algorithm_version": "retro-next-algorithm-1.0",
+          "catalogue_revision": "synthetic-2026-01",
+          "availability": {
+            "scope": "on_device",
+            "label": "on_device",
+            "evidence": "Resolved filename/metadata join on the loaded device; not proof of purchase, ownership, contents or playability.",
+            "regions": [
+              "Synthetic"
+            ],
+            "device_variant_count": 1
+          },
+          "shared_mechanics": [
+            "score-chasing",
+            "shmup"
+          ],
+          "anchors": [
+            {
+              "id": "steam:900101",
+              "label": "Synthetic Anchor 900101",
+              "kind": "steam",
+              "similarity": 1.0,
+              "shared_mechanics": [
+                "score-chasing",
+                "shmup"
+              ],
+              "playtime_minutes": 900
+            },
+            {
+              "id": "alpha-shmup",
+              "label": "Synthetic alpha shmup",
+              "kind": "retro",
+              "similarity": 0.816496580928,
+              "shared_mechanics": [
+                "score-chasing",
+                "shmup"
+              ],
+              "tier": "S"
+            }
+          ],
+          "score": {
+            "preference_p": 0.432464105811,
+            "steam_affinity": 0.366618807748,
+            "nearest_steam_similarity": 1.0,
+            "broader_steam_similarity": 0.792049771108,
+            "steam_reliability": 0.386723624296,
+            "editorial_prior": 0.63,
+            "retro_utility_r": 0.324812805954,
+            "nearest_retro_similarity": 0.816496580928,
+            "broader_retro_utility": 0.798638316754,
+            "retro_reliability": 0.4,
+            "alpha": 0.333333333333,
+            "session_fit": 0.902,
+            "handheld_fit": 1.0,
+            "direct_tier": null,
+            "left_to_right_bonus": 0.0,
+            "match_index": 0.396580339192
+          },
+          "caveats": [
+            "Match index is a heuristic, not a calibrated probability.",
+            "Evidence uses 2 curated mechanics; unknown mechanics are not inferred.",
+            "On-device evidence is filename-only and is not purchase ownership."
+          ]
+        }
+      },
+      {
+        "work": {
+          "id": "gamma-bullet",
+          "title": "Synthetic gamma bullet",
+          "series": "Nebula",
+          "genres": [
+            "shooter"
+          ],
+          "mechanics": [
+            "bullet-hell",
+            "shmup",
+            "arcade-difficulty"
+          ],
+          "description": "Permission-free synthetic description for gamma-bullet.",
+          "releases": [
+            {
+              "platform": "arcade",
+              "platform_name": "Synthetic arcade",
+              "year": 1997
+            }
+          ],
+          "session_fit": {
+            "session": "rounds",
+            "interruption_tolerance": "low",
+            "handheld_fit": "conditional",
+            "note": "Synthetic fit label for deterministic evaluation."
+          },
+          "artwork": {
+            "kind": "generated-placeholder",
+            "uri": null
+          }
+        },
+        "explanation": {
+          "algorithm_version": "retro-next-algorithm-1.0",
+          "catalogue_revision": "synthetic-2026-01",
+          "availability": {
+            "scope": "on_device",
+            "label": "on_device",
+            "evidence": "Resolved filename/metadata join on the loaded device; not proof of purchase, ownership, contents or playability.",
+            "regions": [
+              "Synthetic"
+            ],
+            "device_variant_count": 1
+          },
+          "shared_mechanics": [
+            "arcade-difficulty",
+            "bullet-hell",
+            "shmup"
+          ],
+          "anchors": [
+            {
+              "id": "steam:900102",
+              "label": "Synthetic Anchor 900102",
+              "kind": "steam",
+              "similarity": 0.890883424852,
+              "shared_mechanics": [
+                "arcade-difficulty",
+                "bullet-hell",
+                "shmup"
+              ],
+              "playtime_minutes": 240
+            },
+            {
+              "id": "alpha-shmup",
+              "label": "Synthetic alpha shmup",
+              "kind": "retro",
+              "similarity": 0.666666666667,
+              "shared_mechanics": [
+                "arcade-difficulty",
+                "shmup"
+              ],
+              "tier": "S"
+            }
+          ],
+          "score": {
+            "preference_p": 0.397394954787,
+            "steam_affinity": 0.319859939717,
+            "nearest_steam_similarity": 0.890883424852,
+            "broader_steam_similarity": 0.635758311024,
+            "steam_reliability": 0.386723624296,
+            "editorial_prior": 0.63,
+            "retro_utility_r": 0.242885784196,
+            "nearest_retro_similarity": 0.666666666667,
+            "broader_retro_utility": 0.428857841964,
+            "retro_reliability": 0.4,
+            "alpha": 0.333333333333,
+            "session_fit": 0.71,
+            "handheld_fit": 0.45,
+            "direct_tier": null,
+            "left_to_right_bonus": 0.0,
+            "match_index": 0.345891897924
+          },
+          "caveats": [
+            "Match index is a heuristic, not a calibrated probability.",
+            "Evidence uses 3 curated mechanics; unknown mechanics are not inferred.",
+            "On-device evidence is filename-only and is not purchase ownership."
+          ]
+        }
+      },
+      {
+        "work": {
+          "id": "gamma-platformer",
+          "title": "Synthetic gamma platformer",
+          "series": "Labyrinth",
+          "genres": [
+            "platformer"
+          ],
+          "mechanics": [
+            "precision-platforming",
+            "score-chasing"
+          ],
+          "description": "Permission-free synthetic description for gamma-platformer.",
+          "releases": [
+            {
+              "platform": "genesis",
+              "platform_name": "Synthetic genesis",
+              "year": 1992
+            }
+          ],
+          "session_fit": {
+            "session": "levels",
+            "interruption_tolerance": "medium",
+            "handheld_fit": "good",
+            "note": "Synthetic fit label for deterministic evaluation."
+          },
+          "artwork": {
+            "kind": "generated-placeholder",
+            "uri": null
+          }
+        },
+        "explanation": {
+          "algorithm_version": "retro-next-algorithm-1.0",
+          "catalogue_revision": "synthetic-2026-01",
+          "availability": {
+            "scope": "on_device",
+            "label": "on_device",
+            "evidence": "Resolved filename/metadata join on the loaded device; not proof of purchase, ownership, contents or playability.",
+            "regions": [
+              "Synthetic"
+            ],
+            "device_variant_count": 1
+          },
+          "shared_mechanics": [
+            "score-chasing"
+          ],
+          "anchors": [
+            {
+              "id": "steam:900101",
+              "label": "Synthetic Anchor 900101",
+              "kind": "steam",
+              "similarity": 0.5,
+              "shared_mechanics": [
+                "score-chasing"
+              ],
+              "playtime_minutes": 900
+            },
+            {
+              "id": "delta-run-gun",
+              "label": "Synthetic delta run gun",
+              "kind": "retro",
+              "similarity": 0.5,
+              "shared_mechanics": [
+                "score-chasing"
+              ],
+              "tier": "A"
+            }
+          ],
+          "score": {
+            "preference_p": 0.289979071232,
+            "steam_affinity": 0.176638761642,
+            "nearest_steam_similarity": 0.5,
+            "broader_steam_similarity": 0.327028405251,
+            "steam_reliability": 0.386723624296,
+            "editorial_prior": 0.63,
+            "retro_utility_r": 0.18110175955,
+            "nearest_retro_similarity": 0.5,
+            "broader_retro_utility": 0.536017595503,
+            "retro_reliability": 0.4,
+            "alpha": 0.333333333333,
+            "session_fit": 0.822,
+            "handheld_fit": 0.8,
+            "direct_tier": null,
+            "left_to_right_bonus": 0.0,
+            "match_index": 0.253686634005
+          },
+          "caveats": [
+            "Match index is a heuristic, not a calibrated probability.",
+            "Evidence uses 2 curated mechanics; unknown mechanics are not inferred.",
+            "On-device evidence is filename-only and is not purchase ownership."
+          ]
+        }
+      },
+      {
+        "work": {
+          "id": "alpha-puzzle",
+          "title": "Synthetic alpha puzzle",
+          "series": "Blocks",
+          "genres": [
+            "puzzle"
+          ],
+          "mechanics": [
+            "puzzle",
+            "score-chasing"
+          ],
+          "description": "Permission-free synthetic description for alpha-puzzle.",
+          "releases": [
+            {
+              "platform": "gb",
+              "platform_name": "Synthetic gb",
+              "year": 1989
+            }
+          ],
+          "session_fit": {
+            "session": "rounds",
+            "interruption_tolerance": "high",
+            "handheld_fit": "excellent",
+            "note": "Synthetic fit label for deterministic evaluation."
+          },
+          "artwork": {
+            "kind": "generated-placeholder",
+            "uri": null
+          }
+        },
+        "explanation": {
+          "algorithm_version": "retro-next-algorithm-1.0",
+          "catalogue_revision": "synthetic-2026-01",
+          "availability": {
+            "scope": "on_device",
+            "label": "on_device",
+            "evidence": "Resolved filename/metadata join on the loaded device; not proof of purchase, ownership, contents or playability.",
+            "regions": [
+              "Synthetic"
+            ],
+            "device_variant_count": 1
+          },
+          "shared_mechanics": [
+            "score-chasing"
+          ],
+          "anchors": [
+            {
+              "id": "steam:900101",
+              "label": "Synthetic Anchor 900101",
+              "kind": "steam",
+              "similarity": 0.5,
+              "shared_mechanics": [
+                "score-chasing"
+              ],
+              "playtime_minutes": 900
+            },
+            {
+              "id": "delta-run-gun",
+              "label": "Synthetic delta run gun",
+              "kind": "retro",
+              "similarity": 0.5,
+              "shared_mechanics": [
+                "score-chasing"
+              ],
+              "tier": "A"
+            }
+          ],
+          "score": {
+            "preference_p": 0.289979071232,
+            "steam_affinity": 0.176638761642,
+            "nearest_steam_similarity": 0.5,
+            "broader_steam_similarity": 0.327028405251,
+            "steam_reliability": 0.386723624296,
+            "editorial_prior": 0.63,
+            "retro_utility_r": 0.18110175955,
+            "nearest_retro_similarity": 0.5,
+            "broader_retro_utility": 0.536017595503,
+            "retro_reliability": 0.4,
+            "alpha": 0.333333333333,
+            "session_fit": 0.902,
+            "handheld_fit": 1.0,
+            "direct_tier": null,
+            "left_to_right_bonus": 0.0,
+            "match_index": 0.253686634005
+          },
+          "caveats": [
+            "Match index is a heuristic, not a calibrated probability.",
+            "Evidence uses 2 curated mechanics; unknown mechanics are not inferred.",
+            "On-device evidence is filename-only and is not purchase ownership."
+          ]
+        }
+      },
+      {
+        "work": {
+          "id": "beta-deck",
+          "title": "Synthetic beta deck",
+          "series": "Cards",
+          "genres": [
+            "card-game"
+          ],
+          "mechanics": [
+            "deck-construction",
+            "grid-tactics"
+          ],
+          "description": "Permission-free synthetic description for beta-deck.",
+          "releases": [
+            {
+              "platform": "ngpc",
+              "platform_name": "Synthetic ngpc",
+              "year": 2000
+            }
+          ],
+          "session_fit": {
+            "session": "rounds",
+            "interruption_tolerance": "high",
+            "handheld_fit": "excellent",
+            "note": "Synthetic fit label for deterministic evaluation."
+          },
+          "artwork": {
+            "kind": "generated-placeholder",
+            "uri": null
+          }
+        },
+        "explanation": {
+          "algorithm_version": "retro-next-algorithm-1.0",
+          "catalogue_revision": "synthetic-2026-01",
+          "availability": {
+            "scope": "on_device",
+            "label": "on_device",
+            "evidence": "Resolved filename/metadata join on the loaded device; not proof of purchase, ownership, contents or playability.",
+            "regions": [
+              "Synthetic"
+            ],
+            "device_variant_count": 1
+          },
+          "shared_mechanics": [],
+          "anchors": [],
+          "score": {
+            "preference_p": 0.165,
+            "steam_affinity": 0.0,
+            "nearest_steam_similarity": null,
+            "broader_steam_similarity": 0.0,
+            "steam_reliability": 0.386723624296,
+            "editorial_prior": 0.66,
+            "retro_utility_r": 0.0,
+            "nearest_retro_similarity": null,
+            "broader_retro_utility": 0.0,
+            "retro_reliability": 0.4,
+            "alpha": 0.333333333333,
+            "session_fit": 0.902,
+            "handheld_fit": 1.0,
+            "direct_tier": null,
+            "left_to_right_bonus": 0.0,
+            "match_index": 0.11
+          },
+          "caveats": [
+            "Match index is a heuristic, not a calibrated probability.",
+            "Evidence uses 2 curated mechanics; unknown mechanics are not inferred.",
+            "On-device evidence is filename-only and is not purchase ownership."
+          ]
+        }
+      },
+      {
+        "work": {
+          "id": "beta-racing",
+          "title": "Synthetic beta racing",
+          "series": "Circuit",
+          "genres": [
+            "racing"
+          ],
+          "mechanics": [
+            "racing",
+            "vehicle-combat"
+          ],
+          "description": "Permission-free synthetic description for beta-racing.",
+          "releases": [
+            {
+              "platform": "gc",
+              "platform_name": "Synthetic gc",
+              "year": 2002
+            }
+          ],
+          "session_fit": {
+            "session": "rounds",
+            "interruption_tolerance": "medium",
+            "handheld_fit": "good",
+            "note": "Synthetic fit label for deterministic evaluation."
+          },
+          "artwork": {
+            "kind": "generated-placeholder",
+            "uri": null
+          }
+        },
+        "explanation": {
+          "algorithm_version": "retro-next-algorithm-1.0",
+          "catalogue_revision": "synthetic-2026-01",
+          "availability": {
+            "scope": "on_device",
+            "label": "on_device",
+            "evidence": "Resolved filename/metadata join on the loaded device; not proof of purchase, ownership, contents or playability.",
+            "regions": [
+              "Synthetic"
+            ],
+            "device_variant_count": 1
+          },
+          "shared_mechanics": [],
+          "anchors": [],
+          "score": {
+            "preference_p": 0.165,
+            "steam_affinity": 0.0,
+            "nearest_steam_similarity": null,
+            "broader_steam_similarity": 0.0,
+            "steam_reliability": 0.386723624296,
+            "editorial_prior": 0.66,
+            "retro_utility_r": 0.0,
+            "nearest_retro_similarity": null,
+            "broader_retro_utility": 0.0,
+            "retro_reliability": 0.4,
+            "alpha": 0.333333333333,
+            "session_fit": 0.822,
+            "handheld_fit": 0.8,
+            "direct_tier": null,
+            "left_to_right_bonus": 0.0,
+            "match_index": 0.11
+          },
+          "caveats": [
+            "Match index is a heuristic, not a calibrated probability.",
+            "Evidence uses 2 curated mechanics; unknown mechanics are not inferred.",
+            "On-device evidence is filename-only and is not purchase ownership."
+          ]
+        }
+      },
+      {
+        "work": {
+          "id": "beta-survival",
+          "title": "Synthetic beta survival",
+          "series": "Night",
+          "genres": [
+            "survival-horror"
+          ],
+          "mechanics": [
+            "survival-resource-management",
+            "management"
+          ],
+          "description": "Permission-free synthetic description for beta-survival.",
+          "releases": [
+            {
+              "platform": "gbc",
+              "platform_name": "Synthetic gbc",
+              "year": 2000
+            }
+          ],
+          "session_fit": {
+            "session": "missions",
+            "interruption_tolerance": "high",
+            "handheld_fit": "excellent",
+            "note": "Synthetic fit label for deterministic evaluation."
+          },
+          "artwork": {
+            "kind": "generated-placeholder",
+            "uri": null
+          }
+        },
+        "explanation": {
+          "algorithm_version": "retro-next-algorithm-1.0",
+          "catalogue_revision": "synthetic-2026-01",
+          "availability": {
+            "scope": "on_device",
+            "label": "on_device",
+            "evidence": "Resolved filename/metadata join on the loaded device; not proof of purchase, ownership, contents or playability.",
+            "regions": [
+              "Synthetic"
+            ],
+            "device_variant_count": 1
+          },
+          "shared_mechanics": [],
+          "anchors": [],
+          "score": {
+            "preference_p": 0.165,
+            "steam_affinity": 0.0,
+            "nearest_steam_similarity": null,
+            "broader_steam_similarity": 0.0,
+            "steam_reliability": 0.386723624296,
+            "editorial_prior": 0.66,
+            "retro_utility_r": 0.0,
+            "nearest_retro_similarity": null,
+            "broader_retro_utility": 0.0,
+            "retro_reliability": 0.4,
+            "alpha": 0.333333333333,
+            "session_fit": 0.854,
+            "handheld_fit": 1.0,
+            "direct_tier": null,
+            "left_to_right_bonus": 0.0,
+            "match_index": 0.11
+          },
+          "caveats": [
+            "Match index is a heuristic, not a calibrated probability.",
+            "Evidence uses 2 curated mechanics; unknown mechanics are not inferred.",
+            "On-device evidence is filename-only and is not purchase ownership."
+          ]
+        }
+      },
+      {
+        "work": {
+          "id": "beta-tactics",
+          "title": "Synthetic beta tactics",
+          "series": "Command",
+          "genres": [
+            "strategy"
+          ],
+          "mechanics": [
+            "grid-tactics",
+            "turn-based-rpg",
+            "party-rpg"
+          ],
+          "description": "Permission-free synthetic description for beta-tactics.",
+          "releases": [
+            {
+              "platform": "gba",
+              "platform_name": "Synthetic gba",
+              "year": 2002
+            }
+          ],
+          "session_fit": {
+            "session": "missions",
+            "interruption_tolerance": "high",
+            "handheld_fit": "excellent",
+            "note": "Synthetic fit label for deterministic evaluation."
+          },
+          "artwork": {
+            "kind": "generated-placeholder",
+            "uri": null
+          }
+        },
+        "explanation": {
+          "algorithm_version": "retro-next-algorithm-1.0",
+          "catalogue_revision": "synthetic-2026-01",
+          "availability": {
+            "scope": "on_device",
+            "label": "on_device",
+            "evidence": "Resolved filename/metadata join on the loaded device; not proof of purchase, ownership, contents or playability.",
+            "regions": [
+              "Synthetic"
+            ],
+            "device_variant_count": 1
+          },
+          "shared_mechanics": [],
+          "anchors": [],
+          "score": {
+            "preference_p": 0.165,
+            "steam_affinity": 0.0,
+            "nearest_steam_similarity": null,
+            "broader_steam_similarity": 0.0,
+            "steam_reliability": 0.386723624296,
+            "editorial_prior": 0.66,
+            "retro_utility_r": 0.0,
+            "nearest_retro_similarity": null,
+            "broader_retro_utility": 0.0,
+            "retro_reliability": 0.4,
+            "alpha": 0.333333333333,
+            "session_fit": 0.854,
+            "handheld_fit": 1.0,
+            "direct_tier": null,
+            "left_to_right_bonus": 0.0,
+            "match_index": 0.11
+          },
+          "caveats": [
+            "Match index is a heuristic, not a calibrated probability.",
+            "Evidence uses 3 curated mechanics; unknown mechanics are not inferred.",
+            "On-device evidence is filename-only and is not purchase ownership."
+          ]
+        }
+      },
+      {
+        "work": {
+          "id": "alpha-brawler",
+          "title": "Synthetic alpha brawler",
+          "series": "Streets",
+          "genres": [
+            "action"
+          ],
+          "mechanics": [
+            "beat-em-up",
+            "local-co-op"
+          ],
+          "description": "Permission-free synthetic description for alpha-brawler.",
+          "releases": [
+            {
+              "platform": "arcade",
+              "platform_name": "Synthetic arcade",
+              "year": 1991
+            }
+          ],
+          "session_fit": {
+            "session": "rounds",
+            "interruption_tolerance": "medium",
+            "handheld_fit": "good",
+            "note": "Synthetic fit label for deterministic evaluation."
+          },
+          "artwork": {
+            "kind": "generated-placeholder",
+            "uri": null
+          }
+        },
+        "explanation": {
+          "algorithm_version": "retro-next-algorithm-1.0",
+          "catalogue_revision": "synthetic-2026-01",
+          "availability": {
+            "scope": "on_device",
+            "label": "on_device",
+            "evidence": "Resolved filename/metadata join on the loaded device; not proof of purchase, ownership, contents or playability.",
+            "regions": [
+              "Synthetic"
+            ],
+            "device_variant_count": 1
+          },
+          "shared_mechanics": [],
+          "anchors": [],
+          "score": {
+            "preference_p": 0.1575,
+            "steam_affinity": 0.0,
+            "nearest_steam_similarity": null,
+            "broader_steam_similarity": 0.0,
+            "steam_reliability": 0.386723624296,
+            "editorial_prior": 0.63,
+            "retro_utility_r": 0.0,
+            "nearest_retro_similarity": null,
+            "broader_retro_utility": 0.0,
+            "retro_reliability": 0.4,
+            "alpha": 0.333333333333,
+            "session_fit": 0.822,
+            "handheld_fit": 0.8,
+            "direct_tier": null,
+            "left_to_right_bonus": 0.0,
+            "match_index": 0.105
+          },
+          "caveats": [
+            "Match index is a heuristic, not a calibrated probability.",
+            "Evidence uses 2 curated mechanics; unknown mechanics are not inferred.",
+            "On-device evidence is filename-only and is not purchase ownership."
+          ]
+        }
+      }
+    ],
+    "contrast": {
+      "work": {
+        "id": "beta-metroid",
+        "title": "Synthetic beta metroid",
+        "series": "Labyrinth",
+        "genres": [
+          "platformer"
+        ],
+        "mechanics": [
+          "nonlinear-exploration",
+          "exploration"
+        ],
+        "description": "Permission-free synthetic description for beta-metroid.",
+        "releases": [
+          {
+            "platform": "gba",
+            "platform_name": "Synthetic gba",
+            "year": 2003
+          }
+        ],
+        "session_fit": {
+          "session": "campaign",
+          "interruption_tolerance": "medium",
+          "handheld_fit": "excellent",
+          "note": "Synthetic fit label for deterministic evaluation."
+        },
+        "artwork": {
+          "kind": "generated-placeholder",
+          "uri": null
+        }
+      },
+      "explanation": {
+        "algorithm_version": "retro-next-algorithm-1.0",
+        "catalogue_revision": "synthetic-2026-01",
+        "availability": {
+          "scope": "on_device",
+          "label": "on_device",
+          "evidence": "Resolved filename/metadata join on the loaded device; not proof of purchase, ownership, contents or playability.",
+          "regions": [
+            "Synthetic"
+          ],
+          "device_variant_count": 1
+        },
+        "shared_mechanics": [],
+        "anchors": [],
+        "score": {
+          "preference_p": 0.165,
+          "steam_affinity": 0.0,
+          "nearest_steam_similarity": null,
+          "broader_steam_similarity": 0.0,
+          "steam_reliability": 0.386723624296,
+          "editorial_prior": 0.66,
+          "retro_utility_r": 0.0,
+          "nearest_retro_similarity": null,
+          "broader_retro_utility": 0.0,
+          "retro_reliability": 0.4,
+          "alpha": 0.333333333333,
+          "session_fit": 0.654,
+          "handheld_fit": 1.0,
+          "direct_tier": null,
+          "left_to_right_bonus": 0.0,
+          "match_index": 0.11
+        },
+        "caveats": [
+          "Match index is a heuristic, not a calibrated probability.",
+          "Evidence uses 2 curated mechanics; unknown mechanics are not inferred.",
+          "On-device evidence is filename-only and is not purchase ownership."
+        ]
+      },
+      "compared_to": "beta-shmup",
+      "contrast_distance": 1.0,
+      "differing_mechanics": [
+        "nonlinear-exploration",
+        "exploration"
+      ],
+      "differing_genres": [
+        "platformer"
+      ],
+      "rationale": "A known-feature contrast to Synthetic beta shmup: it differs in nonlinear-exploration, exploration and retains session, state and editorial eligibility."
+    },
+    "shortlist": []
+  }
+}
