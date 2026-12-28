@@ -1,5 +1,6 @@
-use crate::model::{Filters, Game, Preferences, Profile, RankedGame, Recommendation, TierSnapshot};
-use std::cmp::Ordering;
+use crate::model::Game;
+#[cfg(test)]
+use crate::model::{Filters, Preferences, TierSnapshot};
 use std::collections::{BTreeSet, HashMap};
 
 const BULLET_GAMES: &[&str] = &[
@@ -214,6 +215,46 @@ pub fn traits(game: &Game) -> BTreeSet<&'static str> {
         result.insert("story");
     }
 
+    // Session/trade-off dimensions are intentionally conservative phrase
+    // checks over the existing public editorial text, not inferred difficulty.
+    if contains_any(
+        &text,
+        &[
+            "demanding",
+            "punishing",
+            "unforgiving",
+            "difficult",
+            "brutal",
+            "hard mode",
+        ],
+    ) {
+        result.insert("challenging");
+    }
+    if contains_any(
+        &text,
+        &[
+            "long run",
+            "lengthy run",
+            "hour-long",
+            "expedition",
+            "long campaign",
+        ],
+    ) {
+        result.insert("long_runs");
+    }
+    if contains_any(
+        &text,
+        &[
+            "meta progression",
+            "persistent upgrade",
+            "permanent unlock",
+            "town upgrades",
+            "between runs",
+        ],
+    ) {
+        result.insert("meta_progression");
+    }
+
     let memberships: &[(&[&str], &'static str)] = &[
         (HORDE_SURVIVORS, "horde_survivor"),
         (TWIN_STICK, "twin_stick"),
@@ -232,6 +273,27 @@ pub fn traits(game: &Game) -> BTreeSet<&'static str> {
             result.insert(name);
         }
     }
+    // Unknown/custom games can supply the same evidence through explicit
+    // mechanics language; app-ID membership is no longer the only route.
+    for (name, needles) in [
+        ("horde_survivor", &["survivor-like", "horde survival"][..]),
+        ("twin_stick", &["twin-stick"][..]),
+        ("first_person", &["first-person"][..]),
+        ("poker_scoring", &["poker"][..]),
+        ("combo_scoring", &["combo scoring", "score targets"][..]),
+        ("dice_building", &["pool of dice", "customise dice"][..]),
+        ("positional_cards", &["positional cards"][..]),
+        ("auto_battler", &["auto-battl"][..]),
+        ("pinball_physics", &["pinball", "pegboard physics"][..]),
+        ("immersive_runs", &["immersive sim"][..]),
+    ] {
+        if contains_any(&text, needles) {
+            result.insert(name);
+        }
+    }
+    if text.contains("dungeon") && text.contains("loot") {
+        result.insert("dungeon_loot");
+    }
     result
 }
 
@@ -239,7 +301,7 @@ fn contains_any(text: &str, needles: &[&str]) -> bool {
     needles.iter().any(|needle| text.contains(needle))
 }
 
-fn feature_weight(feature: &str) -> f64 {
+pub(crate) fn feature_weight(feature: &str) -> f64 {
     match feature {
         "builds" => 0.16,
         "action" => 0.22,
@@ -254,6 +316,9 @@ fn feature_weight(feature: &str) -> f64 {
         "platformer" => 0.85,
         "tactical" => 0.85,
         "deckbuilder" => 1.15,
+        "challenging" => 0.55,
+        "long_runs" => 0.50,
+        "meta_progression" => 0.35,
         "horde_survivor" | "twin_stick" | "first_person" => 2.15,
         "poker_scoring" | "combo_scoring" | "dice_building" | "positional_cards" => 2.35,
         "auto_battler" | "pinball_physics" | "immersive_runs" | "dungeon_loot" => 2.10,
@@ -261,6 +326,7 @@ fn feature_weight(feature: &str) -> f64 {
     }
 }
 
+#[cfg(test)]
 fn similarity(candidate: &BTreeSet<&str>, anchor: &BTreeSet<&str>) -> f64 {
     if candidate.is_empty() || anchor.is_empty() {
         return 0.0;
@@ -715,7 +781,16 @@ const CURATED_RELATIONSHIPS: &[(&str, &str, f64, &str)] = &[
     ),
 ];
 
-fn curated_relationship(anchor: &str, candidate: &str) -> Option<(f64, &'static str)> {
+#[cfg(not(target_arch = "wasm32"))]
+#[allow(dead_code)]
+pub(crate) fn curated_pairs() -> Vec<(&'static str, &'static str)> {
+    CURATED_RELATIONSHIPS
+        .iter()
+        .map(|(left, right, _, _)| (*left, *right))
+        .collect()
+}
+
+pub(crate) fn curated_relationship(anchor: &str, candidate: &str) -> Option<(f64, &'static str)> {
     CURATED_RELATIONSHIPS
         .iter()
         .find(|(left, right, _, _)| {
@@ -724,6 +799,7 @@ fn curated_relationship(anchor: &str, candidate: &str) -> Option<(f64, &'static 
         .map(|(_, _, strength, description)| (*strength, *description))
 }
 
+#[cfg(test)]
 fn mechanical_similarity(anchor: &Game, candidate: &Game) -> f64 {
     let computed = similarity(&traits(candidate), &traits(anchor));
     match curated_relationship(&anchor.id, &candidate.id) {
@@ -732,398 +808,121 @@ fn mechanical_similarity(anchor: &Game, candidate: &Game) -> f64 {
     }
 }
 
-#[derive(Debug)]
-struct Match {
-    anchor: RankedGame,
-    similarity: f64,
+/// Corpus-aware roguelite mechanics. Editorial weights remain dominant; IDF is
+/// a bounded rarity adjustment rather than a substitute for mechanic curation.
+pub(crate) struct FeatureSpace {
+    features: Vec<BTreeSet<&'static str>>,
+    idf: HashMap<&'static str, f64>,
+    use_idf: bool,
 }
 
-fn tier_weight(tier_name: &str, position: usize) -> f64 {
-    match tier_name.trim().to_uppercase().as_str() {
-        "S+" | "S" => 14.0,
-        "A" | "A+" | "A-" => 10.0,
-        "B" | "B+" | "B-" => 6.5,
-        "C" | "C+" | "C-" => 3.5,
-        "D" | "D+" | "D-" => -2.0,
-        "F" => -10.0,
-        // Custom tier names still work: position supplies a decreasing weight.
-        _ => 10.0 - (position as f64 * 2.0),
-    }
-}
-
-fn ranked_games(games: &[Game], snapshot: &TierSnapshot) -> Vec<RankedGame> {
-    let mut ranked = Vec::new();
-    for (position, tier) in snapshot.tiers.iter().enumerate() {
-        let base_weight = tier_weight(&tier.name, position);
-        for (game_position, id) in tier.games.iter().enumerate() {
-            if let Some(game) = games.iter().find(|game| &game.id == id) {
-                // Within a tier, the leftmost game is the strongest signal.
-                // The bonus is deliberately gentle: 8%, 4%, 0%, -4% …, capped at 70%.
-                let order_weight = (1.08 - game_position as f64 * 0.04).max(0.70);
-                ranked.push(RankedGame {
-                    game: game.clone(),
-                    tier: tier.name.clone(),
-                    weight: base_weight * order_weight,
-                });
+impl FeatureSpace {
+    pub(crate) fn new(games: &[Game], use_idf: bool) -> Self {
+        let features = games.iter().map(traits).collect::<Vec<_>>();
+        let mut frequency = HashMap::<&'static str, usize>::new();
+        for game in &features {
+            for feature in game {
+                *frequency.entry(feature).or_default() += 1;
             }
         }
-    }
-    ranked.sort_by(|a, b| {
-        b.weight
-            .partial_cmp(&a.weight)
-            .unwrap_or(Ordering::Equal)
-            .then_with(|| a.game.name.cmp(&b.game.name))
-    });
-    ranked
-}
-
-fn candidate_tier_bonus(candidate: &Game, ranked: &[RankedGame]) -> f64 {
-    ranked
-        .iter()
-        .find(|entry| entry.game.id == candidate.id)
-        .map_or(0.0, |entry| {
-            if entry.weight < 0.0 {
-                entry.weight * 2.0
-            } else {
-                (entry.weight / 4.0).min(3.0)
-            }
-        })
-}
-
-fn primary_trait(game: &Game) -> &'static str {
-    let features = traits(game);
-    for feature in [
-        "deckbuilder",
-        "bullet",
-        "platformer",
-        "shooter",
-        "tactical",
-        "action",
-    ] {
-        if features.contains(feature) {
-            return feature;
-        }
-    }
-    "builds"
-}
-
-fn reason(candidate: &Game, matches: &[Match]) -> (String, Vec<String>) {
-    let direct = matches
-        .iter()
-        .filter_map(|entry| {
-            curated_relationship(&entry.anchor.game.id, &candidate.id).map(|(strength, text)| {
-                (strength * (0.75 + entry.anchor.weight / 20.0), entry, text)
-            })
-        })
-        .max_by(|a, b| a.0.partial_cmp(&b.0).unwrap_or(Ordering::Equal));
-    if let Some((_, best, description)) = direct {
-        return (
-            format!(
-                "{}. Chosen because you placed {} in {} tier.",
-                description, best.anchor.game.name, best.anchor.tier
-            ),
-            vec![best.anchor.game.id.clone()],
-        );
-    }
-
-    let primary = primary_trait(candidate);
-    let mut relevant: Vec<_> = matches
-        .iter()
-        .filter(|entry| traits(&entry.anchor.game).contains(primary))
-        .collect();
-    if relevant.is_empty() {
-        relevant = matches.iter().collect();
-    }
-    relevant.sort_by(|a, b| {
-        (b.similarity * b.anchor.weight)
-            .partial_cmp(&(a.similarity * a.anchor.weight))
-            .unwrap_or(Ordering::Equal)
-    });
-
-    let chosen: Vec<_> = relevant.into_iter().take(2).collect();
-    let ids = chosen
-        .iter()
-        .map(|entry| entry.anchor.game.id.clone())
-        .collect();
-    let trait_text = match primary {
-        "deckbuilder" => "Deckbuilding and run-based synergies",
-        "bullet" => "Dodging, hordes and build crafting",
-        "platformer" => "Action platforming and fresh builds",
-        "shooter" => "Fast combat and weapon synergies",
-        "tactical" => "Tactical decisions and changing runs",
-        "action" => "Action combat and run-based builds",
-        _ => "Build variety and repeatable runs",
-    };
-    let explanation = match chosen.as_slice() {
-        [] => format!("{trait_text}; waiting for more ranked games to refine the match."),
-        [one] => format!(
-            "{trait_text} match your {}-tier {}.",
-            one.anchor.tier, one.anchor.game.name
-        ),
-        [one, two] => format!(
-            "{trait_text} match your {}-tier {} and {}-tier {}.",
-            one.anchor.tier, one.anchor.game.name, two.anchor.tier, two.anchor.game.name
-        ),
-        _ => unreachable!(),
-    };
-    (explanation, ids)
-}
-
-pub fn recommend(
-    games: &[Game],
-    preferences: &Preferences,
-    filters: &Filters,
-    snapshot: &TierSnapshot,
-) -> Vec<Recommendation> {
-    let ranked = ranked_games(games, snapshot);
-    let anchors: Vec<_> = ranked
-        .iter()
-        .filter(|entry| entry.weight > 0.0)
-        .cloned()
-        .collect();
-    let negative_anchors: Vec<_> = ranked.iter().filter(|entry| entry.weight < 0.0).collect();
-    let mut recommendations = Vec::new();
-
-    for game in games {
-        if game.hours() >= filters.cap
-            || preferences.dismissed.contains(&game.id)
-            || preferences.completed.contains(&game.id)
-            || game.id == "606140"
-            || negative_anchors
-                .iter()
-                .any(|entry| entry.tier.eq_ignore_ascii_case("F") && entry.game.id == game.id)
-        {
-            continue;
-        }
-        let features = traits(game);
-        if filters.mood != "all" && !features.contains(filters.mood.as_str()) {
-            continue;
-        }
-
-        let mut matches: Vec<_> = anchors
-            .iter()
-            .map(|anchor| Match {
-                similarity: mechanical_similarity(&anchor.game, game),
-                anchor: anchor.clone(),
-            })
-            .filter(|entry| entry.similarity >= 0.30)
-            .collect();
-        matches.sort_by(|a, b| {
-            (b.similarity * b.anchor.weight)
-                .partial_cmp(&(a.similarity * a.anchor.weight))
-                .unwrap_or(Ordering::Equal)
-        });
-
-        let top: Vec<_> = matches.iter().take(4).collect();
-        let total_weight: f64 = top.iter().map(|entry| entry.anchor.weight.powf(1.6)).sum();
-        let affinity = if total_weight > 0.0 {
-            let weighted = top
-                .iter()
-                .map(|entry| entry.similarity.powi(2) * entry.anchor.weight.powf(1.6))
-                .sum::<f64>()
-                / total_weight;
-            let strongest = top[0].similarity;
-            weighted * 0.55 + strongest * 0.45
-        } else {
-            0.0
-        };
-        let negative_penalty = negative_anchors
-            .iter()
-            .map(|entry| mechanical_similarity(&entry.game, game) * entry.weight.abs() * 1.4)
-            .fold(0.0, f64::max);
-        let quality = ((f64::from(game.score.unwrap_or(72)) - 65.0) / 32.0).clamp(0.0, 1.0);
-        let discovery = if game.mins == 0 { 3.0 } else { 1.5 };
-        let mood_bonus = if filters.mood == "all" { 0.0 } else { 2.0 };
-        // Playtime is now only a tiny tie-breaker. The tier list drives the score.
-        let familiarity_tiebreak = (game.hours() + 1.0).ln().min(2.0);
-        let raw_score = (affinity * 76.0
-            + quality * 15.0
-            + discovery
-            + mood_bonus
-            + familiarity_tiebreak
-            + candidate_tier_bonus(game, &ranked)
-            - negative_penalty)
-            .clamp(1.0, 99.0);
-        let (reason, anchor_ids) = reason(game, &matches);
-        recommendations.push(Recommendation {
-            game: game.clone(),
-            score: raw_score.round() as u8,
-            reason,
-            traits: features.into_iter().collect(),
-            anchor_ids,
-            raw_score,
-        });
-    }
-
-    recommendations.sort_by(|a, b| {
-        b.raw_score
-            .partial_cmp(&a.raw_score)
-            .unwrap_or(Ordering::Equal)
-            .then_with(|| b.game.score.cmp(&a.game.score))
-            .then_with(|| a.game.name.cmp(&b.game.name))
-    });
-    recommendations
-}
-
-pub fn contrast(
-    games: &[Game],
-    preferences: &Preferences,
-    filters: &Filters,
-    snapshot: &TierSnapshot,
-) -> Option<Recommendation> {
-    let ranked = ranked_games(games, snapshot);
-    let anchors: Vec<_> = ranked.iter().filter(|entry| entry.weight > 0.0).collect();
-    let profile = profile(games, snapshot);
-    let dominant = profile
-        .leanings
-        .iter()
-        .take(2)
-        .map(|(name, _)| name.as_str())
-        .collect::<Vec<_>>()
-        .join(" / ");
-    let mut choices = Vec::new();
-
-    for game in games {
-        if game.hours() >= filters.cap
-            || preferences.dismissed.contains(&game.id)
-            || preferences.completed.contains(&game.id)
-            || game.id == "606140"
-            || ranked.iter().any(|entry| entry.game.id == game.id)
-        {
-            continue;
-        }
-        let features = traits(game);
-        let closest = anchors
-            .iter()
-            .map(|anchor| mechanical_similarity(&anchor.game, game))
-            .fold(0.0, f64::max);
-        let quality = ((f64::from(game.score.unwrap_or(70)) - 65.0) / 32.0).clamp(0.0, 1.0);
-        let novelty = features
-            .iter()
-            .filter(|feature| {
-                anchors
-                    .iter()
-                    .all(|anchor| !traits(&anchor.game).contains(*feature))
-            })
-            .map(|feature| feature_weight(feature))
-            .sum::<f64>()
-            .min(12.0);
-        let raw_score = ((1.0 - closest) * 60.0
-            + quality * 24.0
-            + novelty
-            + if game.mins == 0 { 3.0 } else { 0.0 })
-        .clamp(1.0, 99.0);
-        choices.push(Recommendation {
-            game: game.clone(),
-            score: raw_score.round() as u8,
-            reason: format!(
-                "{} Minimal overlap with your {}-leaning tier list makes it a deliberate palate cleanser.",
-                game.why, dominant
-            ),
-            traits: features.into_iter().collect(),
-            anchor_ids: Vec::new(),
-            raw_score,
-        });
-    }
-    choices.sort_by(|a, b| {
-        b.raw_score
-            .partial_cmp(&a.raw_score)
-            .unwrap_or(Ordering::Equal)
-    });
-    choices.into_iter().next()
-}
-
-pub fn filter_library(
-    mut recommendations: Vec<Recommendation>,
-    preferences: &Preferences,
-    filters: &Filters,
-) -> Vec<Recommendation> {
-    let query = normalise(&filters.q);
-    recommendations.retain(|recommendation| {
-        let game = &recommendation.game;
-        let matches_search =
-            query.is_empty() || normalise(&format!("{} {}", game.name, game.why)).contains(&query);
-        let matches_play = match filters.play.as_str() {
-            "unplayed" => game.mins == 0,
-            "started" => game.mins > 0,
-            "queue" => preferences.shortlist.contains(&game.id),
-            _ => true,
-        };
-        matches_search && matches_play
-    });
-
-    match filters.sort.as_str() {
-        "rating" => recommendations.sort_by(|a, b| {
-            b.game
-                .score
-                .cmp(&a.game.score)
-                .then_with(|| a.game.name.cmp(&b.game.name))
-        }),
-        "least" => recommendations.sort_by(|a, b| {
-            a.game
-                .mins
-                .cmp(&b.game.mins)
-                .then_with(|| b.raw_score.partial_cmp(&a.raw_score).unwrap())
-        }),
-        "name" => recommendations.sort_by(|a, b| a.game.name.cmp(&b.game.name)),
-        _ => {}
-    }
-    recommendations
-}
-
-fn normalise(text: &str) -> String {
-    text.chars()
-        .filter(|character| character.is_alphanumeric() || character.is_whitespace())
-        .flat_map(char::to_lowercase)
-        .collect()
-}
-
-pub fn profile(games: &[Game], snapshot: &TierSnapshot) -> Profile {
-    let anchors: Vec<_> = ranked_games(games, snapshot)
-        .into_iter()
-        .filter(|entry| entry.weight > 0.0)
-        .collect();
-    let mut totals: HashMap<&'static str, f64> = HashMap::new();
-    for anchor in &anchors {
-        for feature in traits(&anchor.game) {
-            if [
-                "action",
-                "deckbuilder",
-                "tactical",
-                "shooter",
-                "bullet",
-                "strategy",
-            ]
-            .contains(&feature)
-            {
-                *totals.entry(feature).or_default() += anchor.weight;
-            }
-        }
-    }
-    let maximum = totals.values().copied().fold(1.0, f64::max);
-    let mut leanings: Vec<_> = totals
-        .into_iter()
-        .map(|(name, value)| {
-            (
-                trait_label(name).to_owned(),
-                (value / maximum * 100.0) as u8,
-            )
-        })
-        .collect();
-    leanings.sort_by(|a, b| b.1.cmp(&a.1).then_with(|| a.0.cmp(&b.0)));
-    leanings.truncate(4);
-    Profile {
-        anchors: anchors
+        let n = games.len() as f64;
+        let idf = frequency
             .into_iter()
-            .take(5)
-            .map(|mut entry| {
-                entry.weight = (entry.weight * 1.0e12).round() / 1.0e12;
-                entry
+            .map(|(feature, df)| {
+                let df = df as f64;
+                (feature, (1.0 + (n - df + 0.5) / (df + 0.5)).ln())
             })
-            .collect(),
-        leanings,
+            .collect();
+        Self {
+            features,
+            idf,
+            use_idf,
+        }
+    }
+
+    pub(crate) fn of(&self, index: usize) -> &BTreeSet<&'static str> {
+        &self.features[index]
+    }
+
+    fn weight(&self, feature: &str) -> f64 {
+        let rarity = if self.use_idf {
+            0.75 + 0.25 * self.idf.get(feature).copied().unwrap_or(1.0)
+        } else {
+            1.0
+        };
+        feature_weight(feature) * rarity
+    }
+
+    pub(crate) fn similarity(&self, anchor: usize, candidate: usize) -> f64 {
+        let anchor_features = &self.features[anchor];
+        let candidate_features = &self.features[candidate];
+        if anchor_features.is_empty() || candidate_features.is_empty() {
+            return 0.0;
+        }
+        let numerator = anchor_features
+            .intersection(candidate_features)
+            .map(|feature| self.weight(feature).powi(2))
+            .sum::<f64>();
+        let anchor_norm = anchor_features
+            .iter()
+            .map(|feature| self.weight(feature).powi(2))
+            .sum::<f64>()
+            .sqrt();
+        let candidate_norm = candidate_features
+            .iter()
+            .map(|feature| self.weight(feature).powi(2))
+            .sum::<f64>()
+            .sqrt();
+        let mut score = numerator / (anchor_norm * candidate_norm).max(0.001);
+        let distinctive = anchor_features
+            .intersection(candidate_features)
+            .any(|feature| feature_weight(feature) >= 1.5);
+        if !distinctive {
+            let deck = anchor_features.contains("deckbuilder")
+                && candidate_features.contains("deckbuilder");
+            score = score.min(if deck { 0.52 } else { 0.24 });
+        }
+        score = score.clamp(0.0, 1.0);
+        score
+    }
+
+    pub(crate) fn similarity_games(&self, games: &[Game], anchor: usize, candidate: usize) -> f64 {
+        let computed = self.similarity(anchor, candidate);
+        match curated_relationship(&games[anchor].id, &games[candidate].id) {
+            Some((strength, _)) => (0.90 * strength + 0.10 * computed).min(1.0),
+            None => computed,
+        }
+    }
+
+    pub(crate) fn shared(&self, left: usize, right: usize) -> Vec<&'static str> {
+        let mut shared = self.features[left]
+            .intersection(&self.features[right])
+            .copied()
+            .collect::<Vec<_>>();
+        shared.sort_by(|left, right| {
+            self.weight(right)
+                .total_cmp(&self.weight(left))
+                .then_with(|| left.cmp(right))
+        });
+        shared
+    }
+
+    pub(crate) fn is_distinctive(&self, feature: &str) -> bool {
+        feature_weight(feature) >= 1.5
+    }
+
+    pub(crate) fn has_curated(&self, games: &[Game], left: usize, right: usize) -> bool {
+        curated_relationship(&games[left].id, &games[right].id).is_some()
     }
 }
+
+#[cfg(test)]
+use crate::hybrid::ranked_games;
+#[cfg(not(target_arch = "wasm32"))]
+#[allow(unused_imports)]
+pub use crate::hybrid::{EvaluationVariant, contrast_for_evaluation, recommend_for_evaluation};
+#[allow(unused_imports)]
+pub use crate::hybrid::{contrast, filter_library, neighbourhoods, profile, recommend};
 
 pub fn trait_label(trait_name: &str) -> &'static str {
     match trait_name {
@@ -1140,6 +939,9 @@ pub fn trait_label(trait_name: &str) -> &'static str {
         "quick" => "Quick runs",
         "strategy" => "Strategy",
         "story" => "Story",
+        "challenging" => "Demanding",
+        "long_runs" => "Longer runs",
+        "meta_progression" => "Meta progression",
         _ => "Roguelite",
     }
 }
@@ -1310,7 +1112,8 @@ mod tests {
         )
         .unwrap();
         assert!(pick.game.hours() < 10.0);
-        assert!(pick.reason.contains("palate cleanser"));
+        assert!(pick.reason.contains("connected change of pace"));
+        assert!(!pick.anchor_ids.is_empty());
         assert!(
             ranked_games(&games, &snapshot)
                 .iter()

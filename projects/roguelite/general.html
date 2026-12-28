@@ -7,7 +7,7 @@
   <meta name="description" content="Tier-driven roguelite recommendations for your low-hours Steam backlog, calculated locally by Rust WebAssembly.">
   <title>Library Next Run · General recommendations</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=6">
   <script>
     window.engineError = function(error) {
       const show = () => {
@@ -28,7 +28,7 @@
     window.addEventListener('unhandledrejection', (event) => { if (!window.engineBooted) window.engineError(event.reason); });
     setTimeout(() => { if (!window.engineBooted) window.engineError('Startup timed out. Try again, or use a current Firefox/Chrome browser.'); }, 20000);
   </script>
-  <script type="module">import('./online.js?v=5').catch(window.engineError);</script>
+  <script type="module">import('./online.js?v=6').catch(window.engineError);</script>
 </head>
 <body data-mode="general">
   <div class="pixel-sky" aria-hidden="true"><span class="moon"></span><span class="star one"></span><span class="star two"></span><span class="star three"></span><div class="mountains"></div></div>
@@ -50,6 +50,7 @@
       <div class="notice" id="notice" role="status" aria-live="polite" aria-atomic="true" hidden></div>
       <div id="loading" class="empty" role="status"><h3>Reading your library…</h3><p>The Rust WebAssembly engine is starting locally in your browser.</p></div>
       <div id="app" hidden>
+        <div class="session-context" id="session-context" role="status" hidden></div>
         <section class="spotlight" aria-label="Your top recommendation"><div id="hero"></div><aside class="profile-panel" id="profile" aria-labelledby="profile-title"></aside></section>
         <section class="contenders" id="contenders" aria-labelledby="contenders-title"></section>
         <section class="contrast-section" id="contrast"></section>
@@ -61,8 +62,10 @@
             <div class="select-field"><label for="play">Progress</label><select id="play" name="play"><option value="all">All progress</option><option value="unplayed">Unplayed</option><option value="started">Started</option><option value="queue">Shortlisted</option></select></div>
             <div class="select-field"><label for="cap">Played less than</label><select id="cap" name="cap"><option value="2">2 hours</option><option value="5">5 hours</option><option value="10">10 hours</option></select></div>
             <div class="select-field"><label for="sort">Sort</label><select id="sort" name="sort"><option value="match">Best match</option><option value="rating">Highest rated</option><option value="least">Least played</option><option value="name">Name A–Z</option></select></div>
+
             <button class="button primary apply" type="submit">Apply</button><button class="button ghost reset" id="reset" type="button">Reset</button>
           </form>
+
           <nav class="mood-shortcuts" id="moods" aria-label="Quick mood filters"><span>I want:</span></nav>
           <div class="results-note"><span id="cap-note"></span><div class="restore-actions"><button class="text-button" id="restore" type="button" hidden></button><button class="text-button" id="restore-completed" type="button" hidden></button></div></div>
           <div class="game-grid" id="games"></div>
@@ -74,7 +77,7 @@
     <footer class="footer">
       <section id="how-it-works"><details><summary>How general recommendations work</summary><div class="help-grid"><p><strong>1 · Median-relative engagement</strong> Playtime is compared with each game’s global median. Every playable game with playtime contributes to an all-anchor profile, weighted by confidence and capped by series.</p><p><strong>2 · Weighted tags and references</strong> Rust weights Steam community tags by votes, rank and rarity, then combines the all-anchor profile with the nearest played reference and lists concrete shared tags.</p><p><strong>3 · Bayesian quality and MMR</strong> Community review quality is shrunk toward a library prior, while MMR diversifies the recommendation head. Only playable, deduplicated games below your chosen cap appear.</p></div></details></section>
       <div class="library-update" id="update-library"><div><strong id="library-label">888-game Steam library</strong><small id="tier-label">General demo: median-relative engagement, weighted Steam tags, Bayesian quality and MMR diversity.</small></div><div class="online-imports"><label class="button ghost">Refresh CSV<input class="file-input" type="file" id="csv-file" accept=".csv,text/csv"></label></div></div>
-      <div class="footer-bottom"><span>Rust → WebAssembly · local-first · no analytics</span><span><a href="tier-list.html">Main tier list</a> · <a href="source/README.md">Source</a> · <a href="source/ALGORITHM.md">Algorithm</a> · <a href="source/EVALUATION.md">Evaluation</a> · <a href="SOURCES.md">Sources &amp; licenses</a> · <a href="../../portfolio.html">Portfolio</a></span></div>
+      <div class="footer-bottom"><span>Rust → WebAssembly · local-first · no analytics</span><span><a href="tier-list.html">Main tier list</a> · <a href="source/README.md">Source</a> · <a href="source/ALGORITHM.md">Algorithm</a> · <a href="source/RESEARCH.md">Research</a> · <a href="source/EVALUATION.md">Evaluation</a> · <a href="SOURCES.md">Sources &amp; licenses</a> · <a href="../../portfolio.html">Portfolio</a></span></div>
     </footer>
   </div>
   <dialog id="detail-dialog" aria-labelledby="detail-title"><div id="detail-content"></div></dialog>

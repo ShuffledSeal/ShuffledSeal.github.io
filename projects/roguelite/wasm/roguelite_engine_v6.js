@@ -1,4 +1,4 @@
-/* @ts-self-types="./roguelite_engine_v5.d.ts" */
+/* @ts-self-types="./roguelite_engine_v6.d.ts" */
 
 /**
  * Replace the current catalogue with the uploaded Steam library, also in Rust.
@@ -166,7 +166,7 @@ function __wbg_get_imports() {
     };
     return {
         __proto__: null,
-        "./roguelite_engine_v5_bg.js": import0,
+        "./roguelite_engine_v6_bg.js": import0,
     };
 }
 
@@ -361,7 +361,7 @@ async function __wbg_init_once(module_or_path) {
     }
 
     if (module_or_path === undefined) {
-        module_or_path = new URL('roguelite_engine_v5_bg.wasm', import.meta.url);
+        module_or_path = new URL('roguelite_engine_v6_bg.wasm', import.meta.url);
     }
     const imports = __wbg_get_imports();
 

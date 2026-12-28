@@ -1,0 +1,1495 @@
+{
+  "schema": "roguelite-semantic-neighbour-audit-1",
+  "model_revision": "d8c86521100d3556476a063fc2342036d45c106f",
+  "centering": "mean",
+  "games": [
+    {
+      "id": "synthetic-deck-a",
+      "name": "Synthetic deck a",
+      "nearest": [
+        {
+          "id": "synthetic-deck-d",
+          "name": "Synthetic deck d",
+          "cosine": 0.892099
+        },
+        {
+          "id": "synthetic-deck-b",
+          "name": "Synthetic deck b",
+          "cosine": 0.864766
+        },
+        {
+          "id": "synthetic-deck-e",
+          "name": "Synthetic deck e",
+          "cosine": 0.848955
+        },
+        {
+          "id": "synthetic-deck-c",
+          "name": "Synthetic deck c",
+          "cosine": 0.83725
+        },
+        {
+          "id": "synthetic-deck-f",
+          "name": "Synthetic deck f",
+          "cosine": 0.811613
+        }
+      ]
+    },
+    {
+      "id": "synthetic-deck-b",
+      "name": "Synthetic deck b",
+      "nearest": [
+        {
+          "id": "synthetic-deck-a",
+          "name": "Synthetic deck a",
+          "cosine": 0.864766
+        },
+        {
+          "id": "synthetic-deck-d",
+          "name": "Synthetic deck d",
+          "cosine": 0.820749
+        },
+        {
+          "id": "synthetic-deck-c",
+          "name": "Synthetic deck c",
+          "cosine": 0.781144
+        },
+        {
+          "id": "synthetic-deck-e",
+          "name": "Synthetic deck e",
+          "cosine": 0.757866
+        },
+        {
+          "id": "synthetic-deck-f",
+          "name": "Synthetic deck f",
+          "cosine": 0.730926
+        }
+      ]
+    },
+    {
+      "id": "synthetic-deck-c",
+      "name": "Synthetic deck c",
+      "nearest": [
+        {
+          "id": "synthetic-deck-a",
+          "name": "Synthetic deck a",
+          "cosine": 0.83725
+        },
+        {
+          "id": "synthetic-deck-d",
+          "name": "Synthetic deck d",
+          "cosine": 0.806934
+        },
+        {
+          "id": "synthetic-deck-b",
+          "name": "Synthetic deck b",
+          "cosine": 0.781144
+        },
+        {
+          "id": "synthetic-deck-e",
+          "name": "Synthetic deck e",
+          "cosine": 0.746213
+        },
+        {
+          "id": "synthetic-deck-f",
+          "name": "Synthetic deck f",
+          "cosine": 0.720839
+        }
+      ]
+    },
+    {
+      "id": "synthetic-deck-d",
+      "name": "Synthetic deck d",
+      "nearest": [
+        {
+          "id": "synthetic-deck-a",
+          "name": "Synthetic deck a",
+          "cosine": 0.892099
+        },
+        {
+          "id": "synthetic-deck-b",
+          "name": "Synthetic deck b",
+          "cosine": 0.820749
+        },
+        {
+          "id": "synthetic-deck-c",
+          "name": "Synthetic deck c",
+          "cosine": 0.806934
+        },
+        {
+          "id": "synthetic-deck-e",
+          "name": "Synthetic deck e",
+          "cosine": 0.800905
+        },
+        {
+          "id": "synthetic-deck-f",
+          "name": "Synthetic deck f",
+          "cosine": 0.765771
+        }
+      ]
+    },
+    {
+      "id": "synthetic-deck-e",
+      "name": "Synthetic deck e",
+      "nearest": [
+        {
+          "id": "synthetic-deck-a",
+          "name": "Synthetic deck a",
+          "cosine": 0.848955
+        },
+        {
+          "id": "synthetic-deck-d",
+          "name": "Synthetic deck d",
+          "cosine": 0.800905
+        },
+        {
+          "id": "synthetic-deck-b",
+          "name": "Synthetic deck b",
+          "cosine": 0.757866
+        },
+        {
+          "id": "synthetic-deck-c",
+          "name": "Synthetic deck c",
+          "cosine": 0.746213
+        },
+        {
+          "id": "synthetic-deck-f",
+          "name": "Synthetic deck f",
+          "cosine": 0.727407
+        }
+      ]
+    },
+    {
+      "id": "synthetic-deck-f",
+      "name": "Synthetic deck f",
+      "nearest": [
+        {
+          "id": "synthetic-deck-a",
+          "name": "Synthetic deck a",
+          "cosine": 0.811613
+        },
+        {
+          "id": "synthetic-deck-d",
+          "name": "Synthetic deck d",
+          "cosine": 0.765771
+        },
+        {
+          "id": "synthetic-deck-b",
+          "name": "Synthetic deck b",
+          "cosine": 0.730926
+        },
+        {
+          "id": "synthetic-deck-e",
+          "name": "Synthetic deck e",
+          "cosine": 0.727407
+        },
+        {
+          "id": "synthetic-deck-c",
+          "name": "Synthetic deck c",
+          "cosine": 0.720839
+        }
+      ]
+    },
+    {
+      "id": "synthetic-bullet-a",
+      "name": "Synthetic bullet a",
+      "nearest": [
+        {
+          "id": "synthetic-bullet-d",
+          "name": "Synthetic bullet d",
+          "cosine": 0.936812
+        },
+        {
+          "id": "synthetic-bullet-b",
+          "name": "Synthetic bullet b",
+          "cosine": 0.907449
+        },
+        {
+          "id": "synthetic-bullet-c",
+          "name": "Synthetic bullet c",
+          "cosine": 0.8983
+        },
+        {
+          "id": "synthetic-bullet-e",
+          "name": "Synthetic bullet e",
+          "cosine": 0.882649
+        },
+        {
+          "id": "synthetic-bullet-f",
+          "name": "Synthetic bullet f",
+          "cosine": 0.855122
+        }
+      ]
+    },
+    {
+      "id": "synthetic-bullet-b",
+      "name": "Synthetic bullet b",
+      "nearest": [
+        {
+          "id": "synthetic-bullet-a",
+          "name": "Synthetic bullet a",
+          "cosine": 0.907449
+        },
+        {
+          "id": "synthetic-bullet-d",
+          "name": "Synthetic bullet d",
+          "cosine": 0.882135
+        },
+        {
+          "id": "synthetic-bullet-c",
+          "name": "Synthetic bullet c",
+          "cosine": 0.851482
+        },
+        {
+          "id": "synthetic-bullet-e",
+          "name": "Synthetic bullet e",
+          "cosine": 0.813674
+        },
+        {
+          "id": "synthetic-bullet-f",
+          "name": "Synthetic bullet f",
+          "cosine": 0.807585
+        }
+      ]
+    },
+    {
+      "id": "synthetic-bullet-c",
+      "name": "Synthetic bullet c",
+      "nearest": [
+        {
+          "id": "synthetic-bullet-a",
+          "name": "Synthetic bullet a",
+          "cosine": 0.8983
+        },
+        {
+          "id": "synthetic-bullet-d",
+          "name": "Synthetic bullet d",
+          "cosine": 0.86779
+        },
+        {
+          "id": "synthetic-bullet-b",
+          "name": "Synthetic bullet b",
+          "cosine": 0.851482
+        },
+        {
+          "id": "synthetic-bullet-e",
+          "name": "Synthetic bullet e",
+          "cosine": 0.82638
+        },
+        {
+          "id": "synthetic-bullet-f",
+          "name": "Synthetic bullet f",
+          "cosine": 0.81113
+        }
+      ]
+    },
+    {
+      "id": "synthetic-bullet-d",
+      "name": "Synthetic bullet d",
+      "nearest": [
+        {
+          "id": "synthetic-bullet-a",
+          "name": "Synthetic bullet a",
+          "cosine": 0.936812
+        },
+        {
+          "id": "synthetic-bullet-b",
+          "name": "Synthetic bullet b",
+          "cosine": 0.882135
+        },
+        {
+          "id": "synthetic-bullet-c",
+          "name": "Synthetic bullet c",
+          "cosine": 0.86779
+        },
+        {
+          "id": "synthetic-bullet-e",
+          "name": "Synthetic bullet e",
+          "cosine": 0.850838
+        },
+        {
+          "id": "synthetic-bullet-f",
+          "name": "Synthetic bullet f",
+          "cosine": 0.812299
+        }
+      ]
+    },
+    {
+      "id": "synthetic-bullet-e",
+      "name": "Synthetic bullet e",
+      "nearest": [
+        {
+          "id": "synthetic-bullet-a",
+          "name": "Synthetic bullet a",
+          "cosine": 0.882649
+        },
+        {
+          "id": "synthetic-bullet-d",
+          "name": "Synthetic bullet d",
+          "cosine": 0.850838
+        },
+        {
+          "id": "synthetic-bullet-c",
+          "name": "Synthetic bullet c",
+          "cosine": 0.82638
+        },
+        {
+          "id": "synthetic-bullet-b",
+          "name": "Synthetic bullet b",
+          "cosine": 0.813674
+        },
+        {
+          "id": "synthetic-bullet-f",
+          "name": "Synthetic bullet f",
+          "cosine": 0.785542
+        }
+      ]
+    },
+    {
+      "id": "synthetic-bullet-f",
+      "name": "Synthetic bullet f",
+      "nearest": [
+        {
+          "id": "synthetic-bullet-a",
+          "name": "Synthetic bullet a",
+          "cosine": 0.855122
+        },
+        {
+          "id": "synthetic-bullet-d",
+          "name": "Synthetic bullet d",
+          "cosine": 0.812299
+        },
+        {
+          "id": "synthetic-bullet-c",
+          "name": "Synthetic bullet c",
+          "cosine": 0.81113
+        },
+        {
+          "id": "synthetic-bullet-b",
+          "name": "Synthetic bullet b",
+          "cosine": 0.807585
+        },
+        {
+          "id": "synthetic-bullet-e",
+          "name": "Synthetic bullet e",
+          "cosine": 0.785542
+        }
+      ]
+    },
+    {
+      "id": "synthetic-action-a",
+      "name": "Synthetic action a",
+      "nearest": [
+        {
+          "id": "synthetic-action-d",
+          "name": "Synthetic action d",
+          "cosine": 0.882154
+        },
+        {
+          "id": "synthetic-action-b",
+          "name": "Synthetic action b",
+          "cosine": 0.833004
+        },
+        {
+          "id": "synthetic-action-c",
+          "name": "Synthetic action c",
+          "cosine": 0.786948
+        },
+        {
+          "id": "synthetic-action-e",
+          "name": "Synthetic action e",
+          "cosine": 0.779197
+        },
+        {
+          "id": "synthetic-action-f",
+          "name": "Synthetic action f",
+          "cosine": 0.758953
+        }
+      ]
+    },
+    {
+      "id": "synthetic-action-b",
+      "name": "Synthetic action b",
+      "nearest": [
+        {
+          "id": "synthetic-action-a",
+          "name": "Synthetic action a",
+          "cosine": 0.833004
+        },
+        {
+          "id": "synthetic-action-d",
+          "name": "Synthetic action d",
+          "cosine": 0.783307
+        },
+        {
+          "id": "synthetic-action-c",
+          "name": "Synthetic action c",
+          "cosine": 0.732819
+        },
+        {
+          "id": "synthetic-action-e",
+          "name": "Synthetic action e",
+          "cosine": 0.685754
+        },
+        {
+          "id": "synthetic-action-f",
+          "name": "Synthetic action f",
+          "cosine": 0.684345
+        }
+      ]
+    },
+    {
+      "id": "synthetic-action-c",
+      "name": "Synthetic action c",
+      "nearest": [
+        {
+          "id": "synthetic-action-a",
+          "name": "Synthetic action a",
+          "cosine": 0.786948
+        },
+        {
+          "id": "synthetic-action-d",
+          "name": "Synthetic action d",
+          "cosine": 0.746995
+        },
+        {
+          "id": "synthetic-action-b",
+          "name": "Synthetic action b",
+          "cosine": 0.732819
+        },
+        {
+          "id": "synthetic-action-e",
+          "name": "Synthetic action e",
+          "cosine": 0.661382
+        },
+        {
+          "id": "synthetic-action-f",
+          "name": "Synthetic action f",
+          "cosine": 0.654121
+        }
+      ]
+    },
+    {
+      "id": "synthetic-action-d",
+      "name": "Synthetic action d",
+      "nearest": [
+        {
+          "id": "synthetic-action-a",
+          "name": "Synthetic action a",
+          "cosine": 0.882154
+        },
+        {
+          "id": "synthetic-action-b",
+          "name": "Synthetic action b",
+          "cosine": 0.783307
+        },
+        {
+          "id": "synthetic-action-e",
+          "name": "Synthetic action e",
+          "cosine": 0.747652
+        },
+        {
+          "id": "synthetic-action-c",
+          "name": "Synthetic action c",
+          "cosine": 0.746995
+        },
+        {
+          "id": "synthetic-action-f",
+          "name": "Synthetic action f",
+          "cosine": 0.70927
+        }
+      ]
+    },
+    {
+      "id": "synthetic-action-e",
+      "name": "Synthetic action e",
+      "nearest": [
+        {
+          "id": "synthetic-action-a",
+          "name": "Synthetic action a",
+          "cosine": 0.779197
+        },
+        {
+          "id": "synthetic-action-d",
+          "name": "Synthetic action d",
+          "cosine": 0.747652
+        },
+        {
+          "id": "synthetic-action-b",
+          "name": "Synthetic action b",
+          "cosine": 0.685754
+        },
+        {
+          "id": "synthetic-action-c",
+          "name": "Synthetic action c",
+          "cosine": 0.661382
+        },
+        {
+          "id": "synthetic-action-f",
+          "name": "Synthetic action f",
+          "cosine": 0.65153
+        }
+      ]
+    },
+    {
+      "id": "synthetic-action-f",
+      "name": "Synthetic action f",
+      "nearest": [
+        {
+          "id": "synthetic-action-a",
+          "name": "Synthetic action a",
+          "cosine": 0.758953
+        },
+        {
+          "id": "synthetic-action-d",
+          "name": "Synthetic action d",
+          "cosine": 0.70927
+        },
+        {
+          "id": "synthetic-action-b",
+          "name": "Synthetic action b",
+          "cosine": 0.684345
+        },
+        {
+          "id": "synthetic-action-c",
+          "name": "Synthetic action c",
+          "cosine": 0.654121
+        },
+        {
+          "id": "synthetic-action-e",
+          "name": "Synthetic action e",
+          "cosine": 0.65153
+        }
+      ]
+    },
+    {
+      "id": "synthetic-tactics-a",
+      "name": "Synthetic tactics a",
+      "nearest": [
+        {
+          "id": "synthetic-tactics-d",
+          "name": "Synthetic tactics d",
+          "cosine": 0.90072
+        },
+        {
+          "id": "synthetic-tactics-e",
+          "name": "Synthetic tactics e",
+          "cosine": 0.884427
+        },
+        {
+          "id": "synthetic-tactics-b",
+          "name": "Synthetic tactics b",
+          "cosine": 0.866966
+        },
+        {
+          "id": "synthetic-tactics-f",
+          "name": "Synthetic tactics f",
+          "cosine": 0.864965
+        },
+        {
+          "id": "synthetic-tactics-c",
+          "name": "Synthetic tactics c",
+          "cosine": 0.864324
+        }
+      ]
+    },
+    {
+      "id": "synthetic-tactics-b",
+      "name": "Synthetic tactics b",
+      "nearest": [
+        {
+          "id": "synthetic-tactics-a",
+          "name": "Synthetic tactics a",
+          "cosine": 0.866966
+        },
+        {
+          "id": "synthetic-tactics-d",
+          "name": "Synthetic tactics d",
+          "cosine": 0.825373
+        },
+        {
+          "id": "synthetic-tactics-c",
+          "name": "Synthetic tactics c",
+          "cosine": 0.788928
+        },
+        {
+          "id": "synthetic-tactics-e",
+          "name": "Synthetic tactics e",
+          "cosine": 0.783361
+        },
+        {
+          "id": "synthetic-tactics-f",
+          "name": "Synthetic tactics f",
+          "cosine": 0.774802
+        }
+      ]
+    },
+    {
+      "id": "synthetic-tactics-c",
+      "name": "Synthetic tactics c",
+      "nearest": [
+        {
+          "id": "synthetic-tactics-a",
+          "name": "Synthetic tactics a",
+          "cosine": 0.864324
+        },
+        {
+          "id": "synthetic-tactics-d",
+          "name": "Synthetic tactics d",
+          "cosine": 0.819754
+        },
+        {
+          "id": "synthetic-tactics-b",
+          "name": "Synthetic tactics b",
+          "cosine": 0.788928
+        },
+        {
+          "id": "synthetic-tactics-e",
+          "name": "Synthetic tactics e",
+          "cosine": 0.783635
+        },
+        {
+          "id": "synthetic-tactics-f",
+          "name": "Synthetic tactics f",
+          "cosine": 0.774274
+        }
+      ]
+    },
+    {
+      "id": "synthetic-tactics-d",
+      "name": "Synthetic tactics d",
+      "nearest": [
+        {
+          "id": "synthetic-tactics-a",
+          "name": "Synthetic tactics a",
+          "cosine": 0.90072
+        },
+        {
+          "id": "synthetic-tactics-e",
+          "name": "Synthetic tactics e",
+          "cosine": 0.827808
+        },
+        {
+          "id": "synthetic-tactics-b",
+          "name": "Synthetic tactics b",
+          "cosine": 0.825373
+        },
+        {
+          "id": "synthetic-tactics-c",
+          "name": "Synthetic tactics c",
+          "cosine": 0.819754
+        },
+        {
+          "id": "synthetic-tactics-f",
+          "name": "Synthetic tactics f",
+          "cosine": 0.804849
+        }
+      ]
+    },
+    {
+      "id": "synthetic-tactics-e",
+      "name": "Synthetic tactics e",
+      "nearest": [
+        {
+          "id": "synthetic-tactics-a",
+          "name": "Synthetic tactics a",
+          "cosine": 0.884427
+        },
+        {
+          "id": "synthetic-tactics-d",
+          "name": "Synthetic tactics d",
+          "cosine": 0.827808
+        },
+        {
+          "id": "synthetic-tactics-f",
+          "name": "Synthetic tactics f",
+          "cosine": 0.800953
+        },
+        {
+          "id": "synthetic-tactics-c",
+          "name": "Synthetic tactics c",
+          "cosine": 0.783635
+        },
+        {
+          "id": "synthetic-tactics-b",
+          "name": "Synthetic tactics b",
+          "cosine": 0.783361
+        }
+      ]
+    },
+    {
+      "id": "synthetic-tactics-f",
+      "name": "Synthetic tactics f",
+      "nearest": [
+        {
+          "id": "synthetic-tactics-a",
+          "name": "Synthetic tactics a",
+          "cosine": 0.864965
+        },
+        {
+          "id": "synthetic-tactics-d",
+          "name": "Synthetic tactics d",
+          "cosine": 0.804849
+        },
+        {
+          "id": "synthetic-tactics-e",
+          "name": "Synthetic tactics e",
+          "cosine": 0.800953
+        },
+        {
+          "id": "synthetic-tactics-b",
+          "name": "Synthetic tactics b",
+          "cosine": 0.774802
+        },
+        {
+          "id": "synthetic-tactics-c",
+          "name": "Synthetic tactics c",
+          "cosine": 0.774274
+        }
+      ]
+    },
+    {
+      "id": "synthetic-platform-a",
+      "name": "Synthetic platform a",
+      "nearest": [
+        {
+          "id": "synthetic-platform-b",
+          "name": "Synthetic platform b",
+          "cosine": 0.91637
+        },
+        {
+          "id": "synthetic-platform-d",
+          "name": "Synthetic platform d",
+          "cosine": 0.909595
+        },
+        {
+          "id": "synthetic-platform-c",
+          "name": "Synthetic platform c",
+          "cosine": 0.877755
+        },
+        {
+          "id": "synthetic-platform-e",
+          "name": "Synthetic platform e",
+          "cosine": 0.855518
+        },
+        {
+          "id": "synthetic-platform-f",
+          "name": "Synthetic platform f",
+          "cosine": 0.840651
+        }
+      ]
+    },
+    {
+      "id": "synthetic-platform-b",
+      "name": "Synthetic platform b",
+      "nearest": [
+        {
+          "id": "synthetic-platform-a",
+          "name": "Synthetic platform a",
+          "cosine": 0.91637
+        },
+        {
+          "id": "synthetic-platform-d",
+          "name": "Synthetic platform d",
+          "cosine": 0.884409
+        },
+        {
+          "id": "synthetic-platform-c",
+          "name": "Synthetic platform c",
+          "cosine": 0.855584
+        },
+        {
+          "id": "synthetic-platform-e",
+          "name": "Synthetic platform e",
+          "cosine": 0.820426
+        },
+        {
+          "id": "synthetic-platform-f",
+          "name": "Synthetic platform f",
+          "cosine": 0.798349
+        }
+      ]
+    },
+    {
+      "id": "synthetic-platform-c",
+      "name": "Synthetic platform c",
+      "nearest": [
+        {
+          "id": "synthetic-platform-a",
+          "name": "Synthetic platform a",
+          "cosine": 0.877755
+        },
+        {
+          "id": "synthetic-platform-b",
+          "name": "Synthetic platform b",
+          "cosine": 0.855584
+        },
+        {
+          "id": "synthetic-platform-d",
+          "name": "Synthetic platform d",
+          "cosine": 0.847557
+        },
+        {
+          "id": "synthetic-platform-e",
+          "name": "Synthetic platform e",
+          "cosine": 0.775376
+        },
+        {
+          "id": "synthetic-platform-f",
+          "name": "Synthetic platform f",
+          "cosine": 0.761762
+        }
+      ]
+    },
+    {
+      "id": "synthetic-platform-d",
+      "name": "Synthetic platform d",
+      "nearest": [
+        {
+          "id": "synthetic-platform-a",
+          "name": "Synthetic platform a",
+          "cosine": 0.909595
+        },
+        {
+          "id": "synthetic-platform-b",
+          "name": "Synthetic platform b",
+          "cosine": 0.884409
+        },
+        {
+          "id": "synthetic-platform-c",
+          "name": "Synthetic platform c",
+          "cosine": 0.847557
+        },
+        {
+          "id": "synthetic-platform-e",
+          "name": "Synthetic platform e",
+          "cosine": 0.823019
+        },
+        {
+          "id": "synthetic-platform-f",
+          "name": "Synthetic platform f",
+          "cosine": 0.797367
+        }
+      ]
+    },
+    {
+      "id": "synthetic-platform-e",
+      "name": "Synthetic platform e",
+      "nearest": [
+        {
+          "id": "synthetic-platform-a",
+          "name": "Synthetic platform a",
+          "cosine": 0.855518
+        },
+        {
+          "id": "synthetic-platform-d",
+          "name": "Synthetic platform d",
+          "cosine": 0.823019
+        },
+        {
+          "id": "synthetic-platform-b",
+          "name": "Synthetic platform b",
+          "cosine": 0.820426
+        },
+        {
+          "id": "synthetic-platform-c",
+          "name": "Synthetic platform c",
+          "cosine": 0.775376
+        },
+        {
+          "id": "synthetic-platform-f",
+          "name": "Synthetic platform f",
+          "cosine": 0.751616
+        }
+      ]
+    },
+    {
+      "id": "synthetic-platform-f",
+      "name": "Synthetic platform f",
+      "nearest": [
+        {
+          "id": "synthetic-platform-a",
+          "name": "Synthetic platform a",
+          "cosine": 0.840651
+        },
+        {
+          "id": "synthetic-platform-b",
+          "name": "Synthetic platform b",
+          "cosine": 0.798349
+        },
+        {
+          "id": "synthetic-platform-d",
+          "name": "Synthetic platform d",
+          "cosine": 0.797367
+        },
+        {
+          "id": "synthetic-platform-c",
+          "name": "Synthetic platform c",
+          "cosine": 0.761762
+        },
+        {
+          "id": "synthetic-platform-e",
+          "name": "Synthetic platform e",
+          "cosine": 0.751616
+        }
+      ]
+    },
+    {
+      "id": "synthetic-story-a",
+      "name": "Synthetic story a",
+      "nearest": [
+        {
+          "id": "synthetic-story-d",
+          "name": "Synthetic story d",
+          "cosine": 0.896586
+        },
+        {
+          "id": "synthetic-story-b",
+          "name": "Synthetic story b",
+          "cosine": 0.885112
+        },
+        {
+          "id": "synthetic-story-c",
+          "name": "Synthetic story c",
+          "cosine": 0.852988
+        },
+        {
+          "id": "synthetic-story-e",
+          "name": "Synthetic story e",
+          "cosine": 0.831867
+        },
+        {
+          "id": "synthetic-story-f",
+          "name": "Synthetic story f",
+          "cosine": 0.780459
+        }
+      ]
+    },
+    {
+      "id": "synthetic-story-b",
+      "name": "Synthetic story b",
+      "nearest": [
+        {
+          "id": "synthetic-story-a",
+          "name": "Synthetic story a",
+          "cosine": 0.885112
+        },
+        {
+          "id": "synthetic-story-d",
+          "name": "Synthetic story d",
+          "cosine": 0.842097
+        },
+        {
+          "id": "synthetic-story-c",
+          "name": "Synthetic story c",
+          "cosine": 0.810772
+        },
+        {
+          "id": "synthetic-story-e",
+          "name": "Synthetic story e",
+          "cosine": 0.768563
+        },
+        {
+          "id": "synthetic-story-f",
+          "name": "Synthetic story f",
+          "cosine": 0.731735
+        }
+      ]
+    },
+    {
+      "id": "synthetic-story-c",
+      "name": "Synthetic story c",
+      "nearest": [
+        {
+          "id": "synthetic-story-a",
+          "name": "Synthetic story a",
+          "cosine": 0.852988
+        },
+        {
+          "id": "synthetic-story-d",
+          "name": "Synthetic story d",
+          "cosine": 0.815089
+        },
+        {
+          "id": "synthetic-story-b",
+          "name": "Synthetic story b",
+          "cosine": 0.810772
+        },
+        {
+          "id": "synthetic-story-e",
+          "name": "Synthetic story e",
+          "cosine": 0.755261
+        },
+        {
+          "id": "synthetic-story-f",
+          "name": "Synthetic story f",
+          "cosine": 0.715469
+        }
+      ]
+    },
+    {
+      "id": "synthetic-story-d",
+      "name": "Synthetic story d",
+      "nearest": [
+        {
+          "id": "synthetic-story-a",
+          "name": "Synthetic story a",
+          "cosine": 0.896586
+        },
+        {
+          "id": "synthetic-story-b",
+          "name": "Synthetic story b",
+          "cosine": 0.842097
+        },
+        {
+          "id": "synthetic-story-c",
+          "name": "Synthetic story c",
+          "cosine": 0.815089
+        },
+        {
+          "id": "synthetic-story-e",
+          "name": "Synthetic story e",
+          "cosine": 0.796818
+        },
+        {
+          "id": "synthetic-story-f",
+          "name": "Synthetic story f",
+          "cosine": 0.740403
+        }
+      ]
+    },
+    {
+      "id": "synthetic-story-e",
+      "name": "Synthetic story e",
+      "nearest": [
+        {
+          "id": "synthetic-story-a",
+          "name": "Synthetic story a",
+          "cosine": 0.831867
+        },
+        {
+          "id": "synthetic-story-d",
+          "name": "Synthetic story d",
+          "cosine": 0.796818
+        },
+        {
+          "id": "synthetic-story-b",
+          "name": "Synthetic story b",
+          "cosine": 0.768563
+        },
+        {
+          "id": "synthetic-story-c",
+          "name": "Synthetic story c",
+          "cosine": 0.755261
+        },
+        {
+          "id": "synthetic-story-f",
+          "name": "Synthetic story f",
+          "cosine": 0.70562
+        }
+      ]
+    },
+    {
+      "id": "synthetic-story-f",
+      "name": "Synthetic story f",
+      "nearest": [
+        {
+          "id": "synthetic-story-a",
+          "name": "Synthetic story a",
+          "cosine": 0.780459
+        },
+        {
+          "id": "synthetic-story-d",
+          "name": "Synthetic story d",
+          "cosine": 0.740403
+        },
+        {
+          "id": "synthetic-story-b",
+          "name": "Synthetic story b",
+          "cosine": 0.731735
+        },
+        {
+          "id": "synthetic-story-c",
+          "name": "Synthetic story c",
+          "cosine": 0.715469
+        },
+        {
+          "id": "synthetic-story-e",
+          "name": "Synthetic story e",
+          "cosine": 0.70562
+        }
+      ]
+    },
+    {
+      "id": "synthetic-puzzle-a",
+      "name": "Synthetic puzzle a",
+      "nearest": [
+        {
+          "id": "synthetic-puzzle-b",
+          "name": "Synthetic puzzle b",
+          "cosine": 0.896733
+        },
+        {
+          "id": "synthetic-puzzle-d",
+          "name": "Synthetic puzzle d",
+          "cosine": 0.867218
+        },
+        {
+          "id": "synthetic-puzzle-c",
+          "name": "Synthetic puzzle c",
+          "cosine": 0.853541
+        },
+        {
+          "id": "synthetic-puzzle-e",
+          "name": "Synthetic puzzle e",
+          "cosine": 0.831619
+        },
+        {
+          "id": "synthetic-puzzle-f",
+          "name": "Synthetic puzzle f",
+          "cosine": 0.801227
+        }
+      ]
+    },
+    {
+      "id": "synthetic-puzzle-b",
+      "name": "Synthetic puzzle b",
+      "nearest": [
+        {
+          "id": "synthetic-puzzle-a",
+          "name": "Synthetic puzzle a",
+          "cosine": 0.896733
+        },
+        {
+          "id": "synthetic-puzzle-d",
+          "name": "Synthetic puzzle d",
+          "cosine": 0.829121
+        },
+        {
+          "id": "synthetic-puzzle-c",
+          "name": "Synthetic puzzle c",
+          "cosine": 0.814206
+        },
+        {
+          "id": "synthetic-puzzle-e",
+          "name": "Synthetic puzzle e",
+          "cosine": 0.771217
+        },
+        {
+          "id": "synthetic-puzzle-f",
+          "name": "Synthetic puzzle f",
+          "cosine": 0.754594
+        }
+      ]
+    },
+    {
+      "id": "synthetic-puzzle-c",
+      "name": "Synthetic puzzle c",
+      "nearest": [
+        {
+          "id": "synthetic-puzzle-a",
+          "name": "Synthetic puzzle a",
+          "cosine": 0.853541
+        },
+        {
+          "id": "synthetic-puzzle-b",
+          "name": "Synthetic puzzle b",
+          "cosine": 0.814206
+        },
+        {
+          "id": "synthetic-puzzle-d",
+          "name": "Synthetic puzzle d",
+          "cosine": 0.796671
+        },
+        {
+          "id": "synthetic-puzzle-e",
+          "name": "Synthetic puzzle e",
+          "cosine": 0.737505
+        },
+        {
+          "id": "synthetic-puzzle-f",
+          "name": "Synthetic puzzle f",
+          "cosine": 0.729811
+        }
+      ]
+    },
+    {
+      "id": "synthetic-puzzle-d",
+      "name": "Synthetic puzzle d",
+      "nearest": [
+        {
+          "id": "synthetic-puzzle-a",
+          "name": "Synthetic puzzle a",
+          "cosine": 0.867218
+        },
+        {
+          "id": "synthetic-puzzle-b",
+          "name": "Synthetic puzzle b",
+          "cosine": 0.829121
+        },
+        {
+          "id": "synthetic-puzzle-c",
+          "name": "Synthetic puzzle c",
+          "cosine": 0.796671
+        },
+        {
+          "id": "synthetic-puzzle-e",
+          "name": "Synthetic puzzle e",
+          "cosine": 0.769219
+        },
+        {
+          "id": "synthetic-puzzle-f",
+          "name": "Synthetic puzzle f",
+          "cosine": 0.735873
+        }
+      ]
+    },
+    {
+      "id": "synthetic-puzzle-e",
+      "name": "Synthetic puzzle e",
+      "nearest": [
+        {
+          "id": "synthetic-puzzle-a",
+          "name": "Synthetic puzzle a",
+          "cosine": 0.831619
+        },
+        {
+          "id": "synthetic-puzzle-b",
+          "name": "Synthetic puzzle b",
+          "cosine": 0.771217
+        },
+        {
+          "id": "synthetic-puzzle-d",
+          "name": "Synthetic puzzle d",
+          "cosine": 0.769219
+        },
+        {
+          "id": "synthetic-puzzle-c",
+          "name": "Synthetic puzzle c",
+          "cosine": 0.737505
+        },
+        {
+          "id": "synthetic-puzzle-f",
+          "name": "Synthetic puzzle f",
+          "cosine": 0.70506
+        }
+      ]
+    },
+    {
+      "id": "synthetic-puzzle-f",
+      "name": "Synthetic puzzle f",
+      "nearest": [
+        {
+          "id": "synthetic-puzzle-a",
+          "name": "Synthetic puzzle a",
+          "cosine": 0.801227
+        },
+        {
+          "id": "synthetic-puzzle-b",
+          "name": "Synthetic puzzle b",
+          "cosine": 0.754594
+        },
+        {
+          "id": "synthetic-puzzle-d",
+          "name": "Synthetic puzzle d",
+          "cosine": 0.735873
+        },
+        {
+          "id": "synthetic-puzzle-c",
+          "name": "Synthetic puzzle c",
+          "cosine": 0.729811
+        },
+        {
+          "id": "synthetic-puzzle-e",
+          "name": "Synthetic puzzle e",
+          "cosine": 0.70506
+        }
+      ]
+    },
+    {
+      "id": "synthetic-cozy-a",
+      "name": "Synthetic cozy a",
+      "nearest": [
+        {
+          "id": "synthetic-cozy-d",
+          "name": "Synthetic cozy d",
+          "cosine": 0.889032
+        },
+        {
+          "id": "synthetic-cozy-c",
+          "name": "Synthetic cozy c",
+          "cosine": 0.883647
+        },
+        {
+          "id": "synthetic-cozy-b",
+          "name": "Synthetic cozy b",
+          "cosine": 0.85911
+        },
+        {
+          "id": "synthetic-cozy-e",
+          "name": "Synthetic cozy e",
+          "cosine": 0.851546
+        },
+        {
+          "id": "synthetic-cozy-f",
+          "name": "Synthetic cozy f",
+          "cosine": 0.824612
+        }
+      ]
+    },
+    {
+      "id": "synthetic-cozy-b",
+      "name": "Synthetic cozy b",
+      "nearest": [
+        {
+          "id": "synthetic-cozy-a",
+          "name": "Synthetic cozy a",
+          "cosine": 0.85911
+        },
+        {
+          "id": "synthetic-cozy-d",
+          "name": "Synthetic cozy d",
+          "cosine": 0.795714
+        },
+        {
+          "id": "synthetic-cozy-c",
+          "name": "Synthetic cozy c",
+          "cosine": 0.793603
+        },
+        {
+          "id": "synthetic-cozy-e",
+          "name": "Synthetic cozy e",
+          "cosine": 0.749413
+        },
+        {
+          "id": "synthetic-cozy-f",
+          "name": "Synthetic cozy f",
+          "cosine": 0.744799
+        }
+      ]
+    },
+    {
+      "id": "synthetic-cozy-c",
+      "name": "Synthetic cozy c",
+      "nearest": [
+        {
+          "id": "synthetic-cozy-a",
+          "name": "Synthetic cozy a",
+          "cosine": 0.883647
+        },
+        {
+          "id": "synthetic-cozy-d",
+          "name": "Synthetic cozy d",
+          "cosine": 0.812624
+        },
+        {
+          "id": "synthetic-cozy-b",
+          "name": "Synthetic cozy b",
+          "cosine": 0.793603
+        },
+        {
+          "id": "synthetic-cozy-e",
+          "name": "Synthetic cozy e",
+          "cosine": 0.779841
+        },
+        {
+          "id": "synthetic-cozy-f",
+          "name": "Synthetic cozy f",
+          "cosine": 0.761466
+        }
+      ]
+    },
+    {
+      "id": "synthetic-cozy-d",
+      "name": "Synthetic cozy d",
+      "nearest": [
+        {
+          "id": "synthetic-cozy-a",
+          "name": "Synthetic cozy a",
+          "cosine": 0.889032
+        },
+        {
+          "id": "synthetic-cozy-c",
+          "name": "Synthetic cozy c",
+          "cosine": 0.812624
+        },
+        {
+          "id": "synthetic-cozy-b",
+          "name": "Synthetic cozy b",
+          "cosine": 0.795714
+        },
+        {
+          "id": "synthetic-cozy-e",
+          "name": "Synthetic cozy e",
+          "cosine": 0.791738
+        },
+        {
+          "id": "synthetic-cozy-f",
+          "name": "Synthetic cozy f",
+          "cosine": 0.756593
+        }
+      ]
+    },
+    {
+      "id": "synthetic-cozy-e",
+      "name": "Synthetic cozy e",
+      "nearest": [
+        {
+          "id": "synthetic-cozy-a",
+          "name": "Synthetic cozy a",
+          "cosine": 0.851546
+        },
+        {
+          "id": "synthetic-cozy-d",
+          "name": "Synthetic cozy d",
+          "cosine": 0.791738
+        },
+        {
+          "id": "synthetic-cozy-c",
+          "name": "Synthetic cozy c",
+          "cosine": 0.779841
+        },
+        {
+          "id": "synthetic-cozy-b",
+          "name": "Synthetic cozy b",
+          "cosine": 0.749413
+        },
+        {
+          "id": "synthetic-cozy-f",
+          "name": "Synthetic cozy f",
+          "cosine": 0.738639
+        }
+      ]
+    },
+    {
+      "id": "synthetic-cozy-f",
+      "name": "Synthetic cozy f",
+      "nearest": [
+        {
+          "id": "synthetic-cozy-a",
+          "name": "Synthetic cozy a",
+          "cosine": 0.824612
+        },
+        {
+          "id": "synthetic-cozy-c",
+          "name": "Synthetic cozy c",
+          "cosine": 0.761466
+        },
+        {
+          "id": "synthetic-cozy-d",
+          "name": "Synthetic cozy d",
+          "cosine": 0.756593
+        },
+        {
+          "id": "synthetic-cozy-b",
+          "name": "Synthetic cozy b",
+          "cosine": 0.744799
+        },
+        {
+          "id": "synthetic-cozy-e",
+          "name": "Synthetic cozy e",
+          "cosine": 0.738639
+        }
+      ]
+    }
+  ]
+}

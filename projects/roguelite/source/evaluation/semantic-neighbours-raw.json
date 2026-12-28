@@ -1,0 +1,5277 @@
+{
+  "schema": "roguelite-semantic-neighbour-audit-1",
+  "model_revision": "d8c86521100d3556476a063fc2342036d45c106f",
+  "centering": "none",
+  "games": [
+    {
+      "id": "1966900",
+      "name": "20 Minutes Till Dawn",
+      "nearest": [
+        {
+          "id": "2218750",
+          "name": "Halls of Torment",
+          "cosine": 0.80534
+        },
+        {
+          "id": "753420",
+          "name": "Dungreed",
+          "cosine": 0.797645
+        },
+        {
+          "id": "320040",
+          "name": "Moon Hunters",
+          "cosine": 0.794712
+        },
+        {
+          "id": "1040420",
+          "name": "Dreamscaper",
+          "cosine": 0.791501
+        },
+        {
+          "id": "1494810",
+          "name": "Mortal Sin",
+          "cosine": 0.787897
+        }
+      ]
+    },
+    {
+      "id": "322110",
+      "name": "20XX",
+      "nearest": [
+        {
+          "id": "323220",
+          "name": "Vagante",
+          "cosine": 0.841536
+        },
+        {
+          "id": "1092630",
+          "name": "Rogue Glitch Ultra",
+          "cosine": 0.832039
+        },
+        {
+          "id": "2088570",
+          "name": "Tiny Rogues",
+          "cosine": 0.831499
+        },
+        {
+          "id": "399640",
+          "name": "Flamebreak",
+          "cosine": 0.830758
+        },
+        {
+          "id": "1304680",
+          "name": "Voidigo",
+          "cosine": 0.830214
+        }
+      ]
+    },
+    {
+      "id": "2784470",
+      "name": "9 Kings",
+      "nearest": [
+        {
+          "id": "527230",
+          "name": "For The King",
+          "cosine": 0.852568
+        },
+        {
+          "id": "1676840",
+          "name": "For The King II",
+          "cosine": 0.817338
+        },
+        {
+          "id": "1076200",
+          "name": "Roguebook",
+          "cosine": 0.816836
+        },
+        {
+          "id": "2111090",
+          "name": "Let's! Revolution!",
+          "cosine": 0.79947
+        },
+        {
+          "id": "646570",
+          "name": "Slay the Spire",
+          "cosine": 0.797777
+        }
+      ]
+    },
+    {
+      "id": "1815570",
+      "name": "Aces & Adventures",
+      "nearest": [
+        {
+          "id": "1434540",
+          "name": "Zoeti",
+          "cosine": 0.8508
+        },
+        {
+          "id": "2379780",
+          "name": "Balatro",
+          "cosine": 0.839386
+        },
+        {
+          "id": "1260590",
+          "name": "Hadean Tactics",
+          "cosine": 0.833047
+        },
+        {
+          "id": "349730",
+          "name": "Popup Dungeon",
+          "cosine": 0.831236
+        },
+        {
+          "id": "311690",
+          "name": "Enter the Gungeon",
+          "cosine": 0.830536
+        }
+      ]
+    },
+    {
+      "id": "1336490",
+      "name": "Against the Storm",
+      "nearest": [
+        {
+          "id": "656350",
+          "name": "UnderMine",
+          "cosine": 0.783951
+        },
+        {
+          "id": "465200",
+          "name": "Fury Unleashed",
+          "cosine": 0.770533
+        },
+        {
+          "id": "512900",
+          "name": "Streets of Rogue",
+          "cosine": 0.767088
+        },
+        {
+          "id": "1494810",
+          "name": "Mortal Sin",
+          "cosine": 0.75594
+        },
+        {
+          "id": "1282730",
+          "name": "Loop Hero",
+          "cosine": 0.753149
+        }
+      ]
+    },
+    {
+      "id": "1056840",
+      "name": "Arcanium: Rise of Akhan",
+      "nearest": [
+        {
+          "id": "1076200",
+          "name": "Roguebook",
+          "cosine": 0.805255
+        },
+        {
+          "id": "322110",
+          "name": "20XX",
+          "cosine": 0.778904
+        },
+        {
+          "id": "943370",
+          "name": "Bravery and Greed",
+          "cosine": 0.775642
+        },
+        {
+          "id": "915310",
+          "name": "SNKRX",
+          "cosine": 0.773492
+        },
+        {
+          "id": "2784470",
+          "name": "9 Kings",
+          "cosine": 0.77049
+        }
+      ]
+    },
+    {
+      "id": "1280930",
+      "name": "Astral Ascent",
+      "nearest": [
+        {
+          "id": "646570",
+          "name": "Slay the Spire",
+          "cosine": 0.806751
+        },
+        {
+          "id": "322110",
+          "name": "20XX",
+          "cosine": 0.801793
+        },
+        {
+          "id": "445980",
+          "name": "Wizard of Legend",
+          "cosine": 0.795682
+        },
+        {
+          "id": "1815570",
+          "name": "Aces & Adventures",
+          "cosine": 0.794635
+        },
+        {
+          "id": "512900",
+          "name": "Streets of Rogue",
+          "cosine": 0.794171
+        }
+      ]
+    },
+    {
+      "id": "1755830",
+      "name": "Astrea: Six-Sided Oracles",
+      "nearest": [
+        {
+          "id": "1557740",
+          "name": "ROUNDS",
+          "cosine": 0.828009
+        },
+        {
+          "id": "1260590",
+          "name": "Hadean Tactics",
+          "cosine": 0.817905
+        },
+        {
+          "id": "1824580",
+          "name": "Dungeon Drafters",
+          "cosine": 0.814469
+        },
+        {
+          "id": "2097570",
+          "name": "StarVaders",
+          "cosine": 0.810373
+        },
+        {
+          "id": "1815570",
+          "name": "Aces & Adventures",
+          "cosine": 0.809681
+        }
+      ]
+    },
+    {
+      "id": "1234940",
+      "name": "Astronarch",
+      "nearest": [
+        {
+          "id": "1260590",
+          "name": "Hadean Tactics",
+          "cosine": 0.807173
+        },
+        {
+          "id": "320040",
+          "name": "Moon Hunters",
+          "cosine": 0.806584
+        },
+        {
+          "id": "1037020",
+          "name": "ScourgeBringer",
+          "cosine": 0.805359
+        },
+        {
+          "id": "322110",
+          "name": "20XX",
+          "cosine": 0.80284
+        },
+        {
+          "id": "858210",
+          "name": "Nova Drift",
+          "cosine": 0.79814
+        }
+      ]
+    },
+    {
+      "id": "757320",
+      "name": "Atomicrops",
+      "nearest": [
+        {
+          "id": "322110",
+          "name": "20XX",
+          "cosine": 0.799126
+        },
+        {
+          "id": "242680",
+          "name": "Nuclear Throne",
+          "cosine": 0.79312
+        },
+        {
+          "id": "656350",
+          "name": "UnderMine",
+          "cosine": 0.79183
+        },
+        {
+          "id": "452060",
+          "name": "Caveblazers",
+          "cosine": 0.789938
+        },
+        {
+          "id": "399640",
+          "name": "Flamebreak",
+          "cosine": 0.788009
+        }
+      ]
+    },
+    {
+      "id": "924970",
+      "name": "Back 4 Blood",
+      "nearest": [
+        {
+          "id": "322110",
+          "name": "20XX",
+          "cosine": 0.788811
+        },
+        {
+          "id": "1552080",
+          "name": "Deepest Chamber: Resurrection",
+          "cosine": 0.783381
+        },
+        {
+          "id": "527230",
+          "name": "For The King",
+          "cosine": 0.783239
+        },
+        {
+          "id": "1734320",
+          "name": "Brutal Orchestra",
+          "cosine": 0.781696
+        },
+        {
+          "id": "452060",
+          "name": "Caveblazers",
+          "cosine": 0.77955
+        }
+      ]
+    },
+    {
+      "id": "1970580",
+      "name": "Backpack Hero",
+      "nearest": [
+        {
+          "id": "1282730",
+          "name": "Loop Hero",
+          "cosine": 0.845878
+        },
+        {
+          "id": "1373260",
+          "name": "Obsidian Prince",
+          "cosine": 0.818401
+        },
+        {
+          "id": "399640",
+          "name": "Flamebreak",
+          "cosine": 0.816904
+        },
+        {
+          "id": "349730",
+          "name": "Popup Dungeon",
+          "cosine": 0.798491
+        },
+        {
+          "id": "1076200",
+          "name": "Roguebook",
+          "cosine": 0.798214
+        }
+      ]
+    },
+    {
+      "id": "688420",
+      "name": "Bad North: Jotunn Edition",
+      "nearest": [
+        {
+          "id": "1811990",
+          "name": "Wildfrost",
+          "cosine": 0.785587
+        },
+        {
+          "id": "601840",
+          "name": "Griftlands",
+          "cosine": 0.776211
+        },
+        {
+          "id": "753420",
+          "name": "Dungreed",
+          "cosine": 0.775266
+        },
+        {
+          "id": "1296830",
+          "name": "Warm Snow",
+          "cosine": 0.768595
+        },
+        {
+          "id": "1815570",
+          "name": "Aces & Adventures",
+          "cosine": 0.768173
+        }
+      ]
+    },
+    {
+      "id": "2379780",
+      "name": "Balatro",
+      "nearest": [
+        {
+          "id": "1811990",
+          "name": "Wildfrost",
+          "cosine": 0.843679
+        },
+        {
+          "id": "1815570",
+          "name": "Aces & Adventures",
+          "cosine": 0.839386
+        },
+        {
+          "id": "1557740",
+          "name": "ROUNDS",
+          "cosine": 0.83568
+        },
+        {
+          "id": "2400510",
+          "name": "Dungeons & Degenerate Gamblers",
+          "cosine": 0.831934
+        },
+        {
+          "id": "1434540",
+          "name": "Zoeti",
+          "cosine": 0.817893
+        }
+      ]
+    },
+    {
+      "id": "2062430",
+      "name": "BALL x PIT",
+      "nearest": [
+        {
+          "id": "452060",
+          "name": "Caveblazers",
+          "cosine": 0.788314
+        },
+        {
+          "id": "915230",
+          "name": "Zombie Rollerz: Pinball Heroes",
+          "cosine": 0.785392
+        },
+        {
+          "id": "1579020",
+          "name": "Golfie",
+          "cosine": 0.779344
+        },
+        {
+          "id": "585710",
+          "name": "Blazing Beaks",
+          "cosine": 0.77745
+        },
+        {
+          "id": "1552080",
+          "name": "Deepest Chamber: Resurrection",
+          "cosine": 0.775259
+        }
+      ]
+    },
+    {
+      "id": "371970",
+      "name": "Barony",
+      "nearest": [
+        {
+          "id": "349730",
+          "name": "Popup Dungeon",
+          "cosine": 0.808739
+        },
+        {
+          "id": "527230",
+          "name": "For The King",
+          "cosine": 0.801004
+        },
+        {
+          "id": "252630",
+          "name": "Eldritch",
+          "cosine": 0.796069
+        },
+        {
+          "id": "2525310",
+          "name": "Drop Duchy",
+          "cosine": 0.791949
+        },
+        {
+          "id": "1676840",
+          "name": "For The King II",
+          "cosine": 0.781364
+        }
+      ]
+    },
+    {
+      "id": "1072640",
+      "name": "Beat Blast",
+      "nearest": [
+        {
+          "id": "1734320",
+          "name": "Brutal Orchestra",
+          "cosine": 0.807122
+        },
+        {
+          "id": "465200",
+          "name": "Fury Unleashed",
+          "cosine": 0.801659
+        },
+        {
+          "id": "512900",
+          "name": "Streets of Rogue",
+          "cosine": 0.801185
+        },
+        {
+          "id": "1625450",
+          "name": "Muck",
+          "cosine": 0.799173
+        },
+        {
+          "id": "528230",
+          "name": "SYNTHETIK: Legion Rising",
+          "cosine": 0.797827
+        }
+      ]
+    },
+    {
+      "id": "585710",
+      "name": "Blazing Beaks",
+      "nearest": [
+        {
+          "id": "943370",
+          "name": "Bravery and Greed",
+          "cosine": 0.805682
+        },
+        {
+          "id": "656350",
+          "name": "UnderMine",
+          "cosine": 0.803952
+        },
+        {
+          "id": "1304680",
+          "name": "Voidigo",
+          "cosine": 0.803085
+        },
+        {
+          "id": "322110",
+          "name": "20XX",
+          "cosine": 0.799291
+        },
+        {
+          "id": "452060",
+          "name": "Caveblazers",
+          "cosine": 0.796042
+        }
+      ]
+    },
+    {
+      "id": "1944570",
+      "name": "Boneraiser Minions",
+      "nearest": [
+        {
+          "id": "1147560",
+          "name": "Skul: The Hero Slayer",
+          "cosine": 0.79719
+        },
+        {
+          "id": "465200",
+          "name": "Fury Unleashed",
+          "cosine": 0.783484
+        },
+        {
+          "id": "1282730",
+          "name": "Loop Hero",
+          "cosine": 0.781807
+        },
+        {
+          "id": "2111090",
+          "name": "Let's! Revolution!",
+          "cosine": 0.780746
+        },
+        {
+          "id": "452060",
+          "name": "Caveblazers",
+          "cosine": 0.778746
+        }
+      ]
+    },
+    {
+      "id": "943370",
+      "name": "Bravery and Greed",
+      "nearest": [
+        {
+          "id": "1282730",
+          "name": "Loop Hero",
+          "cosine": 0.829729
+        },
+        {
+          "id": "1359120",
+          "name": "The Dungeon Beneath",
+          "cosine": 0.827189
+        },
+        {
+          "id": "349730",
+          "name": "Popup Dungeon",
+          "cosine": 0.823253
+        },
+        {
+          "id": "399640",
+          "name": "Flamebreak",
+          "cosine": 0.820815
+        },
+        {
+          "id": "1796470",
+          "name": "Haste",
+          "cosine": 0.82052
+        }
+      ]
+    },
+    {
+      "id": "274500",
+      "name": "Brigador: Up-Armored Edition",
+      "nearest": [
+        {
+          "id": "452060",
+          "name": "Caveblazers",
+          "cosine": 0.804378
+        },
+        {
+          "id": "512900",
+          "name": "Streets of Rogue",
+          "cosine": 0.801439
+        },
+        {
+          "id": "590380",
+          "name": "Into the Breach",
+          "cosine": 0.798596
+        },
+        {
+          "id": "322110",
+          "name": "20XX",
+          "cosine": 0.786834
+        },
+        {
+          "id": "1037020",
+          "name": "ScourgeBringer",
+          "cosine": 0.785627
+        }
+      ]
+    },
+    {
+      "id": "1942280",
+      "name": "Brotato",
+      "nearest": [
+        {
+          "id": "2321470",
+          "name": "Deep Rock Galactic: Survivor",
+          "cosine": 0.807348
+        },
+        {
+          "id": "2088570",
+          "name": "Tiny Rogues",
+          "cosine": 0.800619
+        },
+        {
+          "id": "1093790",
+          "name": "Seals of the Bygone",
+          "cosine": 0.797036
+        },
+        {
+          "id": "858210",
+          "name": "Nova Drift",
+          "cosine": 0.795179
+        },
+        {
+          "id": "3405340",
+          "name": "Megabonk",
+          "cosine": 0.791022
+        }
+      ]
+    },
+    {
+      "id": "1734320",
+      "name": "Brutal Orchestra",
+      "nearest": [
+        {
+          "id": "322110",
+          "name": "20XX",
+          "cosine": 0.820056
+        },
+        {
+          "id": "656350",
+          "name": "UnderMine",
+          "cosine": 0.812868
+        },
+        {
+          "id": "1072640",
+          "name": "Beat Blast",
+          "cosine": 0.807122
+        },
+        {
+          "id": "1304680",
+          "name": "Voidigo",
+          "cosine": 0.789666
+        },
+        {
+          "id": "957960",
+          "name": "Inkulinati",
+          "cosine": 0.7883
+        }
+      ]
+    },
+    {
+      "id": "452060",
+      "name": "Caveblazers",
+      "nearest": [
+        {
+          "id": "418530",
+          "name": "Spelunky 2",
+          "cosine": 0.855205
+        },
+        {
+          "id": "512900",
+          "name": "Streets of Rogue",
+          "cosine": 0.839511
+        },
+        {
+          "id": "399640",
+          "name": "Flamebreak",
+          "cosine": 0.830491
+        },
+        {
+          "id": "753420",
+          "name": "Dungreed",
+          "cosine": 0.829846
+        },
+        {
+          "id": "2088570",
+          "name": "Tiny Rogues",
+          "cosine": 0.828667
+        }
+      ]
+    },
+    {
+      "id": "330020",
+      "name": "Children of Morta",
+      "nearest": [
+        {
+          "id": "1815570",
+          "name": "Aces & Adventures",
+          "cosine": 0.795093
+        },
+        {
+          "id": "1253920",
+          "name": "Rogue Legacy 2",
+          "cosine": 0.788283
+        },
+        {
+          "id": "320040",
+          "name": "Moon Hunters",
+          "cosine": 0.788209
+        },
+        {
+          "id": "753420",
+          "name": "Dungreed",
+          "cosine": 0.783235
+        },
+        {
+          "id": "418530",
+          "name": "Spelunky 2",
+          "cosine": 0.780972
+        }
+      ]
+    },
+    {
+      "id": "2179850",
+      "name": "Cobalt Core",
+      "nearest": [
+        {
+          "id": "1815570",
+          "name": "Aces & Adventures",
+          "cosine": 0.82233
+        },
+        {
+          "id": "1046300",
+          "name": "Pirates Outlaws",
+          "cosine": 0.813775
+        },
+        {
+          "id": "1625450",
+          "name": "Muck",
+          "cosine": 0.799541
+        },
+        {
+          "id": "1552080",
+          "name": "Deepest Chamber: Resurrection",
+          "cosine": 0.795949
+        },
+        {
+          "id": "2870340",
+          "name": "Decktamer",
+          "cosine": 0.793151
+        }
+      ]
+    },
+    {
+      "id": "1597200",
+      "name": "ConnecTank",
+      "nearest": [
+        {
+          "id": "1966720",
+          "name": "Lethal Company",
+          "cosine": 0.744562
+        },
+        {
+          "id": "3241660",
+          "name": "R.E.P.O.",
+          "cosine": 0.736162
+        },
+        {
+          "id": "2138710",
+          "name": "Sifu",
+          "cosine": 0.735605
+        },
+        {
+          "id": "368230",
+          "name": "Kingdom: Classic",
+          "cosine": 0.73404
+        },
+        {
+          "id": "1037020",
+          "name": "ScourgeBringer",
+          "cosine": 0.732297
+        }
+      ]
+    },
+    {
+      "id": "2289390",
+      "name": "Crab God",
+      "nearest": [
+        {
+          "id": "1637320",
+          "name": "Dome Keeper",
+          "cosine": 0.780834
+        },
+        {
+          "id": "606140",
+          "name": "Survived By",
+          "cosine": 0.776684
+        },
+        {
+          "id": "242680",
+          "name": "Nuclear Throne",
+          "cosine": 0.775059
+        },
+        {
+          "id": "1625450",
+          "name": "Muck",
+          "cosine": 0.768275
+        },
+        {
+          "id": "320040",
+          "name": "Moon Hunters",
+          "cosine": 0.767975
+        }
+      ]
+    },
+    {
+      "id": "2348090",
+      "name": "Crop Rotation",
+      "nearest": [
+        {
+          "id": "1557740",
+          "name": "ROUNDS",
+          "cosine": 0.820716
+        },
+        {
+          "id": "2525310",
+          "name": "Drop Duchy",
+          "cosine": 0.810374
+        },
+        {
+          "id": "2379780",
+          "name": "Balatro",
+          "cosine": 0.808213
+        },
+        {
+          "id": "1755830",
+          "name": "Astrea: Six-Sided Oracles",
+          "cosine": 0.807556
+        },
+        {
+          "id": "1260590",
+          "name": "Hadean Tactics",
+          "cosine": 0.803053
+        }
+      ]
+    },
+    {
+      "id": "873940",
+      "name": "Crying Suns",
+      "nearest": [
+        {
+          "id": "858210",
+          "name": "Nova Drift",
+          "cosine": 0.794975
+        },
+        {
+          "id": "320040",
+          "name": "Moon Hunters",
+          "cosine": 0.793073
+        },
+        {
+          "id": "212680",
+          "name": "FTL: Faster Than Light",
+          "cosine": 0.788649
+        },
+        {
+          "id": "322110",
+          "name": "20XX",
+          "cosine": 0.785706
+        },
+        {
+          "id": "1046300",
+          "name": "Pirates Outlaws",
+          "cosine": 0.785076
+        }
+      ]
+    },
+    {
+      "id": "247080",
+      "name": "Crypt of the NecroDancer",
+      "nearest": [
+        {
+          "id": "861540",
+          "name": "Dicey Dungeons",
+          "cosine": 0.825448
+        },
+        {
+          "id": "452060",
+          "name": "Caveblazers",
+          "cosine": 0.822517
+        },
+        {
+          "id": "325090",
+          "name": "Deep Dungeons of Doom",
+          "cosine": 0.813562
+        },
+        {
+          "id": "323220",
+          "name": "Vagante",
+          "cosine": 0.812383
+        },
+        {
+          "id": "250900",
+          "name": "The Binding of Isaac: Rebirth",
+          "cosine": 0.809883
+        }
+      ]
+    },
+    {
+      "id": "1313140",
+      "name": "Cult of the Lamb",
+      "nearest": [
+        {
+          "id": "646570",
+          "name": "Slay the Spire",
+          "cosine": 0.818794
+        },
+        {
+          "id": "1282730",
+          "name": "Loop Hero",
+          "cosine": 0.794838
+        },
+        {
+          "id": "512900",
+          "name": "Streets of Rogue",
+          "cosine": 0.788552
+        },
+        {
+          "id": "943370",
+          "name": "Bravery and Greed",
+          "cosine": 0.787665
+        },
+        {
+          "id": "1037020",
+          "name": "ScourgeBringer",
+          "cosine": 0.787307
+        }
+      ]
+    },
+    {
+      "id": "718670",
+      "name": "Cultist Simulator",
+      "nearest": [
+        {
+          "id": "512900",
+          "name": "Streets of Rogue",
+          "cosine": 0.786374
+        },
+        {
+          "id": "1040420",
+          "name": "Dreamscaper",
+          "cosine": 0.783846
+        },
+        {
+          "id": "1579020",
+          "name": "Golfie",
+          "cosine": 0.781124
+        },
+        {
+          "id": "349730",
+          "name": "Popup Dungeon",
+          "cosine": 0.778177
+        },
+        {
+          "id": "527230",
+          "name": "For The King",
+          "cosine": 0.777949
+        }
+      ]
+    },
+    {
+      "id": "1123770",
+      "name": "Curse of the Dead Gods",
+      "nearest": [
+        {
+          "id": "2218750",
+          "name": "Halls of Torment",
+          "cosine": 0.805584
+        },
+        {
+          "id": "1037020",
+          "name": "ScourgeBringer",
+          "cosine": 0.803125
+        },
+        {
+          "id": "943370",
+          "name": "Bravery and Greed",
+          "cosine": 0.799178
+        },
+        {
+          "id": "1304680",
+          "name": "Voidigo",
+          "cosine": 0.797904
+        },
+        {
+          "id": "1016790",
+          "name": "West of Dead",
+          "cosine": 0.793392
+        }
+      ]
+    },
+    {
+      "id": "1169740",
+      "name": "Danger Scavenger",
+      "nearest": [
+        {
+          "id": "1037020",
+          "name": "ScourgeBringer",
+          "cosine": 0.831753
+        },
+        {
+          "id": "943370",
+          "name": "Bravery and Greed",
+          "cosine": 0.792001
+        },
+        {
+          "id": "1625450",
+          "name": "Muck",
+          "cosine": 0.784528
+        },
+        {
+          "id": "1282730",
+          "name": "Loop Hero",
+          "cosine": 0.781957
+        },
+        {
+          "id": "528230",
+          "name": "SYNTHETIK: Legion Rising",
+          "cosine": 0.781725
+        }
+      ]
+    },
+    {
+      "id": "262060",
+      "name": "Darkest Dungeon",
+      "nearest": [
+        {
+          "id": "1359120",
+          "name": "The Dungeon Beneath",
+          "cosine": 0.841894
+        },
+        {
+          "id": "325090",
+          "name": "Deep Dungeons of Doom",
+          "cosine": 0.819547
+        },
+        {
+          "id": "943370",
+          "name": "Bravery and Greed",
+          "cosine": 0.81757
+        },
+        {
+          "id": "1039360",
+          "name": "Eyes in the Dark",
+          "cosine": 0.810779
+        },
+        {
+          "id": "399640",
+          "name": "Flamebreak",
+          "cosine": 0.806715
+        }
+      ]
+    },
+    {
+      "id": "1868140",
+      "name": "DAVE THE DIVER",
+      "nearest": [
+        {
+          "id": "452060",
+          "name": "Caveblazers",
+          "cosine": 0.766728
+        },
+        {
+          "id": "2321470",
+          "name": "Deep Rock Galactic: Survivor",
+          "cosine": 0.748965
+        },
+        {
+          "id": "606150",
+          "name": "Moonlighter",
+          "cosine": 0.746881
+        },
+        {
+          "id": "1557740",
+          "name": "ROUNDS",
+          "cosine": 0.745343
+        },
+        {
+          "id": "2218750",
+          "name": "Halls of Torment",
+          "cosine": 0.741143
+        }
+      ]
+    },
+    {
+      "id": "588650",
+      "name": "Dead Cells",
+      "nearest": [
+        {
+          "id": "1484720",
+          "name": "Dead Estate",
+          "cosine": 0.814507
+        },
+        {
+          "id": "308600",
+          "name": "Skillshot City",
+          "cosine": 0.811164
+        },
+        {
+          "id": "452060",
+          "name": "Caveblazers",
+          "cosine": 0.802963
+        },
+        {
+          "id": "2088570",
+          "name": "Tiny Rogues",
+          "cosine": 0.800252
+        },
+        {
+          "id": "242680",
+          "name": "Nuclear Throne",
+          "cosine": 0.798013
+        }
+      ]
+    },
+    {
+      "id": "1484720",
+      "name": "Dead Estate",
+      "nearest": [
+        {
+          "id": "1016790",
+          "name": "West of Dead",
+          "cosine": 0.820917
+        },
+        {
+          "id": "588650",
+          "name": "Dead Cells",
+          "cosine": 0.814507
+        },
+        {
+          "id": "1304680",
+          "name": "Voidigo",
+          "cosine": 0.803869
+        },
+        {
+          "id": "2006140",
+          "name": "Withering Rooms",
+          "cosine": 0.799611
+        },
+        {
+          "id": "1039360",
+          "name": "Eyes in the Dark",
+          "cosine": 0.797458
+        }
+      ]
+    },
+    {
+      "id": "252610",
+      "name": "Death Road to Canada",
+      "nearest": [
+        {
+          "id": "512900",
+          "name": "Streets of Rogue",
+          "cosine": 0.79548
+        },
+        {
+          "id": "588650",
+          "name": "Dead Cells",
+          "cosine": 0.785038
+        },
+        {
+          "id": "1282730",
+          "name": "Loop Hero",
+          "cosine": 0.784996
+        },
+        {
+          "id": "452060",
+          "name": "Caveblazers",
+          "cosine": 0.784792
+        },
+        {
+          "id": "224820",
+          "name": "Super House of Dead Ninjas",
+          "cosine": 0.783153
+        }
+      ]
+    },
+    {
+      "id": "2870340",
+      "name": "Decktamer",
+      "nearest": [
+        {
+          "id": "1811990",
+          "name": "Wildfrost",
+          "cosine": 0.80662
+        },
+        {
+          "id": "1046300",
+          "name": "Pirates Outlaws",
+          "cosine": 0.800783
+        },
+        {
+          "id": "1142080",
+          "name": "Pawnbarian",
+          "cosine": 0.797072
+        },
+        {
+          "id": "1078200",
+          "name": "Spirits Abyss",
+          "cosine": 0.7959
+        },
+        {
+          "id": "1373260",
+          "name": "Obsidian Prince",
+          "cosine": 0.793843
+        }
+      ]
+    },
+    {
+      "id": "325090",
+      "name": "Deep Dungeons of Doom",
+      "nearest": [
+        {
+          "id": "349730",
+          "name": "Popup Dungeon",
+          "cosine": 0.845602
+        },
+        {
+          "id": "1359120",
+          "name": "The Dungeon Beneath",
+          "cosine": 0.843736
+        },
+        {
+          "id": "2218750",
+          "name": "Halls of Torment",
+          "cosine": 0.84161
+        },
+        {
+          "id": "861540",
+          "name": "Dicey Dungeons",
+          "cosine": 0.831752
+        },
+        {
+          "id": "943370",
+          "name": "Bravery and Greed",
+          "cosine": 0.819935
+        }
+      ]
+    },
+    {
+      "id": "2321470",
+      "name": "Deep Rock Galactic: Survivor",
+      "nearest": [
+        {
+          "id": "1942280",
+          "name": "Brotato",
+          "cosine": 0.807348
+        },
+        {
+          "id": "242680",
+          "name": "Nuclear Throne",
+          "cosine": 0.806379
+        },
+        {
+          "id": "2088570",
+          "name": "Tiny Rogues",
+          "cosine": 0.794523
+        },
+        {
+          "id": "858210",
+          "name": "Nova Drift",
+          "cosine": 0.791125
+        },
+        {
+          "id": "452060",
+          "name": "Caveblazers",
+          "cosine": 0.790229
+        }
+      ]
+    },
+    {
+      "id": "1552080",
+      "name": "Deepest Chamber: Resurrection",
+      "nearest": [
+        {
+          "id": "1285670",
+          "name": "Post Void",
+          "cosine": 0.827353
+        },
+        {
+          "id": "606140",
+          "name": "Survived By",
+          "cosine": 0.818733
+        },
+        {
+          "id": "452060",
+          "name": "Caveblazers",
+          "cosine": 0.805901
+        },
+        {
+          "id": "1557740",
+          "name": "ROUNDS",
+          "cosine": 0.805614
+        },
+        {
+          "id": "527230",
+          "name": "For The King",
+          "cosine": 0.80194
+        }
+      ]
+    },
+    {
+      "id": "1996430",
+      "name": "Dicefolk",
+      "nearest": [
+        {
+          "id": "861540",
+          "name": "Dicey Dungeons",
+          "cosine": 0.858599
+        },
+        {
+          "id": "1102190",
+          "name": "Monster Train",
+          "cosine": 0.832054
+        },
+        {
+          "id": "601840",
+          "name": "Griftlands",
+          "cosine": 0.82804
+        },
+        {
+          "id": "349730",
+          "name": "Popup Dungeon",
+          "cosine": 0.82234
+        },
+        {
+          "id": "2400510",
+          "name": "Dungeons & Degenerate Gamblers",
+          "cosine": 0.816713
+        }
+      ]
+    },
+    {
+      "id": "861540",
+      "name": "Dicey Dungeons",
+      "nearest": [
+        {
+          "id": "1996430",
+          "name": "Dicefolk",
+          "cosine": 0.858599
+        },
+        {
+          "id": "1824580",
+          "name": "Dungeon Drafters",
+          "cosine": 0.846608
+        },
+        {
+          "id": "349730",
+          "name": "Popup Dungeon",
+          "cosine": 0.845417
+        },
+        {
+          "id": "2400510",
+          "name": "Dungeons & Degenerate Gamblers",
+          "cosine": 0.836176
+        },
+        {
+          "id": "325090",
+          "name": "Deep Dungeons of Doom",
+          "cosine": 0.831752
+        }
+      ]
+    },
+    {
+      "id": "1637320",
+      "name": "Dome Keeper",
+      "nearest": [
+        {
+          "id": "1625450",
+          "name": "Muck",
+          "cosine": 0.794403
+        },
+        {
+          "id": "656350",
+          "name": "UnderMine",
+          "cosine": 0.791262
+        },
+        {
+          "id": "1552080",
+          "name": "Deepest Chamber: Resurrection",
+          "cosine": 0.790956
+        },
+        {
+          "id": "219740",
+          "name": "Don't Starve",
+          "cosine": 0.7856
+        },
+        {
+          "id": "590380",
+          "name": "Into the Breach",
+          "cosine": 0.782537
+        }
+      ]
+    },
+    {
+      "id": "219740",
+      "name": "Don't Starve",
+      "nearest": [
+        {
+          "id": "1625450",
+          "name": "Muck",
+          "cosine": 0.832471
+        },
+        {
+          "id": "322330",
+          "name": "Don't Starve Together",
+          "cosine": 0.830039
+        },
+        {
+          "id": "323220",
+          "name": "Vagante",
+          "cosine": 0.804745
+        },
+        {
+          "id": "2138710",
+          "name": "Sifu",
+          "cosine": 0.803701
+        },
+        {
+          "id": "382490",
+          "name": "Relic Hunters Zero: Remix",
+          "cosine": 0.800254
+        }
+      ]
+    },
+    {
+      "id": "322330",
+      "name": "Don't Starve Together",
+      "nearest": [
+        {
+          "id": "219740",
+          "name": "Don't Starve",
+          "cosine": 0.830039
+        },
+        {
+          "id": "606140",
+          "name": "Survived By",
+          "cosine": 0.742572
+        },
+        {
+          "id": "1625450",
+          "name": "Muck",
+          "cosine": 0.741519
+        },
+        {
+          "id": "1637320",
+          "name": "Dome Keeper",
+          "cosine": 0.734367
+        },
+        {
+          "id": "1953230",
+          "name": "Whisper Mountain Outbreak",
+          "cosine": 0.732222
+        }
+      ]
+    },
+    {
+      "id": "1865780",
+      "name": "Downfall (Slay the Spire)",
+      "nearest": [
+        {
+          "id": "646570",
+          "name": "Slay the Spire",
+          "cosine": 0.863146
+        },
+        {
+          "id": "2868840",
+          "name": "Slay the Spire 2",
+          "cosine": 0.831812
+        },
+        {
+          "id": "1102190",
+          "name": "Monster Train",
+          "cosine": 0.80205
+        },
+        {
+          "id": "1557740",
+          "name": "ROUNDS",
+          "cosine": 0.78003
+        },
+        {
+          "id": "2870340",
+          "name": "Decktamer",
+          "cosine": 0.776679
+        }
+      ]
+    },
+    {
+      "id": "1040420",
+      "name": "Dreamscaper",
+      "nearest": [
+        {
+          "id": "322110",
+          "name": "20XX",
+          "cosine": 0.819579
+        },
+        {
+          "id": "1824580",
+          "name": "Dungeon Drafters",
+          "cosine": 0.813743
+        },
+        {
+          "id": "1039360",
+          "name": "Eyes in the Dark",
+          "cosine": 0.812705
+        },
+        {
+          "id": "399640",
+          "name": "Flamebreak",
+          "cosine": 0.809449
+        },
+        {
+          "id": "452060",
+          "name": "Caveblazers",
+          "cosine": 0.809209
+        }
+      ]
+    },
+    {
+      "id": "2525310",
+      "name": "Drop Duchy",
+      "nearest": [
+        {
+          "id": "527230",
+          "name": "For The King",
+          "cosine": 0.834013
+        },
+        {
+          "id": "1260590",
+          "name": "Hadean Tactics",
+          "cosine": 0.825932
+        },
+        {
+          "id": "1676840",
+          "name": "For The King II",
+          "cosine": 0.822324
+        },
+        {
+          "id": "1557740",
+          "name": "ROUNDS",
+          "cosine": 0.814458
+        },
+        {
+          "id": "601840",
+          "name": "Griftlands",
+          "cosine": 0.810609
+        }
+      ]
+    },
+    {
+      "id": "1824580",
+      "name": "Dungeon Drafters",
+      "nearest": [
+        {
+          "id": "861540",
+          "name": "Dicey Dungeons",
+          "cosine": 0.846608
+        },
+        {
+          "id": "2400510",
+          "name": "Dungeons & Degenerate Gamblers",
+          "cosine": 0.831851
+        },
+        {
+          "id": "349730",
+          "name": "Popup Dungeon",
+          "cosine": 0.826584
+        },
+        {
+          "id": "1815570",
+          "name": "Aces & Adventures",
+          "cosine": 0.821689
+        },
+        {
+          "id": "1557740",
+          "name": "ROUNDS",
+          "cosine": 0.821561
+        }
+      ]
+    },
+    {
+      "id": "2400510",
+      "name": "Dungeons & Degenerate Gamblers",
+      "nearest": [
+        {
+          "id": "861540",
+          "name": "Dicey Dungeons",
+          "cosine": 0.836176
+        },
+        {
+          "id": "2379780",
+          "name": "Balatro",
+          "cosine": 0.831934
+        },
+        {
+          "id": "1824580",
+          "name": "Dungeon Drafters",
+          "cosine": 0.831851
+        },
+        {
+          "id": "1811990",
+          "name": "Wildfrost",
+          "cosine": 0.827596
+        },
+        {
+          "id": "601840",
+          "name": "Griftlands",
+          "cosine": 0.825206
+        }
+      ]
+    },
+    {
+      "id": "753420",
+      "name": "Dungreed",
+      "nearest": [
+        {
+          "id": "452060",
+          "name": "Caveblazers",
+          "cosine": 0.829846
+        },
+        {
+          "id": "512900",
+          "name": "Streets of Rogue",
+          "cosine": 0.821721
+        },
+        {
+          "id": "349730",
+          "name": "Popup Dungeon",
+          "cosine": 0.820609
+        },
+        {
+          "id": "322110",
+          "name": "20XX",
+          "cosine": 0.819427
+        },
+        {
+          "id": "399640",
+          "name": "Flamebreak",
+          "cosine": 0.81701
+        }
+      ]
+    },
+    {
+      "id": "252630",
+      "name": "Eldritch",
+      "nearest": [
+        {
+          "id": "512900",
+          "name": "Streets of Rogue",
+          "cosine": 0.831908
+        },
+        {
+          "id": "349730",
+          "name": "Popup Dungeon",
+          "cosine": 0.828305
+        },
+        {
+          "id": "452060",
+          "name": "Caveblazers",
+          "cosine": 0.825226
+        },
+        {
+          "id": "943370",
+          "name": "Bravery and Greed",
+          "cosine": 0.818763
+        },
+        {
+          "id": "1359120",
+          "name": "The Dungeon Beneath",
+          "cosine": 0.81539
+        }
+      ]
+    },
+    {
+      "id": "311690",
+      "name": "Enter the Gungeon",
+      "nearest": [
+        {
+          "id": "1815570",
+          "name": "Aces & Adventures",
+          "cosine": 0.830536
+        },
+        {
+          "id": "308600",
+          "name": "Skillshot City",
+          "cosine": 0.806605
+        },
+        {
+          "id": "2088570",
+          "name": "Tiny Rogues",
+          "cosine": 0.804266
+        },
+        {
+          "id": "1245430",
+          "name": "Golden Light",
+          "cosine": 0.803618
+        },
+        {
+          "id": "848030",
+          "name": "Roundguard",
+          "cosine": 0.803025
+        }
+      ]
+    },
+    {
+      "id": "1039360",
+      "name": "Eyes in the Dark",
+      "nearest": [
+        {
+          "id": "1040420",
+          "name": "Dreamscaper",
+          "cosine": 0.812705
+        },
+        {
+          "id": "262060",
+          "name": "Darkest Dungeon",
+          "cosine": 0.810779
+        },
+        {
+          "id": "2088570",
+          "name": "Tiny Rogues",
+          "cosine": 0.806285
+        },
+        {
+          "id": "1245430",
+          "name": "Golden Light",
+          "cosine": 0.80565
+        },
+        {
+          "id": "790060",
+          "name": "The Void Rains Upon Her Heart",
+          "cosine": 0.802124
+        }
+      ]
+    },
+    {
+      "id": "1265820",
+      "name": "Fights in Tight Spaces",
+      "nearest": [
+        {
+          "id": "1815570",
+          "name": "Aces & Adventures",
+          "cosine": 0.817704
+        },
+        {
+          "id": "1557740",
+          "name": "ROUNDS",
+          "cosine": 0.81034
+        },
+        {
+          "id": "2379780",
+          "name": "Balatro",
+          "cosine": 0.80758
+        },
+        {
+          "id": "1102190",
+          "name": "Monster Train",
+          "cosine": 0.805152
+        },
+        {
+          "id": "601840",
+          "name": "Griftlands",
+          "cosine": 0.804106
+        }
+      ]
+    },
+    {
+      "id": "399640",
+      "name": "Flamebreak",
+      "nearest": [
+        {
+          "id": "1282730",
+          "name": "Loop Hero",
+          "cosine": 0.838391
+        },
+        {
+          "id": "465200",
+          "name": "Fury Unleashed",
+          "cosine": 0.835235
+        },
+        {
+          "id": "322110",
+          "name": "20XX",
+          "cosine": 0.830758
+        },
+        {
+          "id": "452060",
+          "name": "Caveblazers",
+          "cosine": 0.830491
+        },
+        {
+          "id": "1815570",
+          "name": "Aces & Adventures",
+          "cosine": 0.821584
+        }
+      ]
+    },
+    {
+      "id": "527230",
+      "name": "For The King",
+      "nearest": [
+        {
+          "id": "1676840",
+          "name": "For The King II",
+          "cosine": 0.910988
+        },
+        {
+          "id": "2784470",
+          "name": "9 Kings",
+          "cosine": 0.852568
+        },
+        {
+          "id": "2111090",
+          "name": "Let's! Revolution!",
+          "cosine": 0.849889
+        },
+        {
+          "id": "349730",
+          "name": "Popup Dungeon",
+          "cosine": 0.846849
+        },
+        {
+          "id": "2525310",
+          "name": "Drop Duchy",
+          "cosine": 0.834013
+        }
+      ]
+    },
+    {
+      "id": "1676840",
+      "name": "For The King II",
+      "nearest": [
+        {
+          "id": "527230",
+          "name": "For The King",
+          "cosine": 0.910988
+        },
+        {
+          "id": "349730",
+          "name": "Popup Dungeon",
+          "cosine": 0.84844
+        },
+        {
+          "id": "2111090",
+          "name": "Let's! Revolution!",
+          "cosine": 0.830924
+        },
+        {
+          "id": "2525310",
+          "name": "Drop Duchy",
+          "cosine": 0.822324
+        },
+        {
+          "id": "322110",
+          "name": "20XX",
+          "cosine": 0.822117
+        }
+      ]
+    },
+    {
+      "id": "212680",
+      "name": "FTL: Faster Than Light",
+      "nearest": [
+        {
+          "id": "858210",
+          "name": "Nova Drift",
+          "cosine": 0.817701
+        },
+        {
+          "id": "1796470",
+          "name": "Haste",
+          "cosine": 0.801939
+        },
+        {
+          "id": "1245430",
+          "name": "Golden Light",
+          "cosine": 0.796611
+        },
+        {
+          "id": "590380",
+          "name": "Into the Breach",
+          "cosine": 0.79589
+        },
+        {
+          "id": "512900",
+          "name": "Streets of Rogue",
+          "cosine": 0.79273
+        }
+      ]
+    },
+    {
+      "id": "465200",
+      "name": "Fury Unleashed",
+      "nearest": [
+        {
+          "id": "1282730",
+          "name": "Loop Hero",
+          "cosine": 0.838804
+        },
+        {
+          "id": "399640",
+          "name": "Flamebreak",
+          "cosine": 0.835235
+        },
+        {
+          "id": "527230",
+          "name": "For The King",
+          "cosine": 0.815283
+        },
+        {
+          "id": "242680",
+          "name": "Nuclear Throne",
+          "cosine": 0.810462
+        },
+        {
+          "id": "590380",
+          "name": "Into the Breach",
+          "cosine": 0.802517
+        }
+      ]
+    },
+    {
+      "id": "1154810",
+      "name": "Going Under",
+      "nearest": [
+        {
+          "id": "322110",
+          "name": "20XX",
+          "cosine": 0.81797
+        },
+        {
+          "id": "656350",
+          "name": "UnderMine",
+          "cosine": 0.813286
+        },
+        {
+          "id": "349730",
+          "name": "Popup Dungeon",
+          "cosine": 0.812456
+        },
+        {
+          "id": "1815570",
+          "name": "Aces & Adventures",
+          "cosine": 0.805268
+        },
+        {
+          "id": "1304680",
+          "name": "Voidigo",
+          "cosine": 0.800106
+        }
+      ]
+    },
+    {
+      "id": "1245430",
+      "name": "Golden Light",
+      "nearest": [
+        {
+          "id": "512900",
+          "name": "Streets of Rogue",
+          "cosine": 0.831307
+        },
+        {
+          "id": "1304680",
+          "name": "Voidigo",
+          "cosine": 0.819857
+        },
+        {
+          "id": "1092630",
+          "name": "Rogue Glitch Ultra",
+          "cosine": 0.818908
+        },
+        {
+          "id": "452060",
+          "name": "Caveblazers",
+          "cosine": 0.817249
+        },
+        {
+          "id": "2088570",
+          "name": "Tiny Rogues",
+          "cosine": 0.81483
+        }
+      ]
+    },
+    {
+      "id": "1579020",
+      "name": "Golfie",
+      "nearest": [
+        {
+          "id": "1557740",
+          "name": "ROUNDS",
+          "cosine": 0.838708
+        },
+        {
+          "id": "1815570",
+          "name": "Aces & Adventures",
+          "cosine": 0.82088
+        },
+        {
+          "id": "2088570",
+          "name": "Tiny Rogues",
+          "cosine": 0.812049
+        },
+        {
+          "id": "268130",
+          "name": "Heat Signature",
+          "cosine": 0.810816
+        },
+        {
+          "id": "2379780",
+          "name": "Balatro",
+          "cosine": 0.809075
+        }
+      ]
+    },
+    {
+      "id": "601840",
+      "name": "Griftlands",
+      "nearest": [
+        {
+          "id": "1811990",
+          "name": "Wildfrost",
+          "cosine": 0.860523
+        },
+        {
+          "id": "1557740",
+          "name": "ROUNDS",
+          "cosine": 0.83837
+        },
+        {
+          "id": "1076200",
+          "name": "Roguebook",
+          "cosine": 0.828867
+        },
+        {
+          "id": "1996430",
+          "name": "Dicefolk",
+          "cosine": 0.82804
+        },
+        {
+          "id": "2400510",
+          "name": "Dungeons & Degenerate Gamblers",
+          "cosine": 0.825206
+        }
+      ]
+    },
+    {
+      "id": "1217060",
+      "name": "Gunfire Reborn",
+      "nearest": [
+        {
+          "id": "308600",
+          "name": "Skillshot City",
+          "cosine": 0.814515
+        },
+        {
+          "id": "399640",
+          "name": "Flamebreak",
+          "cosine": 0.80358
+        },
+        {
+          "id": "1282730",
+          "name": "Loop Hero",
+          "cosine": 0.797014
+        },
+        {
+          "id": "1942280",
+          "name": "Brotato",
+          "cosine": 0.789797
+        },
+        {
+          "id": "512900",
+          "name": "Streets of Rogue",
+          "cosine": 0.786487
+        }
+      ]
+    },
+    {
+      "id": "1260590",
+      "name": "Hadean Tactics",
+      "nearest": [
+        {
+          "id": "1557740",
+          "name": "ROUNDS",
+          "cosine": 0.838121
+        },
+        {
+          "id": "1811990",
+          "name": "Wildfrost",
+          "cosine": 0.833886
+        },
+        {
+          "id": "1815570",
+          "name": "Aces & Adventures",
+          "cosine": 0.833047
+        },
+        {
+          "id": "2525310",
+          "name": "Drop Duchy",
+          "cosine": 0.825932
+        },
+        {
+          "id": "1755830",
+          "name": "Astrea: Six-Sided Oracles",
+          "cosine": 0.817905
+        }
+      ]
+    },
+    {
+      "id": "1145360",
+      "name": "Hades",
+      "nearest": [
+        {
+          "id": "1811990",
+          "name": "Wildfrost",
+          "cosine": 0.809721
+        },
+        {
+          "id": "399640",
+          "name": "Flamebreak",
+          "cosine": 0.809646
+        },
+        {
+          "id": "262060",
+          "name": "Darkest Dungeon",
+          "cosine": 0.795173
+        },
+        {
+          "id": "1234940",
+          "name": "Astronarch",
+          "cosine": 0.793557
+        },
+        {
+          "id": "2088570",
+          "name": "Tiny Rogues",
+          "cosine": 0.793311
+        }
+      ]
+    },
+    {
+      "id": "2218750",
+      "name": "Halls of Torment",
+      "nearest": [
+        {
+          "id": "325090",
+          "name": "Deep Dungeons of Doom",
+          "cosine": 0.84161
+        },
+        {
+          "id": "2088570",
+          "name": "Tiny Rogues",
+          "cosine": 0.827234
+        },
+        {
+          "id": "512900",
+          "name": "Streets of Rogue",
+          "cosine": 0.824468
+        },
+        {
+          "id": "349730",
+          "name": "Popup Dungeon",
+          "cosine": 0.823242
+        },
+        {
+          "id": "322110",
+          "name": "20XX",
+          "cosine": 0.816505
+        }
+      ]
+    },
+    {
+      "id": "456670",
+      "name": "Hand of Fate 2",
+      "nearest": [
+        {
+          "id": "1815570",
+          "name": "Aces & Adventures",
+          "cosine": 0.818727
+        },
+        {
+          "id": "1434540",
+          "name": "Zoeti",
+          "cosine": 0.789991
+        },
+        {
+          "id": "861540",
+          "name": "Dicey Dungeons",
+          "cosine": 0.778176
+        },
+        {
+          "id": "399640",
+          "name": "Flamebreak",
+          "cosine": 0.77628
+        },
+        {
+          "id": "1996430",
+          "name": "Dicefolk",
+          "cosine": 0.776172
+        }
+      ]
+    },
+    {
+      "id": "1796470",
+      "name": "Haste",
+      "nearest": [
+        {
+          "id": "1296830",
+          "name": "Warm Snow",
+          "cosine": 0.829129
+        },
+        {
+          "id": "1037020",
+          "name": "ScourgeBringer",
+          "cosine": 0.820798
+        },
+        {
+          "id": "943370",
+          "name": "Bravery and Greed",
+          "cosine": 0.82052
+        },
+        {
+          "id": "322110",
+          "name": "20XX",
+          "cosine": 0.813517
+        },
+        {
+          "id": "512900",
+          "name": "Streets of Rogue",
+          "cosine": 0.808697
+        }
+      ]
+    },
+    {
+      "id": "268130",
+      "name": "Heat Signature",
+      "nearest": [
+        {
+          "id": "242680",
+          "name": "Nuclear Throne",
+          "cosine": 0.819003
+        },
+        {
+          "id": "858210",
+          "name": "Nova Drift",
+          "cosine": 0.812377
+        },
+        {
+          "id": "1579020",
+          "name": "Golfie",
+          "cosine": 0.810816
+        },
+        {
+          "id": "512900",
+          "name": "Streets of Rogue",
+          "cosine": 0.809645
+        },
+        {
+          "id": "252630",
+          "name": "Eldritch",
+          "cosine": 0.801307
+        }
+      ]
+    },
+    {
+      "id": "1695480",
+      "name": "Hellblusser",
+      "nearest": [
+        {
+          "id": "252630",
+          "name": "Eldritch",
+          "cosine": 0.790948
+        },
+        {
+          "id": "811320",
+          "name": "Jupiter Hell",
+          "cosine": 0.790427
+        },
+        {
+          "id": "1296830",
+          "name": "Warm Snow",
+          "cosine": 0.77196
+        },
+        {
+          "id": "1285670",
+          "name": "Post Void",
+          "cosine": 0.765738
+        },
+        {
+          "id": "452060",
+          "name": "Caveblazers",
+          "cosine": 0.765547
+        }
+      ]
+    },
+    {
+      "id": "957960",
+      "name": "Inkulinati",
+      "nearest": [
+        {
+          "id": "1815570",
+          "name": "Aces & Adventures",
+          "cosine": 0.827194
+        },
+        {
+          "id": "399640",
+          "name": "Flamebreak",
+          "cosine": 0.807204
+        },
+        {
+          "id": "322110",
+          "name": "20XX",
+          "cosine": 0.802753
+        },
+        {
+          "id": "320040",
+          "name": "Moon Hunters",
+          "cosine": 0.801481
+        },
+        {
+          "id": "268130",
+          "name": "Heat Signature",
+          "cosine": 0.800757
+        }
+      ]
+    },
+    {
+      "id": "1092790",
+      "name": "Inscryption",
+      "nearest": [
+        {
+          "id": "1815570",
+          "name": "Aces & Adventures",
+          "cosine": 0.770733
+        },
+        {
+          "id": "527230",
+          "name": "For The King",
+          "cosine": 0.769021
+        },
+        {
+          "id": "320040",
+          "name": "Moon Hunters",
+          "cosine": 0.768049
+        },
+        {
+          "id": "1811990",
+          "name": "Wildfrost",
+          "cosine": 0.766538
+        },
+        {
+          "id": "2111090",
+          "name": "Let's! Revolution!",
+          "cosine": 0.766166
+        }
+      ]
+    },
+    {
+      "id": "590380",
+      "name": "Into the Breach",
+      "nearest": [
+        {
+          "id": "656350",
+          "name": "UnderMine",
+          "cosine": 0.815483
+        },
+        {
+          "id": "512900",
+          "name": "Streets of Rogue",
+          "cosine": 0.808802
+        },
+        {
+          "id": "465200",
+          "name": "Fury Unleashed",
+          "cosine": 0.802517
+        },
+        {
+          "id": "399640",
+          "name": "Flamebreak",
+          "cosine": 0.801102
+        },
+        {
+          "id": "311690",
+          "name": "Enter the Gungeon",
+          "cosine": 0.800989
+        }
+      ]
+    },
+    {
+      "id": "811320",
+      "name": "Jupiter Hell",
+      "nearest": [
+        {
+          "id": "1695480",
+          "name": "Hellblusser",
+          "cosine": 0.790427
+        },
+        {
+          "id": "322110",
+          "name": "20XX",
+          "cosine": 0.777958
+        },
+        {
+          "id": "1304680",
+          "name": "Voidigo",
+          "cosine": 0.772758
+        },
+        {
+          "id": "1145360",
+          "name": "Hades",
+          "cosine": 0.767251
+        },
+        {
+          "id": "1245430",
+          "name": "Golden Light",
+          "cosine": 0.766645
+        }
+      ]
+    },
+    {
+      "id": "1661630",
+      "name": "KarmaZoo",
+      "nearest": [
+        {
+          "id": "2138710",
+          "name": "Sifu",
+          "cosine": 0.775433
+        },
+        {
+          "id": "1072640",
+          "name": "Beat Blast",
+          "cosine": 0.730803
+        },
+        {
+          "id": "1637320",
+          "name": "Dome Keeper",
+          "cosine": 0.727166
+        },
+        {
+          "id": "1285670",
+          "name": "Post Void",
+          "cosine": 0.722804
+        },
+        {
+          "id": "1282730",
+          "name": "Loop Hero",
+          "cosine": 0.721663
+        }
+      ]
+    },
+    {
+      "id": "368230",
+      "name": "Kingdom: Classic",
+      "nearest": [
+        {
+          "id": "2784470",
+          "name": "9 Kings",
+          "cosine": 0.787003
+        },
+        {
+          "id": "527230",
+          "name": "For The King",
+          "cosine": 0.769596
+        },
+        {
+          "id": "2289390",
+          "name": "Crab God",
+          "cosine": 0.761126
+        },
+        {
+          "id": "219740",
+          "name": "Don't Starve",
+          "cosine": 0.755054
+        },
+        {
+          "id": "606140",
+          "name": "Survived By",
+          "cosine": 0.748234
+        }
+      ]
+    },
+    {
+      "id": "2111090",
+      "name": "Let's! Revolution!",
+      "nearest": [
+        {
+          "id": "527230",
+          "name": "For The King",
+          "cosine": 0.849889
+        },
+        {
+          "id": "1676840",
+          "name": "For The King II",
+          "cosine": 0.830924
+        },
+        {
+          "id": "322110",
+          "name": "20XX",
+          "cosine": 0.804985
+        },
+        {
+          "id": "2784470",
+          "name": "9 Kings",
+          "cosine": 0.79947
+        },
+        {
+          "id": "349730",
+          "name": "Popup Dungeon",
+          "cosine": 0.797618
+        }
+      ]
+    },
+    {
+      "id": "1966720",
+      "name": "Lethal Company",
+      "nearest": [
+        {
+          "id": "3241660",
+          "name": "R.E.P.O.",
+          "cosine": 0.815157
+        },
+        {
+          "id": "219740",
+          "name": "Don't Starve",
+          "cosine": 0.776824
+        },
+        {
+          "id": "606140",
+          "name": "Survived By",
+          "cosine": 0.767684
+        },
+        {
+          "id": "1714040",
+          "name": "Super Auto Pets",
+          "cosine": 0.756091
+        },
+        {
+          "id": "1552080",
+          "name": "Deepest Chamber: Resurrection",
+          "cosine": 0.749092
+        }
+      ]
+    },
+    {
+      "id": "1282730",
+      "name": "Loop Hero",
+      "nearest": [
+        {
+          "id": "1970580",
+          "name": "Backpack Hero",
+          "cosine": 0.845878
+        },
+        {
+          "id": "465200",
+          "name": "Fury Unleashed",
+          "cosine": 0.838804
+        },
+        {
+          "id": "399640",
+          "name": "Flamebreak",
+          "cosine": 0.838391
+        },
+        {
+          "id": "943370",
+          "name": "Bravery and Greed",
+          "cosine": 0.829729
+        },
+        {
+          "id": "452060",
+          "name": "Caveblazers",
+          "cosine": 0.813303
+        }
+      ]
+    },
+    {
+      "id": "1404850",
+      "name": "Luck be a Landlord",
+      "nearest": [
+        {
+          "id": "1040420",
+          "name": "Dreamscaper",
+          "cosine": 0.78085
+        },
+        {
+          "id": "2379780",
+          "name": "Balatro",
+          "cosine": 0.778429
+        },
+        {
+          "id": "2348090",
+          "name": "Crop Rotation",
+          "cosine": 0.775589
+        },
+        {
+          "id": "861540",
+          "name": "Dicey Dungeons",
+          "cosine": 0.769905
+        },
+        {
+          "id": "2400510",
+          "name": "Dungeons & Degenerate Gamblers",
+          "cosine": 0.764653
+        }
+      ]
+    },
+    {
+      "id": "1073320",
+      "name": "Meteorfall: Krumit's Tale",
+      "nearest": [
+        {
+          "id": "601840",
+          "name": "Griftlands",
+          "cosine": 0.819399
+        },
+        {
+          "id": "1811990",
+          "name": "Wildfrost",
+          "cosine": 0.81493
+        },
+        {
+          "id": "646570",
+          "name": "Slay the Spire",
+          "cosine": 0.811183
+        },
+        {
+          "id": "656350",
+          "name": "UnderMine",
+          "cosine": 0.806541
+        },
+        {
+          "id": "1373260",
+          "name": "Obsidian Prince",
+          "cosine": 0.806028
+        }
+      ]
+    },
+    {
+      "id": "1102190",
+      "name": "Monster Train",
+      "nearest": [
+        {
+          "id": "2742830",
+          "name": "Monster Train 2",
+          "cosine": 0.877904
+        },
+        {
+          "id": "1996430",
+          "name": "Dicefolk",
+          "cosine": 0.832054
+        },
+        {
+          "id": "1557740",
+          "name": "ROUNDS",
+          "cosine": 0.827938
+        },
+        {
+          "id": "1811990",
+          "name": "Wildfrost",
+          "cosine": 0.812238
+        },
+        {
+          "id": "2379780",
+          "name": "Balatro",
+          "cosine": 0.806928
+        }
+      ]
+    },
+    {
+      "id": "2742830",
+      "name": "Monster Train 2",
+      "nearest": [
+        {
+          "id": "1102190",
+          "name": "Monster Train",
+          "cosine": 0.877904
+        },
+        {
+          "id": "1996430",
+          "name": "Dicefolk",
+          "cosine": 0.796223
+        },
+        {
+          "id": "1142080",
+          "name": "Pawnbarian",
+          "cosine": 0.777594
+        },
+        {
+          "id": "2870340",
+          "name": "Decktamer",
+          "cosine": 0.772733
+        },
+        {
+          "id": "2868840",
+          "name": "Slay the Spire 2",
+          "cosine": 0.772316
+        }
+      ]
+    },
+    {
+      "id": "320040",
+      "name": "Moon Hunters",
+      "nearest": [
+        {
+          "id": "382490",
+          "name": "Relic Hunters Zero: Remix",
+          "cosine": 0.822505
+        },
+        {
+          "id": "322110",
+          "name": "20XX",
+          "cosine": 0.820935
+        },
+        {
+          "id": "242680",
+          "name": "Nuclear Throne",
+          "cosine": 0.81467
+        },
+        {
+          "id": "452060",
+          "name": "Caveblazers",
+          "cosine": 0.812804
+        },
+        {
+          "id": "606150",
+          "name": "Moonlighter",
+          "cosine": 0.810863
+        }
+      ]
+    },
+    {
+      "id": "606150",
+      "name": "Moonlighter",
+      "nearest": [
+        {
+          "id": "943370",
+          "name": "Bravery and Greed",
+          "cosine": 0.814364
+        },
+        {
+          "id": "320040",
+          "name": "Moon Hunters",
+          "cosine": 0.810863
+        },
+        {
+          "id": "1184760",
+          "name": "Shovel Knight Pocket Dungeon",
+          "cosine": 0.810277
+        },
+        {
+          "id": "788100",
+          "name": "Neon Abyss",
+          "cosine": 0.802494
+        },
+        {
+          "id": "325090",
+          "name": "Deep Dungeons of Doom",
+          "cosine": 0.801042
+        }
+      ]
+    },
+    {
+      "id": "1494810",
+      "name": "Mortal Sin",
+      "nearest": [
+        {
+          "id": "512900",
+          "name": "Streets of Rogue",
+          "cosine": 0.822089
+        },
+        {
+          "id": "325090",
+          "name": "Deep Dungeons of Doom",
+          "cosine": 0.813407
+        },
+        {
+          "id": "242680",
+          "name": "Nuclear Throne",
+          "cosine": 0.807712
+        },
+        {
+          "id": "1296830",
+          "name": "Warm Snow",
+          "cosine": 0.80286
+        },
+        {
+          "id": "861540",
+          "name": "Dicey Dungeons",
+          "cosine": 0.800527
+        }
+      ]
+    },
+    {
+      "id": "1625450",
+      "name": "Muck",
+      "nearest": [
+        {
+          "id": "219740",
+          "name": "Don't Starve",
+          "cosine": 0.832471
+        },
+        {
+          "id": "3405340",
+          "name": "Megabonk",
+          "cosine": 0.827801
+        },
+        {
+          "id": "1347970",
+          "name": "Patch Quest",
+          "cosine": 0.805972
+        },
+        {
+          "id": "2179850",
+          "name": "Cobalt Core",
+          "cosine": 0.799541
+        },
+        {
+          "id": "382490",
+          "name": "Relic Hunters Zero: Remix",
+          "cosine": 0.79935
+        }
+      ]
+    },
+    {
+      "id": "788100",
+      "name": "Neon Abyss",
+      "nearest": [
+        {
+          "id": "1078200",
+          "name": "Spirits Abyss",
+          "cosine": 0.830007
+        },
+        {
+          "id": "2088570",
+          "name": "Tiny Rogues",
+          "cosine": 0.825024
+        },
+        {
+          "id": "247080",
+          "name": "Crypt of the NecroDancer",
+          "cosine": 0.80978
+        },
+        {
+          "id": "452060",
+          "name": "Caveblazers",
+          "cosine": 0.8084
+        },
+        {
+          "id": "1304680",
+          "name": "Voidigo",
+          "cosine": 0.803445
+        }
+      ]
+    },
+    {
+      "id": "1051690",
+      "name": "Nightmare Reaper",
+      "nearest": [
+        {
+          "id": "2218750",
+          "name": "Halls of Torment",
+          "cosine": 0.786064
+        },
+        {
+          "id": "308600",
+          "name": "Skillshot City",
+          "cosine": 0.780069
+        },
+        {
+          "id": "325090",
+          "name": "Deep Dungeons of Doom",
+          "cosine": 0.772929
+        },
+        {
+          "id": "512900",
+          "name": "Streets of Rogue",
+          "cosine": 0.770674
+        },
+        {
+          "id": "2088570",
+          "name": "Tiny Rogues",
+          "cosine": 0.767208
+        }
+      ]
+    },
+    {
+      "id": "881100",
+      "name": "Noita",
+      "nearest": [
+        {
+          "id": "1175460",
+          "name": "Revita",
+          "cosine": 0.794784
+        },
+        {
+          "id": "656350",
+          "name": "UnderMine",
+          "cosine": 0.789046
+        },
+        {
+          "id": "2088570",
+          "name": "Tiny Rogues",
+          "cosine": 0.777183
+        },
+        {
+          "id": "588650",
+          "name": "Dead Cells",
+          "cosine": 0.776964
+        },
+        {
+          "id": "399640",
+          "name": "Flamebreak",
+          "cosine": 0.776896
+        }
+      ]
+    },
+    {
+      "id": "858210",
+      "name": "Nova Drift",
+      "nearest": [
+        {
+          "id": "212680",
+          "name": "FTL: Faster Than Light",
+          "cosine": 0.817701
+        },
+        {
+          "id": "242680",
+          "name": "Nuclear Throne",
+          "cosine": 0.817273
+        },
+        {
+          "id": "268130",
+          "name": "Heat Signature",
+          "cosine": 0.812377
+        },
+        {
+          "id": "1046300",
+          "name": "Pirates Outlaws",
+          "cosine": 0.810766
+        },
+        {
+          "id": "2088570",
+          "name": "Tiny Rogues",
+          "cosine": 0.808476
+        }
+      ]
+    },
+    {
+      "id": "3191030",
+      "name": "Nubby's Number Factory",
+      "nearest": [
+        {
+          "id": "322110",
+          "name": "20XX",
+          "cosine": 0.813521
+        },
+        {
+          "id": "2088570",
+          "name": "Tiny Rogues",
+          "cosine": 0.803018
+        },
+        {
+          "id": "848030",
+          "name": "Roundguard",
+          "cosine": 0.788947
+        },
+        {
+          "id": "1625450",
+          "name": "Muck",
+          "cosine": 0.788563
+        },
+        {
+          "id": "349730",
+          "name": "Popup Dungeon",
+          "cosine": 0.787764
+        }
+      ]
+    },
+    {
+      "id": "242680",
+      "name": "Nuclear Throne",
+      "nearest": [
+        {
+          "id": "268130",
+          "name": "Heat Signature",
+          "cosine": 0.819003
+        },
+        {
+          "id": "858210",
+          "name": "Nova Drift",
+          "cosine": 0.817273
+        },
+        {
+          "id": "320040",
+          "name": "Moon Hunters",
+          "cosine": 0.81467
+        },
+        {
+          "id": "1304680",
+          "name": "Voidigo",
+          "cosine": 0.810838
+        },
+        {
+          "id": "465200",
+          "name": "Fury Unleashed",
+          "cosine": 0.810462
+        }
+      ]
+    },
+    {
+      "id": "1348690",
+      "name": "Oaken",
+      "nearest": [
+        {
+          "id": "1260590",
+          "name": "Hadean Tactics",
+          "cosine": 0.79941
+        },
+        {
+          "id": "1557740",
+          "name": "ROUNDS",
+          "cosine": 0.787075
+        },
+        {
+          "id": "1811990",
+          "name": "Wildfrost",
+          "cosine": 0.782032
+        },
+        {
+          "id": "1037020",
+          "name": "ScourgeBringer",
+          "cosine": 0.779828
+        },
+        {
+          "id": "858210",
+          "name": "Nova Drift",
+          "cosine": 0.779385
+        }
+      ]
+    },
+    {
+      "id": "1373260",
+      "name": "Obsidian Prince",
+      "nearest": [
+        {
+          "id": "1811990",
+          "name": "Wildfrost",
+          "cosine": 0.842018
+        },
+        {
+          "id": "1076200",
+          "name": "Roguebook",
+          "cosine": 0.833632
+        },
+        {
+          "id": "646570",
+          "name": "Slay the Spire",
+          "cosine": 0.81923
+        },
+        {
+          "id": "1970580",
+          "name": "Backpack Hero",
+          "cosine": 0.818401
+        },
+        {
+          "id": "2400510",
+          "name": "Dungeons & Degenerate Gamblers",
+          "cosine": 0.812634
+        }
+      ]
+    },
+    {
+      "id": "960690",
+      "name": "One Step From Eden",
+      "nearest": [
+        {
+          "id": "252630",
+          "name": "Eldritch",
+          "cosine": 0.795399
+        },
+        {
+          "id": "858210",
+          "name": "Nova Drift",
+          "cosine": 0.790225
+        },
+        {
+          "id": "1494810",
+          "name": "Mortal Sin",
+          "cosine": 0.789181
+        },
+        {
+          "id": "1280930",
+          "name": "Astral Ascent",
+          "cosine": 0.788536
+        },
+        {
+          "id": "1815570",
+          "name": "Aces & Adventures",
+          "cosine": 0.788448
+        }
+      ]
+    },
+    {
+      "id": "1608640",
+      "name": "OTXO",
+      "nearest": [
+        {
+          "id": "322110",
+          "name": "20XX",
+          "cosine": 0.812006
+        },
+        {
+          "id": "915310",
+          "name": "SNKRX",
+          "cosine": 0.790871
+        },
+        {
+          "id": "349730",
+          "name": "Popup Dungeon",
+          "cosine": 0.787831
+        },
+        {
+          "id": "1040420",
+          "name": "Dreamscaper",
+          "cosine": 0.786258
+        },
+        {
+          "id": "692890",
+          "name": "Roboquest",
+          "cosine": 0.78329
+        }
+      ]
+    },
+    {
+      "id": "1347970",
+      "name": "Patch Quest",
+      "nearest": [
+        {
+          "id": "1953230",
+          "name": "Whisper Mountain Outbreak",
+          "cosine": 0.806803
+        },
+        {
+          "id": "322110",
+          "name": "20XX",
+          "cosine": 0.806789
+        },
+        {
+          "id": "1625450",
+          "name": "Muck",
+          "cosine": 0.805972
+        },
+        {
+          "id": "349730",
+          "name": "Popup Dungeon",
+          "cosine": 0.802492
+        },
+        {
+          "id": "320040",
+          "name": "Moon Hunters",
+          "cosine": 0.798936
+        }
+      ]
+    },
+    {
+      "id": "1142080",
+      "name": "Pawnbarian",
+      "nearest": [
+        {
+          "id": "527230",
+          "name": "For The King",
+          "cosine": 0.813201
+        },
+        {
+          "id": "601840",
+          "name": "Griftlands",
+          "cosine": 0.810853
+        },
+        {
+          "id": "452060",
+          "name": "Caveblazers",
+          "cosine": 0.809767
+        },
+        {
+          "id": "2379780",
+          "name": "Balatro",
+          "cosine": 0.809763
+        },
+        {
+          "id": "2084000",
+          "name": "Shogun Showdown",
+          "cosine": 0.805311
+        }
+      ]
+    },
+    {
+      "id": "1240050",
+      "name": "Pendragon: Narrative Tactics",
+      "nearest": [
+        {
+          "id": "527230",
+          "name": "For The King",
+          "cosine": 0.777039
+        },
+        {
+          "id": "445980",
+          "name": "Wizard of Legend",
+          "cosine": 0.765225
+        },
+        {
+          "id": "259680",
+          "name": "Tales of Maj'Eyal",
+          "cosine": 0.763954
+        },
+        {
+          "id": "323220",
+          "name": "Vagante",
+          "cosine": 0.759955
+        },
+        {
+          "id": "1552080",
+          "name": "Deepest Chamber: Resurrection",
+          "cosine": 0.757758
+        }
+      ]
+    },
+    {
+      "id": "1046300",
+      "name": "Pirates Outlaws",
+      "nearest": [
+        {
+          "id": "2400510",
+          "name": "Dungeons & Degenerate Gamblers",
+          "cosine": 0.816044
+        },
+        {
+          "id": "2179850",
+          "name": "Cobalt Core",
+          "cosine": 0.813775
+        },
+        {
+          "id": "1815570",
+          "name": "Aces & Adventures",
+          "cosine": 0.810781
+        },
+        {
+          "id": "858210",
+          "name": "Nova Drift",
+          "cosine": 0.810766
+        },
+        {
+          "id": "1811990",
+          "name": "Wildfrost",
+          "cosine": 0.806823
+        }
+      ]
+    },
+    {
+      "id": "1599600",
+      "name": "PlateUp!",
+      "nearest": [
+        {
+          "id": "349730",
+          "name": "Popup Dungeon",
+          "cosine": 0.808365
+        },
+        {
+          "id": "322110",
+          "name": "20XX",
+          "cosine": 0.802823
+        },
+        {
+          "id": "1154810",
+          "name": "Going Under",
+          "cosine": 0.783562
+        },
+        {
+          "id": "753420",
+          "name": "Dungreed",
+          "cosine": 0.772418
+        },
+        {
+          "id": "1073320",
+          "name": "Meteorfall: Krumit's Tale",
+          "cosine": 0.767129
+        }
+      ]
+    },
+    {
+      "id": "349730",
+      "name": "Popup Dungeon",
+      "nearest": [
+        {
+          "id": "1676840",
+          "name": "For The King II",
+          "cosine": 0.84844
+        },
+        {
+          "id": "1359120",
+          "name": "The Dungeon Beneath",
+          "cosine": 0.847109
+        },
+        {
+          "id": "527230",
+          "name": "For The King",
+          "cosine": 0.846849
+        },
+        {
+          "id": "325090",
+          "name": "Deep Dungeons of Doom",
+          "cosine": 0.845602
+        },
+        {
+          "id": "861540",
+          "name": "Dicey Dungeons",
+          "cosine": 0.845417
+        }
+      ]
+    },
+    {
+      "id": "1285670",
+      "name": "Post Void",
+      "nearest": [
+        {
+          "id": "1552080",
+          "name": "Deepest Chamber: Resurrection",
+          "cosine": 0.827353
+        },
+        {
+          "id": "1304680",
+          "name": "Voidigo",
+          "cosine": 0.802906
+        },
+        {
+          "id": "788100",
+          "name": "Neon Abyss",
+          "cosine": 0.798342
+        },
+        {
+          "id": "2138710",
+          "name": "Sifu",
+          "cosine": 0.795764
+        },
+        {
+          "id": "322110",
+          "name": "20XX",
+          "cosine": 0.795549
+        }
+      ]
+    },
+    {
+      "id": "3241660",
+      "name": "R.E.P.O.",
+      "nearest": [
+        {
+          "id": "1966720",
+          "name": "Lethal Company",
+          "cosine": 0.815157
+        },
+        {
+          "id": "70400",
+          "name": "Recettear: An Item Shop's Tale",
+          "cosine": 0.783394
+        },
+        {
+          "id": "1285670",
+          "name": "Post Void",
+          "cosine": 0.780593
+        },
+        {
+          "id": "1046300",
+          "name": "Pirates Outlaws",
+          "cosine": 0.778788
+        },
+        {
+          "id": "692890",
+          "name": "Roboquest",
+          "cosine": 0.777994
+        }
+      ]
+    },
+    {
+      "id": "70400",
+      "name": "Recettear: An Item Shop's Tale",
+      "nearest": [
+        {
+          "id": "3241660",
+          "name": "R.E.P.O.",
+          "cosine": 0.783394
+        },
+        {
+          "id": "1824580",
+          "name": "Dungeon Drafters",
+          "cosine": 0.751913
+        },
+        {
+          "id": "753420",
+          "name": "Dungreed",
+          "cosine": 0.749404
+        },
+        {
+          "id": "2218750",
+          "name": "Halls of Torment",
+          "cosine": 0.747538
+        },
+        {
+          "id": "1037020",
+          "name": "ScourgeBringer",
+          "cosine": 0.745875
+        }
+      ]
+    },
+    {
+      "id": "382490",
+      "name": "Relic Hunters Zero: Remix",
+      "nearest": [
+        {
+          "id": "320040",
+          "name": "Moon Hunters",
+          "cosine": 0.822505
+        },
+        {
+          "id": "2138710",
+          "name": "Sifu",
+          "cosine": 0.80961
+        },
+        {
+          "id": "2218750",
+          "name": "Halls of Torment",
+          "cosine": 0.802675
+        },
+        {
+          "id": "452060",
+          "name": "Caveblazers",
+          "cosine": 0.802623
+        },
+        {
+          "id": "219740",
+          "name": "Don't Starve",
+          "cosine": 0.800254
+        }
+      ]
+    },
+    {
+      "id": "1175460",
+      "name": "Revita",
+      "nearest": [
+        {
+          "id": "881100",
+          "name": "Noita",
+          "cosine": 0.794784
+        },
+        {
+          "id": "1123770",
+          "name": "Curse of the Dead Gods",
+          "cosine": 0.787281
+        },
+        {
+          "id": "399640",
+          "name": "Flamebreak",
+          "cosine": 0.78706
+        },
+        {
+          "id": "943370",
+          "name": "Bravery and Greed",
+          "cosine": 0.783326
+        },
+        {
+          "id": "2084000",
+          "name": "Shogun Showdown",
+          "cosine": 0.781325
+        }
+      ]
+    },
+    {
+      "id": "998740",
+      "name": "Ring of Pain",
+      "nearest": [
+        {
+          "id": "1434540",
+          "name": "Zoeti",
+          "cosine": 0.824232
+        },
+        {
+          "id": "1135810",
+          "name": "Vault of the Void",
+          "cosine": 0.805073
+        },
+        {
+          "id": "646570",
+          "name": "Slay the Spire",
+          "cosine": 0.802874
+        },
+        {
+          "id": "1815570",
+          "name": "Aces & Adventures",
+          "cosine": 0.792602
+        },
+        {
+          "id": "1076200",
+          "name": "Roguebook",
+          "cosine": 0.790441
+        }
+      ]
+    },
+    {
+      "id": "632360",
+      "name": "Risk of Rain 2",
+      "nearest": [
+        {
+          "id": "1337520",
+          "name": "Risk of Rain Returns",
+          "cosine": 0.909119
+        },
+        {
+          "id": "308600",
+          "name": "Skillshot City",
+          "cosine": 0.803336
+        },
+        {
+          "id": "1557740",
+          "name": "ROUNDS",
+          "cosine": 0.790945
+        },
+        {
+          "id": "2218750",
+          "name": "Halls of Torment",
+          "cosine": 0.787826
+        },
+        {
+          "id": "790060",
+          "name": "The Void Rains Upon Her Heart",
+          "cosine": 0.786294
+        }
+      ]
+    },
+    {
+      "id": "1337520",
+      "name": "Risk of Rain Returns",
+      "nearest": [
+        {
+          "id": "632360",
+          "name": "Risk of Rain 2",
+          "cosine": 0.909119
+        },
+        {
+          "id": "322110",
+          "name": "20XX",
+          "cosine": 0.800147
+        },
+        {
+          "id": "308600",
+          "name": "Skillshot City",
+          "cosine": 0.797494
+        },
+        {
+          "id": "512900",
+          "name": "Streets of Rogue",
+          "cosine": 0.796515
+        },
+        {
+          "id": "1625450",
+          "name": "Muck",
+          "cosine": 0.796195
+        }
+      ]
+    },
+    {
+      "id": "692890",
+      "name": "Roboquest",
+      "nearest": [
+        {
+          "id": "528230",
+          "name": "SYNTHETIK: Legion Rising",
+          "cosine": 0.808031
+        },
+        {
+          "id": "1037020",
+          "name": "ScourgeBringer",
+          "cosine": 0.80047
+        },
+        {
+          "id": "349730",
+          "name": "Popup Dungeon",
+          "cosine": 0.798864
+        },
+        {
+          "id": "3405340",
+          "name": "Megabonk",
+          "cosine": 0.798775
+        },
+        {
+          "id": "465200",
+          "name": "Fury Unleashed",
+          "cosine": 0.798543
+        }
+      ]
+    },
+    {
+      "id": "1092630",
+      "name": "Rogue Glitch Ultra",
+      "nearest": [
+        {
+          "id": "2088570",
+          "name": "Tiny Rogues",
+          "cosine": 0.833157
+        },
+        {
+          "id": "322110",
+          "name": "20XX",
+          "cosine": 0.832039
+        },
+        {
+          "id": "1304680",
+          "name": "Voidigo",
+          "cosine": 0.828306
+        },
+        {
+          "id": "512900",
+          "name": "Streets of Rogue",
+          "cosine": 0.826778
+        },
+        {
+          "id": "1245430",
+          "name": "Golden Light",
+          "cosine": 0.818908
+        }
+      ]
+    },
+    {
+      "id": "1253920",
+      "name": "Rogue Legacy 2",
+      "nearest": [
+        {
+          "id": "606140",
+          "name": "Survived By",
+          "cosine": 0.839554
+        },
+        {
+          "id": "399640",
+          "name": "Flamebreak",
+          "cosine": 0.807193
+        },
+        {
+          "id": "1557740",
+          "name": "ROUNDS",
+          "cosine": 0.801947
+        },
+        {
+          "id": "1676840",
+          "name": "For The King II",
+          "cosine": 0.794893
+        },
+        {
+          "id": "452060",
+          "name": "Caveblazers",
+          "cosine": 0.789985
+        }
+      ]
+    },
+    {
+      "id": "1076200",
+      "name": "Roguebook",
+      "nearest": [
+        {
+          "id": "1811990",
+          "name": "Wildfrost",
+          "cosine": 0.84357
+        },
+        {
+          "id": "646570",
+          "name": "Slay the Spire",
+          "cosine": 0.839607
+        },
+        {
+          "id": "1557740",
+          "name": "ROUNDS",
+          "cosine": 0.834207
+        },
+        {
+          "id": "1373260",
+          "name": "Obsidian Prince",
+          "cosine": 0.833632
+        },
+        {
+          "id": "601840",
+          "name": "Griftlands",
+          "cosine": 0.828867
+        }
+      ]
+    },
+    {
+      "id": "848030",
+      "name": "Roundguard",
+      "nearest": [
+        {
+          "id": "349730",
+          "name": "Popup Dungeon",
+          "cosine": 0.810011
+        },
+        {
+          "id": "915230",
+          "name": "Zombie Rollerz: Pinball Heroes",
+          "cosine": 0.808465
+        },
+        {
+          "id": "311690",
+          "name": "Enter the Gungeon",
+          "cosine": 0.803025
+        },
+        {
+          "id": "527230",
+          "name": "For The King",
+          "cosine": 0.802053
+        },
+        {
+          "id": "252630",
+          "name": "Eldritch",
+          "cosine": 0.799661
+        }
+      ]
+    },
+    {
+      "id": "1557740",
+      "name": "ROUNDS",
+      "nearest": [
+        {
+          "id": "1579020",
+          "name": "Golfie",
+          "cosine": 0.838708
+        },
+        {
+          "id": "601840",
+          "name": "Griftlands",
+          "cosine": 0.83837
+        },
+        {
+          "id": "1260590",
+          "name": "Hadean Tactics",
+          "cosine": 0.838121
+        },
+        {
+          "id": "308600",
+          "name": "Skillshot City",
+          "cosine": 0.837019
+        },
+        {
+          "id": "2379780",
+          "name": "Balatro",
+          "cosine": 0.83568
+        }
+      ]
+    },
+    {
+      "id": "1037020",
+      "name": "ScourgeBringer",
+      "nearest": [
+        {
+          "id": "1169740",
+          "name": "Danger Scavenger",
+          "cosine": 0.831753
+        },
+        {
+          "id": "1796470",
+          "name": "Haste",
+          "cosine": 0.820798
+        },
+        {
+          "id": "1092630",
+          "name": "Rogue Glitch Ultra",
+          "cosine": 0.818254
+        },
+        {
+          "id": "322110",
+          "name": "20XX",
+          "cosine": 0.809281
+        },
+        {
+          "id": "1304680",
+          "name": "Voidigo",
+          "cosine": 0.806344
+        }
+      ]
+    },
+    {
+      "id": "1093790",
+      "name": "Seals of the Bygone",
+      "nearest": [
+        {
+          "id": "1135810",
+          "name": "Vault of the Void",
+          "cosine": 0.815118
+        },
+        {
+          "id": "512900",
+          "name": "Streets of Rogue",
+          "cosine": 0.809194
+        },
+        {
+          "id": "527230",
+          "name": "For The King",
+          "cosine": 0.801363
+        },
+        {
+          "id": "247080",
+          "name": "Crypt of the NecroDancer",
+          "cosine": 0.798468
+        },
+        {
+          "id": "1037020",
+          "name": "ScourgeBringer",
+          "cosine": 0.798087
+        }
+      ]
+    },
+    {
+      "id": "2084000",
+      "name": "Shogun Showdown",
+      "nearest": [
+        {
+          "id": "1811990",
+          "name": "Wildfrost",
+          "cosine": 0.808595
+        },
+        {
+          "id": "1142080",
+          "name": "Pawnbarian",
+          "cosine": 0.805311
+        },
+        {
+          "id": "646570",
+          "name": "Slay the Spire",
+          "cosine": 0.804729
+        },
+        {
+          "id": "601840",
+          "name": "Griftlands",
+          "cosine": 0.803149
+        },
+        {
+          "id": "1076200",
+          "name": "Roguebook",
+          "cosine": 0.802861
+        }
+      ]
+    },
+    {
+      "id": "1972440",
+      "name": "Shotgun King: The Final Checkmate",
+      "nearest": [
+        {
+          "id": "527230",
+          "name": "For The King",
+          "cosine": 0.825576
+        },
+        {
+          "id": "1676840",
+          "name": "For The King II",
+          "cosine": 0.795304
+        },
+        {
+          "id": "1076200",
+          "name": "Roguebook",
+          "cosine": 0.790179
+        },
+        {
+          "id": "311690",
+          "name": "Enter the Gungeon",
+          "cosine": 0.788296
+        },
+        {
+          "id": "1557740",
+          "name": "ROUNDS",
+          "cosine": 0.787009
+        }
+      ]
+    },
+    {
+      "id": "1184760",
+      "name": "Shovel Knight Pocket Dungeon",
+      "nearest": [
+        {
+          "id": "943370",
+          "name": "Bravery and Greed",
+          "cosine": 0.818213
+        },
+        {
+          "id": "349730",
+          "name": "Popup Dungeon",
+          "cosine": 0.815074
+        },
+        {
+          "id": "606150",
+          "name": "Moonlighter",
+          "cosine": 0.810277
+        },
+        {
+          "id": "753420",
+          "name": "Dungreed",
+          "cosine": 0.80547
+        },
+        {
+          "id": "1359120",
+          "name": "The Dungeon Beneath",
+          "cosine": 0.804758
+        }
+      ]
+    },
+    {
+      "id": "2138710",
+      "name": "Sifu",
+      "nearest": [
+        {
+          "id": "322110",
+          "name": "20XX",
+          "cosine": 0.823872
+        },
+        {
+          "id": "382490",
+          "name": "Relic Hunters Zero: Remix",
+          "cosine": 0.80961
+        },
+        {
+          "id": "219740",
+          "name": "Don't Starve",
+          "cosine": 0.803701
+        },
+        {
+          "id": "1304680",
+          "name": "Voidigo",
+          "cosine": 0.796132
+        },
+        {
+          "id": "1285670",
+          "name": "Post Void",
+          "cosine": 0.795764
+        }
+      ]
+    },
+    {
+      "id": "1492070",
+      "name": "Sker Ritual",
+      "nearest": [
+        {
+          "id": "219740",
+          "name": "Don't Starve",
+          "cosine": 0.749847
+        },
+        {
+          "id": "1625450",
+          "name": "Muck",
+          "cosine": 0.730388
+        },
+        {
+          "id": "399640",
+          "name": "Flamebreak",
+          "cosine": 0.724822
+        },
+        {
+          "id": "452060",
+          "name": "Caveblazers",
+          "cosine": 0.724641
+        },
+        {
+          "id": "368230",
+          "name": "Kingdom: Classic",
+          "cosine": 0.724449
+        }
+      ]
+    },
+    {
+      "id": "308600",
+      "name": "Skillshot City",
+      "nearest": [
+        {
+          "id": "1557740",
+          "name": "ROUNDS",
+          "cosine": 0.837019
+        },
+        {
+          "id": "512900",
+          "name": "Streets of Rogue",
+          "cosine": 0.825853
+        },
+        {
+          "id": "1815570",
+          "name": "Aces & Adventures",
+          "cosine": 0.825015
+        },
+        {
+          "id": "1217060",
+          "name": "Gunfire Reborn",
+          "cosine": 0.814515
+        },
+        {
+          "id": "588650",
+          "name": "Dead Cells",
+          "cosine": 0.811164
+        }
+      ]
+    },
+    {
+      "id": "1147560",
+      "name": "Skul: The Hero Slayer",
+      "nearest": [
+        {
+          "id": "1944570",
+          "name": "Boneraiser Minions",
+          "cosine": 0.79719
+        },
+        {
+          "id": "1796470",
+          "name": "Haste",
+          "cosine": 0.784822
+        },
+        {
+          "id": "399640",
+          "name": "Flamebreak",
+          "cosine": 0.783505
+        },
+        {
+          "id": "224820",
+          "name": "Super House of Dead Ninjas",
+          "cosine": 0.775664
+        },
+        {
+          "id": "1285670",
+          "name": "Post Void",
+          "cosine": 0.772208
+        }
+      ]
+    },
+    {
+      "id": "646570",
+      "name": "Slay the Spire",
+      "nearest": [
+        {
+          "id": "2868840",
+          "name": "Slay the Spire 2",
+          "cosine": 0.945094
+        },
+        {
+          "id": "1865780",
+          "name": "Downfall (Slay the Spire)",
+          "cosine": 0.863146
+        },
+        {
+          "id": "1076200",
+          "name": "Roguebook",
+          "cosine": 0.839607
+        },
+        {
+          "id": "1811990",
+          "name": "Wildfrost",
+          "cosine": 0.830795
+        },
+        {
+          "id": "1557740",
+          "name": "ROUNDS",
+          "cosine": 0.829126
+        }
+      ]
+    },
+    {
+      "id": "915310",
+      "name": "SNKRX",
+      "nearest": [
+        {
+          "id": "1608640",
+          "name": "OTXO",
+          "cosine": 0.790871
+        },
+        {
+          "id": "1811990",
+          "name": "Wildfrost",
+          "cosine": 0.787013
+        },
+        {
+          "id": "1076200",
+          "name": "Roguebook",
+          "cosine": 0.786537
+        },
+        {
+          "id": "943370",
+          "name": "Bravery and Greed",
+          "cosine": 0.78391
+        },
+        {
+          "id": "528230",
+          "name": "SYNTHETIK: Legion Rising",
+          "cosine": 0.780245
+        }
+      ]
+    },
+    {
+      "id": "1176710",
+      "name": "Space Crew: Legendary Edition",
+      "nearest": [
+        {
+          "id": "212680",
+          "name": "FTL: Faster Than Light",
+          "cosine": 0.790202
+        },
+        {
+          "id": "858210",
+          "name": "Nova Drift",
+          "cosine": 0.789242
+        },
+        {
+          "id": "1046300",
+          "name": "Pirates Outlaws",
+          "cosine": 0.781989
+        },
+        {
+          "id": "268130",
+          "name": "Heat Signature",
+          "cosine": 0.777546
+        },
+        {
+          "id": "873940",
+          "name": "Crying Suns",
+          "cosine": 0.775483
+        }
+      ]
+    },
+    {
+      "id": "1144910",
+      "name": "Space Gladiators",
+      "nearest": [
+        {
+          "id": "2088570",
+          "name": "Tiny Rogues",
+          "cosine": 0.819467
+        },
+        {
+          "id": "512900",
+          "name": "Streets of Rogue",
+          "cosine": 0.813733
+        },
+        {
+          "id": "242680",
+          "name": "Nuclear Throne",
+          "cosine": 0.805504
+        },
+        {
+          "id": "1265820",
+          "name": "Fights in Tight Spaces",
+          "cosine": 0.800446
+        },
+        {
+          "id": "1245430",
+          "name": "Golden Light",
+          "cosine": 0.79397
+        }
+      ]
+    },
+    {
+      "id": "418530",
+      "name": "Spelunky 2",
+      "nearest": [
+        {
+          "id": "452060",
+          "name": "Caveblazers",
+          "cosine": 0.855205
+        },
+        {
+          "id": "322110",
+          "name": "20XX",
+          "cosine": 0.826345
+        },
+        {
+          "id": "753420",
+          "name": "Dungreed",
+          "cosine": 0.812646
+        },
+        {
+          "id": "349730",
+          "name": "Popup Dungeon",
+          "cosine": 0.804722
+        },
+        {
+          "id": "399640",
+          "name": "Flamebreak",
+          "cosine": 0.804002
+        }
+      ]
+    },
+    {
+      "id": "1078200",
+      "name": "Spirits Abyss",
+      "nearest": [
+        {
+          "id": "788100",
+          "name": "Neon Abyss",
+          "cosine": 0.830007
+        },
+        {
+          "id": "452060",
+          "name": "Caveblazers",
+          "cosine": 0.81896
+        },
+        {
+          "id": "2870340",
+          "name": "Decktamer",
+          "cosine": 0.7959
+        },
+        {
+          "id": "2218750",
+          "name": "Halls of Torment",
+          "cosine": 0.794885
+        },
+        {
+          "id": "399640",
+          "name": "Flamebreak",
+          "cosine": 0.793458
+        }
+      ]
+    },
+    {
+      "id": "2097570",
+      "name": "StarVaders",
+      "nearest": [
+        {
+          "id": "1755830",
+          "name": "Astrea: Six-Sided Oracles",
+          "cosine": 0.810373
+        },
+        {
+          "id": "2379780",
+          "name": "Balatro",
+          "cosine": 0.805537
+        },
+        {
+          "id": "1265820",
+          "name": "Fights in Tight Spaces",
+          "cosine": 0.803309
+        },
+        {
+          "id": "2400510",
+          "name": "Dungeons & Degenerate Gamblers",
+          "cosine": 0.801366
+        },
+        {
+          "id": "2348090",
+          "name": "Crop Rotation",
+          "cosine": 0.799632
+        }
+      ]
+    },
+    {
+      "id": "512900",
+      "name": "Streets of Rogue",
+      "nearest": [
+        {
+          "id": "452060",
+          "name": "Caveblazers",
+          "cosine": 0.839511
+        },
+        {
+          "id": "252630",
+          "name": "Eldritch",
+          "cosine": 0.831908
+        },
+        {
+          "id": "1245430",
+          "name": "Golden Light",
+          "cosine": 0.831307
+        },
+        {
+          "id": "1296830",
+          "name": "Warm Snow",
+          "cosine": 0.830005
+        },
+        {
+          "id": "349730",
+          "name": "Popup Dungeon",
+          "cosine": 0.829265
+        }
+      ]
+    },
+    {
+      "id": "1714040",
+      "name": "Super Auto Pets",
+      "nearest": [
+        {
+          "id": "224820",
+          "name": "Super House of Dead Ninjas",
+          "cosine": 0.769656
+        },
+        {
+          "id": "219740",
+          "name": "Don't Starve",
+          "cosine": 0.769101
+        },
+        {
+          "id": "308600",
+          "name": "Skillshot City",
+          "cosine": 0.767842
+        },
+        {
+          "id": "323220",
+          "name": "Vagante",
+          "cosine": 0.761468
+        },
+        {
+          "id": "512900",
+          "name": "Streets of Rogue",
+          "cosine": 0.759378
+        }
+      ]
+    },
+    {
+      "id": "224820",
+      "name": "Super House of Dead Ninjas",
+      "nearest": [
+        {
+          "id": "1304680",
+          "name": "Voidigo",
+          "cosine": 0.807143
+        },
+        {
+          "id": "1484720",
+          "name": "Dead Estate",
+          "cosine": 0.797192
+        },
+        {
+          "id": "588650",
+          "name": "Dead Cells",
+          "cosine": 0.79538
+        },
+        {
+          "id": "2088570",
+          "name": "Tiny Rogues",
+          "cosine": 0.794234
+        },
+        {
+          "id": "322110",
+          "name": "20XX",
+          "cosine": 0.791018
+        }
+      ]
+    },
+    {
+      "id": "606140",
+      "name": "Survived By",
+      "nearest": [
+        {
+          "id": "1253920",
+          "name": "Rogue Legacy 2",
+          "cosine": 0.839554
+        },
+        {
+          "id": "1552080",
+          "name": "Deepest Chamber: Resurrection",
+          "cosine": 0.818733
+        },
+        {
+          "id": "1359120",
+          "name": "The Dungeon Beneath",
+          "cosine": 0.794279
+        },
+        {
+          "id": "219740",
+          "name": "Don't Starve",
+          "cosine": 0.792434
+        },
+        {
+          "id": "1484720",
+          "name": "Dead Estate",
+          "cosine": 0.788335
+        }
+      ]
+    },
+    {
+      "id": "528230",
+      "name": "SYNTHETIK: Legion Rising",
+      "nearest": [
+        {
+          "id": "3405340",
+          "name": "Megabonk",
+          "cosine": 0.829877
+        },
+        {
+          "id": "692890",
+          "name": "Roboquest",
+          "cosine": 0.808031
+        },
+        {
+          "id": "943370",
+          "name": "Bravery and Greed",
+          "cosine": 0.804429
+        },
+        {
+          "id": "349730",
+          "name": "Popup Dungeon",
+          "cosine": 0.802521
+        },
+        {
+          "id": "1072640",
+          "name": "Beat Blast",
+          "cosine": 0.797827
+        }
+      ]
+    },
+    {
+      "id": "259680",
+      "name": "Tales of Maj'Eyal",
+      "nearest": [
+        {
+          "id": "349730",
+          "name": "Popup Dungeon",
+          "cosine": 0.797508
+        },
+        {
+          "id": "252630",
+          "name": "Eldritch",
+          "cosine": 0.79383
+        },
+        {
+          "id": "219740",
+          "name": "Don't Starve",
+          "cosine": 0.791178
+        },
+        {
+          "id": "1815570",
+          "name": "Aces & Adventures",
+          "cosine": 0.788326
+        },
+        {
+          "id": "323220",
+          "name": "Vagante",
+          "cosine": 0.785314
+        }
+      ]
+    },
+    {
+      "id": "2996040",
+      "name": "Teenage Mutant Ninja Turtles: Splintered Fate",
+      "nearest": [
+        {
+          "id": "242680",
+          "name": "Nuclear Throne",
+          "cosine": 0.781138
+        },
+        {
+          "id": "224820",
+          "name": "Super House of Dead Ninjas",
+          "cosine": 0.77336
+        },
+        {
+          "id": "757320",
+          "name": "Atomicrops",
+          "cosine": 0.762473
+        },
+        {
+          "id": "322110",
+          "name": "20XX",
+          "cosine": 0.762008
+        },
+        {
+          "id": "2062430",
+          "name": "BALL x PIT",
+          "cosine": 0.75889
+        }
+      ]
+    },
+    {
+      "id": "250900",
+      "name": "The Binding of Isaac: Rebirth",
+      "nearest": [
+        {
+          "id": "247080",
+          "name": "Crypt of the NecroDancer",
+          "cosine": 0.809883
+        },
+        {
+          "id": "788100",
+          "name": "Neon Abyss",
+          "cosine": 0.800641
+        },
+        {
+          "id": "2111090",
+          "name": "Let's! Revolution!",
+          "cosine": 0.797097
+        },
+        {
+          "id": "1285670",
+          "name": "Post Void",
+          "cosine": 0.790382
+        },
+        {
+          "id": "1217060",
+          "name": "Gunfire Reborn",
+          "cosine": 0.784746
+        }
+      ]
+    },
+    {
+      "id": "1359120",
+      "name": "The Dungeon Beneath",
+      "nearest": [
+        {
+          "id": "349730",
+          "name": "Popup Dungeon",
+          "cosine": 0.847109
+        },
+        {
+          "id": "325090",
+          "name": "Deep Dungeons of Doom",
+          "cosine": 0.843736
+        },
+        {
+          "id": "262060",
+          "name": "Darkest Dungeon",
+          "cosine": 0.841894
+        },
+        {
+          "id": "656350",
+          "name": "UnderMine",
+          "cosine": 0.828954
+        },
+        {
+          "id": "943370",
+          "name": "Bravery and Greed",
+          "cosine": 0.827189
+        }
+      ]
+    },
+    {
+      "id": "318600",
+      "name": "The Flame in the Flood",
+      "nearest": [
+        {
+          "id": "399640",
+          "name": "Flamebreak",
+          "cosine": 0.806481
+        },
+        {
+          "id": "527230",
+          "name": "For The King",
+          "cosine": 0.787961
+        },
+        {
+          "id": "1996430",
+          "name": "Dicefolk",
+          "cosine": 0.783209
+        },
+        {
+          "id": "1557740",
+          "name": "ROUNDS",
+          "cosine": 0.782885
+        },
+        {
+          "id": "1579020",
+          "name": "Golfie",
+          "cosine": 0.782379
+        }
+      ]
+    },
+    {
+      "id": "1053710",
+      "name": "The Red Lantern",
+      "nearest": [
+        {
+          "id": "1245430",
+          "name": "Golden Light",
+          "cosine": 0.792366
+        },
+        {
+          "id": "1824580",
+          "name": "Dungeon Drafters",
+          "cosine": 0.782028
+        },
+        {
+          "id": "1234940",
+          "name": "Astronarch",
+          "cosine": 0.779746
+        },
+        {
+          "id": "349730",
+          "name": "Popup Dungeon",
+          "cosine": 0.77849
+        },
+        {
+          "id": "1039360",
+          "name": "Eyes in the Dark",
+          "cosine": 0.778421
+        }
+      ]
+    },
+    {
+      "id": "790060",
+      "name": "The Void Rains Upon Her Heart",
+      "nearest": [
+        {
+          "id": "1039360",
+          "name": "Eyes in the Dark",
+          "cosine": 0.802124
+        },
+        {
+          "id": "656350",
+          "name": "UnderMine",
+          "cosine": 0.800817
+        },
+        {
+          "id": "1304680",
+          "name": "Voidigo",
+          "cosine": 0.800174
+        },
+        {
+          "id": "2088570",
+          "name": "Tiny Rogues",
+          "cosine": 0.792924
+        },
+        {
+          "id": "857980",
+          "name": "Void Bastards",
+          "cosine": 0.791604
+        }
+      ]
+    },
+    {
+      "id": "2088570",
+      "name": "Tiny Rogues",
+      "nearest": [
+        {
+          "id": "1092630",
+          "name": "Rogue Glitch Ultra",
+          "cosine": 0.833157
+        },
+        {
+          "id": "322110",
+          "name": "20XX",
+          "cosine": 0.831499
+        },
+        {
+          "id": "452060",
+          "name": "Caveblazers",
+          "cosine": 0.828667
+        },
+        {
+          "id": "2218750",
+          "name": "Halls of Torment",
+          "cosine": 0.827234
+        },
+        {
+          "id": "788100",
+          "name": "Neon Abyss",
+          "cosine": 0.825024
+        }
+      ]
+    },
+    {
+      "id": "516110",
+      "name": "ToeJam & Earl: Back in the Groove!",
+      "nearest": [
+        {
+          "id": "1046300",
+          "name": "Pirates Outlaws",
+          "cosine": 0.797731
+        },
+        {
+          "id": "753420",
+          "name": "Dungreed",
+          "cosine": 0.792394
+        },
+        {
+          "id": "1815570",
+          "name": "Aces & Adventures",
+          "cosine": 0.791754
+        },
+        {
+          "id": "848030",
+          "name": "Roundguard",
+          "cosine": 0.785568
+        },
+        {
+          "id": "2218750",
+          "name": "Halls of Torment",
+          "cosine": 0.781447
+        }
+      ]
+    },
+    {
+      "id": "1245540",
+      "name": "Touhou Endless Dream",
+      "nearest": [
+        {
+          "id": "788100",
+          "name": "Neon Abyss",
+          "cosine": 0.795437
+        },
+        {
+          "id": "943370",
+          "name": "Bravery and Greed",
+          "cosine": 0.792758
+        },
+        {
+          "id": "1282730",
+          "name": "Loop Hero",
+          "cosine": 0.788418
+        },
+        {
+          "id": "399640",
+          "name": "Flamebreak",
+          "cosine": 0.785426
+        },
+        {
+          "id": "1815570",
+          "name": "Aces & Adventures",
+          "cosine": 0.785334
+        }
+      ]
+    },
+    {
+      "id": "656350",
+      "name": "UnderMine",
+      "nearest": [
+        {
+          "id": "1359120",
+          "name": "The Dungeon Beneath",
+          "cosine": 0.828954
+        },
+        {
+          "id": "322110",
+          "name": "20XX",
+          "cosine": 0.8236
+        },
+        {
+          "id": "590380",
+          "name": "Into the Breach",
+          "cosine": 0.815483
+        },
+        {
+          "id": "1304680",
+          "name": "Voidigo",
+          "cosine": 0.813447
+        },
+        {
+          "id": "1154810",
+          "name": "Going Under",
+          "cosine": 0.813286
+        }
+      ]
+    },
+    {
+      "id": "323220",
+      "name": "Vagante",
+      "nearest": [
+        {
+          "id": "322110",
+          "name": "20XX",
+          "cosine": 0.841536
+        },
+        {
+          "id": "452060",
+          "name": "Caveblazers",
+          "cosine": 0.816446
+        },
+        {
+          "id": "753420",
+          "name": "Dungreed",
+          "cosine": 0.81502
+        },
+        {
+          "id": "247080",
+          "name": "Crypt of the NecroDancer",
+          "cosine": 0.812383
+        },
+        {
+          "id": "399640",
+          "name": "Flamebreak",
+          "cosine": 0.810827
+        }
+      ]
+    },
+    {
+      "id": "1794680",
+      "name": "Vampire Survivors",
+      "nearest": [
+        {
+          "id": "2218750",
+          "name": "Halls of Torment",
+          "cosine": 0.806651
+        },
+        {
+          "id": "2088570",
+          "name": "Tiny Rogues",
+          "cosine": 0.790229
+        },
+        {
+          "id": "2321470",
+          "name": "Deep Rock Galactic: Survivor",
+          "cosine": 0.788736
+        },
+        {
+          "id": "399640",
+          "name": "Flamebreak",
+          "cosine": 0.786481
+        },
+        {
+          "id": "527230",
+          "name": "For The King",
+          "cosine": 0.786386
+        }
+      ]
+    },
+    {
+      "id": "1135810",
+      "name": "Vault of the Void",
+      "nearest": [
+        {
+          "id": "1093790",
+          "name": "Seals of the Bygone",
+          "cosine": 0.815118
+        },
+        {
+          "id": "1076200",
+          "name": "Roguebook",
+          "cosine": 0.811505
+        },
+        {
+          "id": "1811990",
+          "name": "Wildfrost",
+          "cosine": 0.81086
+        },
+        {
+          "id": "1557740",
+          "name": "ROUNDS",
+          "cosine": 0.807792
+        },
+        {
+          "id": "646570",
+          "name": "Slay the Spire",
+          "cosine": 0.806725
+        }
+      ]
+    },
+    {
+      "id": "857980",
+      "name": "Void Bastards",
+      "nearest": [
+        {
+          "id": "512900",
+          "name": "Streets of Rogue",
+          "cosine": 0.806325
+        },
+        {
+          "id": "242680",
+          "name": "Nuclear Throne",
+          "cosine": 0.806254
+        },
+        {
+          "id": "1046300",
+          "name": "Pirates Outlaws",
+          "cosine": 0.804683
+        },
+        {
+          "id": "1135810",
+          "name": "Vault of the Void",
+          "cosine": 0.795129
+        },
+        {
+          "id": "268130",
+          "name": "Heat Signature",
+          "cosine": 0.794446
+        }
+      ]
+    },
+    {
+      "id": "1304680",
+      "name": "Voidigo",
+      "nearest": [
+        {
+          "id": "322110",
+          "name": "20XX",
+          "cosine": 0.830214
+        },
+        {
+          "id": "1092630",
+          "name": "Rogue Glitch Ultra",
+          "cosine": 0.828306
+        },
+        {
+          "id": "1245430",
+          "name": "Golden Light",
+          "cosine": 0.819857
+        },
+        {
+          "id": "2088570",
+          "name": "Tiny Rogues",
+          "cosine": 0.815557
+        },
+        {
+          "id": "252630",
+          "name": "Eldritch",
+          "cosine": 0.814687
+        }
+      ]
+    },
+    {
+      "id": "1016790",
+      "name": "West of Dead",
+      "nearest": [
+        {
+          "id": "1484720",
+          "name": "Dead Estate",
+          "cosine": 0.820917
+        },
+        {
+          "id": "2218750",
+          "name": "Halls of Torment",
+          "cosine": 0.808672
+        },
+        {
+          "id": "1092630",
+          "name": "Rogue Glitch Ultra",
+          "cosine": 0.799348
+        },
+        {
+          "id": "588650",
+          "name": "Dead Cells",
+          "cosine": 0.79744
+        },
+        {
+          "id": "512900",
+          "name": "Streets of Rogue",
+          "cosine": 0.795419
+        }
+      ]
+    },
+    {
+      "id": "1953230",
+      "name": "Whisper Mountain Outbreak",
+      "nearest": [
+        {
+          "id": "1347970",
+          "name": "Patch Quest",
+          "cosine": 0.806803
+        },
+        {
+          "id": "1625450",
+          "name": "Muck",
+          "cosine": 0.788814
+        },
+        {
+          "id": "219740",
+          "name": "Don't Starve",
+          "cosine": 0.775654
+        },
+        {
+          "id": "382490",
+          "name": "Relic Hunters Zero: Remix",
+          "cosine": 0.774556
+        },
+        {
+          "id": "322110",
+          "name": "20XX",
+          "cosine": 0.774003
+        }
+      ]
+    },
+    {
+      "id": "1811990",
+      "name": "Wildfrost",
+      "nearest": [
+        {
+          "id": "601840",
+          "name": "Griftlands",
+          "cosine": 0.860523
+        },
+        {
+          "id": "2379780",
+          "name": "Balatro",
+          "cosine": 0.843679
+        },
+        {
+          "id": "1076200",
+          "name": "Roguebook",
+          "cosine": 0.84357
+        },
+        {
+          "id": "1373260",
+          "name": "Obsidian Prince",
+          "cosine": 0.842018
+        },
+        {
+          "id": "1260590",
+          "name": "Hadean Tactics",
+          "cosine": 0.833886
+        }
+      ]
+    },
+    {
+      "id": "2006140",
+      "name": "Withering Rooms",
+      "nearest": [
+        {
+          "id": "1484720",
+          "name": "Dead Estate",
+          "cosine": 0.799611
+        },
+        {
+          "id": "323220",
+          "name": "Vagante",
+          "cosine": 0.788118
+        },
+        {
+          "id": "452060",
+          "name": "Caveblazers",
+          "cosine": 0.788066
+        },
+        {
+          "id": "1039360",
+          "name": "Eyes in the Dark",
+          "cosine": 0.786511
+        },
+        {
+          "id": "1016790",
+          "name": "West of Dead",
+          "cosine": 0.779782
+        }
+      ]
+    },
+    {
+      "id": "445980",
+      "name": "Wizard of Legend",
+      "nearest": [
+        {
+          "id": "527230",
+          "name": "For The King",
+          "cosine": 0.811418
+        },
+        {
+          "id": "252630",
+          "name": "Eldritch",
+          "cosine": 0.800357
+        },
+        {
+          "id": "1280930",
+          "name": "Astral Ascent",
+          "cosine": 0.795682
+        },
+        {
+          "id": "349730",
+          "name": "Popup Dungeon",
+          "cosine": 0.792314
+        },
+        {
+          "id": "1815570",
+          "name": "Aces & Adventures",
+          "cosine": 0.79184
+        }
+      ]
+    },
+    {
+      "id": "1434540",
+      "name": "Zoeti",
+      "nearest": [
+        {
+          "id": "1815570",
+          "name": "Aces & Adventures",
+          "cosine": 0.8508
+        },
+        {
+          "id": "998740",
+          "name": "Ring of Pain",
+          "cosine": 0.824232
+        },
+        {
+          "id": "2379780",
+          "name": "Balatro",
+          "cosine": 0.817893
+        },
+        {
+          "id": "349730",
+          "name": "Popup Dungeon",
+          "cosine": 0.81073
+        },
+        {
+          "id": "601840",
+          "name": "Griftlands",
+          "cosine": 0.810715
+        }
+      ]
+    },
+    {
+      "id": "915230",
+      "name": "Zombie Rollerz: Pinball Heroes",
+      "nearest": [
+        {
+          "id": "349730",
+          "name": "Popup Dungeon",
+          "cosine": 0.811471
+        },
+        {
+          "id": "848030",
+          "name": "Roundguard",
+          "cosine": 0.808465
+        },
+        {
+          "id": "308600",
+          "name": "Skillshot City",
+          "cosine": 0.800792
+        },
+        {
+          "id": "527230",
+          "name": "For The King",
+          "cosine": 0.78954
+        },
+        {
+          "id": "512900",
+          "name": "Streets of Rogue",
+          "cosine": 0.788252
+        }
+      ]
+    },
+    {
+      "id": "1296830",
+      "name": "Warm Snow",
+      "nearest": [
+        {
+          "id": "512900",
+          "name": "Streets of Rogue",
+          "cosine": 0.830005
+        },
+        {
+          "id": "1811990",
+          "name": "Wildfrost",
+          "cosine": 0.829359
+        },
+        {
+          "id": "1796470",
+          "name": "Haste",
+          "cosine": 0.829129
+        },
+        {
+          "id": "252630",
+          "name": "Eldritch",
+          "cosine": 0.813674
+        },
+        {
+          "id": "943370",
+          "name": "Bravery and Greed",
+          "cosine": 0.812632
+        }
+      ]
+    },
+    {
+      "id": "2868840",
+      "name": "Slay the Spire 2",
+      "nearest": [
+        {
+          "id": "646570",
+          "name": "Slay the Spire",
+          "cosine": 0.945094
+        },
+        {
+          "id": "1865780",
+          "name": "Downfall (Slay the Spire)",
+          "cosine": 0.831812
+        },
+        {
+          "id": "1076200",
+          "name": "Roguebook",
+          "cosine": 0.811137
+        },
+        {
+          "id": "1557740",
+          "name": "ROUNDS",
+          "cosine": 0.807841
+        },
+        {
+          "id": "1811990",
+          "name": "Wildfrost",
+          "cosine": 0.790391
+        }
+      ]
+    },
+    {
+      "id": "3405340",
+      "name": "Megabonk",
+      "nearest": [
+        {
+          "id": "528230",
+          "name": "SYNTHETIK: Legion Rising",
+          "cosine": 0.829877
+        },
+        {
+          "id": "1625450",
+          "name": "Muck",
+          "cosine": 0.827801
+        },
+        {
+          "id": "322110",
+          "name": "20XX",
+          "cosine": 0.803574
+        },
+        {
+          "id": "2088570",
+          "name": "Tiny Rogues",
+          "cosine": 0.802779
+        },
+        {
+          "id": "527230",
+          "name": "For The King",
+          "cosine": 0.800057
+        }
+      ]
+    }
+  ]
+}

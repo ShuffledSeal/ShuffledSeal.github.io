@@ -1101,6 +1101,9 @@ fn materialize(
                 reason,
                 traits: Vec::new(),
                 anchor_ids,
+                percentile: Some(entry.percentile),
+                evidence: None,
+                tradeoff: None,
                 raw_score: entry.raw_score,
             }
         })

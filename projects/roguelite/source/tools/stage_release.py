@@ -16,6 +16,7 @@ ROOT_FILES = [
     "README.md",
     "ALGORITHM.md",
     "EVALUATION.md",
+    "RESEARCH.md",
     "CHANGELOG.md",
     "RELEASE.md",
     "LICENSE",
@@ -23,7 +24,10 @@ ROOT_FILES = [
     "run.sh",
 ]
 SOURCE_DIRS = ["src", "examples", "tests", "evaluation", "web", "tools"]
-DATA_FILES = ["catalogue.json", "general-library.json", "demo-tiers.json"]
+DATA_FILES = [
+    "catalogue.json", "general-library.json", "demo-tiers.json",
+    "synthetic-catalogue.json", "semantic-embeddings.json", "evaluation-semantic-embeddings.json",
+]
 STATIC_FILES = ["app.js", "style.css", "favicon.svg"]
 
 

@@ -39,7 +39,7 @@ def main() -> None:
     if forbidden:
         raise SystemExit(f"Private/build files leaked into dist: {forbidden}")
     wasm = sorted(path for path in after if path.startswith("wasm/") and path.endswith(".wasm"))
-    if wasm != ["wasm/roguelite_engine_v5_bg.wasm"]:
+    if wasm != ["wasm/roguelite_engine_v6_bg.wasm"]:
         raise SystemExit(f"Unexpected deployed WASM binaries: {wasm}")
     digest = hashlib.sha256()
     for path, file_hash in after.items():

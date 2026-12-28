@@ -82,6 +82,10 @@ fn default_cap() -> f64 {
     10.0
 }
 
+fn default_curiosity() -> String {
+    "balanced".to_owned()
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Filters {
     #[serde(default)]
@@ -94,6 +98,15 @@ pub struct Filters {
     pub sort: String,
     #[serde(default = "default_cap")]
     pub cap: f64,
+    /// URL-local roguelite exploration intent; absent v5 URLs mean Balanced.
+    #[serde(default = "default_curiosity")]
+    pub curiosity: String,
+    /// Optional session-only positive reference; never persisted as a preference.
+    #[serde(default)]
+    pub reference: String,
+    /// Optional session-only negative reference; unlike Dismiss, this is temporary.
+    #[serde(default)]
+    pub avoid: String,
 }
 
 impl Default for Filters {
@@ -104,6 +117,9 @@ impl Default for Filters {
             play: "all".to_owned(),
             sort: "match".to_owned(),
             cap: 10.0,
+            curiosity: default_curiosity(),
+            reference: String::new(),
+            avoid: String::new(),
         }
     }
 }
@@ -147,6 +163,11 @@ impl Filters {
         if ![2.0, 5.0, 10.0].contains(&self.cap) {
             self.cap = 10.0;
         }
+        if !["familiar", "balanced", "surprising"].contains(&self.curiosity.as_str()) {
+            self.curiosity = default_curiosity();
+        }
+        self.reference = self.reference.trim().chars().take(64).collect();
+        self.avoid = self.avoid.trim().chars().take(64).collect();
         self
     }
 
@@ -161,14 +182,48 @@ impl Filters {
 }
 
 #[derive(Debug, Clone, Serialize)]
+pub struct Evidence {
+    pub level: String,
+    pub summary: String,
+    pub shared: Vec<String>,
+    /// Direct, two-hop or semantic-only support; absent when there is no anchor.
+    pub path: Option<String>,
+}
+
+#[derive(Debug, Clone, Serialize)]
 pub struct Recommendation {
     pub game: Game,
     pub score: u8,
     pub reason: String,
     pub traits: Vec<&'static str>,
     pub anchor_ids: Vec<String>,
+    /// Empirical percentile in the eligible, unfiltered result set, not a probability.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub percentile: Option<u8>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub evidence: Option<Evidence>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub tradeoff: Option<String>,
     #[serde(skip)]
     pub raw_score: f64,
+}
+
+#[allow(dead_code)]
+#[derive(Debug, Clone, Serialize)]
+pub struct Neighbour {
+    pub id: String,
+    pub name: String,
+    pub shared: Vec<String>,
+    pub semantic: bool,
+}
+
+#[allow(dead_code)]
+#[derive(Debug, Clone, Serialize)]
+pub struct Neighbourhood {
+    pub anchor_id: String,
+    pub anchor_name: String,
+    pub tier: String,
+    pub neighbours: Vec<Neighbour>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]

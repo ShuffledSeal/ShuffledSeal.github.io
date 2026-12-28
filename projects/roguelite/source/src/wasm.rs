@@ -30,9 +30,10 @@ pub fn recommend_json(
         "recommendations": recommendations,
         "visible": visible,
         "profile": profile,
+        "neighbourhoods": recommender::neighbourhoods(&games, &tiers),
         "contrast": contrast,
         "ranked_games": ranked_games,
-        "engine": "Rust WebAssembly",
+        "engine": "Rust WebAssembly · hybrid v2",
     }))
     .map_err(js_error)
 }

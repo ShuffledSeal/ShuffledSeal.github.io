@@ -5,7 +5,7 @@ if ! command -v cargo >/dev/null 2>&1; then source "$HOME/.cargo/env"; fi
 
 cargo build --release --lib --target wasm32-unknown-unknown
 mkdir -p static/wasm
-wasm-bindgen --target web --out-dir static/wasm --out-name roguelite_engine_v5 \
+wasm-bindgen --target web --out-dir static/wasm --out-name roguelite_engine_v6 \
   target/wasm32-unknown-unknown/release/roguelite_next_run.wasm
 
 if [[ -n "${ROGUELITE_TIER_LIST:-}" ]]; then
@@ -40,9 +40,12 @@ page = page.replace('Find your next run', 'Explore your whole library')
 page = page.replace('Reading your tier list…', 'Reading your library…')
 page = page.replace('Tier list and library data stay in this browser.', 'General demo: median-relative engagement, weighted Steam tags, Bayesian quality and MMR diversity.')
 page = re.sub(r'<label class="button ghost">Import tier backup.*?</label>', '', page, flags=re.S)
+page = re.sub(r'<fieldset class="curiosity-control".*?</fieldset>', '', page, flags=re.S)
+page = page.replace('<input type="hidden" id="curiosity" name="curiosity" value="balanced">', '')
 page = re.sub(r'(<select id="mood" name="mood">).*?(</select>)', r'''\1<option value="all">For you</option><option value="deckbuilder">Deckbuilders</option><option value="co-op">Co-op</option><option value="short">Short games</option><option value="adventure">Adventure</option><option value="rpg">RPG</option><option value="strategy">Strategy</option><option value="puzzle">Puzzle</option><option value="shooter">Shooter</option><option value="cozy">Cozy</option><option value="horror">Horror</option><option value="platformer">Platformer</option><option value="simulation">Simulation</option><option value="story rich">Story rich</option><option value="open world">Open world</option>\2''', page, flags=re.S)
 help_text = '''<section id="how-it-works"><details><summary>How general recommendations work</summary><div class="help-grid"><p><strong>1 · Median-relative engagement</strong> Playtime is compared with each game’s global median. Every playable game with playtime contributes to an all-anchor profile, weighted by confidence and capped by series.</p><p><strong>2 · Weighted tags and references</strong> Rust weights Steam community tags by votes, rank and rarity, then combines the all-anchor profile with the nearest played reference and lists concrete shared tags.</p><p><strong>3 · Bayesian quality and MMR</strong> Community review quality is shrunk toward a library prior, while MMR diversifies the recommendation head. Only playable, deduplicated games below your chosen cap appear.</p></div></details></section>'''
 page = re.sub(r'<section id="how-it-works">.*?</section>', help_text, page, flags=re.S)
+page = '\n'.join(line.rstrip() for line in page.splitlines()) + '\n'
 Path('dist/general.html').write_text(page)
 PY
 cp static/favicon.svg dist/
@@ -51,7 +54,7 @@ cp data/catalogue.json data/general-library.json dist/data/
 cp data/demo-tiers.json dist/data/tiers.json
 cp -r static/covers static/fonts dist/
 mkdir -p dist/wasm
-cp static/wasm/roguelite_engine_v5* dist/wasm/
+cp static/wasm/roguelite_engine_v6* dist/wasm/
 if [ -d static/general-covers ]; then
   cp -r static/general-covers dist/
   python3 - <<'PY'

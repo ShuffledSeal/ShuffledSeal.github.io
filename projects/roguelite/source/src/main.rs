@@ -1,6 +1,9 @@
+mod graph;
+mod hybrid;
 mod library;
 mod model;
 mod recommender;
+mod semantic;
 mod view;
 
 use anyhow::{Context, Result, anyhow};
@@ -576,7 +579,11 @@ async fn tier_list() -> Result<Response, AppError> {
 async fn stylesheet() -> Response {
     static_response(
         "text/css; charset=utf-8",
-        include_str!("../static/style.css"),
+        concat!(
+            include_str!("../static/style.css"),
+            "\n",
+            include_str!("../web/online.css")
+        ),
     )
 }
 

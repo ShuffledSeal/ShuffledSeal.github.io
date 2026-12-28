@@ -1,0 +1,5277 @@
+{
+  "schema": "roguelite-semantic-neighbour-audit-1",
+  "model_revision": "d8c86521100d3556476a063fc2342036d45c106f",
+  "centering": "mean",
+  "games": [
+    {
+      "id": "1966900",
+      "name": "20 Minutes Till Dawn",
+      "nearest": [
+        {
+          "id": "1494810",
+          "name": "Mortal Sin",
+          "cosine": 0.201955
+        },
+        {
+          "id": "1051690",
+          "name": "Nightmare Reaper",
+          "cosine": 0.187997
+        },
+        {
+          "id": "2218750",
+          "name": "Halls of Torment",
+          "cosine": 0.180794
+        },
+        {
+          "id": "1336490",
+          "name": "Against the Storm",
+          "cosine": 0.164992
+        },
+        {
+          "id": "753420",
+          "name": "Dungreed",
+          "cosine": 0.157101
+        }
+      ]
+    },
+    {
+      "id": "322110",
+      "name": "20XX",
+      "nearest": [
+        {
+          "id": "323220",
+          "name": "Vagante",
+          "cosine": 0.206843
+        },
+        {
+          "id": "1599600",
+          "name": "PlateUp!",
+          "cosine": 0.181632
+        },
+        {
+          "id": "2138710",
+          "name": "Sifu",
+          "cosine": 0.170055
+        },
+        {
+          "id": "418530",
+          "name": "Spelunky 2",
+          "cosine": 0.166146
+        },
+        {
+          "id": "3191030",
+          "name": "Nubby's Number Factory",
+          "cosine": 0.157664
+        }
+      ]
+    },
+    {
+      "id": "2784470",
+      "name": "9 Kings",
+      "nearest": [
+        {
+          "id": "527230",
+          "name": "For The King",
+          "cosine": 0.36416
+        },
+        {
+          "id": "368230",
+          "name": "Kingdom: Classic",
+          "cosine": 0.342038
+        },
+        {
+          "id": "1676840",
+          "name": "For The King II",
+          "cosine": 0.262293
+        },
+        {
+          "id": "1076200",
+          "name": "Roguebook",
+          "cosine": 0.25571
+        },
+        {
+          "id": "2111090",
+          "name": "Let's! Revolution!",
+          "cosine": 0.223742
+        }
+      ]
+    },
+    {
+      "id": "1815570",
+      "name": "Aces & Adventures",
+      "nearest": [
+        {
+          "id": "1434540",
+          "name": "Zoeti",
+          "cosine": 0.341535
+        },
+        {
+          "id": "456670",
+          "name": "Hand of Fate 2",
+          "cosine": 0.267163
+        },
+        {
+          "id": "2179850",
+          "name": "Cobalt Core",
+          "cosine": 0.226879
+        },
+        {
+          "id": "2379780",
+          "name": "Balatro",
+          "cosine": 0.217123
+        },
+        {
+          "id": "311690",
+          "name": "Enter the Gungeon",
+          "cosine": 0.199864
+        }
+      ]
+    },
+    {
+      "id": "1336490",
+      "name": "Against the Storm",
+      "nearest": [
+        {
+          "id": "656350",
+          "name": "UnderMine",
+          "cosine": 0.201428
+        },
+        {
+          "id": "465200",
+          "name": "Fury Unleashed",
+          "cosine": 0.192655
+        },
+        {
+          "id": "1494810",
+          "name": "Mortal Sin",
+          "cosine": 0.175721
+        },
+        {
+          "id": "1966900",
+          "name": "20 Minutes Till Dawn",
+          "cosine": 0.164992
+        },
+        {
+          "id": "212680",
+          "name": "FTL: Faster Than Light",
+          "cosine": 0.164075
+        }
+      ]
+    },
+    {
+      "id": "1056840",
+      "name": "Arcanium: Rise of Akhan",
+      "nearest": [
+        {
+          "id": "1076200",
+          "name": "Roguebook",
+          "cosine": 0.247108
+        },
+        {
+          "id": "915310",
+          "name": "SNKRX",
+          "cosine": 0.211318
+        },
+        {
+          "id": "2784470",
+          "name": "9 Kings",
+          "cosine": 0.19663
+        },
+        {
+          "id": "1073320",
+          "name": "Meteorfall: Krumit's Tale",
+          "cosine": 0.153248
+        },
+        {
+          "id": "1348690",
+          "name": "Oaken",
+          "cosine": 0.151466
+        }
+      ]
+    },
+    {
+      "id": "1280930",
+      "name": "Astral Ascent",
+      "nearest": [
+        {
+          "id": "646570",
+          "name": "Slay the Spire",
+          "cosine": 0.190526
+        },
+        {
+          "id": "445980",
+          "name": "Wizard of Legend",
+          "cosine": 0.187338
+        },
+        {
+          "id": "1039360",
+          "name": "Eyes in the Dark",
+          "cosine": 0.166165
+        },
+        {
+          "id": "960690",
+          "name": "One Step From Eden",
+          "cosine": 0.156461
+        },
+        {
+          "id": "1347970",
+          "name": "Patch Quest",
+          "cosine": 0.125412
+        }
+      ]
+    },
+    {
+      "id": "1755830",
+      "name": "Astrea: Six-Sided Oracles",
+      "nearest": [
+        {
+          "id": "2097570",
+          "name": "StarVaders",
+          "cosine": 0.280462
+        },
+        {
+          "id": "2348090",
+          "name": "Crop Rotation",
+          "cosine": 0.24412
+        },
+        {
+          "id": "1557740",
+          "name": "ROUNDS",
+          "cosine": 0.243809
+        },
+        {
+          "id": "1260590",
+          "name": "Hadean Tactics",
+          "cosine": 0.236189
+        },
+        {
+          "id": "1824580",
+          "name": "Dungeon Drafters",
+          "cosine": 0.222701
+        }
+      ]
+    },
+    {
+      "id": "1234940",
+      "name": "Astronarch",
+      "nearest": [
+        {
+          "id": "2097570",
+          "name": "StarVaders",
+          "cosine": 0.194158
+        },
+        {
+          "id": "1260590",
+          "name": "Hadean Tactics",
+          "cosine": 0.179784
+        },
+        {
+          "id": "1348690",
+          "name": "Oaken",
+          "cosine": 0.169333
+        },
+        {
+          "id": "1053710",
+          "name": "The Red Lantern",
+          "cosine": 0.160213
+        },
+        {
+          "id": "320040",
+          "name": "Moon Hunters",
+          "cosine": 0.157677
+        }
+      ]
+    },
+    {
+      "id": "757320",
+      "name": "Atomicrops",
+      "nearest": [
+        {
+          "id": "2996040",
+          "name": "Teenage Mutant Ninja Turtles: Splintered Fate",
+          "cosine": 0.166957
+        },
+        {
+          "id": "2289390",
+          "name": "Crab God",
+          "cosine": 0.148274
+        },
+        {
+          "id": "242680",
+          "name": "Nuclear Throne",
+          "cosine": 0.140458
+        },
+        {
+          "id": "274500",
+          "name": "Brigador: Up-Armored Edition",
+          "cosine": 0.138984
+        },
+        {
+          "id": "1337520",
+          "name": "Risk of Rain Returns",
+          "cosine": 0.13635
+        }
+      ]
+    },
+    {
+      "id": "924970",
+      "name": "Back 4 Blood",
+      "nearest": [
+        {
+          "id": "250900",
+          "name": "The Binding of Isaac: Rebirth",
+          "cosine": 0.199439
+        },
+        {
+          "id": "1597200",
+          "name": "ConnecTank",
+          "cosine": 0.181724
+        },
+        {
+          "id": "1734320",
+          "name": "Brutal Orchestra",
+          "cosine": 0.167918
+        },
+        {
+          "id": "1552080",
+          "name": "Deepest Chamber: Resurrection",
+          "cosine": 0.160185
+        },
+        {
+          "id": "3241660",
+          "name": "R.E.P.O.",
+          "cosine": 0.130956
+        }
+      ]
+    },
+    {
+      "id": "1970580",
+      "name": "Backpack Hero",
+      "nearest": [
+        {
+          "id": "1282730",
+          "name": "Loop Hero",
+          "cosine": 0.333534
+        },
+        {
+          "id": "1373260",
+          "name": "Obsidian Prince",
+          "cosine": 0.262401
+        },
+        {
+          "id": "399640",
+          "name": "Flamebreak",
+          "cosine": 0.176852
+        },
+        {
+          "id": "1347970",
+          "name": "Patch Quest",
+          "cosine": 0.173262
+        },
+        {
+          "id": "308600",
+          "name": "Skillshot City",
+          "cosine": 0.159555
+        }
+      ]
+    },
+    {
+      "id": "688420",
+      "name": "Bad North: Jotunn Edition",
+      "nearest": [
+        {
+          "id": "1348690",
+          "name": "Oaken",
+          "cosine": 0.190507
+        },
+        {
+          "id": "601840",
+          "name": "Griftlands",
+          "cosine": 0.128158
+        },
+        {
+          "id": "1811990",
+          "name": "Wildfrost",
+          "cosine": 0.12781
+        },
+        {
+          "id": "2179850",
+          "name": "Cobalt Core",
+          "cosine": 0.119239
+        },
+        {
+          "id": "1056840",
+          "name": "Arcanium: Rise of Akhan",
+          "cosine": 0.116494
+        }
+      ]
+    },
+    {
+      "id": "2379780",
+      "name": "Balatro",
+      "nearest": [
+        {
+          "id": "1811990",
+          "name": "Wildfrost",
+          "cosine": 0.260698
+        },
+        {
+          "id": "2400510",
+          "name": "Dungeons & Degenerate Gamblers",
+          "cosine": 0.26013
+        },
+        {
+          "id": "1434540",
+          "name": "Zoeti",
+          "cosine": 0.244888
+        },
+        {
+          "id": "1557740",
+          "name": "ROUNDS",
+          "cosine": 0.221635
+        },
+        {
+          "id": "2097570",
+          "name": "StarVaders",
+          "cosine": 0.219601
+        }
+      ]
+    },
+    {
+      "id": "2062430",
+      "name": "BALL x PIT",
+      "nearest": [
+        {
+          "id": "915230",
+          "name": "Zombie Rollerz: Pinball Heroes",
+          "cosine": 0.212494
+        },
+        {
+          "id": "2996040",
+          "name": "Teenage Mutant Ninja Turtles: Splintered Fate",
+          "cosine": 0.186933
+        },
+        {
+          "id": "1637320",
+          "name": "Dome Keeper",
+          "cosine": 0.165907
+        },
+        {
+          "id": "1078200",
+          "name": "Spirits Abyss",
+          "cosine": 0.162393
+        },
+        {
+          "id": "1579020",
+          "name": "Golfie",
+          "cosine": 0.146908
+        }
+      ]
+    },
+    {
+      "id": "371970",
+      "name": "Barony",
+      "nearest": [
+        {
+          "id": "349730",
+          "name": "Popup Dungeon",
+          "cosine": 0.219081
+        },
+        {
+          "id": "252630",
+          "name": "Eldritch",
+          "cosine": 0.214838
+        },
+        {
+          "id": "2525310",
+          "name": "Drop Duchy",
+          "cosine": 0.198203
+        },
+        {
+          "id": "368230",
+          "name": "Kingdom: Classic",
+          "cosine": 0.183544
+        },
+        {
+          "id": "527230",
+          "name": "For The King",
+          "cosine": 0.177502
+        }
+      ]
+    },
+    {
+      "id": "1072640",
+      "name": "Beat Blast",
+      "nearest": [
+        {
+          "id": "1734320",
+          "name": "Brutal Orchestra",
+          "cosine": 0.198451
+        },
+        {
+          "id": "528230",
+          "name": "SYNTHETIK: Legion Rising",
+          "cosine": 0.161402
+        },
+        {
+          "id": "465200",
+          "name": "Fury Unleashed",
+          "cosine": 0.154016
+        },
+        {
+          "id": "788100",
+          "name": "Neon Abyss",
+          "cosine": 0.149559
+        },
+        {
+          "id": "1661630",
+          "name": "KarmaZoo",
+          "cosine": 0.145322
+        }
+      ]
+    },
+    {
+      "id": "585710",
+      "name": "Blazing Beaks",
+      "nearest": [
+        {
+          "id": "1123770",
+          "name": "Curse of the Dead Gods",
+          "cosine": 0.171564
+        },
+        {
+          "id": "1078200",
+          "name": "Spirits Abyss",
+          "cosine": 0.153352
+        },
+        {
+          "id": "2062430",
+          "name": "BALL x PIT",
+          "cosine": 0.146042
+        },
+        {
+          "id": "1304680",
+          "name": "Voidigo",
+          "cosine": 0.134788
+        },
+        {
+          "id": "1796470",
+          "name": "Haste",
+          "cosine": 0.12821
+        }
+      ]
+    },
+    {
+      "id": "1944570",
+      "name": "Boneraiser Minions",
+      "nearest": [
+        {
+          "id": "1147560",
+          "name": "Skul: The Hero Slayer",
+          "cosine": 0.259307
+        },
+        {
+          "id": "2111090",
+          "name": "Let's! Revolution!",
+          "cosine": 0.148418
+        },
+        {
+          "id": "224820",
+          "name": "Super House of Dead Ninjas",
+          "cosine": 0.145557
+        },
+        {
+          "id": "1175460",
+          "name": "Revita",
+          "cosine": 0.142967
+        },
+        {
+          "id": "1434540",
+          "name": "Zoeti",
+          "cosine": 0.14167
+        }
+      ]
+    },
+    {
+      "id": "943370",
+      "name": "Bravery and Greed",
+      "nearest": [
+        {
+          "id": "1184760",
+          "name": "Shovel Knight Pocket Dungeon",
+          "cosine": 0.197254
+        },
+        {
+          "id": "1359120",
+          "name": "The Dungeon Beneath",
+          "cosine": 0.194738
+        },
+        {
+          "id": "262060",
+          "name": "Darkest Dungeon",
+          "cosine": 0.190357
+        },
+        {
+          "id": "325090",
+          "name": "Deep Dungeons of Doom",
+          "cosine": 0.17677
+        },
+        {
+          "id": "1282730",
+          "name": "Loop Hero",
+          "cosine": 0.17439
+        }
+      ]
+    },
+    {
+      "id": "274500",
+      "name": "Brigador: Up-Armored Edition",
+      "nearest": [
+        {
+          "id": "590380",
+          "name": "Into the Breach",
+          "cosine": 0.212733
+        },
+        {
+          "id": "3241660",
+          "name": "R.E.P.O.",
+          "cosine": 0.158876
+        },
+        {
+          "id": "452060",
+          "name": "Caveblazers",
+          "cosine": 0.14993
+        },
+        {
+          "id": "512900",
+          "name": "Streets of Rogue",
+          "cosine": 0.142582
+        },
+        {
+          "id": "757320",
+          "name": "Atomicrops",
+          "cosine": 0.138984
+        }
+      ]
+    },
+    {
+      "id": "1942280",
+      "name": "Brotato",
+      "nearest": [
+        {
+          "id": "2321470",
+          "name": "Deep Rock Galactic: Survivor",
+          "cosine": 0.254943
+        },
+        {
+          "id": "1794680",
+          "name": "Vampire Survivors",
+          "cosine": 0.177916
+        },
+        {
+          "id": "1217060",
+          "name": "Gunfire Reborn",
+          "cosine": 0.176799
+        },
+        {
+          "id": "1093790",
+          "name": "Seals of the Bygone",
+          "cosine": 0.165933
+        },
+        {
+          "id": "322330",
+          "name": "Don't Starve Together",
+          "cosine": 0.16387
+        }
+      ]
+    },
+    {
+      "id": "1734320",
+      "name": "Brutal Orchestra",
+      "nearest": [
+        {
+          "id": "1072640",
+          "name": "Beat Blast",
+          "cosine": 0.198451
+        },
+        {
+          "id": "873940",
+          "name": "Crying Suns",
+          "cosine": 0.181726
+        },
+        {
+          "id": "924970",
+          "name": "Back 4 Blood",
+          "cosine": 0.167918
+        },
+        {
+          "id": "656350",
+          "name": "UnderMine",
+          "cosine": 0.167229
+        },
+        {
+          "id": "1865780",
+          "name": "Downfall (Slay the Spire)",
+          "cosine": 0.156861
+        }
+      ]
+    },
+    {
+      "id": "452060",
+      "name": "Caveblazers",
+      "nearest": [
+        {
+          "id": "418530",
+          "name": "Spelunky 2",
+          "cosine": 0.329169
+        },
+        {
+          "id": "1078200",
+          "name": "Spirits Abyss",
+          "cosine": 0.201989
+        },
+        {
+          "id": "512900",
+          "name": "Streets of Rogue",
+          "cosine": 0.163008
+        },
+        {
+          "id": "1868140",
+          "name": "DAVE THE DIVER",
+          "cosine": 0.161747
+        },
+        {
+          "id": "252630",
+          "name": "Eldritch",
+          "cosine": 0.15015
+        }
+      ]
+    },
+    {
+      "id": "330020",
+      "name": "Children of Morta",
+      "nearest": [
+        {
+          "id": "1253920",
+          "name": "Rogue Legacy 2",
+          "cosine": 0.197437
+        },
+        {
+          "id": "1484720",
+          "name": "Dead Estate",
+          "cosine": 0.176799
+        },
+        {
+          "id": "606140",
+          "name": "Survived By",
+          "cosine": 0.172011
+        },
+        {
+          "id": "418530",
+          "name": "Spelunky 2",
+          "cosine": 0.136776
+        },
+        {
+          "id": "320040",
+          "name": "Moon Hunters",
+          "cosine": 0.122118
+        }
+      ]
+    },
+    {
+      "id": "2179850",
+      "name": "Cobalt Core",
+      "nearest": [
+        {
+          "id": "1046300",
+          "name": "Pirates Outlaws",
+          "cosine": 0.25998
+        },
+        {
+          "id": "1815570",
+          "name": "Aces & Adventures",
+          "cosine": 0.226879
+        },
+        {
+          "id": "2870340",
+          "name": "Decktamer",
+          "cosine": 0.218611
+        },
+        {
+          "id": "2097570",
+          "name": "StarVaders",
+          "cosine": 0.195855
+        },
+        {
+          "id": "1552080",
+          "name": "Deepest Chamber: Resurrection",
+          "cosine": 0.192742
+        }
+      ]
+    },
+    {
+      "id": "1597200",
+      "name": "ConnecTank",
+      "nearest": [
+        {
+          "id": "1966720",
+          "name": "Lethal Company",
+          "cosine": 0.300516
+        },
+        {
+          "id": "368230",
+          "name": "Kingdom: Classic",
+          "cosine": 0.293966
+        },
+        {
+          "id": "70400",
+          "name": "Recettear: An Item Shop's Tale",
+          "cosine": 0.234683
+        },
+        {
+          "id": "3241660",
+          "name": "R.E.P.O.",
+          "cosine": 0.225495
+        },
+        {
+          "id": "1492070",
+          "name": "Sker Ritual",
+          "cosine": 0.206791
+        }
+      ]
+    },
+    {
+      "id": "2289390",
+      "name": "Crab God",
+      "nearest": [
+        {
+          "id": "368230",
+          "name": "Kingdom: Classic",
+          "cosine": 0.297015
+        },
+        {
+          "id": "1637320",
+          "name": "Dome Keeper",
+          "cosine": 0.236348
+        },
+        {
+          "id": "606140",
+          "name": "Survived By",
+          "cosine": 0.230131
+        },
+        {
+          "id": "1714040",
+          "name": "Super Auto Pets",
+          "cosine": 0.210327
+        },
+        {
+          "id": "2348090",
+          "name": "Crop Rotation",
+          "cosine": 0.167221
+        }
+      ]
+    },
+    {
+      "id": "2348090",
+      "name": "Crop Rotation",
+      "nearest": [
+        {
+          "id": "2097570",
+          "name": "StarVaders",
+          "cosine": 0.245811
+        },
+        {
+          "id": "1755830",
+          "name": "Astrea: Six-Sided Oracles",
+          "cosine": 0.24412
+        },
+        {
+          "id": "1404850",
+          "name": "Luck be a Landlord",
+          "cosine": 0.231676
+        },
+        {
+          "id": "1557740",
+          "name": "ROUNDS",
+          "cosine": 0.214395
+        },
+        {
+          "id": "2525310",
+          "name": "Drop Duchy",
+          "cosine": 0.207708
+        }
+      ]
+    },
+    {
+      "id": "873940",
+      "name": "Crying Suns",
+      "nearest": [
+        {
+          "id": "1176710",
+          "name": "Space Crew: Legendary Edition",
+          "cosine": 0.276616
+        },
+        {
+          "id": "212680",
+          "name": "FTL: Faster Than Light",
+          "cosine": 0.241036
+        },
+        {
+          "id": "858210",
+          "name": "Nova Drift",
+          "cosine": 0.206658
+        },
+        {
+          "id": "268130",
+          "name": "Heat Signature",
+          "cosine": 0.194274
+        },
+        {
+          "id": "2321470",
+          "name": "Deep Rock Galactic: Survivor",
+          "cosine": 0.187927
+        }
+      ]
+    },
+    {
+      "id": "247080",
+      "name": "Crypt of the NecroDancer",
+      "nearest": [
+        {
+          "id": "250900",
+          "name": "The Binding of Isaac: Rebirth",
+          "cosine": 0.246369
+        },
+        {
+          "id": "861540",
+          "name": "Dicey Dungeons",
+          "cosine": 0.246365
+        },
+        {
+          "id": "325090",
+          "name": "Deep Dungeons of Doom",
+          "cosine": 0.194276
+        },
+        {
+          "id": "788100",
+          "name": "Neon Abyss",
+          "cosine": 0.188725
+        },
+        {
+          "id": "323220",
+          "name": "Vagante",
+          "cosine": 0.170371
+        }
+      ]
+    },
+    {
+      "id": "1313140",
+      "name": "Cult of the Lamb",
+      "nearest": [
+        {
+          "id": "646570",
+          "name": "Slay the Spire",
+          "cosine": 0.273515
+        },
+        {
+          "id": "2868840",
+          "name": "Slay the Spire 2",
+          "cosine": 0.163734
+        },
+        {
+          "id": "718670",
+          "name": "Cultist Simulator",
+          "cosine": 0.153874
+        },
+        {
+          "id": "998740",
+          "name": "Ring of Pain",
+          "cosine": 0.148499
+        },
+        {
+          "id": "1016790",
+          "name": "West of Dead",
+          "cosine": 0.146582
+        }
+      ]
+    },
+    {
+      "id": "718670",
+      "name": "Cultist Simulator",
+      "nearest": [
+        {
+          "id": "1313140",
+          "name": "Cult of the Lamb",
+          "cosine": 0.153874
+        },
+        {
+          "id": "1579020",
+          "name": "Golfie",
+          "cosine": 0.15067
+        },
+        {
+          "id": "590380",
+          "name": "Into the Breach",
+          "cosine": 0.140959
+        },
+        {
+          "id": "1040420",
+          "name": "Dreamscaper",
+          "cosine": 0.130351
+        },
+        {
+          "id": "646570",
+          "name": "Slay the Spire",
+          "cosine": 0.118568
+        }
+      ]
+    },
+    {
+      "id": "1123770",
+      "name": "Curse of the Dead Gods",
+      "nearest": [
+        {
+          "id": "1016790",
+          "name": "West of Dead",
+          "cosine": 0.219353
+        },
+        {
+          "id": "1175460",
+          "name": "Revita",
+          "cosine": 0.20233
+        },
+        {
+          "id": "1078200",
+          "name": "Spirits Abyss",
+          "cosine": 0.190438
+        },
+        {
+          "id": "998740",
+          "name": "Ring of Pain",
+          "cosine": 0.182037
+        },
+        {
+          "id": "588650",
+          "name": "Dead Cells",
+          "cosine": 0.179204
+        }
+      ]
+    },
+    {
+      "id": "1169740",
+      "name": "Danger Scavenger",
+      "nearest": [
+        {
+          "id": "1037020",
+          "name": "ScourgeBringer",
+          "cosine": 0.312185
+        },
+        {
+          "id": "528230",
+          "name": "SYNTHETIK: Legion Rising",
+          "cosine": 0.165664
+        },
+        {
+          "id": "1245540",
+          "name": "Touhou Endless Dream",
+          "cosine": 0.141602
+        },
+        {
+          "id": "1625450",
+          "name": "Muck",
+          "cosine": 0.136435
+        },
+        {
+          "id": "943370",
+          "name": "Bravery and Greed",
+          "cosine": 0.124779
+        }
+      ]
+    },
+    {
+      "id": "262060",
+      "name": "Darkest Dungeon",
+      "nearest": [
+        {
+          "id": "1359120",
+          "name": "The Dungeon Beneath",
+          "cosine": 0.333998
+        },
+        {
+          "id": "325090",
+          "name": "Deep Dungeons of Doom",
+          "cosine": 0.254018
+        },
+        {
+          "id": "1039360",
+          "name": "Eyes in the Dark",
+          "cosine": 0.248942
+        },
+        {
+          "id": "1484720",
+          "name": "Dead Estate",
+          "cosine": 0.214049
+        },
+        {
+          "id": "943370",
+          "name": "Bravery and Greed",
+          "cosine": 0.190357
+        }
+      ]
+    },
+    {
+      "id": "1868140",
+      "name": "DAVE THE DIVER",
+      "nearest": [
+        {
+          "id": "70400",
+          "name": "Recettear: An Item Shop's Tale",
+          "cosine": 0.228303
+        },
+        {
+          "id": "2321470",
+          "name": "Deep Rock Galactic: Survivor",
+          "cosine": 0.203295
+        },
+        {
+          "id": "1966720",
+          "name": "Lethal Company",
+          "cosine": 0.187005
+        },
+        {
+          "id": "606150",
+          "name": "Moonlighter",
+          "cosine": 0.170803
+        },
+        {
+          "id": "3241660",
+          "name": "R.E.P.O.",
+          "cosine": 0.169477
+        }
+      ]
+    },
+    {
+      "id": "588650",
+      "name": "Dead Cells",
+      "nearest": [
+        {
+          "id": "1484720",
+          "name": "Dead Estate",
+          "cosine": 0.286152
+        },
+        {
+          "id": "1016790",
+          "name": "West of Dead",
+          "cosine": 0.22212
+        },
+        {
+          "id": "308600",
+          "name": "Skillshot City",
+          "cosine": 0.214685
+        },
+        {
+          "id": "252610",
+          "name": "Death Road to Canada",
+          "cosine": 0.201867
+        },
+        {
+          "id": "1123770",
+          "name": "Curse of the Dead Gods",
+          "cosine": 0.179204
+        }
+      ]
+    },
+    {
+      "id": "1484720",
+      "name": "Dead Estate",
+      "nearest": [
+        {
+          "id": "1016790",
+          "name": "West of Dead",
+          "cosine": 0.342343
+        },
+        {
+          "id": "588650",
+          "name": "Dead Cells",
+          "cosine": 0.286152
+        },
+        {
+          "id": "2006140",
+          "name": "Withering Rooms",
+          "cosine": 0.271444
+        },
+        {
+          "id": "1039360",
+          "name": "Eyes in the Dark",
+          "cosine": 0.229706
+        },
+        {
+          "id": "224820",
+          "name": "Super House of Dead Ninjas",
+          "cosine": 0.223182
+        }
+      ]
+    },
+    {
+      "id": "252610",
+      "name": "Death Road to Canada",
+      "nearest": [
+        {
+          "id": "588650",
+          "name": "Dead Cells",
+          "cosine": 0.201867
+        },
+        {
+          "id": "224820",
+          "name": "Super House of Dead Ninjas",
+          "cosine": 0.19904
+        },
+        {
+          "id": "1016790",
+          "name": "West of Dead",
+          "cosine": 0.191312
+        },
+        {
+          "id": "512900",
+          "name": "Streets of Rogue",
+          "cosine": 0.16297
+        },
+        {
+          "id": "1123770",
+          "name": "Curse of the Dead Gods",
+          "cosine": 0.150287
+        }
+      ]
+    },
+    {
+      "id": "2870340",
+      "name": "Decktamer",
+      "nearest": [
+        {
+          "id": "2742830",
+          "name": "Monster Train 2",
+          "cosine": 0.226663
+        },
+        {
+          "id": "2097570",
+          "name": "StarVaders",
+          "cosine": 0.223226
+        },
+        {
+          "id": "1078200",
+          "name": "Spirits Abyss",
+          "cosine": 0.220775
+        },
+        {
+          "id": "2179850",
+          "name": "Cobalt Core",
+          "cosine": 0.218611
+        },
+        {
+          "id": "1865780",
+          "name": "Downfall (Slay the Spire)",
+          "cosine": 0.206264
+        }
+      ]
+    },
+    {
+      "id": "325090",
+      "name": "Deep Dungeons of Doom",
+      "nearest": [
+        {
+          "id": "1359120",
+          "name": "The Dungeon Beneath",
+          "cosine": 0.325975
+        },
+        {
+          "id": "861540",
+          "name": "Dicey Dungeons",
+          "cosine": 0.283834
+        },
+        {
+          "id": "349730",
+          "name": "Popup Dungeon",
+          "cosine": 0.279864
+        },
+        {
+          "id": "2218750",
+          "name": "Halls of Torment",
+          "cosine": 0.273066
+        },
+        {
+          "id": "262060",
+          "name": "Darkest Dungeon",
+          "cosine": 0.254018
+        }
+      ]
+    },
+    {
+      "id": "2321470",
+      "name": "Deep Rock Galactic: Survivor",
+      "nearest": [
+        {
+          "id": "1942280",
+          "name": "Brotato",
+          "cosine": 0.254943
+        },
+        {
+          "id": "1794680",
+          "name": "Vampire Survivors",
+          "cosine": 0.216114
+        },
+        {
+          "id": "606140",
+          "name": "Survived By",
+          "cosine": 0.214789
+        },
+        {
+          "id": "242680",
+          "name": "Nuclear Throne",
+          "cosine": 0.211777
+        },
+        {
+          "id": "1868140",
+          "name": "DAVE THE DIVER",
+          "cosine": 0.203295
+        }
+      ]
+    },
+    {
+      "id": "1552080",
+      "name": "Deepest Chamber: Resurrection",
+      "nearest": [
+        {
+          "id": "606140",
+          "name": "Survived By",
+          "cosine": 0.289731
+        },
+        {
+          "id": "1285670",
+          "name": "Post Void",
+          "cosine": 0.277938
+        },
+        {
+          "id": "2179850",
+          "name": "Cobalt Core",
+          "cosine": 0.192742
+        },
+        {
+          "id": "1637320",
+          "name": "Dome Keeper",
+          "cosine": 0.172781
+        },
+        {
+          "id": "1135810",
+          "name": "Vault of the Void",
+          "cosine": 0.16561
+        }
+      ]
+    },
+    {
+      "id": "1996430",
+      "name": "Dicefolk",
+      "nearest": [
+        {
+          "id": "861540",
+          "name": "Dicey Dungeons",
+          "cosine": 0.412407
+        },
+        {
+          "id": "1102190",
+          "name": "Monster Train",
+          "cosine": 0.319718
+        },
+        {
+          "id": "2742830",
+          "name": "Monster Train 2",
+          "cosine": 0.284892
+        },
+        {
+          "id": "601840",
+          "name": "Griftlands",
+          "cosine": 0.264269
+        },
+        {
+          "id": "2400510",
+          "name": "Dungeons & Degenerate Gamblers",
+          "cosine": 0.225638
+        }
+      ]
+    },
+    {
+      "id": "861540",
+      "name": "Dicey Dungeons",
+      "nearest": [
+        {
+          "id": "1996430",
+          "name": "Dicefolk",
+          "cosine": 0.412407
+        },
+        {
+          "id": "1824580",
+          "name": "Dungeon Drafters",
+          "cosine": 0.33337
+        },
+        {
+          "id": "2400510",
+          "name": "Dungeons & Degenerate Gamblers",
+          "cosine": 0.297372
+        },
+        {
+          "id": "325090",
+          "name": "Deep Dungeons of Doom",
+          "cosine": 0.283834
+        },
+        {
+          "id": "349730",
+          "name": "Popup Dungeon",
+          "cosine": 0.274596
+        }
+      ]
+    },
+    {
+      "id": "1637320",
+      "name": "Dome Keeper",
+      "nearest": [
+        {
+          "id": "2289390",
+          "name": "Crab God",
+          "cosine": 0.236348
+        },
+        {
+          "id": "322330",
+          "name": "Don't Starve Together",
+          "cosine": 0.212746
+        },
+        {
+          "id": "1552080",
+          "name": "Deepest Chamber: Resurrection",
+          "cosine": 0.172781
+        },
+        {
+          "id": "219740",
+          "name": "Don't Starve",
+          "cosine": 0.168324
+        },
+        {
+          "id": "368230",
+          "name": "Kingdom: Classic",
+          "cosine": 0.167651
+        }
+      ]
+    },
+    {
+      "id": "219740",
+      "name": "Don't Starve",
+      "nearest": [
+        {
+          "id": "322330",
+          "name": "Don't Starve Together",
+          "cosine": 0.493568
+        },
+        {
+          "id": "1625450",
+          "name": "Muck",
+          "cosine": 0.293471
+        },
+        {
+          "id": "1966720",
+          "name": "Lethal Company",
+          "cosine": 0.255725
+        },
+        {
+          "id": "1492070",
+          "name": "Sker Ritual",
+          "cosine": 0.222446
+        },
+        {
+          "id": "368230",
+          "name": "Kingdom: Classic",
+          "cosine": 0.210336
+        }
+      ]
+    },
+    {
+      "id": "322330",
+      "name": "Don't Starve Together",
+      "nearest": [
+        {
+          "id": "219740",
+          "name": "Don't Starve",
+          "cosine": 0.493568
+        },
+        {
+          "id": "1714040",
+          "name": "Super Auto Pets",
+          "cosine": 0.254249
+        },
+        {
+          "id": "1953230",
+          "name": "Whisper Mountain Outbreak",
+          "cosine": 0.243888
+        },
+        {
+          "id": "606140",
+          "name": "Survived By",
+          "cosine": 0.241005
+        },
+        {
+          "id": "1637320",
+          "name": "Dome Keeper",
+          "cosine": 0.212746
+        }
+      ]
+    },
+    {
+      "id": "1865780",
+      "name": "Downfall (Slay the Spire)",
+      "nearest": [
+        {
+          "id": "646570",
+          "name": "Slay the Spire",
+          "cosine": 0.487597
+        },
+        {
+          "id": "2868840",
+          "name": "Slay the Spire 2",
+          "cosine": 0.436101
+        },
+        {
+          "id": "1102190",
+          "name": "Monster Train",
+          "cosine": 0.277463
+        },
+        {
+          "id": "2742830",
+          "name": "Monster Train 2",
+          "cosine": 0.259064
+        },
+        {
+          "id": "2870340",
+          "name": "Decktamer",
+          "cosine": 0.206264
+        }
+      ]
+    },
+    {
+      "id": "1040420",
+      "name": "Dreamscaper",
+      "nearest": [
+        {
+          "id": "1039360",
+          "name": "Eyes in the Dark",
+          "cosine": 0.21096
+        },
+        {
+          "id": "1404850",
+          "name": "Luck be a Landlord",
+          "cosine": 0.19829
+        },
+        {
+          "id": "1824580",
+          "name": "Dungeon Drafters",
+          "cosine": 0.15789
+        },
+        {
+          "id": "1966900",
+          "name": "20 Minutes Till Dawn",
+          "cosine": 0.1502
+        },
+        {
+          "id": "718670",
+          "name": "Cultist Simulator",
+          "cosine": 0.130351
+        }
+      ]
+    },
+    {
+      "id": "2525310",
+      "name": "Drop Duchy",
+      "nearest": [
+        {
+          "id": "1260590",
+          "name": "Hadean Tactics",
+          "cosine": 0.223402
+        },
+        {
+          "id": "2348090",
+          "name": "Crop Rotation",
+          "cosine": 0.207708
+        },
+        {
+          "id": "1676840",
+          "name": "For The King II",
+          "cosine": 0.200014
+        },
+        {
+          "id": "371970",
+          "name": "Barony",
+          "cosine": 0.198203
+        },
+        {
+          "id": "527230",
+          "name": "For The King",
+          "cosine": 0.187448
+        }
+      ]
+    },
+    {
+      "id": "1824580",
+      "name": "Dungeon Drafters",
+      "nearest": [
+        {
+          "id": "861540",
+          "name": "Dicey Dungeons",
+          "cosine": 0.33337
+        },
+        {
+          "id": "2400510",
+          "name": "Dungeons & Degenerate Gamblers",
+          "cosine": 0.260989
+        },
+        {
+          "id": "1755830",
+          "name": "Astrea: Six-Sided Oracles",
+          "cosine": 0.222701
+        },
+        {
+          "id": "325090",
+          "name": "Deep Dungeons of Doom",
+          "cosine": 0.192442
+        },
+        {
+          "id": "1359120",
+          "name": "The Dungeon Beneath",
+          "cosine": 0.174479
+        }
+      ]
+    },
+    {
+      "id": "2400510",
+      "name": "Dungeons & Degenerate Gamblers",
+      "nearest": [
+        {
+          "id": "861540",
+          "name": "Dicey Dungeons",
+          "cosine": 0.297372
+        },
+        {
+          "id": "1824580",
+          "name": "Dungeon Drafters",
+          "cosine": 0.260989
+        },
+        {
+          "id": "2379780",
+          "name": "Balatro",
+          "cosine": 0.26013
+        },
+        {
+          "id": "601840",
+          "name": "Griftlands",
+          "cosine": 0.230025
+        },
+        {
+          "id": "1996430",
+          "name": "Dicefolk",
+          "cosine": 0.225638
+        }
+      ]
+    },
+    {
+      "id": "753420",
+      "name": "Dungreed",
+      "nearest": [
+        {
+          "id": "325090",
+          "name": "Deep Dungeons of Doom",
+          "cosine": 0.168794
+        },
+        {
+          "id": "418530",
+          "name": "Spelunky 2",
+          "cosine": 0.168124
+        },
+        {
+          "id": "1966900",
+          "name": "20 Minutes Till Dawn",
+          "cosine": 0.157101
+        },
+        {
+          "id": "1184760",
+          "name": "Shovel Knight Pocket Dungeon",
+          "cosine": 0.148718
+        },
+        {
+          "id": "516110",
+          "name": "ToeJam & Earl: Back in the Groove!",
+          "cosine": 0.145763
+        }
+      ]
+    },
+    {
+      "id": "252630",
+      "name": "Eldritch",
+      "nearest": [
+        {
+          "id": "371970",
+          "name": "Barony",
+          "cosine": 0.214838
+        },
+        {
+          "id": "1695480",
+          "name": "Hellblusser",
+          "cosine": 0.203092
+        },
+        {
+          "id": "1996430",
+          "name": "Dicefolk",
+          "cosine": 0.199195
+        },
+        {
+          "id": "512900",
+          "name": "Streets of Rogue",
+          "cosine": 0.191014
+        },
+        {
+          "id": "1359120",
+          "name": "The Dungeon Beneath",
+          "cosine": 0.176885
+        }
+      ]
+    },
+    {
+      "id": "311690",
+      "name": "Enter the Gungeon",
+      "nearest": [
+        {
+          "id": "1815570",
+          "name": "Aces & Adventures",
+          "cosine": 0.199864
+        },
+        {
+          "id": "848030",
+          "name": "Roundguard",
+          "cosine": 0.181989
+        },
+        {
+          "id": "1484720",
+          "name": "Dead Estate",
+          "cosine": 0.171777
+        },
+        {
+          "id": "308600",
+          "name": "Skillshot City",
+          "cosine": 0.168088
+        },
+        {
+          "id": "590380",
+          "name": "Into the Breach",
+          "cosine": 0.162255
+        }
+      ]
+    },
+    {
+      "id": "1039360",
+      "name": "Eyes in the Dark",
+      "nearest": [
+        {
+          "id": "262060",
+          "name": "Darkest Dungeon",
+          "cosine": 0.248942
+        },
+        {
+          "id": "790060",
+          "name": "The Void Rains Upon Her Heart",
+          "cosine": 0.235542
+        },
+        {
+          "id": "1484720",
+          "name": "Dead Estate",
+          "cosine": 0.229706
+        },
+        {
+          "id": "1040420",
+          "name": "Dreamscaper",
+          "cosine": 0.21096
+        },
+        {
+          "id": "2006140",
+          "name": "Withering Rooms",
+          "cosine": 0.199142
+        }
+      ]
+    },
+    {
+      "id": "1265820",
+      "name": "Fights in Tight Spaces",
+      "nearest": [
+        {
+          "id": "2097570",
+          "name": "StarVaders",
+          "cosine": 0.230796
+        },
+        {
+          "id": "1102190",
+          "name": "Monster Train",
+          "cosine": 0.193732
+        },
+        {
+          "id": "1144910",
+          "name": "Space Gladiators",
+          "cosine": 0.177025
+        },
+        {
+          "id": "998740",
+          "name": "Ring of Pain",
+          "cosine": 0.16908
+        },
+        {
+          "id": "2379780",
+          "name": "Balatro",
+          "cosine": 0.162108
+        }
+      ]
+    },
+    {
+      "id": "399640",
+      "name": "Flamebreak",
+      "nearest": [
+        {
+          "id": "465200",
+          "name": "Fury Unleashed",
+          "cosine": 0.227944
+        },
+        {
+          "id": "1282730",
+          "name": "Loop Hero",
+          "cosine": 0.197424
+        },
+        {
+          "id": "1970580",
+          "name": "Backpack Hero",
+          "cosine": 0.176852
+        },
+        {
+          "id": "318600",
+          "name": "The Flame in the Flood",
+          "cosine": 0.169985
+        },
+        {
+          "id": "1996430",
+          "name": "Dicefolk",
+          "cosine": 0.157561
+        }
+      ]
+    },
+    {
+      "id": "527230",
+      "name": "For The King",
+      "nearest": [
+        {
+          "id": "1676840",
+          "name": "For The King II",
+          "cosine": 0.567498
+        },
+        {
+          "id": "2784470",
+          "name": "9 Kings",
+          "cosine": 0.36416
+        },
+        {
+          "id": "2111090",
+          "name": "Let's! Revolution!",
+          "cosine": 0.304703
+        },
+        {
+          "id": "1972440",
+          "name": "Shotgun King: The Final Checkmate",
+          "cosine": 0.22051
+        },
+        {
+          "id": "349730",
+          "name": "Popup Dungeon",
+          "cosine": 0.194561
+        }
+      ]
+    },
+    {
+      "id": "1676840",
+      "name": "For The King II",
+      "nearest": [
+        {
+          "id": "527230",
+          "name": "For The King",
+          "cosine": 0.567498
+        },
+        {
+          "id": "2111090",
+          "name": "Let's! Revolution!",
+          "cosine": 0.274249
+        },
+        {
+          "id": "349730",
+          "name": "Popup Dungeon",
+          "cosine": 0.273123
+        },
+        {
+          "id": "2784470",
+          "name": "9 Kings",
+          "cosine": 0.262293
+        },
+        {
+          "id": "2525310",
+          "name": "Drop Duchy",
+          "cosine": 0.200014
+        }
+      ]
+    },
+    {
+      "id": "212680",
+      "name": "FTL: Faster Than Light",
+      "nearest": [
+        {
+          "id": "1176710",
+          "name": "Space Crew: Legendary Edition",
+          "cosine": 0.292008
+        },
+        {
+          "id": "858210",
+          "name": "Nova Drift",
+          "cosine": 0.252891
+        },
+        {
+          "id": "873940",
+          "name": "Crying Suns",
+          "cosine": 0.241036
+        },
+        {
+          "id": "1796470",
+          "name": "Haste",
+          "cosine": 0.201048
+        },
+        {
+          "id": "268130",
+          "name": "Heat Signature",
+          "cosine": 0.194754
+        }
+      ]
+    },
+    {
+      "id": "465200",
+      "name": "Fury Unleashed",
+      "nearest": [
+        {
+          "id": "1282730",
+          "name": "Loop Hero",
+          "cosine": 0.272355
+        },
+        {
+          "id": "399640",
+          "name": "Flamebreak",
+          "cosine": 0.227944
+        },
+        {
+          "id": "1336490",
+          "name": "Against the Storm",
+          "cosine": 0.192655
+        },
+        {
+          "id": "590380",
+          "name": "Into the Breach",
+          "cosine": 0.169482
+        },
+        {
+          "id": "242680",
+          "name": "Nuclear Throne",
+          "cosine": 0.167551
+        }
+      ]
+    },
+    {
+      "id": "1154810",
+      "name": "Going Under",
+      "nearest": [
+        {
+          "id": "1599600",
+          "name": "PlateUp!",
+          "cosine": 0.22235
+        },
+        {
+          "id": "3241660",
+          "name": "R.E.P.O.",
+          "cosine": 0.193064
+        },
+        {
+          "id": "656350",
+          "name": "UnderMine",
+          "cosine": 0.181749
+        },
+        {
+          "id": "70400",
+          "name": "Recettear: An Item Shop's Tale",
+          "cosine": 0.164814
+        },
+        {
+          "id": "1359120",
+          "name": "The Dungeon Beneath",
+          "cosine": 0.158812
+        }
+      ]
+    },
+    {
+      "id": "1245430",
+      "name": "Golden Light",
+      "nearest": [
+        {
+          "id": "512900",
+          "name": "Streets of Rogue",
+          "cosine": 0.200884
+        },
+        {
+          "id": "1092630",
+          "name": "Rogue Glitch Ultra",
+          "cosine": 0.196082
+        },
+        {
+          "id": "1039360",
+          "name": "Eyes in the Dark",
+          "cosine": 0.195312
+        },
+        {
+          "id": "1053710",
+          "name": "The Red Lantern",
+          "cosine": 0.187974
+        },
+        {
+          "id": "1304680",
+          "name": "Voidigo",
+          "cosine": 0.184673
+        }
+      ]
+    },
+    {
+      "id": "1579020",
+      "name": "Golfie",
+      "nearest": [
+        {
+          "id": "1557740",
+          "name": "ROUNDS",
+          "cosine": 0.259207
+        },
+        {
+          "id": "268130",
+          "name": "Heat Signature",
+          "cosine": 0.229089
+        },
+        {
+          "id": "1434540",
+          "name": "Zoeti",
+          "cosine": 0.193426
+        },
+        {
+          "id": "2097570",
+          "name": "StarVaders",
+          "cosine": 0.174628
+        },
+        {
+          "id": "848030",
+          "name": "Roundguard",
+          "cosine": 0.171202
+        }
+      ]
+    },
+    {
+      "id": "601840",
+      "name": "Griftlands",
+      "nearest": [
+        {
+          "id": "1811990",
+          "name": "Wildfrost",
+          "cosine": 0.347894
+        },
+        {
+          "id": "1996430",
+          "name": "Dicefolk",
+          "cosine": 0.264269
+        },
+        {
+          "id": "1073320",
+          "name": "Meteorfall: Krumit's Tale",
+          "cosine": 0.24631
+        },
+        {
+          "id": "1557740",
+          "name": "ROUNDS",
+          "cosine": 0.234009
+        },
+        {
+          "id": "2400510",
+          "name": "Dungeons & Degenerate Gamblers",
+          "cosine": 0.230025
+        }
+      ]
+    },
+    {
+      "id": "1217060",
+      "name": "Gunfire Reborn",
+      "nearest": [
+        {
+          "id": "308600",
+          "name": "Skillshot City",
+          "cosine": 0.251397
+        },
+        {
+          "id": "250900",
+          "name": "The Binding of Isaac: Rebirth",
+          "cosine": 0.201592
+        },
+        {
+          "id": "1942280",
+          "name": "Brotato",
+          "cosine": 0.176799
+        },
+        {
+          "id": "1794680",
+          "name": "Vampire Survivors",
+          "cosine": 0.162797
+        },
+        {
+          "id": "1282730",
+          "name": "Loop Hero",
+          "cosine": 0.142059
+        }
+      ]
+    },
+    {
+      "id": "1260590",
+      "name": "Hadean Tactics",
+      "nearest": [
+        {
+          "id": "1557740",
+          "name": "ROUNDS",
+          "cosine": 0.236226
+        },
+        {
+          "id": "1755830",
+          "name": "Astrea: Six-Sided Oracles",
+          "cosine": 0.236189
+        },
+        {
+          "id": "1348690",
+          "name": "Oaken",
+          "cosine": 0.235898
+        },
+        {
+          "id": "2525310",
+          "name": "Drop Duchy",
+          "cosine": 0.223402
+        },
+        {
+          "id": "1811990",
+          "name": "Wildfrost",
+          "cosine": 0.219058
+        }
+      ]
+    },
+    {
+      "id": "1145360",
+      "name": "Hades",
+      "nearest": [
+        {
+          "id": "262060",
+          "name": "Darkest Dungeon",
+          "cosine": 0.164923
+        },
+        {
+          "id": "1234940",
+          "name": "Astronarch",
+          "cosine": 0.153215
+        },
+        {
+          "id": "790060",
+          "name": "The Void Rains Upon Her Heart",
+          "cosine": 0.15135
+        },
+        {
+          "id": "1123770",
+          "name": "Curse of the Dead Gods",
+          "cosine": 0.146068
+        },
+        {
+          "id": "1811990",
+          "name": "Wildfrost",
+          "cosine": 0.144333
+        }
+      ]
+    },
+    {
+      "id": "2218750",
+      "name": "Halls of Torment",
+      "nearest": [
+        {
+          "id": "325090",
+          "name": "Deep Dungeons of Doom",
+          "cosine": 0.273066
+        },
+        {
+          "id": "1016790",
+          "name": "West of Dead",
+          "cosine": 0.194741
+        },
+        {
+          "id": "1794680",
+          "name": "Vampire Survivors",
+          "cosine": 0.184486
+        },
+        {
+          "id": "1966900",
+          "name": "20 Minutes Till Dawn",
+          "cosine": 0.180794
+        },
+        {
+          "id": "1051690",
+          "name": "Nightmare Reaper",
+          "cosine": 0.176719
+        }
+      ]
+    },
+    {
+      "id": "456670",
+      "name": "Hand of Fate 2",
+      "nearest": [
+        {
+          "id": "1815570",
+          "name": "Aces & Adventures",
+          "cosine": 0.267163
+        },
+        {
+          "id": "2742830",
+          "name": "Monster Train 2",
+          "cosine": 0.253731
+        },
+        {
+          "id": "1434540",
+          "name": "Zoeti",
+          "cosine": 0.251791
+        },
+        {
+          "id": "2868840",
+          "name": "Slay the Spire 2",
+          "cosine": 0.247361
+        },
+        {
+          "id": "998740",
+          "name": "Ring of Pain",
+          "cosine": 0.216305
+        }
+      ]
+    },
+    {
+      "id": "1796470",
+      "name": "Haste",
+      "nearest": [
+        {
+          "id": "1296830",
+          "name": "Warm Snow",
+          "cosine": 0.23948
+        },
+        {
+          "id": "212680",
+          "name": "FTL: Faster Than Light",
+          "cosine": 0.201048
+        },
+        {
+          "id": "1037020",
+          "name": "ScourgeBringer",
+          "cosine": 0.196164
+        },
+        {
+          "id": "943370",
+          "name": "Bravery and Greed",
+          "cosine": 0.172979
+        },
+        {
+          "id": "1046300",
+          "name": "Pirates Outlaws",
+          "cosine": 0.159862
+        }
+      ]
+    },
+    {
+      "id": "268130",
+      "name": "Heat Signature",
+      "nearest": [
+        {
+          "id": "242680",
+          "name": "Nuclear Throne",
+          "cosine": 0.240178
+        },
+        {
+          "id": "1176710",
+          "name": "Space Crew: Legendary Edition",
+          "cosine": 0.237556
+        },
+        {
+          "id": "1579020",
+          "name": "Golfie",
+          "cosine": 0.229089
+        },
+        {
+          "id": "858210",
+          "name": "Nova Drift",
+          "cosine": 0.212841
+        },
+        {
+          "id": "212680",
+          "name": "FTL: Faster Than Light",
+          "cosine": 0.194754
+        }
+      ]
+    },
+    {
+      "id": "1695480",
+      "name": "Hellblusser",
+      "nearest": [
+        {
+          "id": "811320",
+          "name": "Jupiter Hell",
+          "cosine": 0.302259
+        },
+        {
+          "id": "252630",
+          "name": "Eldritch",
+          "cosine": 0.203092
+        },
+        {
+          "id": "1492070",
+          "name": "Sker Ritual",
+          "cosine": 0.191937
+        },
+        {
+          "id": "1484720",
+          "name": "Dead Estate",
+          "cosine": 0.17004
+        },
+        {
+          "id": "1240050",
+          "name": "Pendragon: Narrative Tactics",
+          "cosine": 0.164004
+        }
+      ]
+    },
+    {
+      "id": "957960",
+      "name": "Inkulinati",
+      "nearest": [
+        {
+          "id": "1815570",
+          "name": "Aces & Adventures",
+          "cosine": 0.166083
+        },
+        {
+          "id": "268130",
+          "name": "Heat Signature",
+          "cosine": 0.163909
+        },
+        {
+          "id": "1434540",
+          "name": "Zoeti",
+          "cosine": 0.151604
+        },
+        {
+          "id": "590380",
+          "name": "Into the Breach",
+          "cosine": 0.142133
+        },
+        {
+          "id": "1348690",
+          "name": "Oaken",
+          "cosine": 0.119566
+        }
+      ]
+    },
+    {
+      "id": "1092790",
+      "name": "Inscryption",
+      "nearest": [
+        {
+          "id": "250900",
+          "name": "The Binding of Isaac: Rebirth",
+          "cosine": 0.173825
+        },
+        {
+          "id": "2111090",
+          "name": "Let's! Revolution!",
+          "cosine": 0.141469
+        },
+        {
+          "id": "1755830",
+          "name": "Astrea: Six-Sided Oracles",
+          "cosine": 0.136404
+        },
+        {
+          "id": "1135810",
+          "name": "Vault of the Void",
+          "cosine": 0.130849
+        },
+        {
+          "id": "1579020",
+          "name": "Golfie",
+          "cosine": 0.129586
+        }
+      ]
+    },
+    {
+      "id": "590380",
+      "name": "Into the Breach",
+      "nearest": [
+        {
+          "id": "274500",
+          "name": "Brigador: Up-Armored Edition",
+          "cosine": 0.212733
+        },
+        {
+          "id": "212680",
+          "name": "FTL: Faster Than Light",
+          "cosine": 0.193878
+        },
+        {
+          "id": "1176710",
+          "name": "Space Crew: Legendary Edition",
+          "cosine": 0.186891
+        },
+        {
+          "id": "465200",
+          "name": "Fury Unleashed",
+          "cosine": 0.169482
+        },
+        {
+          "id": "656350",
+          "name": "UnderMine",
+          "cosine": 0.166926
+        }
+      ]
+    },
+    {
+      "id": "811320",
+      "name": "Jupiter Hell",
+      "nearest": [
+        {
+          "id": "1695480",
+          "name": "Hellblusser",
+          "cosine": 0.302259
+        },
+        {
+          "id": "368230",
+          "name": "Kingdom: Classic",
+          "cosine": 0.166296
+        },
+        {
+          "id": "2289390",
+          "name": "Crab God",
+          "cosine": 0.165455
+        },
+        {
+          "id": "1145360",
+          "name": "Hades",
+          "cosine": 0.143561
+        },
+        {
+          "id": "1637320",
+          "name": "Dome Keeper",
+          "cosine": 0.140351
+        }
+      ]
+    },
+    {
+      "id": "1661630",
+      "name": "KarmaZoo",
+      "nearest": [
+        {
+          "id": "2138710",
+          "name": "Sifu",
+          "cosine": 0.300176
+        },
+        {
+          "id": "1492070",
+          "name": "Sker Ritual",
+          "cosine": 0.237063
+        },
+        {
+          "id": "1966720",
+          "name": "Lethal Company",
+          "cosine": 0.185443
+        },
+        {
+          "id": "1597200",
+          "name": "ConnecTank",
+          "cosine": 0.169937
+        },
+        {
+          "id": "1637320",
+          "name": "Dome Keeper",
+          "cosine": 0.16707
+        }
+      ]
+    },
+    {
+      "id": "368230",
+      "name": "Kingdom: Classic",
+      "nearest": [
+        {
+          "id": "2784470",
+          "name": "9 Kings",
+          "cosine": 0.342038
+        },
+        {
+          "id": "2289390",
+          "name": "Crab God",
+          "cosine": 0.297015
+        },
+        {
+          "id": "1597200",
+          "name": "ConnecTank",
+          "cosine": 0.293966
+        },
+        {
+          "id": "1492070",
+          "name": "Sker Ritual",
+          "cosine": 0.272884
+        },
+        {
+          "id": "1240050",
+          "name": "Pendragon: Narrative Tactics",
+          "cosine": 0.226582
+        }
+      ]
+    },
+    {
+      "id": "2111090",
+      "name": "Let's! Revolution!",
+      "nearest": [
+        {
+          "id": "527230",
+          "name": "For The King",
+          "cosine": 0.304703
+        },
+        {
+          "id": "1676840",
+          "name": "For The King II",
+          "cosine": 0.274249
+        },
+        {
+          "id": "250900",
+          "name": "The Binding of Isaac: Rebirth",
+          "cosine": 0.223968
+        },
+        {
+          "id": "2784470",
+          "name": "9 Kings",
+          "cosine": 0.223742
+        },
+        {
+          "id": "368230",
+          "name": "Kingdom: Classic",
+          "cosine": 0.167135
+        }
+      ]
+    },
+    {
+      "id": "1966720",
+      "name": "Lethal Company",
+      "nearest": [
+        {
+          "id": "3241660",
+          "name": "R.E.P.O.",
+          "cosine": 0.424279
+        },
+        {
+          "id": "1597200",
+          "name": "ConnecTank",
+          "cosine": 0.300516
+        },
+        {
+          "id": "1714040",
+          "name": "Super Auto Pets",
+          "cosine": 0.267477
+        },
+        {
+          "id": "70400",
+          "name": "Recettear: An Item Shop's Tale",
+          "cosine": 0.257181
+        },
+        {
+          "id": "219740",
+          "name": "Don't Starve",
+          "cosine": 0.255725
+        }
+      ]
+    },
+    {
+      "id": "1282730",
+      "name": "Loop Hero",
+      "nearest": [
+        {
+          "id": "1970580",
+          "name": "Backpack Hero",
+          "cosine": 0.333534
+        },
+        {
+          "id": "465200",
+          "name": "Fury Unleashed",
+          "cosine": 0.272355
+        },
+        {
+          "id": "399640",
+          "name": "Flamebreak",
+          "cosine": 0.197424
+        },
+        {
+          "id": "943370",
+          "name": "Bravery and Greed",
+          "cosine": 0.17439
+        },
+        {
+          "id": "252610",
+          "name": "Death Road to Canada",
+          "cosine": 0.145402
+        }
+      ]
+    },
+    {
+      "id": "1404850",
+      "name": "Luck be a Landlord",
+      "nearest": [
+        {
+          "id": "2348090",
+          "name": "Crop Rotation",
+          "cosine": 0.231676
+        },
+        {
+          "id": "1040420",
+          "name": "Dreamscaper",
+          "cosine": 0.19829
+        },
+        {
+          "id": "2379780",
+          "name": "Balatro",
+          "cosine": 0.197273
+        },
+        {
+          "id": "861540",
+          "name": "Dicey Dungeons",
+          "cosine": 0.187636
+        },
+        {
+          "id": "1434540",
+          "name": "Zoeti",
+          "cosine": 0.179716
+        }
+      ]
+    },
+    {
+      "id": "1073320",
+      "name": "Meteorfall: Krumit's Tale",
+      "nearest": [
+        {
+          "id": "601840",
+          "name": "Griftlands",
+          "cosine": 0.24631
+        },
+        {
+          "id": "1434540",
+          "name": "Zoeti",
+          "cosine": 0.23351
+        },
+        {
+          "id": "646570",
+          "name": "Slay the Spire",
+          "cosine": 0.227255
+        },
+        {
+          "id": "2868840",
+          "name": "Slay the Spire 2",
+          "cosine": 0.223351
+        },
+        {
+          "id": "1373260",
+          "name": "Obsidian Prince",
+          "cosine": 0.215927
+        }
+      ]
+    },
+    {
+      "id": "1102190",
+      "name": "Monster Train",
+      "nearest": [
+        {
+          "id": "2742830",
+          "name": "Monster Train 2",
+          "cosine": 0.5807
+        },
+        {
+          "id": "1996430",
+          "name": "Dicefolk",
+          "cosine": 0.319718
+        },
+        {
+          "id": "1865780",
+          "name": "Downfall (Slay the Spire)",
+          "cosine": 0.277463
+        },
+        {
+          "id": "1557740",
+          "name": "ROUNDS",
+          "cosine": 0.23494
+        },
+        {
+          "id": "1135810",
+          "name": "Vault of the Void",
+          "cosine": 0.195021
+        }
+      ]
+    },
+    {
+      "id": "2742830",
+      "name": "Monster Train 2",
+      "nearest": [
+        {
+          "id": "1102190",
+          "name": "Monster Train",
+          "cosine": 0.5807
+        },
+        {
+          "id": "1996430",
+          "name": "Dicefolk",
+          "cosine": 0.284892
+        },
+        {
+          "id": "2868840",
+          "name": "Slay the Spire 2",
+          "cosine": 0.266107
+        },
+        {
+          "id": "1865780",
+          "name": "Downfall (Slay the Spire)",
+          "cosine": 0.259064
+        },
+        {
+          "id": "456670",
+          "name": "Hand of Fate 2",
+          "cosine": 0.253731
+        }
+      ]
+    },
+    {
+      "id": "320040",
+      "name": "Moon Hunters",
+      "nearest": [
+        {
+          "id": "382490",
+          "name": "Relic Hunters Zero: Remix",
+          "cosine": 0.234406
+        },
+        {
+          "id": "873940",
+          "name": "Crying Suns",
+          "cosine": 0.187017
+        },
+        {
+          "id": "606150",
+          "name": "Moonlighter",
+          "cosine": 0.178693
+        },
+        {
+          "id": "1234940",
+          "name": "Astronarch",
+          "cosine": 0.157677
+        },
+        {
+          "id": "1966900",
+          "name": "20 Minutes Till Dawn",
+          "cosine": 0.155663
+        }
+      ]
+    },
+    {
+      "id": "606150",
+      "name": "Moonlighter",
+      "nearest": [
+        {
+          "id": "1184760",
+          "name": "Shovel Knight Pocket Dungeon",
+          "cosine": 0.232995
+        },
+        {
+          "id": "788100",
+          "name": "Neon Abyss",
+          "cosine": 0.191508
+        },
+        {
+          "id": "320040",
+          "name": "Moon Hunters",
+          "cosine": 0.178693
+        },
+        {
+          "id": "325090",
+          "name": "Deep Dungeons of Doom",
+          "cosine": 0.176892
+        },
+        {
+          "id": "1868140",
+          "name": "DAVE THE DIVER",
+          "cosine": 0.170803
+        }
+      ]
+    },
+    {
+      "id": "1494810",
+      "name": "Mortal Sin",
+      "nearest": [
+        {
+          "id": "325090",
+          "name": "Deep Dungeons of Doom",
+          "cosine": 0.242979
+        },
+        {
+          "id": "512900",
+          "name": "Streets of Rogue",
+          "cosine": 0.216366
+        },
+        {
+          "id": "1966900",
+          "name": "20 Minutes Till Dawn",
+          "cosine": 0.201955
+        },
+        {
+          "id": "242680",
+          "name": "Nuclear Throne",
+          "cosine": 0.196427
+        },
+        {
+          "id": "861540",
+          "name": "Dicey Dungeons",
+          "cosine": 0.192383
+        }
+      ]
+    },
+    {
+      "id": "1625450",
+      "name": "Muck",
+      "nearest": [
+        {
+          "id": "219740",
+          "name": "Don't Starve",
+          "cosine": 0.293471
+        },
+        {
+          "id": "3405340",
+          "name": "Megabonk",
+          "cosine": 0.24979
+        },
+        {
+          "id": "1953230",
+          "name": "Whisper Mountain Outbreak",
+          "cosine": 0.202148
+        },
+        {
+          "id": "2179850",
+          "name": "Cobalt Core",
+          "cosine": 0.186839
+        },
+        {
+          "id": "322330",
+          "name": "Don't Starve Together",
+          "cosine": 0.185844
+        }
+      ]
+    },
+    {
+      "id": "788100",
+      "name": "Neon Abyss",
+      "nearest": [
+        {
+          "id": "1078200",
+          "name": "Spirits Abyss",
+          "cosine": 0.327695
+        },
+        {
+          "id": "250900",
+          "name": "The Binding of Isaac: Rebirth",
+          "cosine": 0.232521
+        },
+        {
+          "id": "2088570",
+          "name": "Tiny Rogues",
+          "cosine": 0.201711
+        },
+        {
+          "id": "1245540",
+          "name": "Touhou Endless Dream",
+          "cosine": 0.194711
+        },
+        {
+          "id": "606150",
+          "name": "Moonlighter",
+          "cosine": 0.191508
+        }
+      ]
+    },
+    {
+      "id": "1051690",
+      "name": "Nightmare Reaper",
+      "nearest": [
+        {
+          "id": "308600",
+          "name": "Skillshot City",
+          "cosine": 0.19417
+        },
+        {
+          "id": "1966900",
+          "name": "20 Minutes Till Dawn",
+          "cosine": 0.187997
+        },
+        {
+          "id": "2218750",
+          "name": "Halls of Torment",
+          "cosine": 0.176719
+        },
+        {
+          "id": "325090",
+          "name": "Deep Dungeons of Doom",
+          "cosine": 0.175087
+        },
+        {
+          "id": "1794680",
+          "name": "Vampire Survivors",
+          "cosine": 0.157317
+        }
+      ]
+    },
+    {
+      "id": "881100",
+      "name": "Noita",
+      "nearest": [
+        {
+          "id": "1175460",
+          "name": "Revita",
+          "cosine": 0.241332
+        },
+        {
+          "id": "2006140",
+          "name": "Withering Rooms",
+          "cosine": 0.164136
+        },
+        {
+          "id": "445980",
+          "name": "Wizard of Legend",
+          "cosine": 0.145365
+        },
+        {
+          "id": "2996040",
+          "name": "Teenage Mutant Ninja Turtles: Splintered Fate",
+          "cosine": 0.138287
+        },
+        {
+          "id": "322330",
+          "name": "Don't Starve Together",
+          "cosine": 0.138027
+        }
+      ]
+    },
+    {
+      "id": "858210",
+      "name": "Nova Drift",
+      "nearest": [
+        {
+          "id": "212680",
+          "name": "FTL: Faster Than Light",
+          "cosine": 0.252891
+        },
+        {
+          "id": "1176710",
+          "name": "Space Crew: Legendary Edition",
+          "cosine": 0.241986
+        },
+        {
+          "id": "268130",
+          "name": "Heat Signature",
+          "cosine": 0.212841
+        },
+        {
+          "id": "873940",
+          "name": "Crying Suns",
+          "cosine": 0.206658
+        },
+        {
+          "id": "1046300",
+          "name": "Pirates Outlaws",
+          "cosine": 0.179227
+        }
+      ]
+    },
+    {
+      "id": "3191030",
+      "name": "Nubby's Number Factory",
+      "nearest": [
+        {
+          "id": "848030",
+          "name": "Roundguard",
+          "cosine": 0.181071
+        },
+        {
+          "id": "322110",
+          "name": "20XX",
+          "cosine": 0.157664
+        },
+        {
+          "id": "1404850",
+          "name": "Luck be a Landlord",
+          "cosine": 0.156148
+        },
+        {
+          "id": "1599600",
+          "name": "PlateUp!",
+          "cosine": 0.155446
+        },
+        {
+          "id": "2088570",
+          "name": "Tiny Rogues",
+          "cosine": 0.150924
+        }
+      ]
+    },
+    {
+      "id": "242680",
+      "name": "Nuclear Throne",
+      "nearest": [
+        {
+          "id": "268130",
+          "name": "Heat Signature",
+          "cosine": 0.240178
+        },
+        {
+          "id": "2321470",
+          "name": "Deep Rock Galactic: Survivor",
+          "cosine": 0.211777
+        },
+        {
+          "id": "1494810",
+          "name": "Mortal Sin",
+          "cosine": 0.196427
+        },
+        {
+          "id": "2996040",
+          "name": "Teenage Mutant Ninja Turtles: Splintered Fate",
+          "cosine": 0.18014
+        },
+        {
+          "id": "858210",
+          "name": "Nova Drift",
+          "cosine": 0.177121
+        }
+      ]
+    },
+    {
+      "id": "1348690",
+      "name": "Oaken",
+      "nearest": [
+        {
+          "id": "1260590",
+          "name": "Hadean Tactics",
+          "cosine": 0.235898
+        },
+        {
+          "id": "688420",
+          "name": "Bad North: Jotunn Edition",
+          "cosine": 0.190507
+        },
+        {
+          "id": "1240050",
+          "name": "Pendragon: Narrative Tactics",
+          "cosine": 0.187469
+        },
+        {
+          "id": "1234940",
+          "name": "Astronarch",
+          "cosine": 0.169333
+        },
+        {
+          "id": "1579020",
+          "name": "Golfie",
+          "cosine": 0.156389
+        }
+      ]
+    },
+    {
+      "id": "1373260",
+      "name": "Obsidian Prince",
+      "nearest": [
+        {
+          "id": "1811990",
+          "name": "Wildfrost",
+          "cosine": 0.281416
+        },
+        {
+          "id": "1076200",
+          "name": "Roguebook",
+          "cosine": 0.274268
+        },
+        {
+          "id": "1970580",
+          "name": "Backpack Hero",
+          "cosine": 0.262401
+        },
+        {
+          "id": "646570",
+          "name": "Slay the Spire",
+          "cosine": 0.233601
+        },
+        {
+          "id": "1073320",
+          "name": "Meteorfall: Krumit's Tale",
+          "cosine": 0.215927
+        }
+      ]
+    },
+    {
+      "id": "960690",
+      "name": "One Step From Eden",
+      "nearest": [
+        {
+          "id": "1494810",
+          "name": "Mortal Sin",
+          "cosine": 0.176206
+        },
+        {
+          "id": "1280930",
+          "name": "Astral Ascent",
+          "cosine": 0.156461
+        },
+        {
+          "id": "2868840",
+          "name": "Slay the Spire 2",
+          "cosine": 0.148099
+        },
+        {
+          "id": "252630",
+          "name": "Eldritch",
+          "cosine": 0.140059
+        },
+        {
+          "id": "1348690",
+          "name": "Oaken",
+          "cosine": 0.13419
+        }
+      ]
+    },
+    {
+      "id": "1608640",
+      "name": "OTXO",
+      "nearest": [
+        {
+          "id": "915310",
+          "name": "SNKRX",
+          "cosine": 0.226808
+        },
+        {
+          "id": "692890",
+          "name": "Roboquest",
+          "cosine": 0.145071
+        },
+        {
+          "id": "322110",
+          "name": "20XX",
+          "cosine": 0.142774
+        },
+        {
+          "id": "516110",
+          "name": "ToeJam & Earl: Back in the Groove!",
+          "cosine": 0.140185
+        },
+        {
+          "id": "1484720",
+          "name": "Dead Estate",
+          "cosine": 0.130615
+        }
+      ]
+    },
+    {
+      "id": "1347970",
+      "name": "Patch Quest",
+      "nearest": [
+        {
+          "id": "1953230",
+          "name": "Whisper Mountain Outbreak",
+          "cosine": 0.301805
+        },
+        {
+          "id": "1625450",
+          "name": "Muck",
+          "cosine": 0.179286
+        },
+        {
+          "id": "2870340",
+          "name": "Decktamer",
+          "cosine": 0.176824
+        },
+        {
+          "id": "1970580",
+          "name": "Backpack Hero",
+          "cosine": 0.173262
+        },
+        {
+          "id": "371970",
+          "name": "Barony",
+          "cosine": 0.140698
+        }
+      ]
+    },
+    {
+      "id": "1142080",
+      "name": "Pawnbarian",
+      "nearest": [
+        {
+          "id": "2084000",
+          "name": "Shogun Showdown",
+          "cosine": 0.205766
+        },
+        {
+          "id": "2742830",
+          "name": "Monster Train 2",
+          "cosine": 0.205413
+        },
+        {
+          "id": "2870340",
+          "name": "Decktamer",
+          "cosine": 0.18122
+        },
+        {
+          "id": "1102190",
+          "name": "Monster Train",
+          "cosine": 0.177462
+        },
+        {
+          "id": "601840",
+          "name": "Griftlands",
+          "cosine": 0.176172
+        }
+      ]
+    },
+    {
+      "id": "1240050",
+      "name": "Pendragon: Narrative Tactics",
+      "nearest": [
+        {
+          "id": "368230",
+          "name": "Kingdom: Classic",
+          "cosine": 0.226582
+        },
+        {
+          "id": "259680",
+          "name": "Tales of Maj'Eyal",
+          "cosine": 0.208373
+        },
+        {
+          "id": "445980",
+          "name": "Wizard of Legend",
+          "cosine": 0.194147
+        },
+        {
+          "id": "1348690",
+          "name": "Oaken",
+          "cosine": 0.187469
+        },
+        {
+          "id": "1053710",
+          "name": "The Red Lantern",
+          "cosine": 0.177208
+        }
+      ]
+    },
+    {
+      "id": "1046300",
+      "name": "Pirates Outlaws",
+      "nearest": [
+        {
+          "id": "2179850",
+          "name": "Cobalt Core",
+          "cosine": 0.25998
+        },
+        {
+          "id": "1176710",
+          "name": "Space Crew: Legendary Edition",
+          "cosine": 0.232352
+        },
+        {
+          "id": "516110",
+          "name": "ToeJam & Earl: Back in the Groove!",
+          "cosine": 0.213284
+        },
+        {
+          "id": "2400510",
+          "name": "Dungeons & Degenerate Gamblers",
+          "cosine": 0.211679
+        },
+        {
+          "id": "2870340",
+          "name": "Decktamer",
+          "cosine": 0.199681
+        }
+      ]
+    },
+    {
+      "id": "1599600",
+      "name": "PlateUp!",
+      "nearest": [
+        {
+          "id": "349730",
+          "name": "Popup Dungeon",
+          "cosine": 0.232672
+        },
+        {
+          "id": "1154810",
+          "name": "Going Under",
+          "cosine": 0.22235
+        },
+        {
+          "id": "322110",
+          "name": "20XX",
+          "cosine": 0.181632
+        },
+        {
+          "id": "1073320",
+          "name": "Meteorfall: Krumit's Tale",
+          "cosine": 0.166095
+        },
+        {
+          "id": "3191030",
+          "name": "Nubby's Number Factory",
+          "cosine": 0.155446
+        }
+      ]
+    },
+    {
+      "id": "349730",
+      "name": "Popup Dungeon",
+      "nearest": [
+        {
+          "id": "325090",
+          "name": "Deep Dungeons of Doom",
+          "cosine": 0.279864
+        },
+        {
+          "id": "861540",
+          "name": "Dicey Dungeons",
+          "cosine": 0.274596
+        },
+        {
+          "id": "1676840",
+          "name": "For The King II",
+          "cosine": 0.273123
+        },
+        {
+          "id": "1359120",
+          "name": "The Dungeon Beneath",
+          "cosine": 0.269798
+        },
+        {
+          "id": "1599600",
+          "name": "PlateUp!",
+          "cosine": 0.232672
+        }
+      ]
+    },
+    {
+      "id": "1285670",
+      "name": "Post Void",
+      "nearest": [
+        {
+          "id": "1552080",
+          "name": "Deepest Chamber: Resurrection",
+          "cosine": 0.277938
+        },
+        {
+          "id": "250900",
+          "name": "The Binding of Isaac: Rebirth",
+          "cosine": 0.190316
+        },
+        {
+          "id": "3241660",
+          "name": "R.E.P.O.",
+          "cosine": 0.182163
+        },
+        {
+          "id": "1484720",
+          "name": "Dead Estate",
+          "cosine": 0.178364
+        },
+        {
+          "id": "322330",
+          "name": "Don't Starve Together",
+          "cosine": 0.169716
+        }
+      ]
+    },
+    {
+      "id": "3241660",
+      "name": "R.E.P.O.",
+      "nearest": [
+        {
+          "id": "1966720",
+          "name": "Lethal Company",
+          "cosine": 0.424279
+        },
+        {
+          "id": "70400",
+          "name": "Recettear: An Item Shop's Tale",
+          "cosine": 0.338455
+        },
+        {
+          "id": "1597200",
+          "name": "ConnecTank",
+          "cosine": 0.225495
+        },
+        {
+          "id": "1714040",
+          "name": "Super Auto Pets",
+          "cosine": 0.199022
+        },
+        {
+          "id": "1154810",
+          "name": "Going Under",
+          "cosine": 0.193064
+        }
+      ]
+    },
+    {
+      "id": "70400",
+      "name": "Recettear: An Item Shop's Tale",
+      "nearest": [
+        {
+          "id": "3241660",
+          "name": "R.E.P.O.",
+          "cosine": 0.338455
+        },
+        {
+          "id": "1966720",
+          "name": "Lethal Company",
+          "cosine": 0.257181
+        },
+        {
+          "id": "1597200",
+          "name": "ConnecTank",
+          "cosine": 0.234683
+        },
+        {
+          "id": "1868140",
+          "name": "DAVE THE DIVER",
+          "cosine": 0.228303
+        },
+        {
+          "id": "1154810",
+          "name": "Going Under",
+          "cosine": 0.164814
+        }
+      ]
+    },
+    {
+      "id": "382490",
+      "name": "Relic Hunters Zero: Remix",
+      "nearest": [
+        {
+          "id": "2138710",
+          "name": "Sifu",
+          "cosine": 0.235275
+        },
+        {
+          "id": "320040",
+          "name": "Moon Hunters",
+          "cosine": 0.234406
+        },
+        {
+          "id": "219740",
+          "name": "Don't Starve",
+          "cosine": 0.199868
+        },
+        {
+          "id": "1078200",
+          "name": "Spirits Abyss",
+          "cosine": 0.18764
+        },
+        {
+          "id": "1953230",
+          "name": "Whisper Mountain Outbreak",
+          "cosine": 0.185963
+        }
+      ]
+    },
+    {
+      "id": "1175460",
+      "name": "Revita",
+      "nearest": [
+        {
+          "id": "881100",
+          "name": "Noita",
+          "cosine": 0.241332
+        },
+        {
+          "id": "1123770",
+          "name": "Curse of the Dead Gods",
+          "cosine": 0.20233
+        },
+        {
+          "id": "2006140",
+          "name": "Withering Rooms",
+          "cosine": 0.194329
+        },
+        {
+          "id": "2084000",
+          "name": "Shogun Showdown",
+          "cosine": 0.18029
+        },
+        {
+          "id": "1953230",
+          "name": "Whisper Mountain Outbreak",
+          "cosine": 0.169819
+        }
+      ]
+    },
+    {
+      "id": "998740",
+      "name": "Ring of Pain",
+      "nearest": [
+        {
+          "id": "1434540",
+          "name": "Zoeti",
+          "cosine": 0.359698
+        },
+        {
+          "id": "1135810",
+          "name": "Vault of the Void",
+          "cosine": 0.286304
+        },
+        {
+          "id": "646570",
+          "name": "Slay the Spire",
+          "cosine": 0.243982
+        },
+        {
+          "id": "456670",
+          "name": "Hand of Fate 2",
+          "cosine": 0.216305
+        },
+        {
+          "id": "1123770",
+          "name": "Curse of the Dead Gods",
+          "cosine": 0.182037
+        }
+      ]
+    },
+    {
+      "id": "632360",
+      "name": "Risk of Rain 2",
+      "nearest": [
+        {
+          "id": "1337520",
+          "name": "Risk of Rain Returns",
+          "cosine": 0.645524
+        },
+        {
+          "id": "308600",
+          "name": "Skillshot City",
+          "cosine": 0.22307
+        },
+        {
+          "id": "790060",
+          "name": "The Void Rains Upon Her Heart",
+          "cosine": 0.203319
+        },
+        {
+          "id": "252610",
+          "name": "Death Road to Canada",
+          "cosine": 0.147995
+        },
+        {
+          "id": "322330",
+          "name": "Don't Starve Together",
+          "cosine": 0.133653
+        }
+      ]
+    },
+    {
+      "id": "1337520",
+      "name": "Risk of Rain Returns",
+      "nearest": [
+        {
+          "id": "632360",
+          "name": "Risk of Rain 2",
+          "cosine": 0.645524
+        },
+        {
+          "id": "1953230",
+          "name": "Whisper Mountain Outbreak",
+          "cosine": 0.155401
+        },
+        {
+          "id": "1404850",
+          "name": "Luck be a Landlord",
+          "cosine": 0.143448
+        },
+        {
+          "id": "219740",
+          "name": "Don't Starve",
+          "cosine": 0.13947
+        },
+        {
+          "id": "308600",
+          "name": "Skillshot City",
+          "cosine": 0.137684
+        }
+      ]
+    },
+    {
+      "id": "692890",
+      "name": "Roboquest",
+      "nearest": [
+        {
+          "id": "528230",
+          "name": "SYNTHETIK: Legion Rising",
+          "cosine": 0.213845
+        },
+        {
+          "id": "3241660",
+          "name": "R.E.P.O.",
+          "cosine": 0.174268
+        },
+        {
+          "id": "3405340",
+          "name": "Megabonk",
+          "cosine": 0.158925
+        },
+        {
+          "id": "465200",
+          "name": "Fury Unleashed",
+          "cosine": 0.149199
+        },
+        {
+          "id": "1608640",
+          "name": "OTXO",
+          "cosine": 0.145071
+        }
+      ]
+    },
+    {
+      "id": "1092630",
+      "name": "Rogue Glitch Ultra",
+      "nearest": [
+        {
+          "id": "1304680",
+          "name": "Voidigo",
+          "cosine": 0.214264
+        },
+        {
+          "id": "2088570",
+          "name": "Tiny Rogues",
+          "cosine": 0.206367
+        },
+        {
+          "id": "1245430",
+          "name": "Golden Light",
+          "cosine": 0.196082
+        },
+        {
+          "id": "1016790",
+          "name": "West of Dead",
+          "cosine": 0.191824
+        },
+        {
+          "id": "512900",
+          "name": "Streets of Rogue",
+          "cosine": 0.165533
+        }
+      ]
+    },
+    {
+      "id": "1253920",
+      "name": "Rogue Legacy 2",
+      "nearest": [
+        {
+          "id": "606140",
+          "name": "Survived By",
+          "cosine": 0.394047
+        },
+        {
+          "id": "1484720",
+          "name": "Dead Estate",
+          "cosine": 0.200218
+        },
+        {
+          "id": "330020",
+          "name": "Children of Morta",
+          "cosine": 0.197437
+        },
+        {
+          "id": "2006140",
+          "name": "Withering Rooms",
+          "cosine": 0.172427
+        },
+        {
+          "id": "456670",
+          "name": "Hand of Fate 2",
+          "cosine": 0.17116
+        }
+      ]
+    },
+    {
+      "id": "1076200",
+      "name": "Roguebook",
+      "nearest": [
+        {
+          "id": "646570",
+          "name": "Slay the Spire",
+          "cosine": 0.288188
+        },
+        {
+          "id": "1373260",
+          "name": "Obsidian Prince",
+          "cosine": 0.274268
+        },
+        {
+          "id": "2868840",
+          "name": "Slay the Spire 2",
+          "cosine": 0.269009
+        },
+        {
+          "id": "2784470",
+          "name": "9 Kings",
+          "cosine": 0.25571
+        },
+        {
+          "id": "1811990",
+          "name": "Wildfrost",
+          "cosine": 0.253415
+        }
+      ]
+    },
+    {
+      "id": "848030",
+      "name": "Roundguard",
+      "nearest": [
+        {
+          "id": "915230",
+          "name": "Zombie Rollerz: Pinball Heroes",
+          "cosine": 0.256431
+        },
+        {
+          "id": "516110",
+          "name": "ToeJam & Earl: Back in the Groove!",
+          "cosine": 0.182152
+        },
+        {
+          "id": "311690",
+          "name": "Enter the Gungeon",
+          "cosine": 0.181989
+        },
+        {
+          "id": "3191030",
+          "name": "Nubby's Number Factory",
+          "cosine": 0.181071
+        },
+        {
+          "id": "1579020",
+          "name": "Golfie",
+          "cosine": 0.171202
+        }
+      ]
+    },
+    {
+      "id": "1557740",
+      "name": "ROUNDS",
+      "nearest": [
+        {
+          "id": "1579020",
+          "name": "Golfie",
+          "cosine": 0.259207
+        },
+        {
+          "id": "308600",
+          "name": "Skillshot City",
+          "cosine": 0.246872
+        },
+        {
+          "id": "1755830",
+          "name": "Astrea: Six-Sided Oracles",
+          "cosine": 0.243809
+        },
+        {
+          "id": "1260590",
+          "name": "Hadean Tactics",
+          "cosine": 0.236226
+        },
+        {
+          "id": "1102190",
+          "name": "Monster Train",
+          "cosine": 0.23494
+        }
+      ]
+    },
+    {
+      "id": "1037020",
+      "name": "ScourgeBringer",
+      "nearest": [
+        {
+          "id": "1169740",
+          "name": "Danger Scavenger",
+          "cosine": 0.312185
+        },
+        {
+          "id": "1796470",
+          "name": "Haste",
+          "cosine": 0.196164
+        },
+        {
+          "id": "1092630",
+          "name": "Rogue Glitch Ultra",
+          "cosine": 0.161895
+        },
+        {
+          "id": "1123770",
+          "name": "Curse of the Dead Gods",
+          "cosine": 0.161363
+        },
+        {
+          "id": "1234940",
+          "name": "Astronarch",
+          "cosine": 0.145923
+        }
+      ]
+    },
+    {
+      "id": "1093790",
+      "name": "Seals of the Bygone",
+      "nearest": [
+        {
+          "id": "1135810",
+          "name": "Vault of the Void",
+          "cosine": 0.256706
+        },
+        {
+          "id": "268130",
+          "name": "Heat Signature",
+          "cosine": 0.170328
+        },
+        {
+          "id": "1942280",
+          "name": "Brotato",
+          "cosine": 0.165933
+        },
+        {
+          "id": "1123770",
+          "name": "Curse of the Dead Gods",
+          "cosine": 0.137473
+        },
+        {
+          "id": "247080",
+          "name": "Crypt of the NecroDancer",
+          "cosine": 0.13601
+        }
+      ]
+    },
+    {
+      "id": "2084000",
+      "name": "Shogun Showdown",
+      "nearest": [
+        {
+          "id": "1142080",
+          "name": "Pawnbarian",
+          "cosine": 0.205766
+        },
+        {
+          "id": "646570",
+          "name": "Slay the Spire",
+          "cosine": 0.198169
+        },
+        {
+          "id": "1175460",
+          "name": "Revita",
+          "cosine": 0.18029
+        },
+        {
+          "id": "601840",
+          "name": "Griftlands",
+          "cosine": 0.178819
+        },
+        {
+          "id": "1260590",
+          "name": "Hadean Tactics",
+          "cosine": 0.173749
+        }
+      ]
+    },
+    {
+      "id": "1972440",
+      "name": "Shotgun King: The Final Checkmate",
+      "nearest": [
+        {
+          "id": "527230",
+          "name": "For The King",
+          "cosine": 0.22051
+        },
+        {
+          "id": "2784470",
+          "name": "9 Kings",
+          "cosine": 0.162334
+        },
+        {
+          "id": "1676840",
+          "name": "For The King II",
+          "cosine": 0.151531
+        },
+        {
+          "id": "311690",
+          "name": "Enter the Gungeon",
+          "cosine": 0.143523
+        },
+        {
+          "id": "881100",
+          "name": "Noita",
+          "cosine": 0.12552
+        }
+      ]
+    },
+    {
+      "id": "1184760",
+      "name": "Shovel Knight Pocket Dungeon",
+      "nearest": [
+        {
+          "id": "606150",
+          "name": "Moonlighter",
+          "cosine": 0.232995
+        },
+        {
+          "id": "943370",
+          "name": "Bravery and Greed",
+          "cosine": 0.197254
+        },
+        {
+          "id": "1359120",
+          "name": "The Dungeon Beneath",
+          "cosine": 0.18331
+        },
+        {
+          "id": "371970",
+          "name": "Barony",
+          "cosine": 0.177097
+        },
+        {
+          "id": "349730",
+          "name": "Popup Dungeon",
+          "cosine": 0.168227
+        }
+      ]
+    },
+    {
+      "id": "2138710",
+      "name": "Sifu",
+      "nearest": [
+        {
+          "id": "1661630",
+          "name": "KarmaZoo",
+          "cosine": 0.300176
+        },
+        {
+          "id": "382490",
+          "name": "Relic Hunters Zero: Remix",
+          "cosine": 0.235275
+        },
+        {
+          "id": "219740",
+          "name": "Don't Starve",
+          "cosine": 0.207399
+        },
+        {
+          "id": "322110",
+          "name": "20XX",
+          "cosine": 0.170055
+        },
+        {
+          "id": "1597200",
+          "name": "ConnecTank",
+          "cosine": 0.165701
+        }
+      ]
+    },
+    {
+      "id": "1492070",
+      "name": "Sker Ritual",
+      "nearest": [
+        {
+          "id": "368230",
+          "name": "Kingdom: Classic",
+          "cosine": 0.272884
+        },
+        {
+          "id": "1661630",
+          "name": "KarmaZoo",
+          "cosine": 0.237063
+        },
+        {
+          "id": "219740",
+          "name": "Don't Starve",
+          "cosine": 0.222446
+        },
+        {
+          "id": "1714040",
+          "name": "Super Auto Pets",
+          "cosine": 0.206918
+        },
+        {
+          "id": "1597200",
+          "name": "ConnecTank",
+          "cosine": 0.206791
+        }
+      ]
+    },
+    {
+      "id": "308600",
+      "name": "Skillshot City",
+      "nearest": [
+        {
+          "id": "1217060",
+          "name": "Gunfire Reborn",
+          "cosine": 0.251397
+        },
+        {
+          "id": "1557740",
+          "name": "ROUNDS",
+          "cosine": 0.246872
+        },
+        {
+          "id": "632360",
+          "name": "Risk of Rain 2",
+          "cosine": 0.22307
+        },
+        {
+          "id": "588650",
+          "name": "Dead Cells",
+          "cosine": 0.214685
+        },
+        {
+          "id": "915230",
+          "name": "Zombie Rollerz: Pinball Heroes",
+          "cosine": 0.194684
+        }
+      ]
+    },
+    {
+      "id": "1147560",
+      "name": "Skul: The Hero Slayer",
+      "nearest": [
+        {
+          "id": "1944570",
+          "name": "Boneraiser Minions",
+          "cosine": 0.259307
+        },
+        {
+          "id": "1796470",
+          "name": "Haste",
+          "cosine": 0.15591
+        },
+        {
+          "id": "224820",
+          "name": "Super House of Dead Ninjas",
+          "cosine": 0.147702
+        },
+        {
+          "id": "915310",
+          "name": "SNKRX",
+          "cosine": 0.144315
+        },
+        {
+          "id": "1492070",
+          "name": "Sker Ritual",
+          "cosine": 0.144073
+        }
+      ]
+    },
+    {
+      "id": "646570",
+      "name": "Slay the Spire",
+      "nearest": [
+        {
+          "id": "2868840",
+          "name": "Slay the Spire 2",
+          "cosine": 0.799216
+        },
+        {
+          "id": "1865780",
+          "name": "Downfall (Slay the Spire)",
+          "cosine": 0.487597
+        },
+        {
+          "id": "1076200",
+          "name": "Roguebook",
+          "cosine": 0.288188
+        },
+        {
+          "id": "1313140",
+          "name": "Cult of the Lamb",
+          "cosine": 0.273515
+        },
+        {
+          "id": "998740",
+          "name": "Ring of Pain",
+          "cosine": 0.243982
+        }
+      ]
+    },
+    {
+      "id": "915310",
+      "name": "SNKRX",
+      "nearest": [
+        {
+          "id": "1608640",
+          "name": "OTXO",
+          "cosine": 0.226808
+        },
+        {
+          "id": "1056840",
+          "name": "Arcanium: Rise of Akhan",
+          "cosine": 0.211318
+        },
+        {
+          "id": "915230",
+          "name": "Zombie Rollerz: Pinball Heroes",
+          "cosine": 0.171285
+        },
+        {
+          "id": "528230",
+          "name": "SYNTHETIK: Legion Rising",
+          "cosine": 0.158413
+        },
+        {
+          "id": "1942280",
+          "name": "Brotato",
+          "cosine": 0.150431
+        }
+      ]
+    },
+    {
+      "id": "1176710",
+      "name": "Space Crew: Legendary Edition",
+      "nearest": [
+        {
+          "id": "212680",
+          "name": "FTL: Faster Than Light",
+          "cosine": 0.292008
+        },
+        {
+          "id": "873940",
+          "name": "Crying Suns",
+          "cosine": 0.276616
+        },
+        {
+          "id": "1966720",
+          "name": "Lethal Company",
+          "cosine": 0.250072
+        },
+        {
+          "id": "858210",
+          "name": "Nova Drift",
+          "cosine": 0.241986
+        },
+        {
+          "id": "268130",
+          "name": "Heat Signature",
+          "cosine": 0.237556
+        }
+      ]
+    },
+    {
+      "id": "1144910",
+      "name": "Space Gladiators",
+      "nearest": [
+        {
+          "id": "1176710",
+          "name": "Space Crew: Legendary Edition",
+          "cosine": 0.203343
+        },
+        {
+          "id": "2088570",
+          "name": "Tiny Rogues",
+          "cosine": 0.187678
+        },
+        {
+          "id": "1265820",
+          "name": "Fights in Tight Spaces",
+          "cosine": 0.177025
+        },
+        {
+          "id": "242680",
+          "name": "Nuclear Throne",
+          "cosine": 0.17423
+        },
+        {
+          "id": "516110",
+          "name": "ToeJam & Earl: Back in the Groove!",
+          "cosine": 0.158243
+        }
+      ]
+    },
+    {
+      "id": "418530",
+      "name": "Spelunky 2",
+      "nearest": [
+        {
+          "id": "452060",
+          "name": "Caveblazers",
+          "cosine": 0.329169
+        },
+        {
+          "id": "753420",
+          "name": "Dungreed",
+          "cosine": 0.168124
+        },
+        {
+          "id": "322110",
+          "name": "20XX",
+          "cosine": 0.166146
+        },
+        {
+          "id": "323220",
+          "name": "Vagante",
+          "cosine": 0.156998
+        },
+        {
+          "id": "330020",
+          "name": "Children of Morta",
+          "cosine": 0.136776
+        }
+      ]
+    },
+    {
+      "id": "1078200",
+      "name": "Spirits Abyss",
+      "nearest": [
+        {
+          "id": "788100",
+          "name": "Neon Abyss",
+          "cosine": 0.327695
+        },
+        {
+          "id": "2870340",
+          "name": "Decktamer",
+          "cosine": 0.220775
+        },
+        {
+          "id": "452060",
+          "name": "Caveblazers",
+          "cosine": 0.201989
+        },
+        {
+          "id": "1123770",
+          "name": "Curse of the Dead Gods",
+          "cosine": 0.190438
+        },
+        {
+          "id": "382490",
+          "name": "Relic Hunters Zero: Remix",
+          "cosine": 0.18764
+        }
+      ]
+    },
+    {
+      "id": "2097570",
+      "name": "StarVaders",
+      "nearest": [
+        {
+          "id": "1755830",
+          "name": "Astrea: Six-Sided Oracles",
+          "cosine": 0.280462
+        },
+        {
+          "id": "2348090",
+          "name": "Crop Rotation",
+          "cosine": 0.245811
+        },
+        {
+          "id": "1265820",
+          "name": "Fights in Tight Spaces",
+          "cosine": 0.230796
+        },
+        {
+          "id": "2870340",
+          "name": "Decktamer",
+          "cosine": 0.223226
+        },
+        {
+          "id": "2379780",
+          "name": "Balatro",
+          "cosine": 0.219601
+        }
+      ]
+    },
+    {
+      "id": "512900",
+      "name": "Streets of Rogue",
+      "nearest": [
+        {
+          "id": "1494810",
+          "name": "Mortal Sin",
+          "cosine": 0.216366
+        },
+        {
+          "id": "1245430",
+          "name": "Golden Light",
+          "cosine": 0.200884
+        },
+        {
+          "id": "252630",
+          "name": "Eldritch",
+          "cosine": 0.191014
+        },
+        {
+          "id": "308600",
+          "name": "Skillshot City",
+          "cosine": 0.181098
+        },
+        {
+          "id": "1296830",
+          "name": "Warm Snow",
+          "cosine": 0.179293
+        }
+      ]
+    },
+    {
+      "id": "1714040",
+      "name": "Super Auto Pets",
+      "nearest": [
+        {
+          "id": "1966720",
+          "name": "Lethal Company",
+          "cosine": 0.267477
+        },
+        {
+          "id": "322330",
+          "name": "Don't Starve Together",
+          "cosine": 0.254249
+        },
+        {
+          "id": "2289390",
+          "name": "Crab God",
+          "cosine": 0.210327
+        },
+        {
+          "id": "1492070",
+          "name": "Sker Ritual",
+          "cosine": 0.206918
+        },
+        {
+          "id": "3241660",
+          "name": "R.E.P.O.",
+          "cosine": 0.199022
+        }
+      ]
+    },
+    {
+      "id": "224820",
+      "name": "Super House of Dead Ninjas",
+      "nearest": [
+        {
+          "id": "1484720",
+          "name": "Dead Estate",
+          "cosine": 0.223182
+        },
+        {
+          "id": "252610",
+          "name": "Death Road to Canada",
+          "cosine": 0.19904
+        },
+        {
+          "id": "2996040",
+          "name": "Teenage Mutant Ninja Turtles: Splintered Fate",
+          "cosine": 0.19311
+        },
+        {
+          "id": "1714040",
+          "name": "Super Auto Pets",
+          "cosine": 0.189831
+        },
+        {
+          "id": "588650",
+          "name": "Dead Cells",
+          "cosine": 0.17591
+        }
+      ]
+    },
+    {
+      "id": "606140",
+      "name": "Survived By",
+      "nearest": [
+        {
+          "id": "1253920",
+          "name": "Rogue Legacy 2",
+          "cosine": 0.394047
+        },
+        {
+          "id": "1552080",
+          "name": "Deepest Chamber: Resurrection",
+          "cosine": 0.289731
+        },
+        {
+          "id": "1966720",
+          "name": "Lethal Company",
+          "cosine": 0.249444
+        },
+        {
+          "id": "322330",
+          "name": "Don't Starve Together",
+          "cosine": 0.241005
+        },
+        {
+          "id": "2289390",
+          "name": "Crab God",
+          "cosine": 0.230131
+        }
+      ]
+    },
+    {
+      "id": "528230",
+      "name": "SYNTHETIK: Legion Rising",
+      "nearest": [
+        {
+          "id": "3405340",
+          "name": "Megabonk",
+          "cosine": 0.298837
+        },
+        {
+          "id": "692890",
+          "name": "Roboquest",
+          "cosine": 0.213845
+        },
+        {
+          "id": "1169740",
+          "name": "Danger Scavenger",
+          "cosine": 0.165664
+        },
+        {
+          "id": "1072640",
+          "name": "Beat Blast",
+          "cosine": 0.161402
+        },
+        {
+          "id": "915310",
+          "name": "SNKRX",
+          "cosine": 0.158413
+        }
+      ]
+    },
+    {
+      "id": "259680",
+      "name": "Tales of Maj'Eyal",
+      "nearest": [
+        {
+          "id": "1240050",
+          "name": "Pendragon: Narrative Tactics",
+          "cosine": 0.208373
+        },
+        {
+          "id": "219740",
+          "name": "Don't Starve",
+          "cosine": 0.19978
+        },
+        {
+          "id": "252630",
+          "name": "Eldritch",
+          "cosine": 0.173251
+        },
+        {
+          "id": "262060",
+          "name": "Darkest Dungeon",
+          "cosine": 0.152593
+        },
+        {
+          "id": "1695480",
+          "name": "Hellblusser",
+          "cosine": 0.13785
+        }
+      ]
+    },
+    {
+      "id": "2996040",
+      "name": "Teenage Mutant Ninja Turtles: Splintered Fate",
+      "nearest": [
+        {
+          "id": "224820",
+          "name": "Super House of Dead Ninjas",
+          "cosine": 0.19311
+        },
+        {
+          "id": "2062430",
+          "name": "BALL x PIT",
+          "cosine": 0.186933
+        },
+        {
+          "id": "242680",
+          "name": "Nuclear Throne",
+          "cosine": 0.18014
+        },
+        {
+          "id": "757320",
+          "name": "Atomicrops",
+          "cosine": 0.166957
+        },
+        {
+          "id": "1661630",
+          "name": "KarmaZoo",
+          "cosine": 0.163319
+        }
+      ]
+    },
+    {
+      "id": "250900",
+      "name": "The Binding of Isaac: Rebirth",
+      "nearest": [
+        {
+          "id": "247080",
+          "name": "Crypt of the NecroDancer",
+          "cosine": 0.246369
+        },
+        {
+          "id": "788100",
+          "name": "Neon Abyss",
+          "cosine": 0.232521
+        },
+        {
+          "id": "2111090",
+          "name": "Let's! Revolution!",
+          "cosine": 0.223968
+        },
+        {
+          "id": "1217060",
+          "name": "Gunfire Reborn",
+          "cosine": 0.201592
+        },
+        {
+          "id": "924970",
+          "name": "Back 4 Blood",
+          "cosine": 0.199439
+        }
+      ]
+    },
+    {
+      "id": "1359120",
+      "name": "The Dungeon Beneath",
+      "nearest": [
+        {
+          "id": "262060",
+          "name": "Darkest Dungeon",
+          "cosine": 0.333998
+        },
+        {
+          "id": "325090",
+          "name": "Deep Dungeons of Doom",
+          "cosine": 0.325975
+        },
+        {
+          "id": "349730",
+          "name": "Popup Dungeon",
+          "cosine": 0.269798
+        },
+        {
+          "id": "656350",
+          "name": "UnderMine",
+          "cosine": 0.2057
+        },
+        {
+          "id": "943370",
+          "name": "Bravery and Greed",
+          "cosine": 0.194738
+        }
+      ]
+    },
+    {
+      "id": "318600",
+      "name": "The Flame in the Flood",
+      "nearest": [
+        {
+          "id": "399640",
+          "name": "Flamebreak",
+          "cosine": 0.169985
+        },
+        {
+          "id": "1996430",
+          "name": "Dicefolk",
+          "cosine": 0.160137
+        },
+        {
+          "id": "1579020",
+          "name": "Golfie",
+          "cosine": 0.145344
+        },
+        {
+          "id": "1336490",
+          "name": "Against the Storm",
+          "cosine": 0.143845
+        },
+        {
+          "id": "268130",
+          "name": "Heat Signature",
+          "cosine": 0.140201
+        }
+      ]
+    },
+    {
+      "id": "1053710",
+      "name": "The Red Lantern",
+      "nearest": [
+        {
+          "id": "1245430",
+          "name": "Golden Light",
+          "cosine": 0.187974
+        },
+        {
+          "id": "1240050",
+          "name": "Pendragon: Narrative Tactics",
+          "cosine": 0.177208
+        },
+        {
+          "id": "1039360",
+          "name": "Eyes in the Dark",
+          "cosine": 0.175824
+        },
+        {
+          "id": "1234940",
+          "name": "Astronarch",
+          "cosine": 0.160213
+        },
+        {
+          "id": "1824580",
+          "name": "Dungeon Drafters",
+          "cosine": 0.137074
+        }
+      ]
+    },
+    {
+      "id": "790060",
+      "name": "The Void Rains Upon Her Heart",
+      "nearest": [
+        {
+          "id": "1039360",
+          "name": "Eyes in the Dark",
+          "cosine": 0.235542
+        },
+        {
+          "id": "632360",
+          "name": "Risk of Rain 2",
+          "cosine": 0.203319
+        },
+        {
+          "id": "1135810",
+          "name": "Vault of the Void",
+          "cosine": 0.200247
+        },
+        {
+          "id": "857980",
+          "name": "Void Bastards",
+          "cosine": 0.176973
+        },
+        {
+          "id": "1304680",
+          "name": "Voidigo",
+          "cosine": 0.163576
+        }
+      ]
+    },
+    {
+      "id": "2088570",
+      "name": "Tiny Rogues",
+      "nearest": [
+        {
+          "id": "1092630",
+          "name": "Rogue Glitch Ultra",
+          "cosine": 0.206367
+        },
+        {
+          "id": "788100",
+          "name": "Neon Abyss",
+          "cosine": 0.201711
+        },
+        {
+          "id": "1144910",
+          "name": "Space Gladiators",
+          "cosine": 0.187678
+        },
+        {
+          "id": "3191030",
+          "name": "Nubby's Number Factory",
+          "cosine": 0.150924
+        },
+        {
+          "id": "1039360",
+          "name": "Eyes in the Dark",
+          "cosine": 0.143401
+        }
+      ]
+    },
+    {
+      "id": "516110",
+      "name": "ToeJam & Earl: Back in the Groove!",
+      "nearest": [
+        {
+          "id": "1046300",
+          "name": "Pirates Outlaws",
+          "cosine": 0.213284
+        },
+        {
+          "id": "848030",
+          "name": "Roundguard",
+          "cosine": 0.182152
+        },
+        {
+          "id": "1144910",
+          "name": "Space Gladiators",
+          "cosine": 0.158243
+        },
+        {
+          "id": "2289390",
+          "name": "Crab God",
+          "cosine": 0.150223
+        },
+        {
+          "id": "753420",
+          "name": "Dungreed",
+          "cosine": 0.145763
+        }
+      ]
+    },
+    {
+      "id": "1245540",
+      "name": "Touhou Endless Dream",
+      "nearest": [
+        {
+          "id": "788100",
+          "name": "Neon Abyss",
+          "cosine": 0.194711
+        },
+        {
+          "id": "1970580",
+          "name": "Backpack Hero",
+          "cosine": 0.153124
+        },
+        {
+          "id": "1169740",
+          "name": "Danger Scavenger",
+          "cosine": 0.141602
+        },
+        {
+          "id": "790060",
+          "name": "The Void Rains Upon Her Heart",
+          "cosine": 0.137526
+        },
+        {
+          "id": "1217060",
+          "name": "Gunfire Reborn",
+          "cosine": 0.130684
+        }
+      ]
+    },
+    {
+      "id": "656350",
+      "name": "UnderMine",
+      "nearest": [
+        {
+          "id": "1359120",
+          "name": "The Dungeon Beneath",
+          "cosine": 0.2057
+        },
+        {
+          "id": "1336490",
+          "name": "Against the Storm",
+          "cosine": 0.201428
+        },
+        {
+          "id": "1154810",
+          "name": "Going Under",
+          "cosine": 0.181749
+        },
+        {
+          "id": "1734320",
+          "name": "Brutal Orchestra",
+          "cosine": 0.167229
+        },
+        {
+          "id": "590380",
+          "name": "Into the Breach",
+          "cosine": 0.166926
+        }
+      ]
+    },
+    {
+      "id": "323220",
+      "name": "Vagante",
+      "nearest": [
+        {
+          "id": "322110",
+          "name": "20XX",
+          "cosine": 0.206843
+        },
+        {
+          "id": "219740",
+          "name": "Don't Starve",
+          "cosine": 0.172006
+        },
+        {
+          "id": "247080",
+          "name": "Crypt of the NecroDancer",
+          "cosine": 0.170371
+        },
+        {
+          "id": "1176710",
+          "name": "Space Crew: Legendary Edition",
+          "cosine": 0.16735
+        },
+        {
+          "id": "418530",
+          "name": "Spelunky 2",
+          "cosine": 0.156998
+        }
+      ]
+    },
+    {
+      "id": "1794680",
+      "name": "Vampire Survivors",
+      "nearest": [
+        {
+          "id": "2321470",
+          "name": "Deep Rock Galactic: Survivor",
+          "cosine": 0.216114
+        },
+        {
+          "id": "2218750",
+          "name": "Halls of Torment",
+          "cosine": 0.184486
+        },
+        {
+          "id": "1942280",
+          "name": "Brotato",
+          "cosine": 0.177916
+        },
+        {
+          "id": "606140",
+          "name": "Survived By",
+          "cosine": 0.174118
+        },
+        {
+          "id": "1217060",
+          "name": "Gunfire Reborn",
+          "cosine": 0.162797
+        }
+      ]
+    },
+    {
+      "id": "1135810",
+      "name": "Vault of the Void",
+      "nearest": [
+        {
+          "id": "998740",
+          "name": "Ring of Pain",
+          "cosine": 0.286304
+        },
+        {
+          "id": "1093790",
+          "name": "Seals of the Bygone",
+          "cosine": 0.256706
+        },
+        {
+          "id": "646570",
+          "name": "Slay the Spire",
+          "cosine": 0.216569
+        },
+        {
+          "id": "1076200",
+          "name": "Roguebook",
+          "cosine": 0.209845
+        },
+        {
+          "id": "790060",
+          "name": "The Void Rains Upon Her Heart",
+          "cosine": 0.200247
+        }
+      ]
+    },
+    {
+      "id": "857980",
+      "name": "Void Bastards",
+      "nearest": [
+        {
+          "id": "1046300",
+          "name": "Pirates Outlaws",
+          "cosine": 0.185718
+        },
+        {
+          "id": "1135810",
+          "name": "Vault of the Void",
+          "cosine": 0.184514
+        },
+        {
+          "id": "790060",
+          "name": "The Void Rains Upon Her Heart",
+          "cosine": 0.176973
+        },
+        {
+          "id": "1176710",
+          "name": "Space Crew: Legendary Edition",
+          "cosine": 0.176395
+        },
+        {
+          "id": "268130",
+          "name": "Heat Signature",
+          "cosine": 0.172381
+        }
+      ]
+    },
+    {
+      "id": "1304680",
+      "name": "Voidigo",
+      "nearest": [
+        {
+          "id": "1092630",
+          "name": "Rogue Glitch Ultra",
+          "cosine": 0.214264
+        },
+        {
+          "id": "1484720",
+          "name": "Dead Estate",
+          "cosine": 0.190596
+        },
+        {
+          "id": "1245430",
+          "name": "Golden Light",
+          "cosine": 0.184673
+        },
+        {
+          "id": "224820",
+          "name": "Super House of Dead Ninjas",
+          "cosine": 0.168929
+        },
+        {
+          "id": "790060",
+          "name": "The Void Rains Upon Her Heart",
+          "cosine": 0.163576
+        }
+      ]
+    },
+    {
+      "id": "1016790",
+      "name": "West of Dead",
+      "nearest": [
+        {
+          "id": "1484720",
+          "name": "Dead Estate",
+          "cosine": 0.342343
+        },
+        {
+          "id": "588650",
+          "name": "Dead Cells",
+          "cosine": 0.22212
+        },
+        {
+          "id": "1123770",
+          "name": "Curse of the Dead Gods",
+          "cosine": 0.219353
+        },
+        {
+          "id": "2006140",
+          "name": "Withering Rooms",
+          "cosine": 0.201519
+        },
+        {
+          "id": "2218750",
+          "name": "Halls of Torment",
+          "cosine": 0.194741
+        }
+      ]
+    },
+    {
+      "id": "1953230",
+      "name": "Whisper Mountain Outbreak",
+      "nearest": [
+        {
+          "id": "1347970",
+          "name": "Patch Quest",
+          "cosine": 0.301805
+        },
+        {
+          "id": "322330",
+          "name": "Don't Starve Together",
+          "cosine": 0.243888
+        },
+        {
+          "id": "1625450",
+          "name": "Muck",
+          "cosine": 0.202148
+        },
+        {
+          "id": "219740",
+          "name": "Don't Starve",
+          "cosine": 0.18689
+        },
+        {
+          "id": "382490",
+          "name": "Relic Hunters Zero: Remix",
+          "cosine": 0.185963
+        }
+      ]
+    },
+    {
+      "id": "1811990",
+      "name": "Wildfrost",
+      "nearest": [
+        {
+          "id": "601840",
+          "name": "Griftlands",
+          "cosine": 0.347894
+        },
+        {
+          "id": "1373260",
+          "name": "Obsidian Prince",
+          "cosine": 0.281416
+        },
+        {
+          "id": "2379780",
+          "name": "Balatro",
+          "cosine": 0.260698
+        },
+        {
+          "id": "1076200",
+          "name": "Roguebook",
+          "cosine": 0.253415
+        },
+        {
+          "id": "646570",
+          "name": "Slay the Spire",
+          "cosine": 0.21975
+        }
+      ]
+    },
+    {
+      "id": "2006140",
+      "name": "Withering Rooms",
+      "nearest": [
+        {
+          "id": "1484720",
+          "name": "Dead Estate",
+          "cosine": 0.271444
+        },
+        {
+          "id": "1016790",
+          "name": "West of Dead",
+          "cosine": 0.201519
+        },
+        {
+          "id": "1039360",
+          "name": "Eyes in the Dark",
+          "cosine": 0.199142
+        },
+        {
+          "id": "1175460",
+          "name": "Revita",
+          "cosine": 0.194329
+        },
+        {
+          "id": "1253920",
+          "name": "Rogue Legacy 2",
+          "cosine": 0.172427
+        }
+      ]
+    },
+    {
+      "id": "445980",
+      "name": "Wizard of Legend",
+      "nearest": [
+        {
+          "id": "1240050",
+          "name": "Pendragon: Narrative Tactics",
+          "cosine": 0.194147
+        },
+        {
+          "id": "1280930",
+          "name": "Astral Ascent",
+          "cosine": 0.187338
+        },
+        {
+          "id": "252630",
+          "name": "Eldritch",
+          "cosine": 0.169549
+        },
+        {
+          "id": "527230",
+          "name": "For The King",
+          "cosine": 0.151262
+        },
+        {
+          "id": "2996040",
+          "name": "Teenage Mutant Ninja Turtles: Splintered Fate",
+          "cosine": 0.148122
+        }
+      ]
+    },
+    {
+      "id": "1434540",
+      "name": "Zoeti",
+      "nearest": [
+        {
+          "id": "998740",
+          "name": "Ring of Pain",
+          "cosine": 0.359698
+        },
+        {
+          "id": "1815570",
+          "name": "Aces & Adventures",
+          "cosine": 0.341535
+        },
+        {
+          "id": "456670",
+          "name": "Hand of Fate 2",
+          "cosine": 0.251791
+        },
+        {
+          "id": "2379780",
+          "name": "Balatro",
+          "cosine": 0.244888
+        },
+        {
+          "id": "1073320",
+          "name": "Meteorfall: Krumit's Tale",
+          "cosine": 0.23351
+        }
+      ]
+    },
+    {
+      "id": "915230",
+      "name": "Zombie Rollerz: Pinball Heroes",
+      "nearest": [
+        {
+          "id": "848030",
+          "name": "Roundguard",
+          "cosine": 0.256431
+        },
+        {
+          "id": "2062430",
+          "name": "BALL x PIT",
+          "cosine": 0.212494
+        },
+        {
+          "id": "308600",
+          "name": "Skillshot City",
+          "cosine": 0.194684
+        },
+        {
+          "id": "349730",
+          "name": "Popup Dungeon",
+          "cosine": 0.178596
+        },
+        {
+          "id": "915310",
+          "name": "SNKRX",
+          "cosine": 0.171285
+        }
+      ]
+    },
+    {
+      "id": "1296830",
+      "name": "Warm Snow",
+      "nearest": [
+        {
+          "id": "1796470",
+          "name": "Haste",
+          "cosine": 0.23948
+        },
+        {
+          "id": "512900",
+          "name": "Streets of Rogue",
+          "cosine": 0.179293
+        },
+        {
+          "id": "1811990",
+          "name": "Wildfrost",
+          "cosine": 0.17857
+        },
+        {
+          "id": "1494810",
+          "name": "Mortal Sin",
+          "cosine": 0.176491
+        },
+        {
+          "id": "1245430",
+          "name": "Golden Light",
+          "cosine": 0.163614
+        }
+      ]
+    },
+    {
+      "id": "2868840",
+      "name": "Slay the Spire 2",
+      "nearest": [
+        {
+          "id": "646570",
+          "name": "Slay the Spire",
+          "cosine": 0.799216
+        },
+        {
+          "id": "1865780",
+          "name": "Downfall (Slay the Spire)",
+          "cosine": 0.436101
+        },
+        {
+          "id": "1076200",
+          "name": "Roguebook",
+          "cosine": 0.269009
+        },
+        {
+          "id": "2742830",
+          "name": "Monster Train 2",
+          "cosine": 0.266107
+        },
+        {
+          "id": "456670",
+          "name": "Hand of Fate 2",
+          "cosine": 0.247361
+        }
+      ]
+    },
+    {
+      "id": "3405340",
+      "name": "Megabonk",
+      "nearest": [
+        {
+          "id": "528230",
+          "name": "SYNTHETIK: Legion Rising",
+          "cosine": 0.298837
+        },
+        {
+          "id": "1625450",
+          "name": "Muck",
+          "cosine": 0.24979
+        },
+        {
+          "id": "692890",
+          "name": "Roboquest",
+          "cosine": 0.158925
+        },
+        {
+          "id": "915230",
+          "name": "Zombie Rollerz: Pinball Heroes",
+          "cosine": 0.149698
+        },
+        {
+          "id": "1942280",
+          "name": "Brotato",
+          "cosine": 0.139568
+        }
+      ]
+    }
+  ]
+}

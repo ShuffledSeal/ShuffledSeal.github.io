@@ -14,6 +14,7 @@ REQUIRED = [
     "README.md",
     "ALGORITHM.md",
     "EVALUATION.md",
+    "RESEARCH.md",
     "CHANGELOG.md",
     "RELEASE.md",
     "LICENSE",
@@ -21,6 +22,9 @@ REQUIRED = [
     "data/catalogue.json",
     "data/general-library.json",
     "data/demo-tiers.json",
+    "data/synthetic-catalogue.json",
+    "data/semantic-embeddings.json",
+    "data/evaluation-semantic-embeddings.json",
     "standalone/Roguelite-Tier-List.html",
     "tests/fixtures/native-wasm-parity.json",
     "evaluation/results.json",
@@ -87,12 +91,12 @@ def main() -> None:
                 raise SystemExit(f"Personal local path/name found: {relative}")
 
     evaluation = json.loads((root / "evaluation/results.json").read_text())
-    if evaluation["synthetic_works"] != 24 or not all(evaluation["checks"].values()):
+    if evaluation["synthetic_works"] != 48 or evaluation["profiles"] != 13 or not all(evaluation["checks"].values()):
         raise SystemExit("Synthetic evaluation checks are not green")
     browsers = json.loads((root / "evaluation/browser-results.json").read_text())["browsers"]
     for name in ("chromium", "firefox"):
         result = browsers.get(name)
-        if not result or not result["native_wasm_parity"] or result["console_or_page_errors"] != 0:
+        if not result or not result["native_wasm_parity"] or result["console_or_page_errors"] != 0 or result.get("cross_origin_requests") != 0:
             raise SystemExit(f"Missing real {name} validation result")
     standalone = root / "standalone/Roguelite-Tier-List.html"
     print(

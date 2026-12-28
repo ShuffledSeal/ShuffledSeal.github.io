@@ -1,0 +1,2210 @@
+[
+  {
+    "id": "synthetic-deck-a",
+    "name": "Synthetic deck a",
+    "mins": 0,
+    "group": "general",
+    "why": "Build a deck, draft cards, and make turn-based decisions with relic upgrades. ",
+    "tags": [
+      "deckbuilder",
+      "card game",
+      "turn-based",
+      "strategy"
+    ],
+    "score": 88,
+    "positive": 88,
+    "reviews": 500,
+    "release": null,
+    "general": {
+      "genres": [
+        "Indie",
+        "Deckbuilding"
+      ],
+      "tag_votes": [
+        {
+          "name": "deckbuilder",
+          "votes": 1000
+        },
+        {
+          "name": "card game",
+          "votes": 500
+        },
+        {
+          "name": "turn-based",
+          "votes": 333
+        },
+        {
+          "name": "strategy",
+          "votes": 250
+        }
+      ],
+      "median_mins": 600,
+      "average_mins": 600,
+      "positive_reviews": 440,
+      "negative_reviews": 60,
+      "series": "deck"
+    }
+  },
+  {
+    "id": "synthetic-deck-b",
+    "name": "Synthetic deck b",
+    "mins": 0,
+    "group": "general",
+    "why": "Build a deck, draft cards, and make turn-based decisions with relic upgrades. ",
+    "tags": [
+      "deckbuilder",
+      "card game",
+      "turn-based",
+      "strategy"
+    ],
+    "score": 88,
+    "positive": 88,
+    "reviews": 600,
+    "release": null,
+    "general": {
+      "genres": [
+        "Indie",
+        "Deckbuilding"
+      ],
+      "tag_votes": [
+        {
+          "name": "deckbuilder",
+          "votes": 1000
+        },
+        {
+          "name": "card game",
+          "votes": 500
+        },
+        {
+          "name": "turn-based",
+          "votes": 333
+        },
+        {
+          "name": "strategy",
+          "votes": 250
+        }
+      ],
+      "median_mins": 600,
+      "average_mins": 600,
+      "positive_reviews": 528,
+      "negative_reviews": 72,
+      "series": "deck"
+    }
+  },
+  {
+    "id": "synthetic-deck-c",
+    "name": "Synthetic deck c",
+    "mins": 0,
+    "group": "general",
+    "why": "Build a deck, draft cards, and make turn-based decisions with relic upgrades. ",
+    "tags": [
+      "deckbuilder",
+      "card game",
+      "turn-based",
+      "strategy"
+    ],
+    "score": 85,
+    "positive": 85,
+    "reviews": 700,
+    "release": null,
+    "general": {
+      "genres": [
+        "Indie",
+        "Deckbuilding"
+      ],
+      "tag_votes": [
+        {
+          "name": "deckbuilder",
+          "votes": 1000
+        },
+        {
+          "name": "card game",
+          "votes": 500
+        },
+        {
+          "name": "turn-based",
+          "votes": 333
+        },
+        {
+          "name": "strategy",
+          "votes": 250
+        }
+      ],
+      "median_mins": 600,
+      "average_mins": 600,
+      "positive_reviews": 595,
+      "negative_reviews": 105,
+      "series": "deck"
+    }
+  },
+  {
+    "id": "synthetic-deck-d",
+    "name": "Synthetic deck d",
+    "mins": 30,
+    "group": "general",
+    "why": "Build a deck, draft cards, and make turn-based decisions with relic upgrades. ",
+    "tags": [
+      "deckbuilder",
+      "card game",
+      "turn-based",
+      "strategy"
+    ],
+    "score": 85,
+    "positive": 85,
+    "reviews": 800,
+    "release": null,
+    "general": {
+      "genres": [
+        "Indie",
+        "Deckbuilding"
+      ],
+      "tag_votes": [
+        {
+          "name": "deckbuilder",
+          "votes": 1000
+        },
+        {
+          "name": "card game",
+          "votes": 500
+        },
+        {
+          "name": "turn-based",
+          "votes": 333
+        },
+        {
+          "name": "strategy",
+          "votes": 250
+        }
+      ],
+      "median_mins": 600,
+      "average_mins": 600,
+      "positive_reviews": 680,
+      "negative_reviews": 120,
+      "series": "deck"
+    }
+  },
+  {
+    "id": "synthetic-deck-e",
+    "name": "Synthetic deck e",
+    "mins": 0,
+    "group": "general",
+    "why": "Build a deck, draft cards, and make turn-based decisions with relic upgrades. An alternate route with combo scoring and score targets.",
+    "tags": [
+      "deckbuilder",
+      "card game",
+      "turn-based",
+      "strategy"
+    ],
+    "score": 88,
+    "positive": 88,
+    "reviews": 900,
+    "release": null,
+    "general": {
+      "genres": [
+        "Indie",
+        "Deckbuilding"
+      ],
+      "tag_votes": [
+        {
+          "name": "deckbuilder",
+          "votes": 1000
+        },
+        {
+          "name": "card game",
+          "votes": 500
+        },
+        {
+          "name": "turn-based",
+          "votes": 333
+        },
+        {
+          "name": "strategy",
+          "votes": 250
+        }
+      ],
+      "median_mins": 600,
+      "average_mins": 600,
+      "positive_reviews": 792,
+      "negative_reviews": 108,
+      "series": "deck"
+    }
+  },
+  {
+    "id": "synthetic-deck-f",
+    "name": "Synthetic deck f",
+    "mins": 90,
+    "group": "general",
+    "why": "Build a deck, draft cards, and make turn-based decisions with relic upgrades. A demanding, punishing hard mode with permanent unlocks and persistent upgrades.",
+    "tags": [
+      "deckbuilder",
+      "card game",
+      "turn-based",
+      "strategy"
+    ],
+    "score": 88,
+    "positive": 88,
+    "reviews": 1000,
+    "release": null,
+    "general": {
+      "genres": [
+        "Indie",
+        "Deckbuilding"
+      ],
+      "tag_votes": [
+        {
+          "name": "deckbuilder",
+          "votes": 1000
+        },
+        {
+          "name": "card game",
+          "votes": 500
+        },
+        {
+          "name": "turn-based",
+          "votes": 333
+        },
+        {
+          "name": "strategy",
+          "votes": 250
+        }
+      ],
+      "median_mins": 600,
+      "average_mins": 600,
+      "positive_reviews": 880,
+      "negative_reviews": 120,
+      "series": "deck"
+    }
+  },
+  {
+    "id": "synthetic-bullet-a",
+    "name": "Synthetic bullet a",
+    "mins": 0,
+    "group": "general",
+    "why": "Survivor-like horde survival with enemy hordes, bullet patterns, stacking weapons and a short dungeon. ",
+    "tags": [
+      "action roguelike",
+      "bullet heaven",
+      "survival",
+      "builds",
+      "short"
+    ],
+    "score": 89,
+    "positive": 89,
+    "reviews": 500,
+    "release": null,
+    "general": {
+      "genres": [
+        "Indie",
+        "Bullet heaven"
+      ],
+      "tag_votes": [
+        {
+          "name": "action roguelike",
+          "votes": 1000
+        },
+        {
+          "name": "bullet heaven",
+          "votes": 500
+        },
+        {
+          "name": "survival",
+          "votes": 333
+        },
+        {
+          "name": "builds",
+          "votes": 250
+        },
+        {
+          "name": "short",
+          "votes": 200
+        }
+      ],
+      "median_mins": 300,
+      "average_mins": 300,
+      "positive_reviews": 445,
+      "negative_reviews": 55,
+      "series": "bullet"
+    }
+  },
+  {
+    "id": "synthetic-bullet-b",
+    "name": "Synthetic bullet b",
+    "mins": 0,
+    "group": "general",
+    "why": "Survivor-like horde survival with enemy hordes, bullet patterns, stacking weapons and a short dungeon. ",
+    "tags": [
+      "action roguelike",
+      "bullet heaven",
+      "survival",
+      "builds",
+      "short"
+    ],
+    "score": 89,
+    "positive": 89,
+    "reviews": 600,
+    "release": null,
+    "general": {
+      "genres": [
+        "Indie",
+        "Bullet heaven"
+      ],
+      "tag_votes": [
+        {
+          "name": "action roguelike",
+          "votes": 1000
+        },
+        {
+          "name": "bullet heaven",
+          "votes": 500
+        },
+        {
+          "name": "survival",
+          "votes": 333
+        },
+        {
+          "name": "builds",
+          "votes": 250
+        },
+        {
+          "name": "short",
+          "votes": 200
+        }
+      ],
+      "median_mins": 300,
+      "average_mins": 300,
+      "positive_reviews": 534,
+      "negative_reviews": 66,
+      "series": "bullet"
+    }
+  },
+  {
+    "id": "synthetic-bullet-c",
+    "name": "Synthetic bullet c",
+    "mins": 0,
+    "group": "general",
+    "why": "Survivor-like horde survival with enemy hordes, bullet patterns, stacking weapons and a short dungeon. ",
+    "tags": [
+      "action roguelike",
+      "bullet heaven",
+      "survival",
+      "builds",
+      "short"
+    ],
+    "score": 86,
+    "positive": 86,
+    "reviews": 700,
+    "release": null,
+    "general": {
+      "genres": [
+        "Indie",
+        "Bullet heaven"
+      ],
+      "tag_votes": [
+        {
+          "name": "action roguelike",
+          "votes": 1000
+        },
+        {
+          "name": "bullet heaven",
+          "votes": 500
+        },
+        {
+          "name": "survival",
+          "votes": 333
+        },
+        {
+          "name": "builds",
+          "votes": 250
+        },
+        {
+          "name": "short",
+          "votes": 200
+        }
+      ],
+      "median_mins": 300,
+      "average_mins": 300,
+      "positive_reviews": 602,
+      "negative_reviews": 98,
+      "series": "bullet"
+    }
+  },
+  {
+    "id": "synthetic-bullet-d",
+    "name": "Synthetic bullet d",
+    "mins": 30,
+    "group": "general",
+    "why": "Survivor-like horde survival with enemy hordes, bullet patterns, stacking weapons and a short dungeon. ",
+    "tags": [
+      "action roguelike",
+      "bullet heaven",
+      "survival",
+      "builds",
+      "short"
+    ],
+    "score": 86,
+    "positive": 86,
+    "reviews": 800,
+    "release": null,
+    "general": {
+      "genres": [
+        "Indie",
+        "Bullet heaven"
+      ],
+      "tag_votes": [
+        {
+          "name": "action roguelike",
+          "votes": 1000
+        },
+        {
+          "name": "bullet heaven",
+          "votes": 500
+        },
+        {
+          "name": "survival",
+          "votes": 333
+        },
+        {
+          "name": "builds",
+          "votes": 250
+        },
+        {
+          "name": "short",
+          "votes": 200
+        }
+      ],
+      "median_mins": 300,
+      "average_mins": 300,
+      "positive_reviews": 688,
+      "negative_reviews": 112,
+      "series": "bullet"
+    }
+  },
+  {
+    "id": "synthetic-bullet-e",
+    "name": "Synthetic bullet e",
+    "mins": 0,
+    "group": "general",
+    "why": "Survivor-like horde survival with enemy hordes, bullet patterns, stacking weapons and a short dungeon. An alternate route with combo scoring and score targets.",
+    "tags": [
+      "action roguelike",
+      "bullet heaven",
+      "survival",
+      "builds",
+      "short"
+    ],
+    "score": 89,
+    "positive": 89,
+    "reviews": 900,
+    "release": null,
+    "general": {
+      "genres": [
+        "Indie",
+        "Bullet heaven"
+      ],
+      "tag_votes": [
+        {
+          "name": "action roguelike",
+          "votes": 1000
+        },
+        {
+          "name": "bullet heaven",
+          "votes": 500
+        },
+        {
+          "name": "survival",
+          "votes": 333
+        },
+        {
+          "name": "builds",
+          "votes": 250
+        },
+        {
+          "name": "short",
+          "votes": 200
+        }
+      ],
+      "median_mins": 300,
+      "average_mins": 300,
+      "positive_reviews": 801,
+      "negative_reviews": 99,
+      "series": "bullet"
+    }
+  },
+  {
+    "id": "synthetic-bullet-f",
+    "name": "Synthetic bullet f",
+    "mins": 90,
+    "group": "general",
+    "why": "Survivor-like horde survival with enemy hordes, bullet patterns, stacking weapons and a short dungeon. A demanding, punishing hard mode with permanent unlocks and persistent upgrades.",
+    "tags": [
+      "action roguelike",
+      "bullet heaven",
+      "survival",
+      "builds",
+      "short"
+    ],
+    "score": 89,
+    "positive": 89,
+    "reviews": 1000,
+    "release": null,
+    "general": {
+      "genres": [
+        "Indie",
+        "Bullet heaven"
+      ],
+      "tag_votes": [
+        {
+          "name": "action roguelike",
+          "votes": 1000
+        },
+        {
+          "name": "bullet heaven",
+          "votes": 500
+        },
+        {
+          "name": "survival",
+          "votes": 333
+        },
+        {
+          "name": "builds",
+          "votes": 250
+        },
+        {
+          "name": "short",
+          "votes": 200
+        }
+      ],
+      "median_mins": 300,
+      "average_mins": 300,
+      "positive_reviews": 890,
+      "negative_reviews": 110,
+      "series": "bullet"
+    }
+  },
+  {
+    "id": "synthetic-action-a",
+    "name": "Synthetic action a",
+    "mins": 0,
+    "group": "general",
+    "why": "Real-time action combat with weapon synergies, changing rooms and a short dungeon. ",
+    "tags": [
+      "action roguelike",
+      "action",
+      "builds",
+      "short"
+    ],
+    "score": 90,
+    "positive": 90,
+    "reviews": 500,
+    "release": null,
+    "general": {
+      "genres": [
+        "Indie",
+        "Action"
+      ],
+      "tag_votes": [
+        {
+          "name": "action roguelike",
+          "votes": 1000
+        },
+        {
+          "name": "action",
+          "votes": 500
+        },
+        {
+          "name": "builds",
+          "votes": 333
+        },
+        {
+          "name": "short",
+          "votes": 250
+        }
+      ],
+      "median_mins": 420,
+      "average_mins": 420,
+      "positive_reviews": 450,
+      "negative_reviews": 50,
+      "series": "action"
+    }
+  },
+  {
+    "id": "synthetic-action-b",
+    "name": "Synthetic action b",
+    "mins": 0,
+    "group": "general",
+    "why": "Real-time action combat with weapon synergies, changing rooms and a short dungeon. ",
+    "tags": [
+      "action roguelike",
+      "action",
+      "builds",
+      "short"
+    ],
+    "score": 90,
+    "positive": 90,
+    "reviews": 600,
+    "release": null,
+    "general": {
+      "genres": [
+        "Indie",
+        "Action"
+      ],
+      "tag_votes": [
+        {
+          "name": "action roguelike",
+          "votes": 1000
+        },
+        {
+          "name": "action",
+          "votes": 500
+        },
+        {
+          "name": "builds",
+          "votes": 333
+        },
+        {
+          "name": "short",
+          "votes": 250
+        }
+      ],
+      "median_mins": 420,
+      "average_mins": 420,
+      "positive_reviews": 540,
+      "negative_reviews": 60,
+      "series": "action"
+    }
+  },
+  {
+    "id": "synthetic-action-c",
+    "name": "Synthetic action c",
+    "mins": 0,
+    "group": "general",
+    "why": "Real-time action combat with weapon synergies, changing rooms and a short dungeon. ",
+    "tags": [
+      "action roguelike",
+      "action",
+      "builds",
+      "short"
+    ],
+    "score": 87,
+    "positive": 87,
+    "reviews": 700,
+    "release": null,
+    "general": {
+      "genres": [
+        "Indie",
+        "Action"
+      ],
+      "tag_votes": [
+        {
+          "name": "action roguelike",
+          "votes": 1000
+        },
+        {
+          "name": "action",
+          "votes": 500
+        },
+        {
+          "name": "builds",
+          "votes": 333
+        },
+        {
+          "name": "short",
+          "votes": 250
+        }
+      ],
+      "median_mins": 420,
+      "average_mins": 420,
+      "positive_reviews": 609,
+      "negative_reviews": 91,
+      "series": "action"
+    }
+  },
+  {
+    "id": "synthetic-action-d",
+    "name": "Synthetic action d",
+    "mins": 30,
+    "group": "general",
+    "why": "Real-time action combat with weapon synergies, changing rooms and a short dungeon. ",
+    "tags": [
+      "action roguelike",
+      "action",
+      "builds",
+      "short"
+    ],
+    "score": 87,
+    "positive": 87,
+    "reviews": 800,
+    "release": null,
+    "general": {
+      "genres": [
+        "Indie",
+        "Action"
+      ],
+      "tag_votes": [
+        {
+          "name": "action roguelike",
+          "votes": 1000
+        },
+        {
+          "name": "action",
+          "votes": 500
+        },
+        {
+          "name": "builds",
+          "votes": 333
+        },
+        {
+          "name": "short",
+          "votes": 250
+        }
+      ],
+      "median_mins": 420,
+      "average_mins": 420,
+      "positive_reviews": 696,
+      "negative_reviews": 104,
+      "series": "action"
+    }
+  },
+  {
+    "id": "synthetic-action-e",
+    "name": "Synthetic action e",
+    "mins": 0,
+    "group": "general",
+    "why": "Real-time action combat with weapon synergies, changing rooms and a short dungeon. An alternate route with combo scoring and score targets.",
+    "tags": [
+      "action roguelike",
+      "action",
+      "builds",
+      "short"
+    ],
+    "score": 90,
+    "positive": 90,
+    "reviews": 900,
+    "release": null,
+    "general": {
+      "genres": [
+        "Indie",
+        "Action"
+      ],
+      "tag_votes": [
+        {
+          "name": "action roguelike",
+          "votes": 1000
+        },
+        {
+          "name": "action",
+          "votes": 500
+        },
+        {
+          "name": "builds",
+          "votes": 333
+        },
+        {
+          "name": "short",
+          "votes": 250
+        }
+      ],
+      "median_mins": 420,
+      "average_mins": 420,
+      "positive_reviews": 810,
+      "negative_reviews": 90,
+      "series": "action"
+    }
+  },
+  {
+    "id": "synthetic-action-f",
+    "name": "Synthetic action f",
+    "mins": 90,
+    "group": "general",
+    "why": "Real-time action combat with weapon synergies, changing rooms and a short dungeon. A demanding, punishing hard mode with permanent unlocks and persistent upgrades.",
+    "tags": [
+      "action roguelike",
+      "action",
+      "builds",
+      "short"
+    ],
+    "score": 90,
+    "positive": 90,
+    "reviews": 1000,
+    "release": null,
+    "general": {
+      "genres": [
+        "Indie",
+        "Action"
+      ],
+      "tag_votes": [
+        {
+          "name": "action roguelike",
+          "votes": 1000
+        },
+        {
+          "name": "action",
+          "votes": 500
+        },
+        {
+          "name": "builds",
+          "votes": 333
+        },
+        {
+          "name": "short",
+          "votes": 250
+        }
+      ],
+      "median_mins": 420,
+      "average_mins": 420,
+      "positive_reviews": 900,
+      "negative_reviews": 100,
+      "series": "action"
+    }
+  },
+  {
+    "id": "synthetic-tactics-a",
+    "name": "Synthetic tactics a",
+    "mins": 0,
+    "group": "general",
+    "why": "Build a deck for turn-based tactical grid combat with party upgrades, positional cards and a long run structure. ",
+    "tags": [
+      "deckbuilder",
+      "tactical",
+      "turn-based",
+      "grid",
+      "strategy"
+    ],
+    "score": 87,
+    "positive": 87,
+    "reviews": 500,
+    "release": null,
+    "general": {
+      "genres": [
+        "Indie",
+        "Tactical cards"
+      ],
+      "tag_votes": [
+        {
+          "name": "deckbuilder",
+          "votes": 1000
+        },
+        {
+          "name": "tactical",
+          "votes": 500
+        },
+        {
+          "name": "turn-based",
+          "votes": 333
+        },
+        {
+          "name": "grid",
+          "votes": 250
+        },
+        {
+          "name": "strategy",
+          "votes": 200
+        }
+      ],
+      "median_mins": 1200,
+      "average_mins": 1200,
+      "positive_reviews": 435,
+      "negative_reviews": 65,
+      "series": "tactics"
+    }
+  },
+  {
+    "id": "synthetic-tactics-b",
+    "name": "Synthetic tactics b",
+    "mins": 0,
+    "group": "general",
+    "why": "Build a deck for turn-based tactical grid combat with party upgrades, positional cards and a long run structure. ",
+    "tags": [
+      "deckbuilder",
+      "tactical",
+      "turn-based",
+      "grid",
+      "strategy"
+    ],
+    "score": 87,
+    "positive": 87,
+    "reviews": 600,
+    "release": null,
+    "general": {
+      "genres": [
+        "Indie",
+        "Tactical cards"
+      ],
+      "tag_votes": [
+        {
+          "name": "deckbuilder",
+          "votes": 1000
+        },
+        {
+          "name": "tactical",
+          "votes": 500
+        },
+        {
+          "name": "turn-based",
+          "votes": 333
+        },
+        {
+          "name": "grid",
+          "votes": 250
+        },
+        {
+          "name": "strategy",
+          "votes": 200
+        }
+      ],
+      "median_mins": 1200,
+      "average_mins": 1200,
+      "positive_reviews": 522,
+      "negative_reviews": 78,
+      "series": "tactics"
+    }
+  },
+  {
+    "id": "synthetic-tactics-c",
+    "name": "Synthetic tactics c",
+    "mins": 0,
+    "group": "general",
+    "why": "Build a deck for turn-based tactical grid combat with party upgrades, positional cards and a long run structure. ",
+    "tags": [
+      "deckbuilder",
+      "tactical",
+      "turn-based",
+      "grid",
+      "strategy"
+    ],
+    "score": 84,
+    "positive": 84,
+    "reviews": 700,
+    "release": null,
+    "general": {
+      "genres": [
+        "Indie",
+        "Tactical cards"
+      ],
+      "tag_votes": [
+        {
+          "name": "deckbuilder",
+          "votes": 1000
+        },
+        {
+          "name": "tactical",
+          "votes": 500
+        },
+        {
+          "name": "turn-based",
+          "votes": 333
+        },
+        {
+          "name": "grid",
+          "votes": 250
+        },
+        {
+          "name": "strategy",
+          "votes": 200
+        }
+      ],
+      "median_mins": 1200,
+      "average_mins": 1200,
+      "positive_reviews": 588,
+      "negative_reviews": 112,
+      "series": "tactics"
+    }
+  },
+  {
+    "id": "synthetic-tactics-d",
+    "name": "Synthetic tactics d",
+    "mins": 30,
+    "group": "general",
+    "why": "Build a deck for turn-based tactical grid combat with party upgrades, positional cards and a long run structure. ",
+    "tags": [
+      "deckbuilder",
+      "tactical",
+      "turn-based",
+      "grid",
+      "strategy"
+    ],
+    "score": 84,
+    "positive": 84,
+    "reviews": 800,
+    "release": null,
+    "general": {
+      "genres": [
+        "Indie",
+        "Tactical cards"
+      ],
+      "tag_votes": [
+        {
+          "name": "deckbuilder",
+          "votes": 1000
+        },
+        {
+          "name": "tactical",
+          "votes": 500
+        },
+        {
+          "name": "turn-based",
+          "votes": 333
+        },
+        {
+          "name": "grid",
+          "votes": 250
+        },
+        {
+          "name": "strategy",
+          "votes": 200
+        }
+      ],
+      "median_mins": 1200,
+      "average_mins": 1200,
+      "positive_reviews": 672,
+      "negative_reviews": 128,
+      "series": "tactics"
+    }
+  },
+  {
+    "id": "synthetic-tactics-e",
+    "name": "Synthetic tactics e",
+    "mins": 0,
+    "group": "general",
+    "why": "Build a deck for turn-based tactical grid combat with party upgrades, positional cards and a long run structure. An alternate route with combo scoring and score targets.",
+    "tags": [
+      "deckbuilder",
+      "tactical",
+      "turn-based",
+      "grid",
+      "strategy"
+    ],
+    "score": 87,
+    "positive": 87,
+    "reviews": 900,
+    "release": null,
+    "general": {
+      "genres": [
+        "Indie",
+        "Tactical cards"
+      ],
+      "tag_votes": [
+        {
+          "name": "deckbuilder",
+          "votes": 1000
+        },
+        {
+          "name": "tactical",
+          "votes": 500
+        },
+        {
+          "name": "turn-based",
+          "votes": 333
+        },
+        {
+          "name": "grid",
+          "votes": 250
+        },
+        {
+          "name": "strategy",
+          "votes": 200
+        }
+      ],
+      "median_mins": 1200,
+      "average_mins": 1200,
+      "positive_reviews": 783,
+      "negative_reviews": 117,
+      "series": "tactics"
+    }
+  },
+  {
+    "id": "synthetic-tactics-f",
+    "name": "Synthetic tactics f",
+    "mins": 90,
+    "group": "general",
+    "why": "Build a deck for turn-based tactical grid combat with party upgrades, positional cards and a long run structure. A demanding, punishing hard mode with permanent unlocks and persistent upgrades.",
+    "tags": [
+      "deckbuilder",
+      "tactical",
+      "turn-based",
+      "grid",
+      "strategy"
+    ],
+    "score": 87,
+    "positive": 87,
+    "reviews": 1000,
+    "release": null,
+    "general": {
+      "genres": [
+        "Indie",
+        "Tactical cards"
+      ],
+      "tag_votes": [
+        {
+          "name": "deckbuilder",
+          "votes": 1000
+        },
+        {
+          "name": "tactical",
+          "votes": 500
+        },
+        {
+          "name": "turn-based",
+          "votes": 333
+        },
+        {
+          "name": "grid",
+          "votes": 250
+        },
+        {
+          "name": "strategy",
+          "votes": 200
+        }
+      ],
+      "median_mins": 1200,
+      "average_mins": 1200,
+      "positive_reviews": 870,
+      "negative_reviews": 130,
+      "series": "tactics"
+    }
+  },
+  {
+    "id": "synthetic-platform-a",
+    "name": "Synthetic platform a",
+    "mins": 0,
+    "group": "general",
+    "why": "Platform jumps and aerial attacks with changing upgrades and a short dungeon. ",
+    "tags": [
+      "platformer",
+      "2d platformer",
+      "action",
+      "short"
+    ],
+    "score": 91,
+    "positive": 91,
+    "reviews": 500,
+    "release": null,
+    "general": {
+      "genres": [
+        "Indie",
+        "Platforming"
+      ],
+      "tag_votes": [
+        {
+          "name": "platformer",
+          "votes": 1000
+        },
+        {
+          "name": "2d platformer",
+          "votes": 500
+        },
+        {
+          "name": "action",
+          "votes": 333
+        },
+        {
+          "name": "short",
+          "votes": 250
+        }
+      ],
+      "median_mins": 360,
+      "average_mins": 360,
+      "positive_reviews": 455,
+      "negative_reviews": 45,
+      "series": "platform"
+    }
+  },
+  {
+    "id": "synthetic-platform-b",
+    "name": "Synthetic platform b",
+    "mins": 0,
+    "group": "general",
+    "why": "Platform jumps and aerial attacks with changing upgrades and a short dungeon. ",
+    "tags": [
+      "platformer",
+      "2d platformer",
+      "action",
+      "short"
+    ],
+    "score": 91,
+    "positive": 91,
+    "reviews": 600,
+    "release": null,
+    "general": {
+      "genres": [
+        "Indie",
+        "Platforming"
+      ],
+      "tag_votes": [
+        {
+          "name": "platformer",
+          "votes": 1000
+        },
+        {
+          "name": "2d platformer",
+          "votes": 500
+        },
+        {
+          "name": "action",
+          "votes": 333
+        },
+        {
+          "name": "short",
+          "votes": 250
+        }
+      ],
+      "median_mins": 360,
+      "average_mins": 360,
+      "positive_reviews": 546,
+      "negative_reviews": 54,
+      "series": "platform"
+    }
+  },
+  {
+    "id": "synthetic-platform-c",
+    "name": "Synthetic platform c",
+    "mins": 0,
+    "group": "general",
+    "why": "Platform jumps and aerial attacks with changing upgrades and a short dungeon. ",
+    "tags": [
+      "platformer",
+      "2d platformer",
+      "action",
+      "short"
+    ],
+    "score": 88,
+    "positive": 88,
+    "reviews": 700,
+    "release": null,
+    "general": {
+      "genres": [
+        "Indie",
+        "Platforming"
+      ],
+      "tag_votes": [
+        {
+          "name": "platformer",
+          "votes": 1000
+        },
+        {
+          "name": "2d platformer",
+          "votes": 500
+        },
+        {
+          "name": "action",
+          "votes": 333
+        },
+        {
+          "name": "short",
+          "votes": 250
+        }
+      ],
+      "median_mins": 360,
+      "average_mins": 360,
+      "positive_reviews": 616,
+      "negative_reviews": 84,
+      "series": "platform"
+    }
+  },
+  {
+    "id": "synthetic-platform-d",
+    "name": "Synthetic platform d",
+    "mins": 30,
+    "group": "general",
+    "why": "Platform jumps and aerial attacks with changing upgrades and a short dungeon. ",
+    "tags": [
+      "platformer",
+      "2d platformer",
+      "action",
+      "short"
+    ],
+    "score": 88,
+    "positive": 88,
+    "reviews": 800,
+    "release": null,
+    "general": {
+      "genres": [
+        "Indie",
+        "Platforming"
+      ],
+      "tag_votes": [
+        {
+          "name": "platformer",
+          "votes": 1000
+        },
+        {
+          "name": "2d platformer",
+          "votes": 500
+        },
+        {
+          "name": "action",
+          "votes": 333
+        },
+        {
+          "name": "short",
+          "votes": 250
+        }
+      ],
+      "median_mins": 360,
+      "average_mins": 360,
+      "positive_reviews": 704,
+      "negative_reviews": 96,
+      "series": "platform"
+    }
+  },
+  {
+    "id": "synthetic-platform-e",
+    "name": "Synthetic platform e",
+    "mins": 0,
+    "group": "general",
+    "why": "Platform jumps and aerial attacks with changing upgrades and a short dungeon. An alternate route with combo scoring and score targets.",
+    "tags": [
+      "platformer",
+      "2d platformer",
+      "action",
+      "short"
+    ],
+    "score": 91,
+    "positive": 91,
+    "reviews": 900,
+    "release": null,
+    "general": {
+      "genres": [
+        "Indie",
+        "Platforming"
+      ],
+      "tag_votes": [
+        {
+          "name": "platformer",
+          "votes": 1000
+        },
+        {
+          "name": "2d platformer",
+          "votes": 500
+        },
+        {
+          "name": "action",
+          "votes": 333
+        },
+        {
+          "name": "short",
+          "votes": 250
+        }
+      ],
+      "median_mins": 360,
+      "average_mins": 360,
+      "positive_reviews": 819,
+      "negative_reviews": 81,
+      "series": "platform"
+    }
+  },
+  {
+    "id": "synthetic-platform-f",
+    "name": "Synthetic platform f",
+    "mins": 90,
+    "group": "general",
+    "why": "Platform jumps and aerial attacks with changing upgrades and a short dungeon. A demanding, punishing hard mode with permanent unlocks and persistent upgrades.",
+    "tags": [
+      "platformer",
+      "2d platformer",
+      "action",
+      "short"
+    ],
+    "score": 91,
+    "positive": 91,
+    "reviews": 1000,
+    "release": null,
+    "general": {
+      "genres": [
+        "Indie",
+        "Platforming"
+      ],
+      "tag_votes": [
+        {
+          "name": "platformer",
+          "votes": 1000
+        },
+        {
+          "name": "2d platformer",
+          "votes": 500
+        },
+        {
+          "name": "action",
+          "votes": 333
+        },
+        {
+          "name": "short",
+          "votes": 250
+        }
+      ],
+      "median_mins": 360,
+      "average_mins": 360,
+      "positive_reviews": 910,
+      "negative_reviews": 90,
+      "series": "platform"
+    }
+  },
+  {
+    "id": "synthetic-story-a",
+    "name": "Synthetic story a",
+    "mins": 0,
+    "group": "general",
+    "why": "A story campaign with narrative decisions, quests, relationships and a long campaign. ",
+    "tags": [
+      "story rich",
+      "rpg",
+      "choices"
+    ],
+    "score": 96,
+    "positive": 96,
+    "reviews": 100000,
+    "release": null,
+    "general": {
+      "genres": [
+        "Indie",
+        "Story RPG"
+      ],
+      "tag_votes": [
+        {
+          "name": "story rich",
+          "votes": 1000
+        },
+        {
+          "name": "rpg",
+          "votes": 500
+        },
+        {
+          "name": "choices",
+          "votes": 333
+        }
+      ],
+      "median_mins": 1800,
+      "average_mins": 1800,
+      "positive_reviews": 96000,
+      "negative_reviews": 4000,
+      "series": "story"
+    }
+  },
+  {
+    "id": "synthetic-story-b",
+    "name": "Synthetic story b",
+    "mins": 0,
+    "group": "general",
+    "why": "A story campaign with narrative decisions, quests, relationships and a long campaign. ",
+    "tags": [
+      "story rich",
+      "rpg",
+      "choices"
+    ],
+    "score": 96,
+    "positive": 96,
+    "reviews": 100000,
+    "release": null,
+    "general": {
+      "genres": [
+        "Indie",
+        "Story RPG"
+      ],
+      "tag_votes": [
+        {
+          "name": "story rich",
+          "votes": 1000
+        },
+        {
+          "name": "rpg",
+          "votes": 500
+        },
+        {
+          "name": "choices",
+          "votes": 333
+        }
+      ],
+      "median_mins": 1800,
+      "average_mins": 1800,
+      "positive_reviews": 96000,
+      "negative_reviews": 4000,
+      "series": "story"
+    }
+  },
+  {
+    "id": "synthetic-story-c",
+    "name": "Synthetic story c",
+    "mins": 0,
+    "group": "general",
+    "why": "A story campaign with narrative decisions, quests, relationships and a long campaign. ",
+    "tags": [
+      "story rich",
+      "rpg",
+      "choices"
+    ],
+    "score": 93,
+    "positive": 93,
+    "reviews": 100000,
+    "release": null,
+    "general": {
+      "genres": [
+        "Indie",
+        "Story RPG"
+      ],
+      "tag_votes": [
+        {
+          "name": "story rich",
+          "votes": 1000
+        },
+        {
+          "name": "rpg",
+          "votes": 500
+        },
+        {
+          "name": "choices",
+          "votes": 333
+        }
+      ],
+      "median_mins": 1800,
+      "average_mins": 1800,
+      "positive_reviews": 93000,
+      "negative_reviews": 7000,
+      "series": "story"
+    }
+  },
+  {
+    "id": "synthetic-story-d",
+    "name": "Synthetic story d",
+    "mins": 30,
+    "group": "general",
+    "why": "A story campaign with narrative decisions, quests, relationships and a long campaign. ",
+    "tags": [
+      "story rich",
+      "rpg",
+      "choices"
+    ],
+    "score": 93,
+    "positive": 93,
+    "reviews": 100000,
+    "release": null,
+    "general": {
+      "genres": [
+        "Indie",
+        "Story RPG"
+      ],
+      "tag_votes": [
+        {
+          "name": "story rich",
+          "votes": 1000
+        },
+        {
+          "name": "rpg",
+          "votes": 500
+        },
+        {
+          "name": "choices",
+          "votes": 333
+        }
+      ],
+      "median_mins": 1800,
+      "average_mins": 1800,
+      "positive_reviews": 93000,
+      "negative_reviews": 7000,
+      "series": "story"
+    }
+  },
+  {
+    "id": "synthetic-story-e",
+    "name": "Synthetic story e",
+    "mins": 0,
+    "group": "general",
+    "why": "A story campaign with narrative decisions, quests, relationships and a long campaign. An alternate route with combo scoring and score targets.",
+    "tags": [
+      "story rich",
+      "rpg",
+      "choices"
+    ],
+    "score": 96,
+    "positive": 96,
+    "reviews": 100000,
+    "release": null,
+    "general": {
+      "genres": [
+        "Indie",
+        "Story RPG"
+      ],
+      "tag_votes": [
+        {
+          "name": "story rich",
+          "votes": 1000
+        },
+        {
+          "name": "rpg",
+          "votes": 500
+        },
+        {
+          "name": "choices",
+          "votes": 333
+        }
+      ],
+      "median_mins": 1800,
+      "average_mins": 1800,
+      "positive_reviews": 96000,
+      "negative_reviews": 4000,
+      "series": "story"
+    }
+  },
+  {
+    "id": "synthetic-story-f",
+    "name": "Synthetic story f",
+    "mins": 90,
+    "group": "general",
+    "why": "A story campaign with narrative decisions, quests, relationships and a long campaign. A demanding, punishing hard mode with permanent unlocks and persistent upgrades.",
+    "tags": [
+      "story rich",
+      "rpg",
+      "choices"
+    ],
+    "score": 96,
+    "positive": 96,
+    "reviews": 100000,
+    "release": null,
+    "general": {
+      "genres": [
+        "Indie",
+        "Story RPG"
+      ],
+      "tag_votes": [
+        {
+          "name": "story rich",
+          "votes": 1000
+        },
+        {
+          "name": "rpg",
+          "votes": 500
+        },
+        {
+          "name": "choices",
+          "votes": 333
+        }
+      ],
+      "median_mins": 1800,
+      "average_mins": 1800,
+      "positive_reviews": 96000,
+      "negative_reviews": 4000,
+      "series": "story"
+    }
+  },
+  {
+    "id": "synthetic-puzzle-a",
+    "name": "Synthetic puzzle a",
+    "mins": 0,
+    "group": "general",
+    "why": "Short standalone logic puzzles with no campaign, combat or permanent unlocks. ",
+    "tags": [
+      "puzzle",
+      "logic",
+      "short"
+    ],
+    "score": 95,
+    "positive": 95,
+    "reviews": 100000,
+    "release": null,
+    "general": {
+      "genres": [
+        "Indie",
+        "Puzzle"
+      ],
+      "tag_votes": [
+        {
+          "name": "puzzle",
+          "votes": 1000
+        },
+        {
+          "name": "logic",
+          "votes": 500
+        },
+        {
+          "name": "short",
+          "votes": 333
+        }
+      ],
+      "median_mins": 120,
+      "average_mins": 120,
+      "positive_reviews": 95000,
+      "negative_reviews": 5000,
+      "series": "puzzle"
+    }
+  },
+  {
+    "id": "synthetic-puzzle-b",
+    "name": "Synthetic puzzle b",
+    "mins": 0,
+    "group": "general",
+    "why": "Short standalone logic puzzles with no campaign, combat or permanent unlocks. ",
+    "tags": [
+      "puzzle",
+      "logic",
+      "short"
+    ],
+    "score": 95,
+    "positive": 95,
+    "reviews": 100000,
+    "release": null,
+    "general": {
+      "genres": [
+        "Indie",
+        "Puzzle"
+      ],
+      "tag_votes": [
+        {
+          "name": "puzzle",
+          "votes": 1000
+        },
+        {
+          "name": "logic",
+          "votes": 500
+        },
+        {
+          "name": "short",
+          "votes": 333
+        }
+      ],
+      "median_mins": 120,
+      "average_mins": 120,
+      "positive_reviews": 95000,
+      "negative_reviews": 5000,
+      "series": "puzzle"
+    }
+  },
+  {
+    "id": "synthetic-puzzle-c",
+    "name": "Synthetic puzzle c",
+    "mins": 0,
+    "group": "general",
+    "why": "Short standalone logic puzzles with no campaign, combat or permanent unlocks. ",
+    "tags": [
+      "puzzle",
+      "logic",
+      "short"
+    ],
+    "score": 92,
+    "positive": 92,
+    "reviews": 100000,
+    "release": null,
+    "general": {
+      "genres": [
+        "Indie",
+        "Puzzle"
+      ],
+      "tag_votes": [
+        {
+          "name": "puzzle",
+          "votes": 1000
+        },
+        {
+          "name": "logic",
+          "votes": 500
+        },
+        {
+          "name": "short",
+          "votes": 333
+        }
+      ],
+      "median_mins": 120,
+      "average_mins": 120,
+      "positive_reviews": 92000,
+      "negative_reviews": 8000,
+      "series": "puzzle"
+    }
+  },
+  {
+    "id": "synthetic-puzzle-d",
+    "name": "Synthetic puzzle d",
+    "mins": 30,
+    "group": "general",
+    "why": "Short standalone logic puzzles with no campaign, combat or permanent unlocks. ",
+    "tags": [
+      "puzzle",
+      "logic",
+      "short"
+    ],
+    "score": 92,
+    "positive": 92,
+    "reviews": 100000,
+    "release": null,
+    "general": {
+      "genres": [
+        "Indie",
+        "Puzzle"
+      ],
+      "tag_votes": [
+        {
+          "name": "puzzle",
+          "votes": 1000
+        },
+        {
+          "name": "logic",
+          "votes": 500
+        },
+        {
+          "name": "short",
+          "votes": 333
+        }
+      ],
+      "median_mins": 120,
+      "average_mins": 120,
+      "positive_reviews": 92000,
+      "negative_reviews": 8000,
+      "series": "puzzle"
+    }
+  },
+  {
+    "id": "synthetic-puzzle-e",
+    "name": "Synthetic puzzle e",
+    "mins": 0,
+    "group": "general",
+    "why": "Short standalone logic puzzles with no campaign, combat or permanent unlocks. An alternate route with combo scoring and score targets.",
+    "tags": [
+      "puzzle",
+      "logic",
+      "short"
+    ],
+    "score": 95,
+    "positive": 95,
+    "reviews": 100000,
+    "release": null,
+    "general": {
+      "genres": [
+        "Indie",
+        "Puzzle"
+      ],
+      "tag_votes": [
+        {
+          "name": "puzzle",
+          "votes": 1000
+        },
+        {
+          "name": "logic",
+          "votes": 500
+        },
+        {
+          "name": "short",
+          "votes": 333
+        }
+      ],
+      "median_mins": 120,
+      "average_mins": 120,
+      "positive_reviews": 95000,
+      "negative_reviews": 5000,
+      "series": "puzzle"
+    }
+  },
+  {
+    "id": "synthetic-puzzle-f",
+    "name": "Synthetic puzzle f",
+    "mins": 90,
+    "group": "general",
+    "why": "Short standalone logic puzzles with no campaign, combat or permanent unlocks. A demanding, punishing hard mode with permanent unlocks and persistent upgrades.",
+    "tags": [
+      "puzzle",
+      "logic",
+      "short"
+    ],
+    "score": 95,
+    "positive": 95,
+    "reviews": 100000,
+    "release": null,
+    "general": {
+      "genres": [
+        "Indie",
+        "Puzzle"
+      ],
+      "tag_votes": [
+        {
+          "name": "puzzle",
+          "votes": 1000
+        },
+        {
+          "name": "logic",
+          "votes": 500
+        },
+        {
+          "name": "short",
+          "votes": 333
+        }
+      ],
+      "median_mins": 120,
+      "average_mins": 120,
+      "positive_reviews": 95000,
+      "negative_reviews": 5000,
+      "series": "puzzle"
+    }
+  },
+  {
+    "id": "synthetic-cozy-a",
+    "name": "Synthetic cozy a",
+    "mins": 0,
+    "group": "general",
+    "why": "A cozy farming settlement with a shop, persistent upgrades and a long campaign. ",
+    "tags": [
+      "cozy",
+      "farming",
+      "strategy",
+      "simulation"
+    ],
+    "score": 94,
+    "positive": 94,
+    "reviews": 100000,
+    "release": null,
+    "general": {
+      "genres": [
+        "Indie",
+        "Cozy strategy"
+      ],
+      "tag_votes": [
+        {
+          "name": "cozy",
+          "votes": 1000
+        },
+        {
+          "name": "farming",
+          "votes": 500
+        },
+        {
+          "name": "strategy",
+          "votes": 333
+        },
+        {
+          "name": "simulation",
+          "votes": 250
+        }
+      ],
+      "median_mins": 1500,
+      "average_mins": 1500,
+      "positive_reviews": 94000,
+      "negative_reviews": 6000,
+      "series": "cozy"
+    }
+  },
+  {
+    "id": "synthetic-cozy-b",
+    "name": "Synthetic cozy b",
+    "mins": 0,
+    "group": "general",
+    "why": "A cozy farming settlement with a shop, persistent upgrades and a long campaign. ",
+    "tags": [
+      "cozy",
+      "farming",
+      "strategy",
+      "simulation"
+    ],
+    "score": 94,
+    "positive": 94,
+    "reviews": 100000,
+    "release": null,
+    "general": {
+      "genres": [
+        "Indie",
+        "Cozy strategy"
+      ],
+      "tag_votes": [
+        {
+          "name": "cozy",
+          "votes": 1000
+        },
+        {
+          "name": "farming",
+          "votes": 500
+        },
+        {
+          "name": "strategy",
+          "votes": 333
+        },
+        {
+          "name": "simulation",
+          "votes": 250
+        }
+      ],
+      "median_mins": 1500,
+      "average_mins": 1500,
+      "positive_reviews": 94000,
+      "negative_reviews": 6000,
+      "series": "cozy"
+    }
+  },
+  {
+    "id": "synthetic-cozy-c",
+    "name": "Synthetic cozy c",
+    "mins": 0,
+    "group": "general",
+    "why": "A cozy farming settlement with a shop, persistent upgrades and a long campaign. ",
+    "tags": [
+      "cozy",
+      "farming",
+      "strategy",
+      "simulation"
+    ],
+    "score": 91,
+    "positive": 91,
+    "reviews": 100000,
+    "release": null,
+    "general": {
+      "genres": [
+        "Indie",
+        "Cozy strategy"
+      ],
+      "tag_votes": [
+        {
+          "name": "cozy",
+          "votes": 1000
+        },
+        {
+          "name": "farming",
+          "votes": 500
+        },
+        {
+          "name": "strategy",
+          "votes": 333
+        },
+        {
+          "name": "simulation",
+          "votes": 250
+        }
+      ],
+      "median_mins": 1500,
+      "average_mins": 1500,
+      "positive_reviews": 91000,
+      "negative_reviews": 9000,
+      "series": "cozy"
+    }
+  },
+  {
+    "id": "synthetic-cozy-d",
+    "name": "Synthetic cozy d",
+    "mins": 30,
+    "group": "general",
+    "why": "A cozy farming settlement with a shop, persistent upgrades and a long campaign. ",
+    "tags": [
+      "cozy",
+      "farming",
+      "strategy",
+      "simulation"
+    ],
+    "score": 91,
+    "positive": 91,
+    "reviews": 100000,
+    "release": null,
+    "general": {
+      "genres": [
+        "Indie",
+        "Cozy strategy"
+      ],
+      "tag_votes": [
+        {
+          "name": "cozy",
+          "votes": 1000
+        },
+        {
+          "name": "farming",
+          "votes": 500
+        },
+        {
+          "name": "strategy",
+          "votes": 333
+        },
+        {
+          "name": "simulation",
+          "votes": 250
+        }
+      ],
+      "median_mins": 1500,
+      "average_mins": 1500,
+      "positive_reviews": 91000,
+      "negative_reviews": 9000,
+      "series": "cozy"
+    }
+  },
+  {
+    "id": "synthetic-cozy-e",
+    "name": "Synthetic cozy e",
+    "mins": 0,
+    "group": "general",
+    "why": "A cozy farming settlement with a shop, persistent upgrades and a long campaign. An alternate route with combo scoring and score targets.",
+    "tags": [
+      "cozy",
+      "farming",
+      "strategy",
+      "simulation"
+    ],
+    "score": 94,
+    "positive": 94,
+    "reviews": 100000,
+    "release": null,
+    "general": {
+      "genres": [
+        "Indie",
+        "Cozy strategy"
+      ],
+      "tag_votes": [
+        {
+          "name": "cozy",
+          "votes": 1000
+        },
+        {
+          "name": "farming",
+          "votes": 500
+        },
+        {
+          "name": "strategy",
+          "votes": 333
+        },
+        {
+          "name": "simulation",
+          "votes": 250
+        }
+      ],
+      "median_mins": 1500,
+      "average_mins": 1500,
+      "positive_reviews": 94000,
+      "negative_reviews": 6000,
+      "series": "cozy"
+    }
+  },
+  {
+    "id": "synthetic-cozy-f",
+    "name": "Synthetic cozy f",
+    "mins": 90,
+    "group": "general",
+    "why": "A cozy farming settlement with a shop, persistent upgrades and a long campaign. A demanding, punishing hard mode with permanent unlocks and persistent upgrades.",
+    "tags": [
+      "cozy",
+      "farming",
+      "strategy",
+      "simulation"
+    ],
+    "score": 94,
+    "positive": 94,
+    "reviews": 100000,
+    "release": null,
+    "general": {
+      "genres": [
+        "Indie",
+        "Cozy strategy"
+      ],
+      "tag_votes": [
+        {
+          "name": "cozy",
+          "votes": 1000
+        },
+        {
+          "name": "farming",
+          "votes": 500
+        },
+        {
+          "name": "strategy",
+          "votes": 333
+        },
+        {
+          "name": "simulation",
+          "votes": 250
+        }
+      ],
+      "median_mins": 1500,
+      "average_mins": 1500,
+      "positive_reviews": 94000,
+      "negative_reviews": 6000,
+      "series": "cozy"
+    }
+  }
+]

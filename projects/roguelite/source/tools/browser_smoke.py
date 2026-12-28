@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Real Chromium/Firefox release smoke tests; no mocked engine or private data."""
+"""Real Chromium/Firefox release smoke tests; synthetic by default, optional local private CSVs."""
 from __future__ import annotations
 
 import argparse
+import csv
 import json
 import os
 from pathlib import Path
@@ -13,6 +14,7 @@ import threading
 import time
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from urllib.request import urlopen
+from urllib.parse import urlsplit
 
 from playwright.sync_api import sync_playwright
 
@@ -55,12 +57,150 @@ def assert_equal(actual, expected, label: str) -> None:
         raise AssertionError(f"{label} differs\nactual={actual!r}\nexpected={expected!r}")
 
 
-def run_browser(playwright, browser_name: str, base: str, native_base: str, temp: Path) -> dict:
+def run_private_csvs(browser, base: str, native_base: str, paths: list[Path], attach, wait_engine) -> list[str]:
+    """Exercise real replacement inputs without returning/logging private values."""
+    context = browser.new_context(viewport={"width": 1280, "height": 900})
+    page = attach(context.new_page(), "private-csv")
+    page.goto(base + "/", wait_until="networkidle")
+    wait_engine(page)
+    board_before = page.evaluate("localStorage.getItem('roguelite-offline-board-v1')")
+    try:
+        for path in paths:
+            with path.open(newline="", encoding="utf-8-sig") as stream:
+                expected_entries = sum(1 for _ in csv.DictReader(stream))
+            page.locator("#csv-file").set_input_files(str(path))
+            page.wait_for_function(
+                "expected => document.querySelector('#library-label').textContent.startsWith(`${expected}-game`) && document.querySelector('#library-label').textContent.includes('refreshed locally')",
+                arg=expected_entries,
+            )
+            assert page.locator("#hero h2").inner_text()
+            assert page.locator("#games .game-card").count() > 0
+
+        # The newest supplied complete replacement remains saved and deterministic.
+        signature = page.locator("#hero").inner_text() + "\n" + page.locator("#games").inner_text()
+        page.reload(wait_until="networkidle")
+        wait_engine(page)
+        assert signature == page.locator("#hero").inner_text() + "\n" + page.locator("#games").inner_text()
+        app_text = page.locator("#app").inner_text()
+        assert "Public-description similarity" in app_text
+        assert "Evidence:" in app_text
+        assert page.locator("#profile .taste-network").count() == 1
+        assert page.locator("#profile [data-reference]").count() > 0
+
+        # Curiosity is operational on the actual imported library, not only fixtures.
+        before = page.locator("#games [data-detail]").evaluate_all("nodes => nodes.map(node => node.dataset.detail)")
+        page.locator('[data-curiosity="surprising"]').click()
+        page.wait_for_function("location.search.includes('curiosity=surprising')")
+        after = page.locator("#games [data-detail]").evaluate_all("nodes => nodes.map(node => node.dataset.detail)")
+        assert before != after
+        page.reload(wait_until="networkidle")
+        wait_engine(page)
+        assert after == page.locator("#games [data-detail]").evaluate_all("nodes => nodes.map(node => node.dataset.detail)")
+        page.locator('[data-curiosity="balanced"]').click()
+
+        # Positive session reference: deep-link, reload and clear.
+        reference_card = page.locator("#games a.card-art").first
+        reference_id = reference_card.get_attribute("data-detail")
+        reference_card.click()
+        page.locator("#detail-dialog [data-reference]").click()
+        page.locator("#session-context").wait_for(state="visible")
+        assert page.evaluate("new URLSearchParams(location.search).get('reference')") == reference_id
+        assert "For this session" in page.locator("#app").inner_text()
+        page.reload(wait_until="networkidle")
+        wait_engine(page)
+        page.locator("#session-context").wait_for(state="visible")
+        page.locator("[data-clear-session]").click()
+
+        # Temporary negative intent must not become a global dismissal.
+        avoid_card = page.locator("#games a.card-art").first
+        avoid_id = avoid_card.get_attribute("data-detail")
+        avoid_card.click()
+        page.locator("#detail-dialog [data-avoid]").click()
+        page.locator("#session-context").wait_for(state="visible")
+        saved = page.evaluate("JSON.parse(localStorage.getItem('roguelite-next-run-online-v1') || '{}')")
+        assert avoid_id not in saved.get("dismissed", [])
+        page.locator("[data-clear-session]").click()
+
+        # Actual completed/shortlist/dismissed state and restoration.
+        completed_id = page.locator("#hero [data-complete]").get_attribute("data-complete")
+        page.locator("#hero [data-complete]").click()
+        page.locator("#restore-completed").wait_for(state="visible")
+        page.locator("#restore-completed").click()
+        assert page.locator("#hero [data-complete]").get_attribute("data-complete") == completed_id
+        page.locator("#hero [data-shortlist]").click()
+        assert page.locator("#shortlist-count").inner_text() == "1"
+        page.locator('[data-nav="shortlist"]').click()
+        assert page.locator("#games [data-shortlist]").count() == 1
+        page.locator("#games [data-shortlist]").first.click()
+        assert page.locator("#shortlist-count").inner_text() == "0"
+        page.locator("#reset").click()
+        dismissed_card = page.locator("#games a.card-art").first
+        dismissed_card.click()
+        page.once("dialog", lambda dialog: dialog.accept())
+        page.locator("#detail-dialog [data-dismiss]").click()
+        page.locator("#restore").wait_for(state="visible")
+        page.locator("#restore").click()
+        assert page.evaluate("localStorage.getItem('roguelite-offline-board-v1')") == board_before
+
+        # Compute the actual online result in WASM, then compare the complete
+        # visible recommendation objects with a fresh native import/API result.
+        web_result = page.evaluate(
+            """async () => {
+                const engine = await import('./wasm/roguelite_engine_v6.js');
+                await engine.default('./wasm/roguelite_engine_v6_bg.wasm');
+                const catalogue = await (await fetch('data/catalogue.json')).json();
+                const tiers = await (await fetch('data/tiers.json')).json();
+                const raw = localStorage.getItem('roguelite-next-run-steam-csv-v1');
+                const saved = JSON.parse(localStorage.getItem('roguelite-next-run-online-v1') || '{}');
+                const preferences = {shortlist:saved.shortlist || [], dismissed:saved.dismissed || [], completed:saved.completed || []};
+                const filters = {q:'',mood:'all',play:'all',sort:'match',cap:10,curiosity:'balanced',reference:'',avoid:''};
+                const imported = JSON.parse(engine.apply_csv_json(JSON.stringify(catalogue), raw));
+                return JSON.parse(engine.recommend_json(JSON.stringify(imported.games), JSON.stringify(tiers), JSON.stringify(preferences), JSON.stringify(filters))).visible;
+            }"""
+        )
+        native = attach(context.new_page(), "private-native")
+        native.goto(native_base + "/", wait_until="networkidle")
+        native.locator("input[name='csv']").set_input_files(str(paths[-1]))
+        native.locator("form[action='/refresh'] button").click()
+        native.wait_for_load_state("networkidle")
+        assert native.locator(".hero").count() == 1
+        assert native.locator(".evidence-note").count() > 0
+        with urlopen(native_base + "/api/recommendations", timeout=30) as response:
+            native_result = json.load(response)["recommendations"]
+        if web_result != native_result:
+            raise AssertionError("private native/WASM recommendation objects differ")
+
+        # The same actual replacement also boots the separate General engine.
+        page.goto(base + "/general.html", wait_until="networkidle")
+        wait_engine(page)
+        assert page.locator("#hero h2").inner_text()
+        assert page.locator("#library-label").inner_text()
+        return [
+            "private-csv-sequential-replacement-and-reload",
+            "private-csv-graph-semantic-evidence",
+            "private-csv-curiosity-determinism",
+            "private-csv-more-less-session-controls",
+            "private-csv-completed-shortlist-dismiss-restore",
+            "private-csv-tier-independence",
+            "private-csv-native-wasm-parity",
+            "private-csv-general-import",
+        ]
+    finally:
+        context.close()
+
+
+def run_browser(playwright, browser_name: str, base: str, native_base: str, temp: Path, private_csvs: list[Path]) -> dict:
     browser = getattr(playwright, browser_name).launch(headless=True)
     errors: list[str] = []
     workflows: list[str] = []
 
     def attach(page, label: str):
+        allowed_hosts = {urlsplit(base).netloc, urlsplit(native_base).netloc}
+        def check_request(request):
+            parsed = urlsplit(request.url)
+            if parsed.scheme in {"http", "https"} and parsed.netloc not in allowed_hosts:
+                errors.append(f"{label}: cross-origin request: {parsed.scheme}://{parsed.netloc}")
+        page.on("request", check_request)
         page.on("pageerror", lambda error: errors.append(f"{label}: pageerror: {error}"))
         page.on(
             "console",
@@ -84,8 +224,8 @@ def run_browser(playwright, browser_name: str, base: str, native_base: str, temp
         fixture = json.loads(PARITY.read_text())
         actual = page.evaluate(
             """async (fixture) => {
-                const engine = await import('./wasm/roguelite_engine_v5.js');
-                await engine.default('./wasm/roguelite_engine_v5_bg.wasm');
+                const engine = await import('./wasm/roguelite_engine_v6.js');
+                await engine.default('./wasm/roguelite_engine_v6_bg.wasm');
                 const r = fixture.inputs.roguelite;
                 const g = fixture.inputs.general;
                 const c = fixture.inputs.csv;
@@ -121,6 +261,17 @@ def run_browser(playwright, browser_name: str, base: str, native_base: str, temp
         page.locator("#reset").click()
         workflows.extend(["completed-and-restore", "shortlist-queue-and-restore"])
 
+        # Curiosity is a real, deterministic URL-local ranking control.
+        before_curiosity = page.locator("#games .game-card").evaluate_all("cards => cards.map(card => card.innerText)")
+        page.locator('[data-curiosity="surprising"]').click()
+        page.wait_for_function("location.search.includes('curiosity=surprising')")
+        assert page.locator('[data-curiosity="surprising"]').get_attribute("aria-pressed") == "true"
+        assert page.locator("#games .game-card").evaluate_all("cards => cards.map(card => card.innerText)") != before_curiosity
+        page.locator('[data-curiosity="familiar"]').click()
+        page.wait_for_function("location.search.includes('curiosity=familiar')")
+        page.locator('[data-curiosity="balanced"]').click()
+        workflows.append("curiosity-control-changes-real-ranking")
+
         # Real deep link survives reload and close removes only the detail parameter.
         detail = page.locator("#games a.card-art").first
         detail_id = detail.get_attribute("data-detail")
@@ -144,6 +295,30 @@ def run_browser(playwright, browser_name: str, base: str, native_base: str, temp
         page.locator("#restore").click()
         assert detail_id not in page.evaluate("JSON.parse(localStorage.getItem('roguelite-next-run-online-v1')).dismissed")
         workflows.append("dismiss-and-restore")
+
+        # Session-only positive/negative references survive deep links but never
+        # become saved taste, completion or dismissal feedback.
+        session_card = page.locator("#games a.card-art").first
+        session_id = session_card.get_attribute("data-detail")
+        session_card.click()
+        page.locator('#detail-dialog [data-reference]').click()
+        page.locator("#session-context").wait_for(state="visible")
+        assert f"reference={session_id}" in page.url
+        assert "For this session" in page.locator("#hero .reason").inner_text() or page.locator("#games").inner_text().find("For this session") >= 0
+        page.reload(wait_until="networkidle")
+        wait_engine(page)
+        page.locator("#session-context").wait_for(state="visible")
+        page.locator("[data-clear-session]").click()
+        page.wait_for_function("!location.search.includes('reference=') || new URLSearchParams(location.search).get('reference') === ''")
+        session_card = page.locator("#games a.card-art").first
+        avoid_id = session_card.get_attribute("data-detail")
+        session_card.click()
+        page.locator('#detail-dialog [data-avoid]').click()
+        page.locator("#session-context").wait_for(state="visible")
+        saved = page.evaluate("JSON.parse(localStorage.getItem('roguelite-next-run-online-v1') || '{}')")
+        assert avoid_id not in saved.get("dismissed", [])
+        page.locator("[data-clear-session]").click()
+        workflows.extend(["more-like-this-deep-link-reload-clear", "less-like-this-is-temporary-not-dismissal"])
 
         # One CSV is shared by both pages, including a previously unknown general game.
         page.evaluate("localStorage.setItem('roguelite-smoke-unrelated', 'keep')")
@@ -271,6 +446,11 @@ def run_browser(playwright, browser_name: str, base: str, native_base: str, temp
         workflows.extend(["native-completed-restore", "native-shortlist", "native-deep-link", "native-csv-and-standalone-route"])
         native_context.close()
 
+        # Optional maintainer-supplied private CSV: exercised in an isolated
+        # context. No private path/row/game/playtime/entry count is published.
+        if private_csvs:
+            workflows.extend(run_private_csvs(browser, base, native_base, private_csvs, attach, wait_engine))
+
         # Root overflow and primary actions at exact mobile release widths.
         for width in (320, 390):
             for path in ("/", "/general.html", "/tier-list.html"):
@@ -299,6 +479,10 @@ def run_browser(playwright, browser_name: str, base: str, native_base: str, temp
             "browser_version": browser.version,
             "native_wasm_parity": True,
             "console_or_page_errors": 0,
+            "cross_origin_requests": 0,
+            "private_csv_tested": bool(private_csvs),
+            "private_csv_files_tested": len(private_csvs),
+            "private_csv_native_wasm_parity": bool(private_csvs),
             "mobile_widths": [320, 390],
             "workflows": workflows,
         }
@@ -320,8 +504,11 @@ def main() -> None:
     Path("/tmp/opencode").mkdir(parents=True, exist_ok=True)
     parser = argparse.ArgumentParser()
     parser.add_argument("--browser", choices=["chromium", "firefox", "all"], default="all")
+    parser.add_argument("--private-csv", type=Path, action="append", default=[], help="Optional local complete CSV; repeat for sequential replacement; contents/paths are never recorded")
     args = parser.parse_args()
-    if not (DIST / "wasm" / "roguelite_engine_v5_bg.wasm").exists():
+    if any(not path.is_file() or path.stat().st_size > 10 * 1024 * 1024 for path in args.private_csv):
+        raise SystemExit("each --private-csv must be an existing file no larger than 10 MiB")
+    if not (DIST / "wasm" / "roguelite_engine_v6_bg.wasm").exists():
         raise SystemExit("Run ./tools/build_web.sh first")
     if not (ROOT / "target" / "release" / "roguelite-next-run").exists():
         raise SystemExit("Run cargo build --release --bin roguelite-next-run first")
@@ -364,7 +551,7 @@ def main() -> None:
             with sync_playwright() as playwright:
                 browsers = ["chromium", "firefox"] if args.browser == "all" else [args.browser]
                 for name in browsers:
-                    result = run_browser(playwright, name, base, native_base, temp)
+                    result = run_browser(playwright, name, base, native_base, temp, args.private_csv)
                     save_result(name, result)
                     print(f"PASS {name}: {len(result['workflows'])} workflows; exact native/WASM parity; no console errors")
             native.terminate()

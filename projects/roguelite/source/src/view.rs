@@ -12,7 +12,30 @@ pub fn home(
     contrast: Option<&Recommendation>,
 ) -> Markup {
     let return_to = current_url(filters);
+    let reference_name = library
+        .games
+        .iter()
+        .find(|game| game.id == filters.reference)
+        .map(|game| game.name.as_str())
+        .unwrap_or("selected game");
+    let avoid_name = library
+        .games
+        .iter()
+        .find(|game| game.id == filters.avoid)
+        .map(|game| game.name.as_str())
+        .unwrap_or("selected game");
     let content = html! {
+        @if !filters.reference.is_empty() || !filters.avoid.is_empty() {
+            div class="session-context" role="status" {
+                span {
+                    strong { "Session intent" }
+                    @if !filters.reference.is_empty() { " · more like " (reference_name) }
+                    @if !filters.avoid.is_empty() { " · less like " (avoid_name) }
+                    ". Saved preferences are unchanged."
+                }
+                a class="text-link" href=(current_url(&Filters { reference: String::new(), avoid: String::new(), ..filters.clone() })) { "Clear session intent" }
+            }
+        }
         section class="spotlight" aria-label="Your top recommendation" {
             @if let Some(top) = recommendations.first() {
                 (hero(top, preferences, &return_to))
@@ -109,6 +132,8 @@ fn hero(recommendation: &Recommendation, preferences: &Preferences, return_to: &
                 h2 { (game.name) }
                 div class="trait-list" { (traits(recommendation)) }
                 p class="reason" { (recommendation.reason) }
+                @if let Some(tradeoff) = &recommendation.tradeoff { p class="tradeoff" { "Trade-off: " (tradeoff) } }
+                @if let Some(evidence) = &recommendation.evidence { div class="evidence-note" { strong { "Evidence: " (evidence.level) } span { (evidence.summary) } } }
                 p class="game-why" { (game.why) }
                 div class="game-stats" { (stats(game)) }
                 div class="hero-actions" {
@@ -175,8 +200,8 @@ fn contrast_card(recommendation: &Recommendation) -> Markup {
     html! {
         section class="contrast-section" aria-labelledby="contrast-title" {
             div class="section-heading compact" {
-                div { p class="eyebrow" { "OPPOSITE EXPERIENCE" } h2 id="contrast-title" { "A deliberate change of pace" } }
-                p { "High quality, unranked, and mechanically distant from your usual picks." }
+                div { p class="eyebrow" { "CONNECTED DISCOVERY" } h2 id="contrast-title" { "A connected change of pace" } }
+                p { "High quality, unranked, connected by a real mechanic, but different in a meaningful dimension." }
             }
             a class="contender contrast" href=(detail_url(game)) {
                 div class="contender-art" {
@@ -213,10 +238,16 @@ fn filter_form(filters: &Filters) -> Markup {
             (select_field("cap", "Played less than", &filters.cap.to_string(), &[
                 ("2", "2 hours"), ("5", "5 hours"), ("10", "10 hours"),
             ]))
+            (select_field("curiosity", "Curiosity", &filters.curiosity, &[
+                ("familiar", "Familiar · direct"), ("balanced", "Balanced · fit + variety"),
+                ("surprising", "Surprising · bounded detours"),
+            ]))
             (select_field("sort", "Sort", &filters.sort, &[
                 ("match", "Best match"), ("rating", "Highest rated"),
                 ("least", "Least played"), ("name", "Name A–Z"),
             ]))
+            input type="hidden" name="reference" value=(filters.reference);
+            input type="hidden" name="avoid" value=(filters.avoid);
             button class="button primary apply" type="submit" { "Apply" }
             a class="button ghost reset" href="/" title="Reset filters" { "Reset" }
         }
@@ -385,6 +416,12 @@ pub fn detail(
                 h1 class="detail-title" { (game.name) }
                 div class="trait-list" { (traits(recommendation)) }
                 p class="reason" { (recommendation.reason) }
+                @if let Some(tradeoff) = &recommendation.tradeoff { p class="tradeoff" { "Trade-off: " (tradeoff) } }
+                @if let Some(evidence) = &recommendation.evidence { div class="evidence-note" { strong { "Evidence: " (evidence.level) } span { (evidence.summary) } } }
+                div class="session-actions" {
+                    a class="button ghost" href=(format!("/?q=&mood=all&play=all&sort=match&cap=10&curiosity=balanced&reference={}&avoid=", game.id)) { "More like this" }
+                    a class="button ghost" href=(format!("/?q=&mood=all&play=all&sort=match&cap=10&curiosity=balanced&reference=&avoid={}", game.id)) { "Less like this · this session" }
+                }
                 div class="game-stats" { (stats(game)) }
                 div class="detail-actions" {
                     a class="button primary" href=(game.launch_url()) { "Play on Steam" }
@@ -486,8 +523,8 @@ fn layout(title: &str, content: Markup, library_label: &str, shortlist_count: us
                                 summary { "How the recommender works" }
                                 div class="help-grid" {
                                     p { strong { "1 · Read your tiers" } " Your main tier list supplies the taste signals. S-tier games carry the most weight, then A, B and C." }
-                                    p { strong { "2 · Compare mechanics" } " Deckbuilding, action, tactics, shooting, co-op, build crafting and other traits are compared against those signals." }
-                                    p { strong { "3 · Keep it achievable" } " Only curated roguelites below your chosen playtime cap are eligible. F-tier games penalise similar picks; playtime and Steam reception only break close calls." }
+                                    p { strong { "2 · Inspect the item network" } " Curated mechanics, bounded public-description vectors and direct/two-hop paths are compared locally. Reasons name real anchors, evidence and trade-offs." }
+                                    p { strong { "3 · Keep it controllable" } " Only curated roguelites below the cap are eligible. Curiosity and session references change the current hand; Bayesian quality and weak robust playtime support it without replacing explicit tiers." }
                                 }
                             }
                         }
@@ -535,7 +572,7 @@ mod tests {
         )
         .into_string();
         assert!(!rendered.contains("selected=\"false\""));
-        assert_eq!(rendered.matches("selected>").count(), 4);
+        assert_eq!(rendered.matches("selected>").count(), 5);
         assert!(rendered.contains("Roguelite Next Run"));
     }
 }
