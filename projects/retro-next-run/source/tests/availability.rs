@@ -154,11 +154,11 @@ fn discover_excludes_work_across_platforms_and_collections() {
         .explanation
         .availability
         .evidence
-        .contains("rechecked")));
+        .contains("local device and owned-elsewhere exclusions were applied")));
 }
 
 #[test]
-fn no_loaded_device_does_not_overclaim_discovery_absence() {
+fn no_loaded_device_uses_generic_discovery_without_personal_absence_claims() {
     let engine = Engine::from_catalogue(synthetic_catalogue()).unwrap();
     let request = RecommendationRequest {
         availability: vec![AvailabilityScope::Discover],
@@ -170,12 +170,12 @@ fn no_loaded_device_does_not_overclaim_discovery_absence() {
         .explanation
         .availability
         .evidence
-        .starts_with("No device")));
+        .starts_with("Generic discovery candidate; no local library")));
     assert!(response.main.iter().all(|item| item
         .explanation
         .caveats
         .iter()
-        .any(|caveat| caveat.contains("not currently verified"))));
+        .any(|caveat| caveat.contains("No device library is loaded"))));
 }
 
 #[test]

@@ -15,19 +15,21 @@ Catalogue upgrades are also automatic. When a saved device join has an older rev
 
 A saved-device restore problem never blocks application startup. `createEngine` catches it, restores valid unaffected preferences/work states/tiers/history, and preserves the original backup bytes without an automatic write. The main page exposes **Repair Library** to retry migration; choosing the current CSV is another explicit repair path. Normal mutations remain blocked during unresolved recovery rather than falsely claiming to persist. A successful repair preserves completed/shortlist/dismissed state and Retro Tiers; failed repair leaves the original storage byte-for-byte intact.
 
-The public site never includes a personal CSV, scanner inventory, private resolution, backup, filename, or path. Browser imports are parsed by Rust and persisted only in the current browser profile under `retro-next-run.*`.
+The public site never includes a personal CSV, scanner inventory, private resolution, backup, personal filename, or personal path. Browser imports are parsed by Rust and persisted only in the current browser profile under `retro-next-run.*`.
 
-## Public data and automatic preference baseline
+## Public data and neutral cold start
 
 The production build contains only:
 
 - `data/retro-catalogue.json`: 1,103 games and 12 guide-only collections with original notes and curated metadata,
 - `../art/` with local gameplay, cover and title images, studio credits, community scores and per-image sources,
-- `data/preference-baseline.json`: eight aggregate Steam-derived preference groups containing only generic tag names;
-- `data/demo.json`: fictional anchors used by the reproducible synthetic evaluation;
+- `data/preference-baseline.json`: an explicitly neutral empty-anchor configuration, not derived from any person’s Steam history, device, ownership or playtime;
+- `data/demo.json`: fictional anchors used only by the reproducible synthetic evaluation;
 - the HTML/CSS/JavaScript UI and exactly one current wasm-bindgen JS/WASM pair.
 
-The baseline is derived offline from the existing Steam-backed roguelite evidence. It contains **no game titles, app IDs, playtimes, ratings, tiers, filenames, paths, or raw library rows**. Every baseline anchor has unreported playtime. It loads automatically on first run and after full deletion; an existing private saved state is not overwritten. Roguelite tier rankings are never read or reused as Retro Tiers.
+New and fully deleted profiles have no built-in preference anchors. Initial picks use the existing cold-start formula with public game metadata and selected session filters; explicit Retro tiers can personalise later picks. Existing valid saved anchors and other state are preserved on upgrade rather than silently erased. Roguelite tier rankings are never read or reused as Retro Tiers.
+
+Every recommendation-eligible public game is in the generic discovery pool. Public data has no ownership, presence or absence evidence. Device filenames/paths, compilation membership and explicit owned-elsewhere exclusions are evaluated locally by Rust for each request. See [PRIVACY.md](PRIVACY.md) for the storage inventory and network boundary.
 
 ## Handheld CSV contract
 
@@ -54,11 +56,12 @@ Unknown, metadata-only, modified, and unresolved files stay in local evidence bu
 
 - **On device** uses only resolved, eligible, curated canonical works. It is the default when device evidence exists and after a successful import unless the user explicitly chose another scope.
 - **Owned elsewhere** contains only explicit user assertions.
-- **Discover** preserves the existing curated discovery and canonical work-level exclusion behavior.
+- **Discover** starts from the full generic public pool and applies local device, compilation and owned-elsewhere exclusions on every request.
+- Assigning any Retro Tier S–F immediately excludes that canonical work from the top pick, contenders and contrast in every Picks scope. It stays on the tier board and in the normal library/device inventory. Changing tiers keeps it excluded; unranking or undoing the rank restores eligibility subject to existing completed/dismissed/availability rules. Other work states, ownership and history are unchanged.
 - Platform, session, and mood changes refresh the hand immediately. Daily selection is stable for the local day; **Shuffle** uses request-local skips and never saves a dismissal.
 - Shortlist, completed, and dismissed states are individually restorable through the library filters. They do not erase independent tier judgments.
 
-The preference baseline changes evidence, not the scoring formula. See [`ALGORITHM.md`](ALGORITHM.md) and [`EVALUATION.md`](EVALUATION.md). No game-specific scoring or runtime network metadata was added.
+Removing the person-derived baseline changes only the initial evidence: new users now receive neutral cold-start picks. The existing cold-start scoring formula is unchanged. Ranked-work exclusion is a shared Rust eligibility rule in native and WASM, not a JavaScript display filter. See [`ALGORITHM.md`](ALGORITHM.md) and [`EVALUATION.md`](EVALUATION.md). No game-specific runtime network metadata was added.
 
 ## Retro Tiers
 
@@ -109,14 +112,17 @@ The historical flag name is retained for CLI compatibility. Existing scanner JSO
 
 ## Storage and privacy
 
-- Committed state is one atomic JSON snapshot under `retro-next-run.recommendations.v1`.
-- It contains recommendation state/history, explicit owned-elsewhere marks, preference anchors, resolved device evidence (including relative paths), import history, Retro Tiers, and tier undo/redo.
-- Raw selected CSV bytes and pending internal previews are not persisted. The selected On device/Owned/Discover tab is a tab-local `retro-next-run.scope` session preference.
-- Cross-tab writes rehydrate or reject stale state rather than overwriting newer data. Storage failures roll back the mutation and surface an error.
-- Local storage is not encrypted. Anyone with access to this browser profile/origin may inspect it. Namespace isolation is not a security boundary between apps on one origin.
-- Tier export contains only canonical retro work IDs and exact order, never paths. Full local-backup/reset/deletion APIs remain available to native/core integrations; the old competing Data workflow is not exposed in the web UI.
+Read the user-facing [PRIVACY.md](PRIVACY.md), also linked in both app footers.
 
-The app fetches only its own static catalogue, aggregate baseline, synthetic evaluation demo, UI, and engine files. File contents are never sent to GitHub Pages or a metadata service.
+- A neutral first run creates no storage key. Once you save a change, committed state is one atomic JSON snapshot under `retro-next-run.recommendations.v1`.
+- It contains recommendation state/history, explicit owned-elsewhere marks, preference anchors, resolved device evidence (including filenames/relative paths needed for stable migration), import history, Retro Tiers, and tier undo/redo.
+- Raw selected CSV bytes, pending internal previews and computed recommendation results are not persisted. Picks are recomputed locally. The selected On device/Owned/Discover tab is only a tab-local `retro-next-run.scope` session preference.
+- Cross-tab reads/writes rehydrate current state or reject stale mutations rather than overwriting newer data. Storage failures roll back the mutation and surface an error.
+- **Delete local Retro data** requires confirmation, removes all and only `retro-next-run.*` local/session keys in current app tabs, preserves unrelated/Roguelite storage, and restores a working neutral state without creating a fresh snapshot.
+- Local storage is not encrypted. Anyone with access to this browser profile/origin may inspect it. Namespace isolation is not a security boundary between apps on one origin.
+- Tier export is an explicit download containing only canonical retro work IDs and exact order, never paths. Full local-backup/reset APIs remain available to native/core integrations; the old competing Data workflow is not exposed in the web UI.
+
+The app fetches only same-origin static catalogue, neutral configuration, synthetic evaluation demo, UI, fonts, packed art, and engine files. It has no analytics, telemetry, cookies, service worker, remote media or upload endpoint. File contents and preference/usage state are never sent by the app to GitHub Pages or a metadata service. GitHub still receives ordinary static-site request metadata such as IP address and user agent; external links are user-initiated and leave the local-only boundary.
 
 ## Architecture
 
@@ -141,6 +147,8 @@ cargo clippy --all-targets --all-features -- -D warnings
 cargo build --release --target wasm32-unknown-unknown
 cargo build --release --bin retro-next-run
 cargo run --example evaluation -- --check
+python3 tools/verify_gallery.py
+python3 tools/audit_privacy.py
 ./tools/build_web.sh
 RETRO_TEST_BROWSER=chromium python3 web/testing/real_smoke.py
 RETRO_TEST_BROWSER=firefox python3 web/testing/real_smoke.py
@@ -162,7 +170,7 @@ RETRO_TEST_BROWSER=chromium python3 web/testing/real_smoke.py
 # Repeat with RETRO_TEST_BROWSER=firefox.
 ```
 
-The real browser matrix checks JSON compatibility and direct CSV commit, success counts, immediate On device/PSP cards, explicit-scope preservation, shortlist/completed/dismissed/restore, failed-import and cancelled-selection atomicity, reload, search/filter/pagination/details, independent tier ranking/reorder/undo/export/persistence, 320/390 layouts, legacy Data redirect, failed-WASM retry, and absence of browser errors or cross-origin requests. Set `RETRO_TEST_BASE_URL` to repeat it against the deployed Pages URL.
+The real browser matrix checks JSON compatibility and direct CSV commit, privately derived success counts, immediate On device/PSP cards, explicit-scope preservation, shortlist/completed/dismissed/restore, failed-import and cancelled-selection atomicity, reload, search/filter/pagination/details, independent tier ranking/reorder/undo/export/persistence, ranked-pick exclusion/refill and cross-tab restore, 320/390 layouts, legacy Data redirect, failed-WASM retry, CSP compatibility, and selective local-data deletion. Every off-origin HTTP request is blocked; fetch/XHR/beacon/socket/service-worker APIs are instrumented and imported paths/raw CSV are checked without printing private rows. Set `RETRO_TEST_BASE_URL` to repeat it against the deployed Pages URL.
 
 Inputs stay in place. Test output reports only aggregate results. Never copy private CSVs, screenshots of private paths, backups, scanner output, or resolution output into `dist/`.
 
@@ -175,7 +183,7 @@ Public application: <https://shuffledseal.github.io/projects/retro-next-run/>.
 ## Known limitations
 
 - The curated catalogue has 1,115 titles and is not a complete retro database. Valid metadata-only IDs cannot become recommendations until curated.
-- Filename joins do not verify content or ownership. Discovery absence remains filename/work evidence and preserves the existing discovery pool behavior.
+- Filename joins do not verify content or ownership. Public discovery contains no ownership/absence signal; all exclusions are local runtime state.
 - Session/minute labels are editorial heuristics, not completion promises, compatibility benchmarks, ratings, or probabilities.
 - The native launcher requires the separately built static `dist/` and does not launch games.
 - Evaluation is synthetic and small; real-world relevance and diversity remain heuristic rather than measured user satisfaction.

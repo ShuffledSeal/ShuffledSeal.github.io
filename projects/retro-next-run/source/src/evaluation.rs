@@ -564,7 +564,6 @@ pub fn synthetic_catalogue() -> Catalogue {
             work_id: work.id.clone(),
             reason: "Synthetic editorial coverage marker.".into(),
             language_note: None,
-            absence_evidence: AbsenceEvidence::WorkLevelExclusionPassed,
         })
         .collect();
     let mut catalogue = Catalogue {

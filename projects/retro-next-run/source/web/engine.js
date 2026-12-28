@@ -54,7 +54,9 @@ export const editions = [];
 async function readPublicAsset(name, signal) {
   const url = ASSET_URLS[name];
   if (!url) throw new Error(`Unknown public asset: ${name}`);
-  const response = await fetch(url, { signal, credentials: "same-origin" });
+  const target = new URL(url, document.baseURI);
+  if (target.origin !== window.location.origin) throw new Error("Retro assets must be same-origin.");
+  const response = await fetch(target, { signal, credentials: "same-origin", referrerPolicy: "no-referrer" });
   if (!response.ok) {
     throw new Error(`Could not load ${name} (${response.status} ${response.statusText}).`);
   }

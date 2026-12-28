@@ -268,6 +268,12 @@ function bindEvents() {
     }
   });
 
+  window.addEventListener("storage", (event) => {
+    if (event.key !== "retro-next-run.recommendations.v1") return;
+    if (event.newValue === null) { window.location.reload(); return; }
+    Promise.all([loadBoard(), loadPool()]).catch((error) => showNotice("Local data changed in another tab; reload to synchronise. "+error.message, "error"));
+  });
+
   document.addEventListener("keydown", (event) => {
     if (document.querySelector("dialog[open]") || event.target.matches("input, select, textarea")) return;
     if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "z") {

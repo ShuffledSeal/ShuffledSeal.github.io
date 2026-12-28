@@ -1,5 +1,41 @@
 import { createEngine } from "./engine.js";
-import { byId, element, friendlyError, replaceChildren } from "./ui.js";
+import { byId, confirmDialog, element, friendlyError, replaceChildren, runAction } from "./ui.js";
+
+const RETRO_PREFIX = "retro-next-run.";
+
+function retroKeys(storage) {
+  const keys = [];
+  for (let index = 0; index < storage.length; index += 1) {
+    const key = storage.key(index);
+    if (key?.startsWith(RETRO_PREFIX)) keys.push(key);
+  }
+  return keys;
+}
+
+function bindDeleteLocalData(engine) {
+  const button = byId("delete-local-data");
+  if (!button) return;
+  button.addEventListener("click", async () => {
+    const confirmed = await confirmDialog({
+      title: "Delete local Retro data?",
+      body: [
+        "This permanently deletes the imported library and its locally stored filenames/relative paths, preferences, completed/shortlist/dismissed states, tiers, history and this tab’s Retro scope.",
+        "Only retro-next-run.* local and session keys are removed. Roguelite and unrelated storage are not touched.",
+      ],
+      confirmLabel: "Delete local Retro data",
+      danger: true,
+    });
+    if (!confirmed) return;
+    await runAction(button, async () => {
+      await engine.deleteAllLocalData();
+      for (const key of retroKeys(window.sessionStorage)) window.sessionStorage.removeItem(key);
+      if (retroKeys(window.localStorage).length || retroKeys(window.sessionStorage).length) {
+        throw new Error("Some Retro browser keys could not be deleted. Check browser storage permissions and try again.");
+      }
+      window.location.reload();
+    }, { busyLabel: "Deleting…" });
+  });
+}
 
 /** Shared robust bootstrap. Page modules attach event delegation once on success. */
 export function startApp(mount) {
@@ -26,6 +62,7 @@ export function startApp(mount) {
       const engine = await createEngine();
       const health = await engine.health();
       await mount(engine, health);
+      bindDeleteLocalData(engine);
       boot.hidden = true;
       main.hidden = false;
       main.removeAttribute("aria-busy");
@@ -50,6 +87,11 @@ export function startApp(mount) {
     }
   }
 
+  window.addEventListener("storage", (event) => {
+    if (event.key?.startsWith(RETRO_PREFIX) && event.newValue === null) {
+      for (const key of retroKeys(window.sessionStorage)) window.sessionStorage.removeItem(key);
+    }
+  });
   retry.addEventListener("click", start);
   start();
 }
@@ -59,7 +101,7 @@ export function renderHealth(target, health, evaluation) {
   const rows = [
     ["Engine", `API v${health.api_version} · ${health.engine_version || "version reported by shim"}`],
     ["Catalogue", `${health.catalogue_revision || "unknown"} · ${health.work_count ?? "unknown"} works`],
-    ["Input", health.preference_baseline ? "Public aggregate Steam-tag baseline" : health.synthetic_demo ? "Public synthetic demo" : "Local imported evidence"],
+    ["Input", health.preference_baseline ? "Saved local preference anchors" : health.synthetic_demo ? "Public synthetic demo" : "Neutral cold start or local imported evidence"],
     ["Persistence", health.storage_available === false ? "Unavailable; changes may not survive reload" : "Namespaced local storage"],
   ];
   const list = element("dl", { class: "health-list" }, rows.flatMap(([term, value]) => [

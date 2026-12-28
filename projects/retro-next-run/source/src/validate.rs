@@ -298,7 +298,7 @@ pub fn preference_baseline(baseline: &PreferenceBaseline) -> Result<()> {
         }
         if anchor.label.trim().is_empty() || anchor.preference_tags.is_empty() {
             return Err(CoreError::new(
-                "baseline anchors require a label and aggregate tags",
+                "baseline anchors require a label and non-personal default tags",
             ));
         }
     }

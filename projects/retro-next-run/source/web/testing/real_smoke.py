@@ -36,7 +36,6 @@ BASE_URL = os.environ.get("RETRO_TEST_BASE_URL", "").rstrip("/")
 CSV_PATH = Path(os.environ["RETRO_TEST_DEVICE_CSV"]) if os.environ.get("RETRO_TEST_DEVICE_CSV") else None
 JSON_PATH = Path(os.environ["RETRO_TEST_DEVICE_JSON"]) if os.environ.get("RETRO_TEST_DEVICE_JSON") else None
 ACTUAL = CSV_PATH is not None
-UPDATED_CSV_SHA256 = "7c3cf3d8c6d6fb34bbcc5d4368d5535e115d61e83089f091eb69c7aae06890c3"
 
 
 class QuietHandler(SimpleHTTPRequestHandler):
@@ -47,6 +46,27 @@ class QuietHandler(SimpleHTTPRequestHandler):
 def ready(page):
     page.wait_for_selector("html[data-engine='ready']", timeout=120_000)
     expect(page.locator("#main")).to_be_visible()
+
+
+def assert_csp(page):
+    policy = page.locator("meta[http-equiv='Content-Security-Policy']").get_attribute("content")
+    assert policy
+    for directive in ["default-src 'self'", "connect-src 'self'", "img-src 'self' blob:", "font-src 'self'", "style-src 'self'", "script-src 'self' 'wasm-unsafe-eval'", "object-src 'none'", "base-uri 'none'", "frame-src 'none'", "worker-src 'none'", "media-src 'none'", "form-action 'self'"]:
+        assert directive in policy, directive
+    expect(page.locator("meta[name='referrer']")).to_have_attribute("content", "no-referrer")
+    assert page.locator("script:not([src])").count() == 0
+    assert page.locator("iframe, object, embed, video, audio").count() == 0
+
+
+def assert_external_links(page):
+    links = page.eval_on_selector_all("a[target='_blank']", "nodes => nodes.map(node => ({href: node.href, rel: node.rel, referrer: node.referrerPolicy}))")
+    assert any(urlparse(link["href"]).netloc != urlparse(page.url).netloc for link in links), "Expected at least one user-initiated external reference"
+    for link in links:
+        assert link["href"].startswith("https://") or urlparse(link["href"]).hostname == urlparse(page.url).hostname
+        assert {"noopener", "noreferrer"} <= set(link["rel"].split())
+        assert link["referrer"] == "no-referrer"
+    remote_images = page.eval_on_selector_all("img", "nodes => nodes.map(node => node.currentSrc || node.src).filter(src => /^https?:/.test(src) && new URL(src).origin !== location.origin)")
+    assert not remote_images
 
 
 def settled(page, selector="#recommendation-content"):
@@ -68,7 +88,7 @@ def synthetic_inputs():
     psp = [work for work in data["works"] if work["kind"] == "game" and work["recommendation_eligible"] and any(r["platform"] == "psp" for r in work["releases"])]
     chosen = [works["final-fantasy-type-0"]]
     chosen.extend(work for work in psp if work["id"] != chosen[0]["id"])
-    chosen = chosen[:4]
+    chosen = chosen[:8]
     rows = []
     titles = []
     systems = {}
@@ -90,6 +110,16 @@ def synthetic_inputs():
     writer.writerows(rows)
     snapshot = {"schema_version": "1.0", "source": {"synthetic": True}, "id_scheme": "synthetic stable IDs", "summary": {"synthetic": True}, "systems": systems, "titles": titles}
     return output.getvalue().encode(), json.dumps(snapshot).encode(), len(chosen)
+
+
+def csv_expectations(raw, works):
+    """Derive private expectations at runtime; never print rows or paths."""
+    rows = list(csv.DictReader(io.StringIO(raw.decode("utf-8-sig"))))
+    public_ids = {row["work_id"].strip() for row in rows if row.get("work_id", "").strip() in works}
+    eligible_ids = {work_id for work_id in public_ids if works[work_id]["recommendation_eligible"]}
+    unknown = sum(not row.get("work_id", "").strip() for row in rows)
+    paths = {row["relative_path"] for row in rows if row.get("relative_path")}
+    return (len(rows), len(eligible_ids), unknown), len(public_ids), paths
 
 
 def input_payload(path, synthetic, name):
@@ -130,6 +160,8 @@ def assert_psp(page, works, actual):
     expect(page.locator(".recommendation-lead")).to_have_count(1)
     cards = page.locator("#recommendation-content [data-work-card]")
     assert cards.count() >= 3
+    card_ids = cards.evaluate_all("nodes => nodes.map(node => node.dataset.workCard)")
+    assert len(card_ids) == len(set(card_ids)) and all(card_ids)
     for index in range(cards.count()):
         card = cards.nth(index)
         assert card.get_attribute("data-availability") == "device"
@@ -166,9 +198,12 @@ def run_suite(browser, base):
     context = browser.new_context(viewport={"width": 1280, "height": 900}, accept_downloads=True)
     errors = []
     unexpected_requests = []
+    leaked_requests = []
     wasm_responses = []
     checks = []
-    allowed_host = urlparse(base).hostname
+    parsed_base = urlparse(base)
+    allowed_origin = f"{parsed_base.scheme}://{parsed_base.netloc}"
+    leak_terms = set()
     data = catalogue()
     works = {work["id"]: work for work in data["works"]}
     synthetic_csv, synthetic_json, synthetic_resolved = synthetic_inputs()
@@ -176,14 +211,56 @@ def run_suite(browser, base):
     def watch(page):
         page.set_default_timeout(30_000)
         page.on("pageerror", lambda error: errors.append(str(error)))
+        page.on("console", lambda message: errors.append("CSP: " + message.text) if message.type == "error" and "Content Security Policy" in message.text else None)
         page.on("response", lambda response: wasm_responses.append((response.status, response.headers.get("content-type", ""))) if response.url.endswith("retro_engine_v3_bg.wasm") else None)
-        page.on("request", lambda request: unexpected_requests.append(request.url) if urlparse(request.url).hostname != allowed_host and not request.url.startswith("blob:") else None)
+
+        def observe(request):
+            parsed = urlparse(request.url)
+            origin = f"{parsed.scheme}://{parsed.netloc}" if parsed.scheme in {"http", "https"} else parsed.scheme
+            if parsed.scheme in {"http", "https"} and origin != allowed_origin:
+                unexpected_requests.append({"origin": origin, "type": request.resource_type})
+            body = request.post_data or ""
+            if any(term and (term in request.url or term in body) for term in leak_terms):
+                leaked_requests.append("Imported local path/data detected in a request")
+
+        def guard(route, request):
+            parsed = urlparse(request.url)
+            origin = f"{parsed.scheme}://{parsed.netloc}" if parsed.scheme in {"http", "https"} else parsed.scheme
+            if parsed.scheme in {"http", "https"} and origin != allowed_origin:
+                route.abort("blockedbyclient")
+            else:
+                route.continue_()
+
+        page.on("request", observe)
+        page.route("**/*", guard)
+        page.add_init_script("""
+          (() => {
+            const audit = window.__retroPrivacyAudit = {fetch: [], fetchBodies: [], xhr: [], xhrBodies: [], beacon: [], websocket: [], eventsource: [], serviceWorker: []};
+            const nativeFetch = window.fetch.bind(window);
+            window.fetch = (input, init = {}) => {
+              audit.fetch.push(String(input instanceof Request ? input.url : input));
+              if (typeof init.body === 'string') audit.fetchBodies.push(init.body);
+              return nativeFetch(input, init);
+            };
+            const open = XMLHttpRequest.prototype.open;
+            const send = XMLHttpRequest.prototype.send;
+            XMLHttpRequest.prototype.open = function(method, url, ...rest) { audit.xhr.push(String(url)); return open.call(this, method, url, ...rest); };
+            XMLHttpRequest.prototype.send = function(body) { if (typeof body === 'string') audit.xhrBodies.push(body); return send.call(this, body); };
+            if (navigator.sendBeacon) navigator.sendBeacon = (url, body) => { audit.beacon.push(String(url)); if (typeof body === 'string') audit.xhrBodies.push(body); return false; };
+            if (window.WebSocket) window.WebSocket = new Proxy(window.WebSocket, {construct(target, args) { audit.websocket.push(String(args[0])); return Reflect.construct(target, args); }});
+            if (window.EventSource) window.EventSource = new Proxy(window.EventSource, {construct(target, args) { audit.eventsource.push(String(args[0])); return Reflect.construct(target, args); }});
+            if (navigator.serviceWorker) navigator.serviceWorker.register = (...args) => { audit.serviceWorker.push(String(args[0])); return Promise.reject(new Error('Service workers disabled by privacy test')); };
+          })();
+        """)
 
     play = context.new_page()
     watch(play)
     play.goto(base + "/index.html")
     ready(play)
-    expect(play.locator("#evidence-chip")).to_have_text("Starting preferences")
+    assert_csp(play)
+    expect(play.locator("#evidence-chip")).to_have_text("Neutral start")
+    expect(play.locator(".privacy-summary")).to_contain_text("no account or server upload")
+    assert play.evaluate("Object.keys(localStorage).filter(key => key.startsWith('retro-next-run.')).length") == 0
     expect(play.locator("#scope-discover")).to_have_attribute("aria-selected", "true")
     expect(play.locator(".recommendation-lead")).to_have_count(1)
     expect(play.locator(".primary-nav a")).to_have_count(4)
@@ -201,11 +278,12 @@ def run_suite(browser, base):
     assert not any("retro_engine_v1" in name or "retro_engine_v2" in name for name in engine_assets)
     assert not list(DIST.rglob("*.csv")), "private CSV entered public dist"
     play.evaluate("localStorage.setItem('unrelated.sentinel', 'keep'); localStorage.setItem('roguelite.tiers', 'keep')")
-    checks.append("automatic tag-only baseline, initial Discover hand, two-page navigation, and no public CSV")
+    checks.append("CSP-compatible real WASM, neutral first run without storage, initial Discover hand, local art, and no public CSV")
 
-    if ACTUAL:
-        digest = hashlib.sha256(CSV_PATH.read_bytes()).hexdigest()
-        assert digest == UPDATED_CSV_SHA256, "The supplied local CSV is not the audited updated input"
+    raw_csv = CSV_PATH.read_bytes() if ACTUAL else synthetic_csv
+    expected, catalogue_matches, private_paths = csv_expectations(raw_csv, works)
+    leak_terms.update(private_paths)
+    leak_terms.add(raw_csv.decode("utf-8-sig"))
     csv_payload = input_payload(CSV_PATH, synthetic_csv, "retro-library.csv")
     json_payload = input_payload(JSON_PATH, synthetic_json, "device-library.json")
     upload(play, json_payload)
@@ -219,14 +297,21 @@ def run_suite(browser, base):
     restore_state(play, "final-fantasy-type-0", "dismissed")
     checks.append("shortlist, completed, dismissed and individual restore on real engine state")
 
-    expected = (1126, 1055, 13) if ACTUAL else (5, 4, 0)
     upload(play, csv_payload, expected)
+    stored_after_csv = play.evaluate("localStorage.getItem('retro-next-run.recommendations.v1')")
+    assert stored_after_csv
+    assert raw_csv.decode("utf-8-sig") not in stored_after_csv
+    assert play.evaluate("Object.keys(localStorage).filter(key => key.startsWith('retro-next-run.')).join(',')") == "retro-next-run.recommendations.v1"
+    assert not play.evaluate("Object.keys(sessionStorage).filter(key => key.startsWith('retro-next-run.') && key !== 'retro-next-run.scope').length")
+    network_audit = play.evaluate("JSON.stringify(window.__retroPrivacyAudit)")
+    assert not any(term and term in network_audit for term in leak_terms), "Imported local data entered a network API"
+    assert play.evaluate("(() => { const a = window.__retroPrivacyAudit; return a.xhr.length + a.beacon.length + a.websocket.length + a.eventsource.length + a.serviceWorker.length; })()") == 0
     assert_psp(play, works, ACTUAL)
     if ACTUAL:
-        expect(play.locator("#library-status-copy")).to_contain_text("1,067 catalogue matches")
+        expect(play.locator("#library-status-copy")).to_contain_text(f"{catalogue_matches:,} catalogue matches")
         search_library(play, "", "device")
-        expect(play.locator("#library-summary")).to_contain_text("1,067 results")
-    expect(play.locator("#library-status-title")).to_contain_text(f"{1126 if ACTUAL else 5:,} files on device")
+        expect(play.locator("#library-summary")).to_contain_text(f"{catalogue_matches:,} results")
+    expect(play.locator("#library-status-title")).to_contain_text(f"{expected[0]:,} files on device")
     checks.append("direct quoted UTF-8 CSV commit with accurate accepted/resolved/unknown counts and PSP recommendations")
 
     play.locator("#scope-discover").click()
@@ -252,7 +337,7 @@ def run_suite(browser, base):
 
     play.reload()
     ready(play)
-    expect(play.locator("#library-status-title")).to_contain_text(f"{1126 if ACTUAL else 5:,} files on device")
+    expect(play.locator("#library-status-title")).to_contain_text(f"{expected[0]:,} files on device")
     play.locator("#session-time").select_option("0")
     assert_psp(play, works, ACTUAL)
     search_library(play)
@@ -265,6 +350,7 @@ def run_suite(browser, base):
     play.locator("[data-work-link='final-fantasy-type-0']").first.click()
     expect(play.locator("#work-dialog")).to_be_visible()
     expect(play.locator("#work-dialog-title")).to_have_text("Final Fantasy Type-0")
+    assert_external_links(play)
     play.get_by_role("button", name="Close details").click()
     checks.append("reload persistence, library pagination, and corrected canonical work details")
 
@@ -274,6 +360,56 @@ def run_suite(browser, base):
     ready(tiers)
     expect(tiers.locator("#tier-source")).to_have_value("device")
     expect(tiers.locator("#tier-count")).to_have_text("0 ranked")
+    assert_csp(tiers)
+
+    visible_id = play.locator(".recommendation-lead").get_attribute("data-work-card")
+    visible_title = works[visible_id]["title"]
+    before_rank_state = play.evaluate("JSON.stringify({states: JSON.parse(localStorage.getItem('retro-next-run.recommendations.v1')).state.work_states, owned: JSON.parse(localStorage.getItem('retro-next-run.recommendations.v1')).state.owned_elsewhere, history: JSON.parse(localStorage.getItem('retro-next-run.recommendations.v1')).state.history})")
+    tiers.locator("#tier-search").fill(visible_title)
+    tiers.locator("#tier-filter-form button[type='submit']").click()
+    settled(tiers, "#tier-pool")
+    rank(tiers, visible_id, "S")
+    expect(play.locator(f"#recommendation-content [data-work-card='{visible_id}']")).to_have_count(0)
+    expect(play.locator(".recommendation-lead")).to_have_count(1)
+    play.locator("#another-pick").click()
+    settled(play)
+    expect(play.locator(f"#recommendation-content [data-work-card='{visible_id}']")).to_have_count(0)
+    expect(play.locator(".recommendation-lead")).to_have_count(1)
+    expect(tiers.locator("#tier-count")).to_have_text("1 ranked")
+    expect(tiers.locator(f".tier-item[data-work-id='{visible_id}']")).to_have_count(1)
+    search_library(play, visible_title)
+    expect(play.locator(f"#library-results [data-work-card='{visible_id}']")).to_have_count(1)
+
+    play.reload()
+    ready(play)
+    play.locator("#session-time").select_option("0")
+    assert_psp(play, works, ACTUAL)
+    expect(play.locator(f"#recommendation-content [data-work-card='{visible_id}']")).to_have_count(0)
+    rank(tiers, visible_id, "F")
+    expect(tiers.locator("#tier-count")).to_have_text("1 ranked")
+    expect(play.locator(f"#recommendation-content [data-work-card='{visible_id}']")).to_have_count(0)
+    tiers.locator(f".tier-item[data-work-id='{visible_id}'] [data-action='unrank']").click()
+    expect(tiers.locator("#tier-count")).to_have_text("0 ranked")
+    expect(play.locator(f"#recommendation-content [data-work-card='{visible_id}']")).to_have_count(1)
+    rank(tiers, visible_id, "A")
+    expect(play.locator(f"#recommendation-content [data-work-card='{visible_id}']")).to_have_count(0)
+    tiers.locator("#tier-undo").click()
+    expect(tiers.locator("#tier-count")).to_have_text("0 ranked")
+    expect(play.locator(f"#recommendation-content [data-work-card='{visible_id}']")).to_have_count(1)
+    tiers.locator("#tier-redo").click()
+    expect(tiers.locator("#tier-count")).to_have_text("1 ranked")
+    expect(play.locator(f"#recommendation-content [data-work-card='{visible_id}']")).to_have_count(0)
+    tiers.locator("#tier-undo").click()
+    expect(tiers.locator("#tier-count")).to_have_text("0 ranked")
+    expect(play.locator(f"#recommendation-content [data-work-card='{visible_id}']")).to_have_count(1)
+    after_rank_state = play.evaluate("JSON.stringify({states: JSON.parse(localStorage.getItem('retro-next-run.recommendations.v1')).state.work_states, owned: JSON.parse(localStorage.getItem('retro-next-run.recommendations.v1')).state.owned_elsewhere, history: JSON.parse(localStorage.getItem('retro-next-run.recommendations.v1')).state.history})")
+    before_state = json.loads(before_rank_state)
+    after_state = json.loads(after_rank_state)
+    assert after_state["states"] == before_state["states"] and after_state["owned"] == before_state["owned"]
+    assert len(after_state["history"]) >= len(before_state["history"])
+    assert after_state["history"][:len(before_state["history"])] == before_state["history"]
+    checks.append("visible ranked pick leaves top/contenders/contrast immediately across tabs, persists on reload/tier change, and unrank/undo restores it without state/history loss")
+
     tiers.locator("#tier-search").fill("Final Fantasy Type-0")
     tiers.locator("#tier-filter-form button[type='submit']").click()
     settled(tiers, "#tier-pool")
@@ -295,6 +431,10 @@ def run_suite(browser, base):
     board_backup = Path(download_info.value.path()).read_text()
     assert "relative_path" not in board_backup
     assert "roguelite" not in board_backup
+    exported_board = json.loads(board_backup)
+    assert set(exported_board) == {"schema_version", "kind", "tiers"}
+    assert exported_board["kind"] == "retro-next-run.retro-tiers"
+    assert not any(path in board_backup for path in private_paths), "Private path entered tier export"
     tiers.reload()
     ready(tiers)
     expect(tiers.locator("#tier-count")).to_have_text("2 ranked")
@@ -310,14 +450,15 @@ def run_suite(browser, base):
     play.locator("#work-dialog [data-state='completed']").click()
     play.get_by_role("button", name="Close details").click()
     old_backup = play.evaluate("JSON.parse(localStorage.getItem('retro-next-run.recommendations.v1'))")
+    old_backup["state"]["taste_anchors"] = [{"id": "baseline:legacy-generic-check", "source": "baseline", "label": "Generic legacy local anchor", "playtime_minutes": None, "preference_tags": ["puzzle"], "enabled": True}]
     old_backup["device"]["catalogue_revision"] = "2026-12-27"
     play.evaluate("backup => localStorage.setItem('retro-next-run.recommendations.v1', JSON.stringify(backup))", old_backup)
     play.reload()
     ready(play)
     expect(play.locator("#library-import-status")).to_contain_text("migrated automatically from catalogue 2026-12-27 to 2026-12-28")
-    expect(play.locator("#library-import-status")).to_contain_text(f"{1126 if ACTUAL else 5:,} files preserved")
-    if ACTUAL:
-        expect(play.locator("#library-import-status")).to_contain_text("13 unknown")
+    expect(play.locator("#library-import-status")).to_contain_text(f"{expected[0]:,} files preserved")
+    expect(play.locator("#library-import-status")).to_contain_text(f"{expected[2]} unknown")
+    assert play.evaluate("JSON.parse(localStorage.getItem('retro-next-run.recommendations.v1')).state.taste_anchors.some(anchor => anchor.id === 'baseline:legacy-generic-check')")
     play.locator("#session-time").select_option("0")
     assert_psp(play, works, ACTUAL)
     search_library(play, "Final Fantasy Type-0", "completed")
@@ -410,6 +551,32 @@ def run_suite(browser, base):
     assert not play.evaluate("Object.keys(localStorage).some(key => key.startsWith('roguelite-next-run'))")
     checks.append("320/390 Play layouts and no roguelite storage reads/writes")
 
+    play.evaluate("localStorage.setItem('retro-next-run.legacy-check', 'delete'); sessionStorage.setItem('retro-next-run.future-session-check', 'delete'); sessionStorage.setItem('unrelated.session', 'keep'); sessionStorage.setItem('roguelite.scope', 'keep')")
+    tiers.evaluate("sessionStorage.setItem('retro-next-run.other-tab-check', 'delete'); sessionStorage.setItem('unrelated.other-tab', 'keep')")
+    play.locator("#delete-local-data").click()
+    expect(play.locator(".confirm-dialog")).to_be_visible()
+    play.locator(".confirm-dialog button[value='cancel']").click()
+    assert play.evaluate("localStorage.getItem('retro-next-run.recommendations.v1')")
+    play.locator("#delete-local-data").click()
+    with play.expect_navigation(wait_until="load"):
+        play.locator(".confirm-dialog button[value='confirm']").click()
+    ready(play)
+    expect(play.locator("#evidence-chip")).to_have_text("Neutral start")
+    expect(play.locator(".recommendation-lead")).to_have_count(1)
+    assert play.evaluate("Object.keys(localStorage).filter(key => key.startsWith('retro-next-run.')).length") == 0
+    assert play.evaluate("Object.keys(sessionStorage).filter(key => key.startsWith('retro-next-run.')).length") == 0
+    assert play.evaluate("localStorage.getItem('unrelated.sentinel')") == "keep"
+    assert play.evaluate("localStorage.getItem('roguelite.tiers')") == "keep"
+    assert play.evaluate("sessionStorage.getItem('unrelated.session')") == "keep"
+    assert play.evaluate("sessionStorage.getItem('roguelite.scope')") == "keep"
+    tiers.wait_for_function("!Object.keys(sessionStorage).some(key => key.startsWith('retro-next-run.'))")
+    assert tiers.evaluate("sessionStorage.getItem('unrelated.other-tab')") == "keep"
+    tiers.reload()
+    ready(tiers)
+    expect(tiers.locator("#tier-count")).to_have_text("0 ranked")
+    assert not context.cookies()
+    checks.append("confirmed deletion clears all and only Retro local/session keys across tabs, preserves unrelated storage, leaves cookies empty, and restores a working neutral state")
+
     redirected = context.new_page()
     watch(redirected)
     redirected.goto(base + "/data.html")
@@ -427,9 +594,9 @@ def run_suite(browser, base):
             route.fulfill(status=503, content_type="application/wasm", body=b"")
         else:
             route.continue_()
-    retry_context.route("**/assets/engine/retro_engine_v3_bg.wasm", fail_first_wasm)
     retry_page = retry_context.new_page()
     watch(retry_page)
+    retry_page.route("**/assets/engine/retro_engine_v3_bg.wasm", fail_first_wasm)
     retry_page.goto(base + "/index.html")
     expect(retry_page.locator("html")).to_have_attribute("data-engine", "error", timeout=120_000)
     retry_page.locator("#retry-engine").click()
@@ -441,7 +608,8 @@ def run_suite(browser, base):
 
     assert wasm_responses and any(status == 200 and "application/wasm" in mime for status, mime in wasm_responses), wasm_responses
     assert not errors, f"Browser page errors: {errors}"
-    assert not unexpected_requests, f"Unexpected requests: {unexpected_requests}"
+    assert not unexpected_requests, f"Unexpected cross-origin requests: {unexpected_requests}"
+    assert not leaked_requests, "Imported local path/data appeared in a request"
     for check in checks:
         print(f"PASS {BROWSER_NAME}: {check}")
     print(f"PASS {BROWSER_NAME}: {len(checks)} real-WASM groups; actual local CSV/JSON={ACTUAL and JSON_PATH is not None}; no browser exceptions or cross-origin requests")

@@ -10,8 +10,8 @@ Examples:
   python3 tools/build_catalogue.py --metadata-dir /path/to/pinned-cache
   python3 tools/build_catalogue.py --metadata-dir .cache/libretro --fetch-metadata
   python3 tools/build_catalogue.py --metadata-dir /path/to/pinned-cache \
-    --steam-hours '/path/to/steam-library-Firework64(1).csv' \
-    --steam-tags '/path/to/steam-library-Firework64.csv'
+    --steam-hours '/private/path/to/hours.csv' \
+    --steam-tags '/private/path/to/tags.csv'
 
 Only Python's standard library is required. Network access occurs only when
 --fetch-metadata is explicitly supplied, and every downloaded file is pinned by
@@ -962,23 +962,22 @@ def resolve_device(metadata: MetadataRepository, aliases: AliasIndex, device: di
     }
 
 
-def apply_discovery(public: dict[str, Any], resolution: dict[str, Any] | None) -> dict[str, Any]:
-    present = set(resolution["present_work_ids"]) if resolution else set()
+def apply_discovery(public: dict[str, Any], _resolution: dict[str, Any] | None = None) -> dict[str, Any]:
+    """Publish a generic pool; never encode a private library's presence/absence.
+
+    Device, compilation and owned-elsewhere exclusions are applied by Rust for
+    each local request. The optional argument is ignored for API compatibility.
+    """
     pool = []
-    excluded = []
     for seed in sorted(CURATED_WORKS, key=lambda w: w["id"]):
         if not seed["discovery"]:
-            continue
-        if seed["id"] in present:
-            excluded.append({"work_id": seed["id"], "basis": "resolved-work-or-compilation-member"})
             continue
         item = {"work_id": seed["id"], "reason": seed["discovery"]["reason"]}
         if seed["discovery"].get("language_note"):
             item["language_note"] = seed["discovery"]["language_note"]
-        item["absence_evidence"] = "work-level-exclusion-passed" if resolution else "not-evaluated-no-device-input"
         pool.append(item)
     public["discovery_pool"] = pool
-    return {"included": len(pool), "excluded_present": excluded, "evaluated_against_device": resolution is not None}
+    return {"included": len(pool), "excluded_present": [], "evaluated_against_device": False}
 
 
 def build_steam(hours_path: Path, tags_path: Path) -> dict[str, Any]:
@@ -1190,7 +1189,7 @@ def validate_public(public: dict[str, Any]) -> dict[str, Any]:
     missing_discovery = set(discovery_ids) - set(ids)
     if missing_discovery:
         errors.append(f"Discovery references absent works: {sorted(missing_discovery)}")
-    forbidden_keys = {"device_entry_id", "original_filename", "relative_path", "playtime_minutes", "app_id"}
+    forbidden_keys = {"device_entry_id", "original_filename", "relative_path", "playtime_minutes", "app_id", "absence_evidence", "present_work_ids", "owned_elsewhere", "work_states", "taste_anchors"}
     def walk(value: Any, path: str = "") -> None:
         if isinstance(value, dict):
             for key, child in value.items():
@@ -1234,13 +1233,9 @@ def validate_resolution(public: dict[str, Any], resolution: dict[str, Any], disc
             errors.append(f"Unresolved entry invented metadata: {entry['device_entry_id']}")
         if "genres" in entry or "mechanics" in entry:
             errors.append(f"Private resolution must not invent genres/mechanics: {entry['device_entry_id']}")
-    present = set(resolution["present_work_ids"])
-    collisions = [item["work_id"] for item in public["discovery_pool"] if item["work_id"] in present]
-    if collisions:
-        errors.append(f"Discovery/work exclusion collision: {sorted(collisions)}")
     expected = sum(seed["discovery"] is not None for seed in CURATED_WORKS)
-    if discovery["included"] + len(discovery["excluded_present"]) != expected:
-        errors.append("Discovery candidate accounting mismatch")
+    if discovery["included"] != expected or discovery["excluded_present"]:
+        errors.append("Public discovery must remain generic and independent of private resolution")
     return {
         "errors": errors,
         "device_resolution": resolution["summary"],
@@ -1252,7 +1247,8 @@ def validate_resolution(public: dict[str, Any], resolution: dict[str, Any], disc
             "nonempty normalized aliases and allowed alias fields",
             "missing release metadata counted rather than fabricated",
             "unresolved entries have null title/release and no genres/mechanics",
-            "discovery work IDs absent from all resolved works and included compilation members",
+            "generic public discovery contains no inventory-specific exclusions or absence evidence",
+            "local runtime excludes device works, compilation members and explicit owned-elsewhere marks",
             "public catalogue contains no device path, entry ID, Steam app ID or playtime field",
         ],
     }
@@ -1268,7 +1264,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--metadata-dir", type=Path, default=ROOT / ".cache" / "libretro-metadata")
     parser.add_argument("--fetch-metadata", action="store_true", help="Fetch only the pinned metadata files, then build offline")
     parser.add_argument("--device", type=Path, default=ROOT / "data" / "device-library.json")
-    parser.add_argument("--no-device", action="store_true", help="Build public works without evaluating discovery absence")
+    parser.add_argument("--no-device", action="store_true", help="Skip optional private device resolution; public discovery is always generic")
     parser.add_argument("--steam-hours", type=Path)
     parser.add_argument("--steam-tags", type=Path)
     # The original DAT importer reconstructs the pre-gallery reference dataset.

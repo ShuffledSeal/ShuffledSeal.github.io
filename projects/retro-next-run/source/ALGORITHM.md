@@ -27,15 +27,20 @@ Availability is selected with deterministic precedence:
 1. `on_device`: a committed, resolved, eligible device join. This is
    filename/title evidence, **not** purchase ownership or content verification.
 2. `owned_elsewhere`: only an explicit user assertion.
-3. `discover`: a curated discovery work not excluded by any canonical presence
-   token across platforms and compilation memberships. Loaded presence tokens
-   are rechecked on every request. Without a device, absence is explicitly
-   unknown rather than asserted.
+3. `discover`: a work from the generic public discovery pool not excluded by any
+   local canonical presence token across platforms and compilation memberships.
+   Loaded presence tokens are rechecked on every request. The public catalogue
+   contains no presence, ownership or absence assertion.
 
-Steam games and the automatic public `baseline:*` preference groups are taste
-anchors only. Baseline groups contain aggregate generic tags and null playtime;
-they contain no raw library rows or roguelite rankings. `UserState` uses the
-`retro-next-run.state.v1` namespace. There is no roguelite-tier reader, and
+Any work assigned a Retro Tier S–F is then excluded from top picks, contenders
+and contrast before scoring. This does not change its library/device membership,
+completed/shortlist/dismissed state, ownership assertion or history. Unranking or
+undoing the rank restores eligibility subject to the other rules.
+
+Explicitly imported Steam games and previously saved local `baseline:*` anchors
+are taste anchors only. The current public baseline has no anchors and is not
+person-derived; new profiles use the neutral cold start below. `UserState` uses
+the `retro-next-run.state.v1` namespace. There is no roguelite-tier reader, and
 imports never populate retro tiers.
 
 ## 2. Features and Steam preference
@@ -109,12 +114,10 @@ from one series contribute to these profiles, limiting series dominance.
 Nearest and broad terms shrink by `n/(n+3)` toward zero. Empty or unknown
 profiles do not manufacture positive evidence.
 
-For a directly tiered candidate, `R` is its own explicit utility with a small
-left-to-right multiplier. Position bonuses are **+8%, +4%, 0%, -4%, -8%, then
-a -12% floor**. For negative D/F utilities the multiplier direction is
-reversed, so a left bonus still improves rather than worsens the item. This
-intentionally implements the requested slight preference for the leftmost item
-without changing tier membership.
+Ranked candidates themselves never reach this scoring step. Their explicit
+utility and left-to-right order remain on the Retro Tiers board, and their
+feature vectors can inform other candidates through the retro profile above.
+Unranking or undoing a rank restores ordinary non-direct recommendation scoring.
 
 The effective tier count `n` counts distinct known-feature tiered works,
 including completed works whose explicit tier evidence remains valid:
@@ -129,16 +132,14 @@ queue and adds no score. Dismissal affects only that exact candidate.
 Completed and dismissed works are excluded from main and contrast; completed
 status does not imply loved and never deletes tier evidence.
 
-For direct placements, ordering has an explicit overlay: S–C candidates sort
-by tier, then left position, then evidence; unranked candidates follow by blended
-score; negative D/F placements are demoted after unranked fits. MMR never
-reorders direct placements. The exposed `match_index` remains the blend above,
-not a probability.
+Picks therefore contain only unranked candidates, ordered by the blended score
+and deterministic MMR behavior below. The exposed `match_index` remains the
+blend above, not a probability.
 
 ## 4. Eligibility, request context, and contrast
 
-Platform, session-shape, interruption, handheld, minute, and mood constraints
-are applied before scoring. `minutes=0` means flexible. Fifteen-minute requests
+Ranked-work exclusion, platform, session-shape, interruption, handheld, minute,
+and mood constraints are applied before scoring. `minutes=0` means flexible. Fifteen-minute requests
 require compact/session-bounded editorial shapes and reject low interruption
 tolerance; 30-minute requests reject undivided campaign/chapter shapes. Other
 allowed values are 60 and 120.
@@ -179,7 +180,7 @@ used as artificial opposites.
 ## 5. Stable explanations and parity
 
 Every raw recommendation contains availability evidence, actual shared
-mechanics and anchors, all score components, reliability, direct tier/bonus,
+mechanics and anchors, all applicable score components and reliability,
 caveats, catalogue revision, and algorithm version. The UI projection renders
 concise text from these fields rather than computing a second score.
 

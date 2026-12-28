@@ -126,8 +126,11 @@ works exist; `opposite` is a Recommendation or null. Each Recommendation is:
 The opposite's explanation explicitly names the useful contrast. Daily output is
 stable for `clock.dayKey()` plus request/state; `another` respects the supplied
 session skips without persisting them as dismissals. Device recommendations use
-only resolved, eligible canonical works; discovery absence evidence is not
-recomputed in JS. Imported playtime/tags are evidence, not ratings.
+only resolved, eligible canonical works. Generic public discovery and all local
+exclusions are resolved in Rust, never JS. Every S–F ranked canonical work is
+excluded from top/contenders/contrast until unranked or the rank is undone; its
+library, board, ownership and other state remain intact. Imported playtime/tags
+are evidence, not ratings.
 
 ## Independent Retro Tiers
 

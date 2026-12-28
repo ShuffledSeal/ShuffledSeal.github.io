@@ -3,6 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; img-src 'self' blob:; font-src 'self'; style-src 'self'; script-src 'self' 'wasm-unsafe-eval'; object-src 'none'; base-uri 'none'; frame-src 'none'; worker-src 'none'; media-src 'none'; manifest-src 'none'; form-action 'self'">
+  <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#100e1d">
   <meta name="description" content="Pick a retro game for tonight. Browse gameplay, original covers, developer credits and recommendations from your handheld library.">
   <title>Retro Tiers · Retro Next Run</title>
@@ -33,6 +35,7 @@
       <h1>Retro <em>tier list</em></h1>
       <p><span id="tier-count">0 ranked</span><span>Saved locally</span></p>
     </div></div>
+    <section class="shell privacy-summary" aria-label="Local privacy"><p><strong>Local by design.</strong> Your imported library, preferences, completed, shortlist, dismissed and tier state stay in this browser. Rust/WebAssembly computes recommendations on this device; no account or server upload exists. Picks are recomputed locally, not cached as a separate feed. Clearing this site’s browser storage deletes saved Retro data. <a href="./PRIVACY.md">Privacy details</a>.</p></section>
     <div class="shell play-view">
       <section class="panel board" aria-labelledby="board-heading">
         <div class="panel-heading">
@@ -89,6 +92,6 @@
   </dialog>
 
   <div id="action-notice" class="notice" role="status" hidden></div><div id="live-region" class="sr-only" aria-live="polite" aria-atomic="true"></div>
-  <footer class="shell shell-footer"><p>Retro Next Run · Saved in this browser</p><a class="text-link" href="../roguelite/">Roguelite Next Run <i data-icon="external"></i></a><button class="text-link" data-credits type="button">Art &amp; data credits</button><a href="#top">Back to top ↑</a></footer>
+  <footer class="shell shell-footer"><p>Retro Next Run · Saved in this browser</p><a class="text-link" href="./PRIVACY.md">Privacy</a><button class="text-link button--danger" id="delete-local-data" type="button">Delete local Retro data</button><a class="text-link" href="../roguelite/">Roguelite Next Run <i data-icon="external"></i></a><button class="text-link" data-credits type="button">Art &amp; data credits</button><a href="#top">Back to top ↑</a></footer>
 </body>
 </html>

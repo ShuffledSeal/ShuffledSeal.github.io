@@ -12,16 +12,13 @@ from __future__ import annotations
 import argparse
 import csv
 import json
-import sys
 from collections import Counter
 from pathlib import Path
 from typing import Any
 
 from build_catalogue import (
-    CURATED_WORKS,
     ROOT,
     library_csv_rows,
-    normalise_title,
     validate_public,
     validate_resolution,
     write_json,
@@ -146,18 +143,10 @@ def validate_against_device(device: dict[str, Any], resolution: dict[str, Any], 
         if resolution["summary"]["per_system"][system]["total"] != count:
             errors.append(f"Per-system resolution count mismatch: {system}")
 
-    # An additional title-level check catches a missing public alias even when
-    # the canonical-ID exclusion set was built incorrectly.
+    # Discovery is intentionally generic, so overlap with a private library is
+    # expected here and excluded only by the local runtime. Validate compilation
+    # membership evidence without treating that overlap as a public-data error.
     present = set(resolution["present_work_ids"])
-    resolved_titles = {
-        normalise_title(entry["resolved_title"])
-        for entry in resolution["entries"] if entry["resolved_title"]
-    }
-    for item in public["discovery_pool"]:
-        work = next(w for w in public["works"] if w["id"] == item["work_id"])
-        names = {normalise_title(work["title"]), *(normalise_title(a["name"]) for a in work["aliases"])}
-        if item["work_id"] in present or names & resolved_titles:
-            errors.append(f"Discovery title collides with resolved device work: {item['work_id']}")
     public_by_id = {work["id"]: work for work in public["works"]}
     for entry in resolution["entries"]:
         work = public_by_id.get(entry["catalogue_work_id"])
@@ -169,63 +158,31 @@ def validate_against_device(device: dict[str, Any], resolution: dict[str, Any], 
     return errors
 
 
-def validate_psp_corrections(public: dict[str, Any], resolution: dict[str, Any]) -> list[str]:
-    """Regression checks for the 2026-12-28 PSP corrective audit."""
+def validate_public_corrections(public: dict[str, Any]) -> list[str]:
+    """Check generic public metadata without naming or inspecting personal files."""
     errors: list[str] = []
     works = {work["id"]: work for work in public["works"]}
-    entries = {entry["original_filename"]: entry for entry in resolution["entries"] if entry["system"] == "psp"}
-    if len(entries) != 114:
-        errors.append(f"PSP regression expected 114 unique filenames, got {len(entries)}")
-    for filename, entry in entries.items():
-        if entry["status"] == "unresolved" or not entry["canonical_work_id"]:
-            errors.append(f"PSP entry unexpectedly unresolved: {filename}")
-        if entry["release"] and entry["release"]["platform"] != "psp":
-            errors.append(f"PSP entry has wrong release platform: {filename}")
-        if entry["catalogue_work_id"] and entry["catalogue_work_id"] not in works:
-            errors.append(f"PSP public join missing: {filename}")
-
-    type0_name = "Final Fantasy Reishiki (Japan) [T-En by SkyBladeCloud v2].cso"
-    type0_entry = entries.get(type0_name)
-    type0_work = works.get("final-fantasy-type-0")
-    if not type0_entry or not type0_work:
-        errors.append("Final Fantasy Type-0 regression record missing")
+    type0 = works.get("final-fantasy-type-0")
+    if not type0:
+        errors.append("Final Fantasy Type-0 public metadata is missing")
     else:
-        if (type0_entry["canonical_work_id"], type0_entry["catalogue_work_id"], type0_entry["status"]) != (
-            "final-fantasy-type-0", "final-fantasy-type-0", "resolved_catalogue"
-        ):
-            errors.append("Final Fantasy Reishiki no longer joins Final Fantasy Type-0")
-        if type0_entry["variant"]["fan_translations"] != ["T-En by SkyBladeCloud v2"]:
-            errors.append("Type-0 fan-translation evidence was lost")
-        if type0_entry["release"]["year"] != 2011 or type0_entry["release"]["platform"] != "psp":
-            errors.append("Type-0 release must remain PSP 2011")
-        if {a["name"] for a in type0_work["aliases"]} != {"Final Fantasy Reishiki", "Final Fantasy Agito XIII"}:
-            errors.append("Type-0 aliases are incomplete or ambiguous")
-        if set(type0_work["genres"]) != {"action", "role-playing"}:
-            errors.append("Type-0 genres changed from action RPG")
-        if not {"action-rpg", "party-rpg", "real-time-strategy", "co-op-campaign"} <= set(type0_work["mechanics"]):
-            errors.append("Type-0 mechanics are incomplete")
-        if type0_work["session_fit"] != {
-            "session": "missions", "interruption_tolerance": "medium", "handheld_fit": "excellent",
-            "note": "Mission boundaries suit portable play; real-time battles need attention and original ad-hoc co-op requires compatible players.",
-        }:
-            errors.append("Type-0 session fit changed unexpectedly")
-
+        if {a["name"] for a in type0["aliases"]} != {"Final Fantasy Reishiki", "Final Fantasy Agito XIII"}:
+            errors.append("Type-0 public aliases are incomplete or ambiguous")
+        if set(type0["genres"]) != {"action", "role-playing"}:
+            errors.append("Type-0 public genres changed from action RPG")
+        if not {"action-rpg", "party-rpg", "real-time-strategy", "co-op-campaign"} <= set(type0["mechanics"]):
+            errors.append("Type-0 public mechanics are incomplete")
     gurumin = works.get("gurumin-a-monstrous-adventure")
     if not gurumin or next(r for r in gurumin["releases"] if r["platform"] == "psp")["year"] != 2006:
         errors.append("Gurumin original PSP release year must be 2006")
     pixeljunk = works.get("pixeljunk-monsters-deluxe")
-    pixeljunk_entry = entries.get("PixelJunk Monsters - Deluxe (USA).cso")
-    if not pixeljunk or not pixeljunk_entry:
-        errors.append("PixelJunk regression record missing")
+    if not pixeljunk:
+        errors.append("PixelJunk public metadata is missing")
     else:
         if not {"co-op-campaign", "online-co-op", "tower-defense"} <= set(pixeljunk["mechanics"]):
-            errors.append("PixelJunk Deluxe online/campaign co-op or tower-defense tags missing")
+            errors.append("PixelJunk Deluxe public mechanics are incomplete")
         if "local-co-op" in pixeljunk["mechanics"]:
             errors.append("PixelJunk Deluxe has unverified local-co-op tag")
-        if pixeljunk_entry["release"]["year"] != 2009 or pixeljunk_entry["release"]["year_basis"] != "original-curation-v1-after-exact-work-join":
-            errors.append("PixelJunk filename ambiguity must use labelled 2009 original-year fallback")
-        if "2009 PSN and 2010 UMD" not in pixeljunk_entry["match"]["reason"]:
-            errors.append("PixelJunk PSN/UMD ambiguity note missing")
     return errors
 
 
@@ -245,19 +202,14 @@ def main(argv: list[str] | None = None) -> int:
     device = load(args.device)
     demo = load(args.demo)
     report = validate_public(public)
-    excluded = [
-        {"work_id": seed["id"], "basis": "resolved-work-or-compilation-member"}
-        for seed in sorted(CURATED_WORKS, key=lambda w: w["id"])
-        if seed["discovery"] and seed["id"] in set(resolution["present_work_ids"])
-    ]
     discovery = {
         "included": len(public["discovery_pool"]),
-        "excluded_present": excluded,
-        "evaluated_against_device": True,
+        "excluded_present": [],
+        "evaluated_against_device": False,
     }
     report.update(validate_resolution(public, resolution, discovery))
     device_errors = validate_against_device(device, resolution, public)
-    psp_errors = validate_psp_corrections(public, resolution)
+    psp_errors = validate_public_corrections(public)
     demo_errors = validate_demo(demo, public)
     report["errors"].extend(device_errors)
     report["errors"].extend(psp_errors)
@@ -291,8 +243,8 @@ def main(argv: list[str] | None = None) -> int:
         "source_entry_ids_and_content_flags": not device_errors,
         "demo_namespaces_and_schema": not demo_errors,
         "steam_merge_shape_and_summary": not steam_errors,
-        "discovery_title_alias_collision_check": not any("Discovery title collides" in error for error in device_errors),
-        "psp_corrective_regressions": not psp_errors,
+        "generic_discovery_has_runtime_only_exclusions": discovery["evaluated_against_device"] is False,
+        "public_corrective_regressions": not psp_errors,
         "library_csv_fidelity": not csv_errors,
     }
     report["ok"] = not report["errors"]

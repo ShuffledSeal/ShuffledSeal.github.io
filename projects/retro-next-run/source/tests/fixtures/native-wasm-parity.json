@@ -1490,38 +1490,31 @@
     "discovery_pool": [
       {
         "work_id": "beta-shmup",
-        "reason": "Synthetic editorial coverage marker.",
-        "absence_evidence": "work-level-exclusion-passed"
+        "reason": "Synthetic editorial coverage marker."
       },
       {
         "work_id": "beta-tactics",
-        "reason": "Synthetic editorial coverage marker.",
-        "absence_evidence": "work-level-exclusion-passed"
+        "reason": "Synthetic editorial coverage marker."
       },
       {
         "work_id": "beta-metroid",
-        "reason": "Synthetic editorial coverage marker.",
-        "absence_evidence": "work-level-exclusion-passed"
+        "reason": "Synthetic editorial coverage marker."
       },
       {
         "work_id": "beta-survival",
-        "reason": "Synthetic editorial coverage marker.",
-        "absence_evidence": "work-level-exclusion-passed"
+        "reason": "Synthetic editorial coverage marker."
       },
       {
         "work_id": "beta-deck",
-        "reason": "Synthetic editorial coverage marker.",
-        "absence_evidence": "work-level-exclusion-passed"
+        "reason": "Synthetic editorial coverage marker."
       },
       {
         "work_id": "beta-puzzle",
-        "reason": "Synthetic editorial coverage marker.",
-        "absence_evidence": "work-level-exclusion-passed"
+        "reason": "Synthetic editorial coverage marker."
       },
       {
         "work_id": "beta-racing",
-        "reason": "Synthetic editorial coverage marker.",
-        "absence_evidence": "work-level-exclusion-passed"
+        "reason": "Synthetic editorial coverage marker."
       }
     ]
   },
@@ -1599,7 +1592,7 @@
     "cold_start": false,
     "eligible_candidates": 25,
     "excluded": {
-      "completed": 2
+      "ranked": 2
     },
     "main": [
       {

@@ -381,7 +381,7 @@ pub fn anchors_from_baseline(baseline: &PreferenceBaseline) -> Vec<TasteAnchor> 
             id: anchor.anchor_id.clone(),
             source: AnchorSource::Baseline,
             label: anchor.label.clone(),
-            // Aggregate groups deliberately carry no personal play history.
+            // Optional non-personal defaults never carry play history.
             playtime_minutes: None,
             preference_tags: anchor.preference_tags.clone(),
             enabled: true,

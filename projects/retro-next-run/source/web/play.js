@@ -406,6 +406,26 @@ function events(){
     }else if(["set-state","toggle-owned"].includes(b?.dataset.action))changeState(b);
   });
   window.addEventListener("popstate",syncDetail);
+  let externalSync=0;
+  window.addEventListener("storage",event=>{
+    if(event.key!=="retro-next-run.recommendations.v1")return;
+    if(event.newValue===null){
+      try{sessionStorage.removeItem("retro-next-run.scope");}catch{}
+      window.location.reload();return;
+    }
+    const ticket=++externalSync;
+    (async()=>{
+      await readLibrary();await readDevice();health=await engine.health();
+      if(ticket!==externalSync)return;
+      if(scope==="device"&&!health.device_loaded)scope="discover";
+      document.querySelectorAll("[data-scope]").forEach(tab=>{
+        const selected=tab.dataset.scope===scope;tab.setAttribute("aria-selected",String(selected));tab.tabIndex=selected?0:-1;
+        if(selected)$("recommendations").setAttribute("aria-labelledby",tab.id);
+      });
+      libraryView(page);await refresh();
+      if(ticket===externalSync&&active){const item=library.get(active);if(item)showDetail(item.work);}
+    })().catch(error=>showNotice("Local data changed in another tab; reload to synchronise. "+error.message,"error"));
+  });
   window.addEventListener("keydown",e=>{
     if(e.ctrlKey||e.metaKey||e.altKey||e.target.matches("input,textarea,select")||document.querySelector("dialog[open]"))return;
     if(e.key==="/"){e.preventDefault();$("library").scrollIntoView();$("library-search").focus({preventScroll:true});}
@@ -431,8 +451,8 @@ async function mount(client,h){
   $("library-genre").append(...genres.map(g=>new Option(human(g),g)));
   $("game-count").textContent=num(library.size)+" titles";
   $("system-count").textContent=systems.length+" platforms";
-  $("evidence-chip").textContent=profile.baseline?"Starting preferences":"Local preferences";
-  $("taste-profile").append(el("p",{text:profile.baseline?"Your first picks use a mix of Steam tags from the roguelite project. Rank retro games to personalise the order.":profile.summary}),
+  $("evidence-chip").textContent=profile.baseline?"Saved starting preferences":profile.anchors.length?"Local preferences":"Neutral start";
+  $("taste-profile").append(el("p",{text:profile.baseline?"Previously saved starting preferences remain only in this browser. Rank retro games to personalise the order.":profile.anchors.length?profile.summary:"Neutral start: no personal preference profile is built in. Public game features and your session choices drive initial picks; Retro tiers can personalise them."}),
     el("div",{class:"chips"},profile.anchors.map(a=>chip(a.label))),
     el("p",{text:"Discover leaves out games on your device or marked as owned. Shuffle skips a game until you change the filters. Session time is a guide to a sitting, not a completion estimate."}),
     el("a",{class:"button button--primary",href:"./tiers.html",text:"Rank games"}));

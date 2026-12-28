@@ -6,7 +6,7 @@
 |---|---|---|
 | `data/retro-catalogue.json` | **Public** | Generic canonical works, releases, original editorial mechanics/descriptions, taxonomy and filtered discovery references. No device entries or Steam hours. |
 | `data/demo.json` | **Public** | Entirely fictional taste anchors for the reproducible synthetic evaluation, not the normal first-run baseline. |
-| `data/preference-baseline.json` | **Public** | Aggregate Steam-derived generic tag groups only. No titles, app IDs, playtimes, tiers, paths, or raw rows. |
+| `data/preference-baseline.json` | **Public** | Neutral empty-anchor cold-start configuration. Not derived from any personal history, ownership or device. |
 | `data/device-library.json` | **Private input** | Existing filename-only scan. Never publish. |
 | `data/steam-library.json` | **Private output** | Per-app playtime and rich Steam tag evidence. Never publish. |
 | `private/device-resolution.json` | **Private output** | Exact filename/DAT joins, variant information and work-level exclusion tokens. Never publish. |
@@ -44,7 +44,7 @@ python3 tools/validate_data.py
 
 To regenerate a private upload CSV, add `--library-csv /private/path/to/retro-library.csv` to the builder and validator. Its exact columns are `title,platform,filename,relative_path,work_id`. Every source path is preserved. Resolved entries receive `canonical_work_id`; unresolved entries retain an intentionally blank ID. The Type-0 review is the sole source-title canonicalization override.
 
-The builder defaults to the private `data/device-library.json`. `--no-device` creates generic works but marks every discovery candidate `not-evaluated-no-device-input`; do not describe those candidates as absent. There are no wall-clock timestamps in generated JSON. Identical inputs produce byte-identical, sorted, indented UTF-8 JSON.
+The optional private device input creates only private runtime evidence. `--no-device` skips that private resolution. In either mode, public discovery is the same generic full pool and contains no ownership, presence or absence signal. Device exclusions are applied locally at runtime. There are no wall-clock timestamps in generated JSON. Identical inputs produce byte-identical, sorted, indented UTF-8 JSON.
 
 The Rust runtime needs neither Python nor network access. Only the public JSON files should be embedded in a public binary.
 
@@ -74,12 +74,12 @@ If migration cannot validate, bootstrap still succeeds with `restore_unaffected_
   anchors: [{
     anchor_id: string,          // unique baseline:* namespace
     label: string,              // generic preference-group label
-    preference_tags: string[]   // generic aggregate Steam tags only
+    preference_tags: string[]   // optional non-personal editorial defaults; production has no anchors
   }]
 }
 ```
 
-`anchors_from_baseline` converts these to enabled `AnchorSource::Baseline` anchors with `playtime_minutes: null` and no global median. This is automatic cross-era evidence, not private Steam history, a rating, or a retro tier. Existing restored private state is not overwritten. Synthetic `demo.json` remains isolated for evaluation.
+`anchors_from_baseline` supports explicitly non-personal defaults with `playtime_minutes: null` and no global median, but the production `anchors` array is empty. New users therefore receive the existing neutral cold start based on public metadata and session filters. Existing restored state is not overwritten, and deletion returns to this neutral state. Synthetic `demo.json` remains isolated for evaluation.
 
 ## `retro-catalogue.json`: exact schema
 
@@ -210,12 +210,11 @@ A global alias that maps to multiple works fails closed. Platform/region-scoped 
 {
   work_id: string,
   reason: string,
-  language_note?: string,
-  absence_evidence: "work-level-exclusion-passed" | "not-evaluated-no-device-input"
+  language_note?: string
 }
 ```
 
-Only `work-level-exclusion-passed` is a verified build-time absence result for the supplied scan. This remains filename-based evidence, not ownership or content proof.
+Discovery is a generic public editorial list. It intentionally has no absence, ownership or device field. Local `present_work_ids`, compilation membership and explicit owned-elsewhere marks are applied by Rust at runtime.
 
 ## `private/device-resolution.json`: exact entry contract
 
@@ -443,7 +442,6 @@ pub struct Discovery {
     pub work_id: String,
     pub reason: String,
     pub language_note: Option<String>,
-    pub absence_evidence: String,
 }
 
 let catalogue: Catalogue = serde_json::from_str(include_str!(
@@ -460,9 +458,10 @@ For a private handheld build, read `private/device-resolution.json` from a user-
 2. Deduplicate recommendations by `canonical_work_id`, not by file, version, compilation or disc. Keep all matching variants as launch/display alternatives.
 3. Preserve translation/hack flags and group `disc_number` values by canonical work. Never launch only disc two as a new recommendation.
 4. Show `resolved_metadata_only` and `unresolved` entries in a review/unknown lane without genres, mechanics or invented recommendations.
-5. Join discovery entries through `works[work_id]`; do not re-run fuzzy matching in Rust. Rebuild after a device scan changes so absence evidence remains current.
-6. Use `present_work_ids` as opaque exclusion tokens. Component IDs may intentionally lack public works.
+5. Join generic discovery entries through `works[work_id]`; do not re-run fuzzy matching in Rust or filter public data using a device scan.
+6. Use `present_work_ids` as local opaque exclusion tokens on every request. Component IDs may intentionally lack public works.
 7. Treat Steam rows as evidence only: null playtime is not zero, tags are not ratings, and no retro tier should be inferred automatically.
-8. Read the local image index by work ID. Use the title if artwork is unavailable.
+8. Exclude every S–F ranked canonical work from Picks without removing it from the library or board; unrank/undo restores normal eligibility.
+9. Read the local image index by work ID. Use the title if artwork is unavailable.
 
 A `OnceLock<Catalogue>` is sufficient for a native runtime; the same JSON can be deserialized directly in WASM. No build script, HTTP client or Python invocation belongs in the runtime engine.

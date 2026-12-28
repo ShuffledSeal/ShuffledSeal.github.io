@@ -233,52 +233,87 @@ fn retro_namespace_is_isolated_and_steam_never_populates_tiers() {
 }
 
 #[test]
-fn direct_tiers_respect_rank_and_left_order() {
+fn ranked_works_leave_every_pick_lane_until_unranked_or_undone() {
     let mut engine = engine_with_device();
-    engine
-        .apply_state_action(StateAction::SetTier {
-            work_id: "beta-shmup".into(),
-            tier: Some(Tier::S),
-            position: Some(0),
-        })
+    let mut request = request();
+    request.include_contrast = true;
+    let baseline = engine.recommend(&request).unwrap();
+    let target = baseline.main[0].work.id.clone();
+    let other = baseline
+        .main
+        .iter()
+        .map(|item| item.work.id.clone())
+        .find(|id| id != &target)
         .unwrap();
     engine
-        .apply_state_action(StateAction::SetTier {
-            work_id: "gamma-shmup".into(),
-            tier: Some(Tier::S),
-            position: Some(1),
+        .apply_state_action(StateAction::Shortlist {
+            work_id: other,
+            value: true,
         })
         .unwrap();
-    engine
-        .apply_state_action(StateAction::SetTier {
-            work_id: "beta-tactics".into(),
-            tier: Some(Tier::A),
-            position: Some(0),
-        })
-        .unwrap();
-    let response = engine.recommend(&request()).unwrap();
-    assert_eq!(
-        &ids(&response)[..3],
-        &["beta-shmup", "gamma-shmup", "beta-tactics"]
-    );
-    assert_eq!(response.main[0].explanation.score.left_to_right_bonus, 0.08);
-    assert_eq!(response.main[1].explanation.score.left_to_right_bonus, 0.04);
+    let work_states = engine.state().work_states.clone();
+    let owned = engine.state().owned_elsewhere.clone();
+    let history = engine.state().history.clone();
+
+    for tier in Tier::ALL {
+        engine
+            .tier_action(retro_next_core::ui::TierAction::Rank {
+                work_id: target.clone(),
+                tier_id: tier,
+            })
+            .unwrap();
+        let response = engine.recommend(&request).unwrap();
+        assert!(!ids(&response).contains(&target.as_str()));
+        assert!(response
+            .contrast
+            .as_ref()
+            .is_none_or(|contrast| contrast.recommendation.work.id != target));
+        assert!(response.excluded.get("ranked").copied().unwrap_or(0) >= 1);
+        assert!(engine.get_tier_board().tiers.iter().any(|board_tier| {
+            board_tier.id == tier && board_tier.items.iter().any(|work| work.id == target)
+        }));
+        assert_eq!(engine.state().work_states, work_states);
+        assert_eq!(engine.state().owned_elsewhere, owned);
+        assert_eq!(&engine.state().history[..history.len()], &history);
+        assert!(engine.state().history[history.len()..]
+            .iter()
+            .all(|event| event.operation == "set_tier" && event.work_id == target));
+    }
 
     engine
-        .apply_state_action(StateAction::SetTier {
-            work_id: "gamma-shmup".into(),
-            tier: Some(Tier::S),
-            position: Some(0),
+        .tier_action(retro_next_core::ui::TierAction::Unrank {
+            work_id: target.clone(),
         })
         .unwrap();
-    assert_eq!(
-        engine.recommend(&request()).unwrap().main[0].work.id,
-        "gamma-shmup"
-    );
+    assert!(ids(&engine.recommend(&request).unwrap()).contains(&target.as_str()));
+
+    engine
+        .tier_action(retro_next_core::ui::TierAction::Rank {
+            work_id: target.clone(),
+            tier_id: Tier::S,
+        })
+        .unwrap();
+    assert!(!ids(&engine.recommend(&request).unwrap()).contains(&target.as_str()));
+    engine
+        .tier_action(retro_next_core::ui::TierAction::Undo)
+        .unwrap();
+    assert!(ids(&engine.recommend(&request).unwrap()).contains(&target.as_str()));
+    engine
+        .tier_action(retro_next_core::ui::TierAction::Redo)
+        .unwrap();
+    assert!(!ids(&engine.recommend(&request).unwrap()).contains(&target.as_str()));
+    engine
+        .tier_action(retro_next_core::ui::TierAction::Undo)
+        .unwrap();
+    assert!(ids(&engine.recommend(&request).unwrap()).contains(&target.as_str()));
+    assert_eq!(engine.state().work_states, work_states);
+    assert_eq!(engine.state().owned_elsewhere, owned);
+    assert_eq!(&engine.state().history[..history.len()], &history);
+    assert!(engine.state().history.len() > history.len());
 }
 
 #[test]
-fn negative_tiers_keep_leftmost_bonus_in_the_intended_direction() {
+fn negative_tiers_stay_on_the_board_but_out_of_picks() {
     let mut engine = engine_with_device();
     for (id, position) in [("beta-shmup", 0), ("gamma-shmup", 1)] {
         engine
@@ -289,21 +324,11 @@ fn negative_tiers_keep_leftmost_bonus_in_the_intended_direction() {
             })
             .unwrap();
     }
-    let mut request = request();
-    request.limit = 100;
-    let response = engine.recommend(&request).unwrap();
-    let first = response
-        .main
-        .iter()
-        .find(|item| item.work.id == "beta-shmup")
-        .unwrap();
-    let second = response
-        .main
-        .iter()
-        .find(|item| item.work.id == "gamma-shmup")
-        .unwrap();
-    assert!((first.explanation.score.retro_utility_r - -0.322).abs() < 1e-12);
-    assert!(first.explanation.score.retro_utility_r > second.explanation.score.retro_utility_r);
+    let response = engine.recommend(&request()).unwrap();
+    assert!(!ids(&response).contains(&"beta-shmup"));
+    assert!(!ids(&response).contains(&"gamma-shmup"));
+    assert_eq!(engine.state().retro_tiers[&Tier::D][0], "beta-shmup");
+    assert_eq!(engine.state().retro_tiers[&Tier::D][1], "gamma-shmup");
 }
 
 #[test]
@@ -337,36 +362,30 @@ fn alpha_with_eight_effective_tiered_works_is_two_thirds() {
 }
 
 #[test]
-fn directly_tiered_candidate_cannot_be_its_own_retro_anchor() {
+fn tiered_candidates_stay_out_but_their_tiers_still_inform_other_picks() {
     let mut engine = engine_with_device();
-    engine
-        .apply_state_action(StateAction::SetTier {
-            work_id: "beta-shmup".into(),
-            tier: Some(Tier::S),
-            position: Some(0),
-        })
-        .unwrap();
-    engine
-        .apply_state_action(StateAction::SetTier {
-            work_id: "alpha-shmup".into(),
-            tier: Some(Tier::A),
-            position: Some(0),
-        })
-        .unwrap();
+    for (id, tier) in [("beta-shmup", Tier::S), ("alpha-shmup", Tier::A)] {
+        engine
+            .apply_state_action(StateAction::SetTier {
+                work_id: id.into(),
+                tier: Some(tier),
+                position: Some(0),
+            })
+            .unwrap();
+    }
     let response = engine.recommend(&request()).unwrap();
-    let item = response
-        .main
-        .iter()
-        .find(|item| item.work.id == "beta-shmup")
-        .unwrap();
-    assert_eq!(item.explanation.score.retro_utility_r, 1.08);
-    assert!(item
+    assert!(!ids(&response).contains(&"beta-shmup"));
+    assert!(!ids(&response).contains(&"alpha-shmup"));
+    assert!(response.main.iter().all(|item| item
         .explanation
         .anchors
         .iter()
-        .all(|anchor| anchor.id != "beta-shmup"));
-    let expected = 2.0 / (3.0_f64.sqrt() * 2.0_f64.sqrt());
-    assert!((item.explanation.score.nearest_retro_similarity.unwrap() - expected).abs() < 1e-12);
+        .all(|anchor| anchor.id != item.work.id)));
+    assert!(response.main.iter().any(|item| item
+        .explanation
+        .anchors
+        .iter()
+        .any(|anchor| anchor.kind == "retro")));
 }
 
 #[test]

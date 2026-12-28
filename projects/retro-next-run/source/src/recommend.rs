@@ -555,24 +555,18 @@ fn candidates(
                 disc_numbers: Vec::new(),
                 device_variant_count: 0,
             },
-            AvailabilityScope::Discover => {
-                let item = &prepared.catalogue.discovery_pool[prepared.discovery[&work.id]];
-                AvailabilityEvidence {
-                    scope,
-                    label: "discover".into(),
-                    evidence: if device.is_none() {
-                        "No device is currently loaded; catalogue absence evidence is not a current work-level absence assertion.".into()
-                    } else {
-                        match item.absence_evidence {
-                            AbsenceEvidence::WorkLevelExclusionPassed => "Build-time work-level exclusion passed across platforms and collections; rechecked against loaded presence tokens.".into(),
-                            AbsenceEvidence::NotEvaluatedNoDeviceInput => "Discovery candidate; absence was not evaluated by the catalogue build, but loaded presence tokens were rechecked.".into(),
-                        }
-                    },
-                    regions: Vec::new(),
-                    disc_numbers: Vec::new(),
-                    device_variant_count: 0,
-                }
-            }
+            AvailabilityScope::Discover => AvailabilityEvidence {
+                scope,
+                label: "discover".into(),
+                evidence: if device.is_none() {
+                    "Generic discovery candidate; no local library exclusion is applied because no device library is loaded.".into()
+                } else {
+                    "Generic discovery candidate; local device and owned-elsewhere exclusions were applied in this browser.".into()
+                },
+                regions: Vec::new(),
+                disc_numbers: Vec::new(),
+                device_variant_count: 0,
+            },
         };
         selected.insert(
             work.id.clone(),
@@ -601,6 +595,12 @@ fn eligibility(
     let work = &prepared.catalogue.works[candidate.work_index];
     if prepared.features[candidate.work_index].is_empty() {
         return Err("unknown_features");
+    }
+    // Any explicit Retro Tier is a deliberate ranking, not a request to see the
+    // same work again in Picks. The work remains in the library and tier board,
+    // and its tier still contributes to the local preference profile.
+    if direct_tier(state, &work.id).is_some() {
+        return Err("ranked");
     }
     match state
         .work_states
@@ -912,9 +912,14 @@ fn score_candidate(
         caveats.push("On-device evidence is filename-only and is not purchase ownership.".into());
     }
     if candidate.availability.scope == AvailabilityScope::Discover
-        && candidate.availability.evidence.starts_with("No device")
+        && candidate
+            .availability
+            .evidence
+            .starts_with("Generic discovery candidate; no local library")
     {
-        caveats.push("Discovery absence is not currently verified without a loaded device.".into());
+        caveats.push(
+            "No device library is loaded; only generic discovery candidates are shown.".into(),
+        );
     }
 
     let order_score = match_index;
@@ -1082,9 +1087,9 @@ fn diversify(items: Vec<Scored>, limit: usize, use_mmr: bool) -> Vec<Scored> {
     if !use_mmr {
         return ranked.into_iter().take(limit).collect();
     }
-    // Direct placements are not reordered by MMR: explicit tier and left order
-    // remain authoritative. MMR only diversifies the unranked recommendation
-    // head; negative direct tiers are appended after strong unranked fits.
+    // Ranked works are filtered by eligibility before this stage. The legacy
+    // direct-placement branches remain inert for Picks; MMR diversifies only
+    // the eligible unranked recommendation head.
     let mut output = Vec::new();
     let mut remaining = Vec::new();
     let mut negative = Vec::new();

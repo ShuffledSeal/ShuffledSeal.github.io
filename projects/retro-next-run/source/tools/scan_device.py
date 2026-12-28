@@ -8,8 +8,8 @@ roots are traversed; media, Android, firmware, save, and trash locations are
 excluded.
 
 Run from any directory:
-    python3 tools/scan_device.py
-    python3 tools/scan_device.py --output data/device-library.json
+    python3 tools/scan_device.py --base-url 'mtp:/your-private-device-root'
+    python3 tools/scan_device.py --base-url 'mtp:/your-private-device-root' --output data/device-library.json
 """
 
 from __future__ import annotations
@@ -26,7 +26,6 @@ from datetime import datetime, timezone
 from pathlib import Path, PurePosixPath
 from typing import Iterable
 
-DEFAULT_BASE_URL = "mtp:/Retroid Pocket Flip2/SanDisk SD card"
 DEFAULT_OUTPUT = Path(__file__).resolve().parents[1] / "data" / "device-library.json"
 ARCHIVE_EXTENSIONS = {".zip", ".7z", ".rar"}
 SYSTEM_ORDER = ["snes", "gbc", "gba", "psp", "psx", "gc", "doom", "mame2003plus"]
@@ -521,8 +520,8 @@ def scan_library(kioclient: str, base_url: str, timeout: float) -> tuple[list[di
     entries.sort(key=lambda item: (order.get(item["system"], 999), item["relative_path"].casefold()))
     scan = {
         "base_url": base_url,
-        "device": "Retroid Pocket Flip2",
-        "volume": "SanDisk SD card",
+        "device": "User-supplied MTP device",
+        "volume": "User-supplied MTP root",
         "method": "kioclient ls/stat only; filenames and directory metadata, no file-content access",
         "requested_roots": [spec.directory for spec in ROOT_SPECS if spec.requested],
         "scanned_roots": [spec.directory for spec in specs],
@@ -667,7 +666,7 @@ def build_document(entries: list[dict], scan: dict) -> dict:
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--base-url", default=DEFAULT_BASE_URL, help="MTP URL for the SD-card root")
+    parser.add_argument("--base-url", required=True, help="Private local MTP URL for the library root; never committed")
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT, help="Local JSON output path")
     parser.add_argument("--kioclient", default="kioclient", help="kioclient executable name or path")
     parser.add_argument("--timeout", type=float, default=45.0, help="Timeout in seconds for each read-only KIO call")

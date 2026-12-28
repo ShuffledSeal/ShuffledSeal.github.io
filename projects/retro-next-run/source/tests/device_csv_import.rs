@@ -5,7 +5,7 @@ use retro_next_core::device_import::{
 use retro_next_core::evaluation::{synthetic_catalogue, synthetic_device};
 use retro_next_core::scanner::resolve_snapshot;
 use retro_next_core::ui::{ImportStatus, PlayRequest, PlayScope};
-use retro_next_core::{AnchorSource, DeviceStatus, Engine, Tier};
+use retro_next_core::{DeviceStatus, Engine, Tier};
 use std::path::Path;
 
 const VALID_CSV: &str = include_str!("fixtures/device/valid-quoted.csv");
@@ -204,22 +204,24 @@ fn failed_csv_preserves_valid_device_state_and_removal_preserves_tiers() {
 }
 
 #[test]
-fn public_baseline_is_aggregate_tag_only_and_native_psp_lane_is_not_empty() {
+fn public_baseline_is_neutral_and_cold_start_recommendations_remain_available() {
     let mut engine =
         Engine::from_catalogue_json(include_str!("../data/retro-catalogue.json")).unwrap();
     engine
         .load_preference_baseline_json(include_str!("../data/preference-baseline.json"))
         .unwrap();
-    assert!(engine.health().preference_baseline);
-    assert!(engine.state().taste_anchors.iter().all(|anchor| {
-        anchor.source == AnchorSource::Baseline
-            && anchor.id.starts_with("baseline:")
-            && anchor.playtime_minutes.is_none()
-            && anchor.global_median_minutes.is_none()
-    }));
+    assert!(!engine.health().preference_baseline);
+    assert!(engine.state().taste_anchors.is_empty());
     let encoded = include_str!("../data/preference-baseline.json");
     assert!(!encoded.contains("playtime_minutes"));
     assert!(!encoded.contains("relative_path"));
+    let response = engine
+        .get_recommendations(&PlayRequest {
+            scope: PlayScope::Discover,
+            ..PlayRequest::default()
+        })
+        .unwrap();
+    assert!(response.top.is_some());
 }
 
 #[test]
@@ -303,7 +305,7 @@ fn old_2026_resolution_migrates_atomically_with_exact_alias_and_state_parity() {
     restored.restore_local_data(&old_json).unwrap();
     assert_eq!(restored.export_state_json().unwrap(), expected_state);
     let device = restored.device().unwrap();
-    assert_eq!(device.catalogue_revision, "2026-12-28");
+    assert_eq!(device.catalogue_revision, catalogue.catalogue_revision);
     assert_eq!(device.entries.len(), 4);
     let corrected = device
         .entries
@@ -317,7 +319,7 @@ fn old_2026_resolution_migrates_atomically_with_exact_alias_and_state_parity() {
     );
     let migration = restored.health().device_migration.unwrap();
     assert_eq!(migration.from_revision, "2026-12-27");
-    assert_eq!(migration.to_revision, "2026-12-28");
+    assert_eq!(migration.to_revision, catalogue.catalogue_revision);
     assert_eq!(
         (migration.files, migration.resolved, migration.unknown),
         (4, 4, 0)
@@ -390,9 +392,9 @@ fn old_2026_resolution_migrates_atomically_with_exact_alias_and_state_parity() {
     assert_eq!(original.export_local_data().unwrap().json, original_backup);
 }
 
-/// Opt-in local-only verification. No private path or row is compiled into the
-/// test binary or public fixtures. Set RETRO_TEST_DEVICE_CSV to the audited
-/// 1126-row file; optional JSON/RESOLUTION variables check those actual files.
+/// Opt-in local-only verification. No private path, row, digest or inventory
+/// total is compiled into the test binary or public fixtures. Expected counts
+/// are derived at runtime from the explicitly supplied local input.
 #[test]
 fn actual_local_device_files_when_supplied() {
     let Some(csv_path) = std::env::var_os("RETRO_TEST_DEVICE_CSV") else {
@@ -400,18 +402,39 @@ fn actual_local_device_files_when_supplied() {
     };
     let csv_path = Path::new(&csv_path);
     let csv = std::fs::read(csv_path).unwrap();
-    let mut engine =
-        Engine::from_catalogue_json(include_str!("../data/retro-catalogue.json")).unwrap();
+    let catalogue: retro_next_core::Catalogue =
+        serde_json::from_str(include_str!("../data/retro-catalogue.json")).unwrap();
+    let expected_snapshot = snapshot_from_csv(std::str::from_utf8(&csv).unwrap()).unwrap();
+    let expected_resolution = resolve_snapshot(&catalogue, &expected_snapshot).unwrap();
+    let expected_files = expected_snapshot.titles.len();
+    let expected_resolved = expected_resolution
+        .entries
+        .iter()
+        .filter(|entry| entry.canonical_work_id.is_some())
+        .count();
+    let expected_unknown = expected_files - expected_resolved;
+    let expected_added = expected_resolution
+        .entries
+        .iter()
+        .filter(|entry| entry.recommendation_eligible)
+        .filter_map(|entry| entry.catalogue_work_id.as_deref())
+        .collect::<std::collections::BTreeSet<_>>()
+        .len();
+    let mut engine = Engine::from_catalogue(catalogue.clone()).unwrap();
     engine
         .load_preference_baseline_json(include_str!("../data/preference-baseline.json"))
         .unwrap();
     let preview = engine
         .preview_device_import_bytes(&csv, csv_path.file_name().and_then(|name| name.to_str()));
-    assert_eq!(preview.status, ImportStatus::Ready, "{:?}", preview.errors);
-    assert_eq!(preview.summary.accepted, Some(1126));
-    assert_eq!(preview.summary.resolved, Some(1113));
-    assert_eq!(preview.summary.unknown, Some(13));
-    assert_eq!(preview.summary.added, 249);
+    assert_eq!(
+        preview.status,
+        ImportStatus::Ready,
+        "local CSV validation failed"
+    );
+    assert_eq!(preview.summary.accepted, Some(expected_files));
+    assert_eq!(preview.summary.resolved, Some(expected_resolved));
+    assert_eq!(preview.summary.unknown, Some(expected_unknown));
+    assert_eq!(preview.summary.added, expected_added);
     engine.commit_import(&preview.preview_id).unwrap();
     let psp = engine
         .get_recommendations(&PlayRequest {
@@ -423,16 +446,12 @@ fn actual_local_device_files_when_supplied() {
         .unwrap();
     assert!(psp.top.is_some());
     assert_eq!(psp.contenders.len(), 3);
+    assert!(psp.scope_notice.contains("Sony PlayStation Portable files"));
+    assert!(psp.scope_notice.contains("public catalogue joins"));
     assert!(psp
         .scope_notice
-        .contains("114 Sony PlayStation Portable files"));
-    assert!(psp.scope_notice.contains("40 public catalogue joins"));
-    assert!(psp
-        .scope_notice
-        .contains("74 metadata-only/modified identities"));
-    assert!(psp
-        .scope_notice
-        .contains("39 unique curated eligible works"));
+        .contains("metadata-only/modified identities"));
+    assert!(psp.scope_notice.contains("unique curated eligible works"));
     assert!(psp.top.iter().chain(&psp.contenders).all(|pick| {
         pick.work
             .releases
@@ -450,12 +469,13 @@ fn actual_local_device_files_when_supplied() {
         .unwrap();
     migrated.restore_local_data(&old.to_string()).unwrap();
     let report = migrated.health().device_migration.unwrap();
-    assert_eq!((report.files, report.unknown), (1126, 13));
     assert_eq!(
-        (report.from_revision.as_str(), report.to_revision.as_str()),
-        ("2026-12-27", "2026-12-28")
+        (report.files, report.unknown),
+        (expected_files, expected_unknown)
     );
-    assert_eq!(migrated.device().unwrap().entries.len(), 1126);
+    assert_eq!(report.from_revision, "2026-12-27");
+    assert_eq!(report.to_revision, catalogue.catalogue_revision);
+    assert_eq!(migrated.device().unwrap().entries.len(), expected_files);
     assert!(migrated
         .get_recommendations(&PlayRequest {
             scope: PlayScope::Device,
@@ -488,10 +508,9 @@ fn actual_local_device_files_when_supplied() {
         assert_eq!(
             preview.status,
             ImportStatus::Ready,
-            "{variable}: {:?}",
-            preview.errors
+            "{variable}: local validation failed"
         );
-        assert_eq!(preview.summary.accepted, Some(1126));
+        assert_eq!(preview.summary.accepted, Some(expected_files));
         local.commit_import(&preview.preview_id).unwrap();
         let psp = local
             .get_recommendations(&PlayRequest {

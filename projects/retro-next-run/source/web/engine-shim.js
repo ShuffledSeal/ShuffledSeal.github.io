@@ -40,16 +40,19 @@ export async function createEngine(host) {
   let repairSnapshot = null;
   let repairError = null;
   let saved = null;
+  let lastStorageValue = null;
+  const pendingStorage = new Map();
   try {
     saved = host.storage.getItem(RETRO_STORAGE_KEY);
   } catch (error) {
     storageError = retroError(error, "Browser storage could not be read.");
   }
+  lastStorageValue = saved;
   if (saved !== null) {
     try {
       raw.restore_local_data(saved);
-      // Migrate a first-run synthetic-demo snapshot to the automatic public
-      // baseline; never overwrite restored private Steam evidence or device data.
+      // Migrate a first-run synthetic-demo snapshot to the neutral public cold
+      // start; never overwrite restored private Steam evidence or device data.
       if (retroParse(raw.health()).synthetic_demo) raw.load_preference_baseline(baseline);
     } catch (error) {
       // Recovery is a bootstrap state, never a fatal startup error. Keep the
@@ -84,7 +87,9 @@ export async function createEngine(host) {
       // One key makes a state/device/history/tier replacement atomic in
       // localStorage. The value is the same validated backup format exported
       // to users; pending preview handles are deliberately not serialized.
-      host.storage.setItem(RETRO_STORAGE_KEY, backupJson());
+      const snapshot = backupJson();
+      host.storage.setItem(RETRO_STORAGE_KEY, snapshot);
+      lastStorageValue = snapshot;
       storageError = null;
     } catch (error) {
       storageError = retroError(error, "Browser storage could not save this change.");
@@ -115,9 +120,10 @@ export async function createEngine(host) {
   }
 
   function restoreSnapshot(snapshot) {
+    pendingStorage.clear();
     if (snapshot === null) {
-      // Another page may have performed a full deletion. Rehydrate the public
-      // demo rather than resurrecting stale private state on the next save.
+      // Another page may have performed a full deletion. Restore the neutral
+      // cold start rather than resurrecting stale private state on the next save.
       raw.delete_all_local_data();
       raw.load_preference_baseline(baseline);
     } else {
@@ -131,9 +137,18 @@ export async function createEngine(host) {
       if (latest !== repairSnapshot) {
         throw new Error("Saved recovery data changed in another tab. Reload before repairing; no local data was overwritten.");
       }
-      return;
+      return latest;
     }
-    if (latest !== backupJson()) restoreSnapshot(latest);
+    if (latest !== lastStorageValue || (latest !== null && latest !== backupJson())) {
+      restoreSnapshot(latest);
+    }
+    lastStorageValue = latest;
+    return latest;
+  }
+
+  function rememberPreview(preview, snapshot) {
+    if (preview?.preview_id) pendingStorage.set(preview.preview_id, snapshot);
+    return preview;
   }
 
   function repairMutation(operation) {
@@ -159,6 +174,11 @@ export async function createEngine(host) {
       updateStorageHealth();
       throw repairError;
     }
+  }
+
+  function readCurrent(method, ...args) {
+    refreshFromStorage();
+    return read(method, ...args);
   }
 
   function mutateCurrent(method, ...args) {
@@ -190,21 +210,24 @@ export async function createEngine(host) {
     return mutateCurrent(method, ...args);
   }
 
-  function mutatePending(method, ...args) {
-    // Restoring would correctly invalidate the opaque handle, so a stale
-    // preview must instead be reviewed again against the newer committed data.
-    if (storedSnapshot() !== backupJson()) {
+  function mutatePending(method, previewId) {
+    // Compare with the exact storage token seen by this preview. Null is a valid
+    // token for an unsaved neutral first run; a cross-tab deletion after a real
+    // saved state is still rejected instead of resurrecting private data.
+    if (!pendingStorage.has(previewId) || storedSnapshot() !== pendingStorage.get(previewId)) {
       throw new Error("Local data changed in another tab. Create and review a new preview before committing.");
     }
-    return mutateCurrent(method, ...args);
+    const result = mutateCurrent(method, previewId);
+    pendingStorage.delete(previewId);
+    return result;
   }
 
   updateStorageHealth();
   if (storageError === null) {
     try {
-      // This also verifies writability. A restored value is written back only
-      // after full Rust validation; failure leaves the saved key untouched.
-      persist();
+      // Existing valid state is written back only after full Rust validation.
+      // A neutral first run stays in memory until the user saves a real change.
+      if (saved !== null) persist();
     } catch {
       // Storage-less browsing remains available. health() reports the failure
       // and every later action still requires a successful save.
@@ -245,12 +268,12 @@ export async function createEngine(host) {
       })();
     },
 
-    getPlatforms() { return read("get_platforms"); },
-    getWork(workId) { return read("get_work", workId); },
-    getTasteProfile() { return read("get_taste_profile"); },
-    getLibrary(request) { return read("get_library", JSON.stringify(request)); },
+    getPlatforms() { return readCurrent("get_platforms"); },
+    getWork(workId) { return readCurrent("get_work", workId); },
+    getTasteProfile() { return readCurrent("get_taste_profile"); },
+    getLibrary(request) { return readCurrent("get_library", JSON.stringify(request)); },
     getRecommendations(request) {
-      return read("get_recommendations", JSON.stringify({
+      return readCurrent("get_recommendations", JSON.stringify({
         ...request,
         day_key: host.clock.dayKey(),
       }));
@@ -258,47 +281,49 @@ export async function createEngine(host) {
     setWorkState(workId, state) { return mutate("set_work_state", workId, JSON.stringify(state)); },
     setOwnedElsewhere(workId, value) { return mutate("set_owned_elsewhere", workId, Boolean(value)); },
 
-    getTierBoard() { return read("get_tier_board"); },
-    getTierPool(request) { return read("get_tier_pool", JSON.stringify(request)); },
+    getTierBoard() { return readCurrent("get_tier_board"); },
+    getTierPool(request) { return readCurrent("get_tier_pool", JSON.stringify(request)); },
     tierAction(action) { return mutate("tier_action", JSON.stringify(action)); },
     previewTierImport(json) {
       // A preview is side-effect free with respect to committed data, though
       // its opaque single-use handle intentionally lives only in memory.
-      refreshFromStorage();
-      return read("preview_tier_import", json);
+      const snapshot = refreshFromStorage();
+      return rememberPreview(read("preview_tier_import", json), snapshot);
     },
     commitTierImport(previewId) { return mutatePending("commit_tier_import", previewId); },
-    exportTiers() { return read("export_tiers"); },
+    exportTiers() { return readCurrent("export_tiers"); },
 
     previewSteamImport(input) {
-      refreshFromStorage();
-      return read(
+      const snapshot = refreshFromStorage();
+      return rememberPreview(read(
         "preview_steam_import_named",
         input.wide_csv,
         input.hours_csv,
         input.wide_filename || null,
         input.hours_filename || null,
-      );
+      ), snapshot);
     },
     previewDeviceImport(input) {
-      refreshFromStorage();
+      const snapshot = refreshFromStorage();
       if (input.bytes) {
-        return read("preview_device_import_bytes", input.bytes, input.filename || null);
+        return rememberPreview(read("preview_device_import_bytes", input.bytes, input.filename || null), snapshot);
       }
       // Compatibility for older hosts/tests; production sends raw bytes so
       // Rust can validate UTF-8 without File.text() replacement characters.
-      return read("preview_device_import", input.json);
+      return rememberPreview(read("preview_device_import", input.json), snapshot);
     },
     importDevice(input) {
       // One user action, but still the same Rust validation and atomic commit.
       // No pending confirmation or private preview maze is exposed by the UI.
-      refreshFromStorage();
-      const preview = read("preview_device_import_bytes", input.bytes, input.filename || null);
+      const snapshot = refreshFromStorage();
+      const preview = rememberPreview(read("preview_device_import_bytes", input.bytes, input.filename || null), snapshot);
       if (preview.status !== "ready") {
         throw new Error((preview.errors || []).join(" ") || "The handheld CSV is invalid; your previous library is unchanged.");
       }
       if (repairSnapshot !== null) {
-        return repairMutation(() => retroParse(raw.commit_import(preview.preview_id)));
+        const result = repairMutation(() => retroParse(raw.commit_import(preview.preview_id)));
+        pendingStorage.delete(preview.preview_id);
+        return result;
       }
       return mutatePending("commit_import", preview.preview_id);
     },
@@ -316,7 +341,7 @@ export async function createEngine(host) {
     commitImport(previewId) { return mutatePending("commit_import", previewId); },
     getImportHistory() { return read("get_import_history"); },
 
-    exportLocalData() { return read("export_local_data"); },
+    exportLocalData() { return readCurrent("export_local_data"); },
     resetRecommendations() { return mutate("reset_recommendations"); },
     deleteAllLocalData() {
       const before = backupJson();
@@ -325,14 +350,16 @@ export async function createEngine(host) {
         previousKeys = host.storage.keys().map((key) => [key, host.storage.getItem(key)]);
         retroParse(raw.delete_all_local_data());
         for (const key of host.storage.keys()) host.storage.removeItem(key);
+        pendingStorage.clear();
+        lastStorageValue = null;
         repairSnapshot = null;
         repairError = null;
         // Full deletion leaves no storage key, not even a fresh backup. The
-        // public synthetic demo is in memory and is recreated on next load.
+        // neutral cold start is held in memory and recreated on next load.
         raw.load_preference_baseline(baseline);
         storageError = null;
         updateStorageHealth();
-        return { message: "All Retro Next Run local data was deleted. The public synthetic demo is active again." };
+        return { message: "All Retro Next Run local data was deleted. Neutral local recommendations are active." };
       } catch (error) {
         try {
           raw.restore_local_data(before);

@@ -75,6 +75,7 @@ rm -rf -- "$OUTPUT"
 mkdir -p "$OUTPUT/assets/data" "$OUTPUT/assets/engine"
 
 cp -- "$ROOT"/web/index.html "$ROOT"/web/tiers.html "$ROOT"/web/data.html "$OUTPUT"/
+cp -- "$ROOT"/PRIVACY.md "$OUTPUT"/PRIVACY.md
 cp -- "$ROOT"/web/app.js "$ROOT"/web/engine.js "$ROOT"/web/ui.js "$ROOT"/web/play.js "$ROOT"/web/tiers.js "$ROOT"/web/gallery.js "$OUTPUT"/
 cp -R -- "$ART" "$OUTPUT/art"
 cp -R -- "$ROOT/static/." "$OUTPUT/assets/"
@@ -91,7 +92,15 @@ for file in index.html tiers.html data.html; do
   grep -q 'id="retry-engine"' "$OUTPUT/$file"
   grep -q 'id="live-region"' "$OUTPUT/$file"
   grep -q 'href="./assets/styles.css"' "$OUTPUT/$file"
+  grep -q 'http-equiv="Content-Security-Policy"' "$OUTPUT/$file"
+  grep -q "connect-src 'self'" "$OUTPUT/$file"
+  grep -q "script-src 'self' 'wasm-unsafe-eval'" "$OUTPUT/$file"
+  grep -q 'name="referrer" content="no-referrer"' "$OUTPUT/$file"
 done
+if grep -P '<script(?![^>]*src=)' "$OUTPUT"/*.html; then
+  echo "Inline bootstrap must be removed or explicitly hashed before enforcing CSP" >&2
+  exit 4
+fi
 grep -q 'id="recommendation-content"' "$OUTPUT/index.html"
 grep -q 'id="tiers-board"' "$OUTPUT/tiers.html"
 grep -q 'id="import-preview"' "$OUTPUT/data.html"
@@ -99,7 +108,8 @@ grep -q 'ENGINE_API_VERSION = 3' "$OUTPUT/engine.js"
 grep -q 'retro-next-run.' "$OUTPUT/engine.js"
 jq -e '.schema_version == "1.0" and (.works | length > 0)' "$OUTPUT/assets/data/retro-catalogue.json" >/dev/null
 jq -e '.schema_version == "1.0" and .synthetic == true and .anonymised == true' "$OUTPUT/assets/data/demo.json" >/dev/null
-jq -e '.schema_version == "1.0" and .kind == "retro-next-run.preference-baseline" and (.anchors | length > 0) and ([.anchors[].anchor_id | startswith("baseline:")] | all)' "$OUTPUT/assets/data/preference-baseline.json" >/dev/null
+jq -e '.schema_version == "1.0" and .kind == "retro-next-run.preference-baseline" and .anchors == []' "$OUTPUT/assets/data/preference-baseline.json" >/dev/null
+jq -e '([.discovery_pool[] | has("absence_evidence")] | all | not) and (([.discovery_pool[].work_id] | sort) == ([.works[] | select(.recommendation_eligible == true) | .id] | sort))' "$OUTPUT/assets/data/retro-catalogue.json" >/dev/null
 
 if grep -Eiq "<(script|img|iframe|source|link)[^>]+(src|href)=['\"]https?://" "$OUTPUT"/*.html; then
   echo "External executable/image/style hotlink found in HTML" >&2
@@ -131,7 +141,7 @@ fi
 test -f "$OUTPUT/.nojekyll"
 
 printf 'Built %s (%s)\n' "$OUTPUT" "$MODE"
-printf 'Public data: %s works; aggregate baseline plus synthetic evaluation demo.\n' "$(jq '.works | length' "$OUTPUT/assets/data/retro-catalogue.json")"
+printf 'Public data: %s works; neutral cold start plus synthetic evaluation demo.\n' "$(jq '.works | length' "$OUTPUT/assets/data/retro-catalogue.json")"
 if [[ "$MODE" == ui-test ]]; then
   echo 'UI-test output has no engine and no mock; intercept retro_engine_v3.js in the test runner.'
 fi

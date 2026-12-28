@@ -56,7 +56,7 @@ export async function loadGuide(){
     if(e.target.closest("[data-credits]"))credits();
   });
   try{
-    const res=await fetch("./art/index.json");
+    const res=await fetch("./art/index.json",{credentials:"same-origin",referrerPolicy:"no-referrer"});
     if(!res.ok)throw Error("Game guide unavailable");
     for (const [key,data] of Object.entries(await res.json())) index.set(key,data);
   }catch(err){
@@ -64,7 +64,11 @@ export async function loadGuide(){
     console.warn(err);
   }
 }
-export const external = (text,url,ic="external")=>el("a",{class:"text-link",href:url,rel:"noopener noreferrer",target:"_blank"},[text,icon(ic)]);
+export const external = (text,url,ic="external")=>{
+  const target=new URL(url,document.baseURI);
+  if(target.protocol!=="https:")throw Error("Only HTTPS reference links are allowed");
+  return el("a",{class:"text-link",href:target.href,rel:"noopener noreferrer",referrerpolicy:"no-referrer",target:"_blank"},[text,icon(ic)]);
+};
 function credits(){
   const dlg=el("dialog",{class:"dialog utility","aria-label":"Art and data credits"});
   dlg.append(action("Close","x","icon-button close",()=>dlg.close()),
@@ -74,7 +78,7 @@ function credits(){
     el("p",{text:"Studio, publisher, maximum player counts, ratings and reference links come from platform records in the LaunchBox Games Database (27 December 2026). Ratings are community averages out of five. Player counts may include alternating turns or linked systems."}),
     external("LaunchBox Games Database","https://gamesdb.launchbox-app.com/"),
     el("p",{text:"Release years can vary by region. The guide uses the listed system’s year. Session suggestions are editorial estimates. Match scores come from the local recommendation engine."}),
-    el("a",{class:"text-link",href:"./art/credits.json",target:"_blank",text:"Image sources by game ↗"}));
+    el("a",{class:"text-link",href:"./art/credits.json",target:"_blank",rel:"noopener noreferrer",referrerpolicy:"no-referrer",text:"Image sources by game ↗"}));
   document.body.append(dlg);dlg.addEventListener("close",()=>dlg.remove(),{once:true});dlg.showModal();
 }
 
@@ -85,7 +89,7 @@ function readPack(name) {
   if(packs.has(name)){
     const p=packs.get(name);packs.delete(name);packs.set(name,p);return p;
   }
-  const promise=fetch("./art/"+name+".bin").then(res=>{
+  const promise=fetch("./art/"+name+".bin",{credentials:"same-origin",referrerPolicy:"no-referrer"}).then(res=>{
     if(!res.ok)throw Error("Missing artwork");
     return res.arrayBuffer();
   }).catch(err=>{packs.delete(name);throw err;});

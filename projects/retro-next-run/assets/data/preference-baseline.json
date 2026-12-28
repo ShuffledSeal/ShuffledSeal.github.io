@@ -1,47 +1,6 @@
 {
   "schema_version": "1.0",
   "kind": "retro-next-run.preference-baseline",
-  "notice": "Aggregate Steam-derived preference groups from the existing local/published roguelite evidence. This public snapshot contains only generic tag names: no game titles, app IDs, playtimes, ratings, tiers, filenames or raw library rows. Playtime is unreported.",
-  "anchors": [
-    {
-      "anchor_id": "baseline:exploration",
-      "label": "Exploration and atmospheric discovery",
-      "preference_tags": ["exploration", "metroidvania", "open world"]
-    },
-    {
-      "anchor_id": "baseline:role-playing",
-      "label": "Role-playing and tactical decisions",
-      "preference_tags": ["rpg", "action rpg", "jrpg", "turn-based strategy", "tactical rpg"]
-    },
-    {
-      "anchor_id": "baseline:arcade-action",
-      "label": "Arcade action and score chasing",
-      "preference_tags": ["shoot 'em up", "bullet hell", "shooter", "arcade", "replay value"]
-    },
-    {
-      "anchor_id": "baseline:platform-puzzle",
-      "label": "Platforming and puzzles",
-      "preference_tags": ["platformer", "precision platformer", "puzzle"]
-    },
-    {
-      "anchor_id": "baseline:cooperative",
-      "label": "Cooperative play",
-      "preference_tags": ["co-op", "local co-op", "online co-op", "co-op campaign"]
-    },
-    {
-      "anchor_id": "baseline:survival",
-      "label": "Survival and resource management",
-      "preference_tags": ["survival", "survival horror", "resource management"]
-    },
-    {
-      "anchor_id": "baseline:systems",
-      "label": "Systemic and immersive play",
-      "preference_tags": ["immersive sim", "stealth", "sandbox"]
-    },
-    {
-      "anchor_id": "baseline:varied-action",
-      "label": "Varied action and friendly competition",
-      "preference_tags": ["beat 'em up", "fighting", "racing", "action rpg"]
-    }
-  ]
+  "notice": "Neutral cold start: no preference anchors are built in. This file is not derived from any Steam history, device inventory, ownership record, playtime, or other personal data. First-run recommendations use public game metadata and the selected session filters; local Retro tier choices can personalise them later.",
+  "anchors": []
 }

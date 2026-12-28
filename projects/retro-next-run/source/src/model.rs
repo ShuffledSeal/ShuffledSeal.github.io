@@ -150,14 +150,6 @@ pub struct Discovery {
     pub reason: String,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub language_note: Option<String>,
-    pub absence_evidence: AbsenceEvidence,
-}
-
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(rename_all = "kebab-case")]
-pub enum AbsenceEvidence {
-    WorkLevelExclusionPassed,
-    NotEvaluatedNoDeviceInput,
 }
 
 /// Filename-only scanner input. This is deliberately separate from resolved,
@@ -368,8 +360,8 @@ pub struct DemoAnchor {
     pub preference_tags: Vec<String>,
 }
 
-/// Public, aggregate Steam-derived preference evidence. It deliberately has no
-/// game names, app IDs, playtimes or library rows.
+/// Public neutral-start configuration. The production baseline has no anchors;
+/// personal history, ownership and device evidence never supply public defaults.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct PreferenceBaseline {
     pub schema_version: String,

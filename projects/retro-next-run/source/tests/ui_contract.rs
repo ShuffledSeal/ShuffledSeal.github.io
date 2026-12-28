@@ -521,7 +521,10 @@ fn catalogue_reload_is_atomic_and_preserves_committed_evidence_rules() {
     let health = engine
         .reload_catalogue(include_str!("../data/retro-catalogue.json"), demo_json)
         .unwrap();
-    assert_eq!(engine.catalogue().catalogue_revision, "2026-12-28");
+    assert!(engine
+        .catalogue()
+        .catalogue_revision
+        .starts_with("2026-12-28"));
     assert_eq!(engine.device().unwrap().entries.len(), entries);
     assert_eq!(health.device_migration.unwrap().files, entries);
 }

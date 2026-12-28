@@ -500,7 +500,7 @@ impl Engine {
             warnings.push("Host storage availability is not confirmed; changes are in memory until the adapter persists them.".into());
         }
         if self.device.is_none() {
-            warnings.push("No committed handheld CSV; device lane is empty and discovery absence is not currently verified.".into());
+            warnings.push("No committed handheld CSV; the device lane is empty and Discover uses the generic catalogue without device exclusions.".into());
         }
         if let Some(migration) = &self.device_migration {
             warnings.push(format!(
@@ -670,7 +670,7 @@ impl Engine {
             }).collect(),
             notice: self.demo.as_ref().map(|demo| demo.notice.clone()).unwrap_or_else(|| {
                 if baseline {
-                    "Built-in public preference groups derived from aggregate Steam tags. No game names, app IDs, playtimes or raw Steam rows are included; playtime stays unreported.".into()
+                    "Previously saved public starting preferences remain local. No personal starting profile is included in the current public release.".into()
                 } else if self.state().taste_anchors.is_empty() {
                     "No taste anchors imported. Recommendations use an explicit cold start.".into()
                 } else {

@@ -5,7 +5,7 @@
 - `src/model.rs`: typed catalogue, scanner snapshot, private resolution, Steam,
   demo, user-state, tier, and request schemas.
 - `src/validate.rs`: schema/version, evidence, taxonomy, and fail-closed checks.
-- `src/import.rs`: aggregate baseline/demo anchors and legacy order-independent
+- `src/import.rs`: neutral baseline/demo anchors and legacy order-independent
   10-column hours + 452-column rich Steam merge/diffs.
 - `src/device_import.rs`: raw UTF-8/size checks, strict handheld CSV, scanner and
   existing resolution JSON detection, and scanner-compatible stable IDs.
@@ -36,7 +36,7 @@ let response = engine.recommend(&RecommendationRequest {
 })?;
 ```
 
-Only the public catalogue, aggregate baseline, and synthetic evaluation demo should be embedded in a distributed binary.
+Only the generic public catalogue, neutral empty-anchor configuration, and synthetic evaluation demo should be embedded in a distributed binary.
 Personal CSV, scanner, resolution, and backup data enters at runtime. The native
 example accepts explicit runtime paths:
 
@@ -79,7 +79,7 @@ strings or throw readable errors. Important methods include:
 - `get_recommendations(playRequestJson)` for `{top, contenders, opposite, ...}`;
 - `get_platforms`, `get_work`, `get_taste_profile`, `get_library`,
   `get_tier_board`, `get_tier_pool`, `tier_action`;
-- `load_preference_baseline(baselineJson)` for the automatic tag-only baseline;
+- `load_preference_baseline(baselineJson)` for the neutral cold-start configuration;
 - `preview_steam_import(wideCsv, hoursCsv)` plus named-file compatibility,
   `preview_device_import(scannerJson)`, `preview_device_import_bytes(bytes,
   filename)`, `commit_import(previewId)`, `get_import_history`;
@@ -115,7 +115,7 @@ The shim remains thin:
 
 1. Validate `host.apiVersion === 3` and read only `catalogue`, `baseline`, and
    the synthetic evaluation `demo` through `host.assets.read()`.
-2. Instantiate one raw WASM `Engine`, load the aggregate baseline, restore a
+2. Instantiate one raw WASM `Engine`, load the neutral baseline, restore a
    validated local backup if present, migrate only an old synthetic-demo snapshot,
    and retain the instance for the session. Old device catalogue revisions are
    re-resolved atomically from every stored filename/stable ID; entry-set checks,
@@ -145,7 +145,8 @@ The shim remains thin:
 
 For deletion, call `deleteAllLocalData()` and remove every key exposed by the
 already namespaced `host.storage.keys()`. Do not call origin-wide
-`localStorage.clear()` and do not touch keys outside `retro-next-run.*`.
+`localStorage.clear()` and do not touch keys outside `retro-next-run.*`. The web
+footer action also removes only matching session-storage scope keys.
 `resetRecommendations()` is different: it clears work states/history only and
 preserves tiers, committed scanner evidence, Steam evidence, and import history.
 
@@ -162,7 +163,7 @@ metadata-only and feature-free. It is not a replacement for the offline pinned
 DAT/XML resolver: title-only scanner input cannot recreate exact DAT years or
 private compilation memberships that are absent from the public catalogue.
 Direct CSV can carry an audited non-public canonical ID, but that ID remains
-metadata-only and receives no invented features or eligibility. Current discovery presence tokens are rechecked, but a work
-omitted from the public `discovery_pool` by an earlier build cannot be invented
-back into that pool. Use the offline builder when full metadata fidelity or a
-newly rebuilt discovery pool is required.
+metadata-only and receives no invented features or eligibility. Current local discovery presence tokens are rechecked on every request. Public
+discovery is always the full generic eligible pool and is never filtered by a
+private build. Use the offline builder for full private metadata fidelity, not
+for encoding ownership or absence into public JSON.
