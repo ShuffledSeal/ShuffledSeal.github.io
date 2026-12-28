@@ -12,7 +12,7 @@ fn real_public_contracts_validate_without_private_inputs() {
     let mut engine =
         Engine::from_catalogue_json(include_str!("../data/retro-catalogue.json")).unwrap();
     assert_eq!(engine.catalogue().schema_version, "1.0");
-    assert_eq!(engine.metadata().works, 303);
+    assert_eq!(engine.metadata().works, 304);
     engine
         .load_demo_json(include_str!("../data/demo.json"))
         .unwrap();

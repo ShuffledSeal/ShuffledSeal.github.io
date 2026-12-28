@@ -463,6 +463,17 @@ export class Engine {
         }
     }
     /**
+     * @param {string} baseline_json
+     */
+    load_preference_baseline(baseline_json) {
+        const ptr0 = passStringToWasm0(baseline_json, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+        const len0 = WASM_VECTOR_LEN;
+        const ret = wasm.engine_load_preference_baseline(this.__wbg_ptr, ptr0, len0);
+        if (ret[1]) {
+            throw takeFromExternrefTable0(ret[0]);
+        }
+    }
+    /**
      * @param {string} catalogue_json
      */
     constructor(catalogue_json) {
@@ -522,6 +533,40 @@ export class Engine {
             return getStringFromWasm0(ptr2, len2);
         } finally {
             wasm.__wbindgen_free(deferred3_0, deferred3_1, 1);
+        }
+    }
+    /**
+     * @param {Uint8Array | number[]} input
+     * @param {string | null} [filename]
+     * @returns {string}
+     */
+    preview_device_import_bytes(input, filename) {
+        let deferred4_0;
+        let deferred4_1;
+        try {
+            let ptr0, len0, ptr1, len1;
+            try {
+                ptr0 = passArray8ToWasm0(input, wasm.__wbindgen_malloc);
+                len0 = WASM_VECTOR_LEN;
+                ptr1 = isLikeNone(filename) ? 0 : passStringToWasm0(filename, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+                len1 = WASM_VECTOR_LEN;
+            } catch (e) {
+                if (ptr1) { wasm.__wbindgen_free(ptr1, len1 * 1, 1); }
+                if (ptr0) { wasm.__wbindgen_free(ptr0, len0 * 1, 1); }
+                throw e;
+            }
+            const ret = wasm.engine_preview_device_import_bytes(this.__wbg_ptr, ptr0, len0, ptr1, len1);
+            var ptr3 = ret[0];
+            var len3 = ret[1];
+            if (ret[3]) {
+                ptr3 = 0; len3 = 0;
+                throw takeFromExternrefTable0(ret[2]);
+            }
+            deferred4_0 = ptr3;
+            deferred4_1 = len3;
+            return getStringFromWasm0(ptr3, len3);
+        } finally {
+            wasm.__wbindgen_free(deferred4_0, deferred4_1, 1);
         }
     }
     /**
@@ -590,6 +635,48 @@ export class Engine {
             return getStringFromWasm0(ptr3, len3);
         } finally {
             wasm.__wbindgen_free(deferred4_0, deferred4_1, 1);
+        }
+    }
+    /**
+     * @param {string} wide_csv
+     * @param {string} hours_csv
+     * @param {string | null} [wide_filename]
+     * @param {string | null} [hours_filename]
+     * @returns {string}
+     */
+    preview_steam_import_named(wide_csv, hours_csv, wide_filename, hours_filename) {
+        let deferred6_0;
+        let deferred6_1;
+        try {
+            let ptr0, len0, ptr1, len1, ptr2, len2, ptr3, len3;
+            try {
+                ptr0 = passStringToWasm0(wide_csv, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+                len0 = WASM_VECTOR_LEN;
+                ptr1 = passStringToWasm0(hours_csv, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+                len1 = WASM_VECTOR_LEN;
+                ptr2 = isLikeNone(wide_filename) ? 0 : passStringToWasm0(wide_filename, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+                len2 = WASM_VECTOR_LEN;
+                ptr3 = isLikeNone(hours_filename) ? 0 : passStringToWasm0(hours_filename, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+                len3 = WASM_VECTOR_LEN;
+            } catch (e) {
+                if (ptr3) { wasm.__wbindgen_free(ptr3, len3 * 1, 1); }
+                if (ptr2) { wasm.__wbindgen_free(ptr2, len2 * 1, 1); }
+                if (ptr1) { wasm.__wbindgen_free(ptr1, len1 * 1, 1); }
+                if (ptr0) { wasm.__wbindgen_free(ptr0, len0 * 1, 1); }
+                throw e;
+            }
+            const ret = wasm.engine_preview_steam_import_named(this.__wbg_ptr, ptr0, len0, ptr1, len1, ptr2, len2, ptr3, len3);
+            var ptr5 = ret[0];
+            var len5 = ret[1];
+            if (ret[3]) {
+                ptr5 = 0; len5 = 0;
+                throw takeFromExternrefTable0(ret[2]);
+            }
+            deferred6_0 = ptr5;
+            deferred6_1 = len5;
+            return getStringFromWasm0(ptr5, len5);
+        } finally {
+            wasm.__wbindgen_free(deferred6_0, deferred6_1, 1);
         }
     }
     /**
@@ -950,6 +1037,17 @@ function getUint8ArrayMemory0() {
     return cachedUint8ArrayMemory0;
 }
 
+function isLikeNone(x) {
+    return x === undefined || x === null;
+}
+
+function passArray8ToWasm0(arg, malloc) {
+    const ptr = malloc(arg.length * 1, 1) >>> 0;
+    getUint8ArrayMemory0().set(arg, ptr / 1);
+    WASM_VECTOR_LEN = arg.length;
+    return ptr;
+}
+
 function passStringToWasm0(arg, malloc, realloc) {
     if (realloc === undefined) {
         const buf = cachedTextEncoder.encode(arg);
@@ -1156,12 +1254,13 @@ export async function createEngine(host) {
   }
 
   await __wbg_init({ module_or_path: new URL("retro_engine_v1_bg.wasm", import.meta.url) });
-  const [catalogue, demo] = await Promise.all([
+  const [catalogue, demo, baseline] = await Promise.all([
     host.assets.read("catalogue"),
     host.assets.read("demo"),
+    host.assets.read("baseline"),
   ]);
   const raw = new Engine(catalogue);
-  raw.load_demo(demo);
+  raw.load_preference_baseline(baseline);
 
   let storageError = null;
   let saved = null;
@@ -1173,6 +1272,9 @@ export async function createEngine(host) {
   if (saved !== null) {
     try {
       raw.restore_local_data(saved);
+      // Migrate a first-run synthetic-demo snapshot to the automatic public
+      // baseline; never overwrite restored private Steam evidence or device data.
+      if (retroParse(raw.health()).synthetic_demo) raw.load_preference_baseline(baseline);
     } catch (error) {
       throw retroError(error, "The saved Retro Next Run backup is invalid; it was not overwritten.");
     }
@@ -1226,7 +1328,7 @@ export async function createEngine(host) {
       // Another page may have performed a full deletion. Rehydrate the public
       // demo rather than resurrecting stale private state on the next save.
       raw.delete_all_local_data();
-      raw.load_demo(demo);
+      raw.load_preference_baseline(baseline);
     } else {
       raw.restore_local_data(snapshot);
     }
@@ -1340,11 +1442,32 @@ export async function createEngine(host) {
 
     previewSteamImport(input) {
       refreshFromStorage();
-      return read("preview_steam_import", input.wide_csv, input.hours_csv);
+      return read(
+        "preview_steam_import_named",
+        input.wide_csv,
+        input.hours_csv,
+        input.wide_filename || null,
+        input.hours_filename || null,
+      );
     },
     previewDeviceImport(input) {
       refreshFromStorage();
+      if (input.bytes) {
+        return read("preview_device_import_bytes", input.bytes, input.filename || null);
+      }
+      // Compatibility for older hosts/tests; production sends raw bytes so
+      // Rust can validate UTF-8 without File.text() replacement characters.
       return read("preview_device_import", input.json);
+    },
+    importDevice(input) {
+      // One user action, but still the same Rust validation and atomic commit.
+      // No pending confirmation or private preview maze is exposed by the UI.
+      refreshFromStorage();
+      const preview = read("preview_device_import_bytes", input.bytes, input.filename || null);
+      if (preview.status !== "ready") {
+        throw new Error((preview.errors || []).join(" ") || "The handheld CSV is invalid; your previous library is unchanged.");
+      }
+      return mutatePending("commit_import", preview.preview_id);
     },
     commitImport(previewId) { return mutatePending("commit_import", previewId); },
     getImportHistory() { return read("get_import_history"); },
@@ -1360,7 +1483,7 @@ export async function createEngine(host) {
         for (const key of host.storage.keys()) host.storage.removeItem(key);
         // Full deletion leaves no storage key, not even a fresh backup. The
         // public synthetic demo is in memory and is recreated on next load.
-        raw.load_demo(demo);
+        raw.load_preference_baseline(baseline);
         storageError = null;
         updateStorageHealth();
         return { message: "All Retro Next Run local data was deleted. The public synthetic demo is active again." };

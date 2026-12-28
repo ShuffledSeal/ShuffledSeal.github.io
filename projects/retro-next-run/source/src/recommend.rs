@@ -868,10 +868,7 @@ fn score_candidate(
         anchors.push(AnchorEvidence {
             id: anchor.id.clone(),
             label: anchor.label.clone(),
-            kind: match stateless_anchor_kind(&anchor.id) {
-                "synthetic" => "synthetic".into(),
-                _ => "steam".into(),
-            },
+            kind: stateless_anchor_kind(&anchor.id).into(),
             similarity,
             shared_mechanics: common,
             playtime_minutes: anchor.playtime,
@@ -902,7 +899,7 @@ fn score_candidate(
         ),
     ];
     if steam_affinity.is_none() {
-        caveats.push("No enabled, mapped Steam/synthetic anchors: session, handheld and editorial coverage drive the cold-start preference.".into());
+        caveats.push("No enabled, mapped Steam/baseline/synthetic anchors: session, handheld and editorial coverage drive the cold-start preference.".into());
     }
     if effective_tiers == 0 {
         caveats
@@ -1018,6 +1015,8 @@ fn canonicalize_explanation(explanation: &mut Explanation) {
 fn stateless_anchor_kind(id: &str) -> &str {
     if id.starts_with("synthetic:") {
         "synthetic"
+    } else if id.starts_with("baseline:") {
+        "baseline"
     } else {
         "steam"
     }

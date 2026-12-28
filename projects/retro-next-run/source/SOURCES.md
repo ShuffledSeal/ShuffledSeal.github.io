@@ -71,9 +71,19 @@ Upstream project references and rights information:
 
 Game titles, character names and trademarks remain the property of their respective owners. No such ownership or endorsement is claimed. No game prose is copied from Wikipedia, Wikidata, MobyGames or Libretro descriptions. Wikidata was not incorporated in this revision; the practical researched public metadata baseline is the pinned offline DAT/XML set above.
 
+## PSP corrective references (2026-12-28)
+
+These references support specific reviewed corrections; no article prose or artwork is copied into the catalogue.
+
+- **Final Fantasy Type-0 / Reishiki:** Square Enix's [official 2011 release notice](https://www.jp.square-enix.com/company/ja/news/2011/html/7abf05d151cb8e0ee6afc31041a257e1.html) confirms the Reishiki title, PSP platform, 2011-10-27 release, RPG genre and action combat with multiple protagonists. Square Enix's [official gameplay summary](http://www.square-enix.co.jp/uh/title/uljm-06217.html) confirms missions and three-character parties. The English title, Agito XIII alias, action-RPG classification, 14-character party pool, real-time combat and world-map strategy are corroborated by [Final Fantasy Type-0, Wikipedia revision 1386510244](https://en.wikipedia.org/w/index.php?title=Final_Fantasy_Type-0&oldid=1386510244) (page last edited 2026-11-18; facts only, CC BY-SA text not reused).
+- **Gurumin:** [Nihon Falcom's official game record](https://www.falcom.co.jp/games-data/gurumin_psp) gives the original PSP release as 2006-06-29 and genre as action RPG. The public release year is therefore 2006; later regional releases are not substituted for the original platform year.
+- **PixelJunk Monsters Deluxe:** [Q-Games' 2009 availability notice](https://www.q-games.com/en/2009-10-01-2) confirms the 2009 PSP PSN release. [PlayStation's 2010 UMD announcement](https://blog.playstation.com/2010/04/27/new-release-pixeljunk-monsters-deluxe-umd-for-10) confirms the later UMD edition and online cooperative play. Because a filename cannot prove PSN versus UMD, the private join uses a labelled original-year fallback rather than presenting 2010 as content-verified. The local audit also inspected the pinned PSN DAT at the same Libretro commit (SHA-256 `23ca9c2fe9df4aa854dde41eda966801dc63f07d7b08cd5f28039169c0ca2cbc`) to confirm the distinct PSN naming/serial record; that audit-only file is not a required builder input.
+
+The fresh read-only PSP membership comparison and every per-file before/after field are documented only in private local audit outputs. No personal CSV is added to the public distribution.
+
 ## Original editorial curation
 
-`tools/catalogue_curation.py`, revision `2026-12-27`, contains original concise descriptions, genre and mechanics judgments, series labels, explicit aliases, compilation membership and handheld/session-fit judgments. It contains no inventory paths, inventory IDs, Steam app IDs or playtime. Descriptions are not scraped text. Release years are broad original platform-release years; private resolution may separately preserve an exact regional metadata year.
+`tools/catalogue_curation.py`, revision `2026-12-28`, contains original concise descriptions, genre and mechanics judgments, series labels, explicit aliases, compilation membership and handheld/session-fit judgments. It contains no inventory paths, inventory IDs, Steam app IDs or playtime. Descriptions are not scraped text. Release years are broad original platform-release years; private resolution may separately preserve an exact regional metadata year.
 
 The mechanics taxonomy deliberately distinguishes:
 
@@ -118,6 +128,11 @@ The resulting examples include genuine deck construction (`Yu-Gi-Oh! Forbidden M
 - Read CSV cells by numeric index. The rich export has 452 columns; preference evidence starts at zero-based index 62, the first `1980s` column. All earlier controller, family-sharing, demo and capability columns are excluded.
 - Duplicate names are handled by position: later preference tags such as `co-op`, `early access` and `online co-op` can be retained while earlier same-named capability columns cannot leak in.
 - Output is sorted by app ID. No personal rankings, taste weights, roguelite-app tiers or automatic retro tiers are generated.
+- The legacy core importer detects the 10-column and 452-column formats by header width in either slot order. Two 10-column inputs are rejected rather than inventing missing tag evidence; the normal retro web UI does not expose Steam uploads.
+
+### Public preference baseline
+
+`preference-baseline.json` is derived offline from aggregate tags in the existing Steam-backed roguelite evidence. It publishes only generic preference-group labels and tag names. It deliberately omits game titles, app IDs, playtimes, ratings, counts, tiers, filenames, paths and raw rows. Runtime anchors use `baseline:*`, null playtime and no global median. This is a data projection only; recommendation weights and formulas are unchanged.
 
 ### Demo
 
@@ -134,7 +149,7 @@ python3 tools/build_catalogue.py --metadata-dir .cache/libretro-metadata \
 python3 tools/validate_data.py
 ```
 
-Validation reopens the written JSON and checks counts, unique IDs, stable slugs, retro years, known platforms and taxonomy, alias scopes and fail-closed ambiguity, missing metadata, source entry-ID coverage, unresolved null identity, no invented genres, compilation-member exclusion, discovery absence and alias collisions, Steam merge/schema invariants, synthetic demo safety and public/private field separation.
+Validation reopens the written JSON and checks counts, unique IDs, stable slugs, retro years, known platforms and taxonomy, alias scopes and fail-closed ambiguity, missing metadata, source entry-ID coverage, unresolved null identity, no invented genres, compilation-member exclusion, discovery absence and alias collisions, Steam merge/schema invariants, synthetic demo safety, public/private field separation, optional CSV resolved-ID fidelity, and the reviewed PSP Type-0/Gurumin/PixelJunk regressions.
 
 ### Private validation coverage
 
@@ -142,10 +157,10 @@ Inventory totals, per-system joins, personal playtime totals, exact device paths
 
 ### Public catalogue coverage
 
-- **303 canonical works**, all with an original concise description and curated mechanics.
-- **296 recommendation-eligible games** and seven non-recommendable compilation works.
-- **335 platform-release records** across 20 platform IDs: 272 have exact offline metadata corroboration; 63 are explicitly curation-only.
-- **99 alternate aliases** and 50 curated mechanics in use. The one known ambiguous global alias (`Alien vs Predator`) fails closed and is resolved only by platform scope.
+- **304 canonical works**, all with an original concise description and curated mechanics.
+- **297 recommendation-eligible games** and seven non-recommendable compilation works.
+- **336 platform-release records** across 20 platform IDs: 273 have exact offline metadata corroboration; 63 are explicitly curation-only.
+- **101 alternate aliases** and 51 curated mechanics in use. The one known ambiguous global alias (`Alien vs Predator`) fails closed and is resolved only by platform scope.
 - Discovery entries are generic public work references. Inventory-specific candidate totals and omitted-work details remain in private local reports.
 
 ### Steam evidence coverage

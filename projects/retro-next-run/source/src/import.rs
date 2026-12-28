@@ -110,20 +110,52 @@ fn digest(input: &str) -> String {
 /// rich export. Tags are selected by numeric position from the first `1980s`
 /// header, so earlier duplicate capability columns can never leak into taste.
 pub fn merge_steam_csv(hours_csv: &str, rich_csv: &str) -> Result<SteamLibrary> {
-    let (hours_header, hours_rows) = decode_csv(hours_csv, "hours export")?;
-    let (rich_header, rich_rows) = decode_csv(rich_csv, "rich tag export")?;
-    if hours_header.len() != STEAM_HOURS_COLUMNS {
-        return Err(CoreError::new(format!(
-            "hours export has {} columns; expected {STEAM_HOURS_COLUMNS}",
-            hours_header.len()
-        )));
-    }
-    if rich_header.len() != STEAM_RICH_COLUMNS {
-        return Err(CoreError::new(format!(
-            "rich export has {} columns; expected {STEAM_RICH_COLUMNS}",
-            rich_header.len()
-        )));
-    }
+    merge_steam_csv_named(hours_csv, rich_csv, None, None)
+}
+
+/// Detect the two Steam formats by column count and accept either slot order.
+/// Names are used only in local validation errors, never as format evidence.
+pub fn merge_steam_csv_named(
+    hours_csv: &str,
+    rich_csv: &str,
+    hours_filename: Option<&str>,
+    rich_filename: Option<&str>,
+) -> Result<SteamLibrary> {
+    let hours_name = hours_filename.unwrap_or("newer-hours file");
+    let rich_name = rich_filename.unwrap_or("rich-wide file");
+    let (first_header, first_rows) = decode_csv(hours_csv, hours_name)?;
+    let (second_header, second_rows) = decode_csv(rich_csv, rich_name)?;
+    let (hours_csv, rich_csv, hours_header, hours_rows, rich_header, rich_rows) = match (
+        first_header.len(),
+        second_header.len(),
+    ) {
+        (STEAM_HOURS_COLUMNS, STEAM_RICH_COLUMNS) => (
+            hours_csv,
+            rich_csv,
+            first_header,
+            first_rows,
+            second_header,
+            second_rows,
+        ),
+        (STEAM_RICH_COLUMNS, STEAM_HOURS_COLUMNS) => (
+            rich_csv,
+            hours_csv,
+            second_header,
+            second_rows,
+            first_header,
+            first_rows,
+        ),
+        (STEAM_HOURS_COLUMNS, STEAM_HOURS_COLUMNS) => {
+            return Err(CoreError::new(format!(
+                    "Both selected Steam files have 10 columns: {hours_name} and {rich_name}. Choose the 452-column rich wide export in either slot; the 10-column file supplies newer hours only and cannot replace preference-tag evidence"
+                )));
+        }
+        (first, second) => {
+            return Err(CoreError::new(format!(
+                    "Steam import requires one 10-column newer-hours file and one 452-column rich wide file; {hours_name} has {first} columns and {rich_name} has {second}. Slot order and filenames do not matter"
+                )));
+        }
+    };
     if hours_header.get(..3) != Some(&["game".into(), "id".into(), "hours".into()])
         || rich_header.get(..3) != Some(&["game".into(), "id".into(), "hours".into()])
     {
@@ -335,6 +367,25 @@ pub fn anchors_from_library(library: &SteamLibrary, existing: &[TasteAnchor]) ->
                 enabled: previous.map(|a| a.enabled).unwrap_or(true),
                 global_median_minutes: previous.and_then(|a| a.global_median_minutes),
             }
+        })
+        .collect();
+    anchors.sort_by(|a, b| a.id.cmp(&b.id));
+    anchors
+}
+
+pub fn anchors_from_baseline(baseline: &PreferenceBaseline) -> Vec<TasteAnchor> {
+    let mut anchors: Vec<_> = baseline
+        .anchors
+        .iter()
+        .map(|anchor| TasteAnchor {
+            id: anchor.anchor_id.clone(),
+            source: AnchorSource::Baseline,
+            label: anchor.label.clone(),
+            // Aggregate groups deliberately carry no personal play history.
+            playtime_minutes: None,
+            preference_tags: anchor.preference_tags.clone(),
+            enabled: true,
+            global_median_minutes: None,
         })
         .collect();
     anchors.sort_by(|a, b| a.id.cmp(&b.id));

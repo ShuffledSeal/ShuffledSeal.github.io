@@ -2,6 +2,7 @@
 //! Personal files enter only through explicit runtime imports; public artifacts
 //! should embed only the generic catalogue and synthetic demo.
 
+pub mod device_import;
 pub mod engine;
 pub mod error;
 pub mod evaluation;

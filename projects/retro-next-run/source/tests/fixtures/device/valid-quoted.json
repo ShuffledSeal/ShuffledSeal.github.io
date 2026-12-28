@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0",
+  "source": {"synthetic": true},
+  "id_scheme": "synthetic scanner-compatible stable IDs",
+  "summary": {"synthetic": true},
+  "systems": {
+    "snes": {"name": "SNES", "source_root": "synthetic", "files": 2, "extensions": {".zip": 2}},
+    "gbc": {"name": "GBC", "source_root": "synthetic", "files": 2, "extensions": {".zip": 2}}
+  },
+  "titles": [
+    {
+      "id": "snes-42e4dba4c88faf72c163",
+      "title": "Synthetic, \"Beta\" ☃",
+      "original_filename": "Synthetic, \"Beta\" ☃.zip",
+      "system": "snes",
+      "extension": ".zip",
+      "relative_path": "synthetic/Synthetic, \"Beta\" ☃.zip",
+      "title_source": "csv-title",
+      "metadata": {"work_id": "beta-shmup"}
+    },
+    {
+      "id": "snes-c5af5a7db4dc538a8d11",
+      "title": "Synthetic beta-shmup",
+      "original_filename": "Synthetic beta-shmup.zip",
+      "system": "snes",
+      "extension": ".zip",
+      "relative_path": "synthetic/alias.zip",
+      "title_source": "csv-title",
+      "metadata": {}
+    },
+    {
+      "id": "gbc-1634f12165a536228641",
+      "title": "Unknówn, \"Quoted\" ☃",
+      "original_filename": "Unknówn, \"Quoted\" ☃.zip",
+      "system": "gbc",
+      "extension": ".zip",
+      "relative_path": "synthetic/Unknówn, \"Quoted\" ☃.zip",
+      "title_source": "csv-title",
+      "metadata": {"work_id": "unknown-metadata-work"}
+    },
+    {
+      "id": "gbc-b04102c93eb75f3ceddb",
+      "title": "No public identity",
+      "original_filename": "No public identity.zip",
+      "system": "gbc",
+      "extension": ".zip",
+      "relative_path": "synthetic/no-identity.zip",
+      "title_source": "csv-title",
+      "metadata": {}
+    }
+  ]
+}

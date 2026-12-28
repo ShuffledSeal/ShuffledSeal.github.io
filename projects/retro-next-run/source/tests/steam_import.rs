@@ -270,3 +270,47 @@ fn invalid_duplicate_bad_or_missing_csv_fields_fail_closed() {
     let hours = encode(&hours_header(), &[short_row], false);
     assert!(merge_steam_csv(&hours, &valid_rich).is_err());
 }
+
+#[test]
+fn steam_formats_auto_detect_when_slots_are_reversed() {
+    let (hours, rich) = fixtures();
+    let normal = merge_steam_csv(&hours, &rich).unwrap();
+    let reversed = merge_steam_csv(&rich, &hours).unwrap();
+    assert_eq!(
+        serde_json::to_value(normal).unwrap(),
+        serde_json::to_value(reversed).unwrap()
+    );
+
+    let mut engine =
+        Engine::from_catalogue(retro_next_core::evaluation::synthetic_catalogue()).unwrap();
+    // The wide slot contains hours and the hours slot contains wide data.
+    let preview = engine.preview_steam_import_named(
+        &hours,
+        &rich,
+        Some("newer-hours-10.csv"),
+        Some("rich-wide-452.csv"),
+    );
+    assert_eq!(preview.status, retro_next_core::ui::ImportStatus::Ready);
+    engine.commit_import(&preview.preview_id).unwrap();
+    assert_eq!(engine.state().taste_anchors.len(), 3);
+}
+
+#[test]
+fn two_hours_only_files_name_both_inputs_and_request_the_missing_wide_file() {
+    let (hours, _rich) = fixtures();
+    let mut engine =
+        Engine::from_catalogue(retro_next_core::evaluation::synthetic_catalogue()).unwrap();
+    let preview = engine.preview_steam_import_named(
+        &hours,
+        &hours,
+        Some("hours-from-wide-slot.csv"),
+        Some("hours-from-hours-slot.csv"),
+    );
+    assert_eq!(preview.status, retro_next_core::ui::ImportStatus::Error);
+    let error = &preview.errors[0];
+    assert!(error.contains("Both selected Steam files have 10 columns"));
+    assert!(error.contains("hours-from-wide-slot.csv"));
+    assert!(error.contains("hours-from-hours-slot.csv"));
+    assert!(error.contains("452-column rich wide export"));
+    assert!(engine.state().taste_anchors.is_empty());
+}

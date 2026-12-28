@@ -4,69 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#111923">
-  <meta name="description" content="Preview and manage local Steam and device imports, exports, and recommendation data.">
-  <title>Your Data · Retro Next Run</title>
+  <meta name="description" content="Retro Next Run now uses one simple handheld CSV update on the main page.">
+  <title>Library update · Retro Next Run</title>
   <link rel="stylesheet" href="./assets/styles.css">
-  <script type="module" src="./data.js"></script>
+  <meta http-equiv="refresh" content="0; url=./index.html#update-library">
+  <script>window.location.replace("./index.html#update-library");</script>
 </head>
 <body data-page="data">
-  <a class="skip-link" href="#main">Skip to local data controls</a>
-  <header class="shell-header">
-    <div class="brand-row"><a class="brand" href="./index.html" aria-label="Retro Next Run home"><span class="brand-mark" aria-hidden="true">RN/R</span><span><span class="brand-name">Retro Next Run</span><span class="brand-tagline">Your next old favourite, thoughtfully dealt.</span></span></a><span class="local-chip">Files stay on this device</span></div>
-    <nav class="primary-nav" aria-label="Primary navigation"><a href="./index.html"><span aria-hidden="true">01</span>Play</a><a href="./tiers.html"><span aria-hidden="true">02</span>Retro Tiers</a><a href="./data.html" aria-current="page"><span>03</span>Your Data</a></nav>
-  </header>
-  <div id="boot-status" class="boot-panel" role="status" aria-live="polite"><div class="boot-card"><span class="loader" aria-hidden="true"></span><p>Opening local data controls…</p></div></div>
-  <button id="retry-engine" class="button button--primary" type="button" hidden>Retry engine</button>
-  <noscript><p class="notice" data-tone="error">JavaScript is required to parse imports locally in the Rust/WASM engine. No data has left this device.</p></noscript>
-
-  <main id="main" class="page-main" aria-busy="true" hidden>
-    <div class="page-heading"><div><p class="eyebrow">Local evidence / explicit control</p><h1>Your Data</h1><p>Inspect every import before replacement. Export a portable backup, reset recommendation state without touching tiers, or erase all local data.</p></div><div class="heading-stamp" aria-hidden="true">LOCAL PARSE<br>PREVIEW FIRST<br>NO UPLOAD</div></div>
-
-    <aside class="privacy-note" aria-labelledby="privacy-heading"><h2 id="privacy-heading">Private by architecture, not by a promise</h2><p>Only the generic catalogue and entirely fictional demo ship with this site. Chosen CSV and scanner files are read by your browser and passed to the local engine. There is no upload endpoint, account, analytics or ROM reader. Local persistence is namespaced <code>retro-next-run.*</code>; browser storage can still be inspected by anyone with access to this browser profile.</p></aside>
-
-    <div class="data-grid" style="margin-top:22px">
-      <section class="data-panel" aria-labelledby="steam-heading">
-        <p class="micro-label muted">Taste evidence / Steam</p><h2 id="steam-heading">Steam CSV import</h2>
-        <p>Select both the wide preference-tag export and a newer hours export. The two files are previewed and committed together.</p>
-        <details class="format-guide"><summary>Exact CSV format guidance</summary>
-          <ol><li>Use UTF-8 CSV with a header row and one Steam app per row. Both files must begin with the exact columns <code>game,id,hours</code>. App ID is a positive integer in the second column; duplicate app IDs are rejected.</li><li>The rich wide export must have exactly <strong>452 columns</strong>. Its first preference-tag column must be exactly <code>1980s</code>. Preference <code>x-tag</code> evidence is sliced by position from that column onward.</li><li>Earlier capability columns—including duplicate <code>co-op</code>, <code>early access</code> or <code>online co-op</code> columns—must remain before <code>1980s</code>; they are not preference tags.</li><li>The newer hours export must have exactly <strong>10 columns</strong>. Its <code>hours</code> cells are finite, nonnegative decimal hours (for example <code>1.5</code>), normalized by the engine to whole minutes. An empty newer hours value means <strong>not reported</strong>, not zero; the newer row still takes precedence.</li><li>App ID is the merge key. Tags and hours are evidence only, not ratings or automatic retro tiers.</li></ol>
-        </details>
-        <form id="steam-import-form">
-          <div class="field"><label for="steam-wide">1 · Rich wide tag CSV</label><input id="steam-wide" name="wide" type="file" accept=".csv,text/csv" required><small>Contains the exact <code>1980s</code> boundary column.</small></div>
-          <div class="field"><label for="steam-hours">2 · Newer hours CSV</label><input id="steam-hours" name="hours" type="file" accept=".csv,text/csv" required><small>Newer playtime wins even when its cell is empty.</small></div>
-          <button class="button button--primary" type="submit">Preview Steam import</button>
-        </form>
-      </section>
-
-      <section class="data-panel" aria-labelledby="device-heading">
-        <p class="micro-label muted">Ownership evidence / filenames</p><h2 id="device-heading">Device scanner JSON</h2>
-        <p>A browser cannot enumerate an MTP handheld or prove that filenames represent playable content. Run the supplied scanner separately, then choose its JSON output here.</p>
-        <details class="format-guide"><summary>Expected scanner JSON contract</summary>
-          <ul><li>Top-level <code>schema_version</code> currently <code>1.0</code>, plus <code>summary</code>, <code>systems</code>, <code>titles</code>, <code>relationships</code> and <code>limitations</code>.</li><li>Each title has a stable <code>id</code>, <code>title</code>, <code>original_filename</code>, <code>system</code>, <code>extension</code>, <code>relative_path</code>, <code>title_source</code> and <code>metadata</code>.</li><li>Only filename and directory metadata are represented. Matches are not proof of ownership, authenticity, contents or playability; resolved content remains unverified.</li><li>Choose the scanner JSON itself, never a ROM, archive or private derived resolution file.</li></ul>
-        </details>
-        <form id="device-import-form">
-          <div class="field"><label for="device-json">Scanner output JSON</label><input id="device-json" name="device" type="file" accept=".json,application/json" required><small>Maximum 25 MB. Preview required before the current device projection can be replaced.</small></div>
-          <button class="button button--primary" type="submit">Preview device import</button>
-        </form>
-      </section>
-    </div>
-
-    <section class="panel" aria-labelledby="preview-heading">
-      <div class="panel-heading"><div><p class="micro-label muted">Dry run / nothing committed</p><h2 id="preview-heading">Import preview &amp; diff</h2></div><span id="preview-kind" class="local-chip">No preview</span></div>
-      <div id="import-preview"><div class="empty-state"><span class="empty-state__glyph" aria-hidden="true">◇</span><h3>Nothing changes on file selection</h3><p>Choose an import above to see additions, updates, removals, unchanged counts and warnings. Only an explicit confirmation commits the replacement.</p></div></div>
-    </section>
-
-    <section class="panel" aria-labelledby="history-heading"><div class="panel-heading"><div><p class="micro-label muted">Local audit trail</p><h2 id="history-heading">Import history &amp; status</h2></div><button class="button button--small button--quiet" type="button" data-action="refresh-history">Refresh</button></div><div id="import-history"><p class="muted">Reading local import history…</p></div></section>
-
-    <div class="data-grid">
-      <section class="data-panel" aria-labelledby="backup-heading"><p class="micro-label muted">Portable / readable</p><h2 id="backup-heading">Backup &amp; recommendation reset</h2><p>Export local evidence and state as JSON. A separate tier-board export is available on Retro Tiers.</p><div class="button-row"><button class="button button--primary" type="button" data-action="export-data">Export local backup</button><button class="button" type="button" data-action="reset-recommendations">Reset recommendations…</button></div><p class="small muted">Reset recommendations clears shortlist, completed and dismissed states. It does <strong>not</strong> clear Retro Tiers or delete imported CSV/device evidence.</p></section>
-      <section class="data-panel danger-zone" aria-labelledby="erase-heading"><p class="micro-label muted">Full deletion / this browser</p><h2 id="erase-heading">Delete all local data</h2><p>Erases imports, history, recommendation states and the retro tier board from this browser profile. Public catalogue and synthetic demo assets remain unchanged.</p><button class="button button--danger" type="button" data-action="delete-all">Delete all local data…</button></section>
-    </div>
-
-    <section class="panel" aria-labelledby="health-heading"><div class="panel-heading"><div><p class="micro-label muted">Versioned / inspectable</p><h2 id="health-heading">Engine health</h2></div><button class="button button--small" type="button" data-action="evaluate">Run self-check</button></div><div id="engine-health" aria-live="polite"></div></section>
-  </main>
-
-  <div id="action-notice" class="notice" role="status" hidden></div><div id="live-region" class="sr-only" aria-live="polite" aria-atomic="true"></div>
-  <footer class="shell-footer"><p>Never place personal CSVs, device inventories or private derived joins in the public site directory.</p><p><a href="./index.html">Return to Play</a> · <a href="./tiers.html">Retro Tiers</a></p></footer>
+  <a class="skip-link" href="#main">Skip to library update</a>
+  <header class="shell-header"><div class="brand-row"><a class="brand" href="./index.html"><span class="brand-mark" aria-hidden="true">RN/R</span><span><span class="brand-name">Retro Next Run</span><span class="brand-tagline">One CSV. Your next old favourite.</span></span></a></div><nav class="primary-nav" aria-label="Primary navigation"><a href="./index.html">Play</a><a href="./tiers.html">Retro Tiers</a></nav></header>
+  <button id="retry-engine" class="button" type="button" hidden>Retry</button>
+  <main id="main" class="page-main"><section class="panel" id="import-preview"><p class="eyebrow">Simpler library updates</p><h1>Update your handheld on Play</h1><p>The old multi-file Your Data workflow has been retired. Choose <strong>Update Library</strong> on the main page and select <code>retro-library.csv</code>. No JSON conversion or Steam upload is needed.</p><p><a class="button button--primary" href="./index.html#update-library">Go to Update Library</a></p></section></main>
+  <div id="live-region" class="sr-only" aria-live="polite"></div>
 </body>
 </html>

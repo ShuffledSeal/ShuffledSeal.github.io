@@ -284,6 +284,27 @@ pub fn steam_library(library: &SteamLibrary) -> Result<()> {
     Ok(())
 }
 
+pub fn preference_baseline(baseline: &PreferenceBaseline) -> Result<()> {
+    schema_v1(&baseline.schema_version, "preference baseline")?;
+    if baseline.kind != "retro-next-run.preference-baseline" {
+        return Err(CoreError::new("wrong preference baseline kind"));
+    }
+    let mut ids = BTreeSet::new();
+    for anchor in &baseline.anchors {
+        if !anchor.anchor_id.starts_with("baseline:") || !ids.insert(&anchor.anchor_id) {
+            return Err(CoreError::new(
+                "baseline anchors must have unique baseline:* IDs",
+            ));
+        }
+        if anchor.label.trim().is_empty() || anchor.preference_tags.is_empty() {
+            return Err(CoreError::new(
+                "baseline anchors require a label and aggregate tags",
+            ));
+        }
+    }
+    Ok(())
+}
+
 pub fn demo(demo: &Demo) -> Result<()> {
     schema_v1(&demo.schema_version, "demo")?;
     if !demo.synthetic || !demo.anonymised || !demo.profile.id.starts_with("synthetic:") {

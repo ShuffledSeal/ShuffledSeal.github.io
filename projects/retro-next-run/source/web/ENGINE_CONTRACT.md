@@ -20,8 +20,8 @@ The UI freezes and supplies:
 host = {
   apiVersion: 1,
   assets: {
-    // name is only "catalogue" or "demo"; resolves only the two public JSON
-    // assets. Return response text for Rust serde_json, not parsed JS objects.
+    // name is "catalogue", "baseline" or the synthetic evaluation "demo";
+    // resolve only those public JSON assets. Return text for Rust serde_json.
     read(name): Promise<string>
   },
   storage: {
@@ -161,39 +161,38 @@ Unknown/out-of-scope IDs are errors. `commitTierImport(preview_id)` atomically
 replaces (not merges) the board and returns `{board, message}`. Preview IDs are
 single-use and expire on a later preview or engine restart.
 
-## Local import preview and commit
+## One-action local handheld import
 
-The UI only reads local `File.text()` (25 MB normal cap) and passes text. It does
-not parse CSV or inventory JSON.
+The normal Play UI exposes only `importDevice({bytes, filename})` from a visible
+**Update Library** button. `readLocalFileBytes` enforces the 25 MB transport cap
+and passes raw bytes; it does not decode or parse CSV in JavaScript. Rust validates
+UTF-8, the RFC4180 headers/rows/paths/IDs and the 50,000-file limit. The shim creates
+the existing side-effect-free device preview, throws its readable errors without
+committing, or immediately consumes its single-use handle with `commitImport`.
+The user never sees a separate preview-confirmation workflow.
 
-- `previewSteamImport({wide_csv, hours_csv, wide_filename, hours_filename})`
-- `previewDeviceImport({json, filename})`
+Success returns `{message, status, summary}`. Device summaries add `accepted`,
+`resolved`, and `unknown` file-row counts to `current`, `incoming`, `added`,
+`updated`, `removed`, and `unchanged`; diff counts are unique eligible works.
+The main page reports success/error and refreshes recommendations immediately.
+On device becomes the default after import unless an explicit scope choice needs
+to survive. Previous committed evidence survives read, parse, validation, storage,
+or cancelled-selection failure. Raw bytes and pending handles are not persisted.
 
-Both return `ImportPreview`:
+Scanner `titles[]` JSON and validated existing `DeviceResolution` JSON remain
+compatibility inputs to `previewDeviceImport`/raw byte methods. A missing scanner
+`generated_at` is an empty informational marker, never an invented timestamp.
+Catalogue/demo/other JSON receives clear guidance instead of a raw missing-field
+error. Valid non-public `work_id` slugs remain metadata-only; malformed slugs fail.
+Filename evidence never asserts content verification.
 
-```js
-{
-  preview_id: string,
-  kind: "steam" | "device",
-  status: "ready" | "error",
-  summary: {current, incoming, added, updated, removed, unchanged},
-  changes: [{key, label, change, before?, after?, detail?}], // capped review list
-  warnings: string[],
-  errors: string[]
-}
-```
-
-A preview is side-effect free. Steam parsing requires both files: exact leading
-`game,id,hours`, 10 columns in newer hours, 452 in rich wide tags, decimal hours,
-and the first `1980s` preference boundary. Empty newer hours is null/not
-reported. Device input is scanner `titles[]`, not an MTP enumeration or a private
-resolution output. Filenames never assert content verification.
-
-`commitImport(previewId)` atomically replaces only the matching imported evidence
-and returns `{message, status, summary}`. It consumes the preview. Do not commit
-raw file selection automatically. `getImportHistory()` returns newest-first
-`[{id, kind, title, status, completed_at, summary_text, error?}]`; failed
-previews need not persist, committed successes/failures do.
+Legacy `previewSteamImport({wide_csv, hours_csv, wide_filename, hours_filename})`
+and `commitImport(previewId)` remain core APIs, not retro web UI controls. Steam
+files require exact leading `game,id,hours`; 10-column newer-hours and 452-column
+rich-wide inputs are detected in either slot order. Two 10-column inputs name both
+files and request the missing rich export rather than fabricating tags. Empty newer
+hours remains null/not reported. `getImportHistory()` is newest-first local audit
+metadata; failed previews need not persist, committed results do.
 
 ## Backup, reset and deletion
 
@@ -219,10 +218,10 @@ Implemented integration details:
    complete committed backup, including device/history/tier state, is restored
    through Rust validation and persisted atomically in the host's relative
    `recommendations.v1` key. The host adds `retro-next-run.`.
-2. **Scanner input:** `preview_device_import` accepts scanner `DeviceSnapshot`
-   JSON, not a private resolution. Rust performs exact scoped title/alias joins
-   and current work-level presence handling. The older raw private-resolution
-   methods remain native-only compatibility APIs.
+2. **Device input:** `preview_device_import_bytes` accepts direct handheld CSV,
+   scanner `DeviceSnapshot` JSON, or an existing validated `DeviceResolution`.
+   Rust performs exact scoped title/alias or explicit canonical-ID joins and
+   current work-level presence handling. The normal web UI exposes only CSV.
 3. **Play and projections:** platform, mood, minute, daily/another, host day key,
    request-local skips, saved state, explicit ownership, paged library and
    generic/device tier pools are implemented by `src/ui.rs`.
@@ -243,9 +242,9 @@ shim performs only initialization, JSON transport, host assets/storage/local-day
 calls and persistence rollback—not JavaScript scoring, CSV parsing, filename
 resolution, ranking or tier mutation.
 
-## Isolated UI tests
+## Real release tests
 
-`web/testing/mock_engine.js` implements this surface only for Playwright tests.
-It is explicitly non-production and is neither copied nor referenced by the
-build. Tests intercept the versioned module request. Production pages always use
-the real Rust/WASM shim.
+`web/testing/real_smoke.py` exercises the production Rust/WASM pair without a
+mock module or recommendation fallback. Optional environment-supplied local CSV,
+scanner JSON and resolution paths are read only by the local test process and
+Playwright's temporary browser profile; they are never copied into public output.

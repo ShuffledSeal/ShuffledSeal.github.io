@@ -12,9 +12,11 @@ Candidates come only from public `Work` records with `kind=game`,
 metadata-only titles, unresolved names, modified works, Steam app IDs, and
 arbitrary browser strings cannot become candidates.
 
-Device and scanner evidence joins to a canonical work. Regions, translations,
-revisions, discs, and collection variants are display evidence for that one
-work, not separate candidates. A public compilation is never eligible. A
+Device and scanner evidence joins to a canonical work. Direct CSV `work_id`
+slugs use the same projection: public IDs join curated works, while valid IDs
+absent from the public catalogue remain metadata-only and feature-free. Regions,
+translations, revisions, discs, and collection variants are display evidence for
+that one work, not separate candidates. A public compilation is never eligible. A
 compilation variant may support an already eligible ordinary canonical work;
 canonical deduplication prevents multiplication.
 
@@ -28,7 +30,9 @@ Availability is selected with deterministic precedence:
    are rechecked on every request. Without a device, absence is explicitly
    unknown rather than asserted.
 
-Steam games are taste anchors only. `UserState` uses the
+Steam games and the automatic public `baseline:*` preference groups are taste
+anchors only. Baseline groups contain aggregate generic tags and null playtime;
+they contain no raw library rows or roguelite rankings. `UserState` uses the
 `retro-next-run.state.v1` namespace. There is no roguelite-tier reader, and
 imports never populate retro tiers.
 

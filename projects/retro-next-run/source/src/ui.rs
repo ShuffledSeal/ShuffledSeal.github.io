@@ -1,7 +1,8 @@
+use crate::device_import::{device_input_from_bytes, DeviceInput};
 use crate::engine::Engine;
 use crate::error::{CoreError, Result};
 use crate::features::anchor_features;
-use crate::import::{merge_steam_csv, steam_preview};
+use crate::import::{merge_steam_csv_named, steam_preview};
 use crate::model::*;
 use crate::recommend::{Recommendation, ALGORITHM_VERSION};
 use crate::scanner::resolve_snapshot;
@@ -16,6 +17,11 @@ pub struct Health {
     pub catalogue_ready: bool,
     pub work_count: usize,
     pub synthetic_demo: bool,
+    pub preference_baseline: bool,
+    pub device_loaded: bool,
+    pub device_files: usize,
+    pub device_resolved: usize,
+    pub device_unknown: usize,
     pub storage_available: bool,
     pub warnings: Vec<String>,
 }
@@ -72,6 +78,7 @@ pub struct TasteAnchorView {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct TasteProfileView {
     pub synthetic: bool,
+    pub baseline: bool,
     pub summary: String,
     pub signals: Vec<TasteSignal>,
     pub anchors: Vec<TasteAnchorView>,
@@ -140,7 +147,7 @@ pub struct OwnedMutationResponse {
     pub message: String,
 }
 
-#[derive(Debug, Clone, Copy, Default, Serialize, Deserialize)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum PlayScope {
     #[default]
@@ -309,6 +316,13 @@ pub struct ImportSummary {
     pub updated: usize,
     pub removed: usize,
     pub unchanged: usize,
+    /// Device file-row counts. Steam imports leave these absent.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub accepted: Option<usize>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub resolved: Option<usize>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub unknown: Option<usize>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -454,8 +468,19 @@ impl Engine {
             warnings.push("Host storage availability is not confirmed; changes are in memory until the adapter persists them.".into());
         }
         if self.device.is_none() {
-            warnings.push("No committed scanner input; device lane is empty and discovery absence is not currently verified.".into());
+            warnings.push("No committed handheld CSV; device lane is empty and discovery absence is not currently verified.".into());
         }
+        let device_files = self
+            .device
+            .as_ref()
+            .map_or(0, |device| device.entries.len());
+        let device_resolved = self.device.as_ref().map_or(0, |device| {
+            device
+                .entries
+                .iter()
+                .filter(|entry| entry.canonical_work_id.is_some())
+                .count()
+        });
         Health {
             api_version: ENGINE_API_VERSION,
             engine_version: format!(
@@ -466,6 +491,16 @@ impl Engine {
             catalogue_ready: true,
             work_count: self.catalogue().works.len(),
             synthetic_demo: self.demo.is_some(),
+            preference_baseline: !self.state.taste_anchors.is_empty()
+                && self
+                    .state
+                    .taste_anchors
+                    .iter()
+                    .all(|anchor| anchor.source == AnchorSource::Baseline),
+            device_loaded: self.device.is_some(),
+            device_files,
+            device_resolved,
+            device_unknown: device_files.saturating_sub(device_resolved),
             storage_available: self.storage_available,
             warnings,
         }
@@ -560,8 +595,15 @@ impl Engine {
                 .taste_anchors
                 .iter()
                 .all(|anchor| anchor.source == AnchorSource::Synthetic);
+        let baseline = !self.state().taste_anchors.is_empty()
+            && self
+                .state()
+                .taste_anchors
+                .iter()
+                .all(|anchor| anchor.source == AnchorSource::Baseline);
         TasteProfileView {
             synthetic,
+            baseline,
             summary: format!("{} anchors; {} enabled; {} with reviewed mechanic mappings. Playtime is bounded evidence, never a rating.", self.state().taste_anchors.len(), enabled.len(), mapped),
             signals: signals.into_iter().take(4).map(|(label, count)| TasteSignal {
                 explanation: format!("Mapped from {count} enabled anchor(s); unmapped tags and unknown works contribute nothing."),
@@ -575,7 +617,9 @@ impl Engine {
                 hours_text: anchor.playtime_minutes.map(|minutes| format!("{:.2} h", minutes as f64 / 60.0)),
             }).collect(),
             notice: self.demo.as_ref().map(|demo| demo.notice.clone()).unwrap_or_else(|| {
-                if self.state().taste_anchors.is_empty() {
+                if baseline {
+                    "Built-in public preference groups derived from aggregate Steam tags. No game names, app IDs, playtimes or raw Steam rows are included; playtime stays unreported.".into()
+                } else if self.state().taste_anchors.is_empty() {
                     "No taste anchors imported. Recommendations use an explicit cold start.".into()
                 } else {
                     "Private imported evidence. Protect exports; tags and playtime are not ratings.".into()
@@ -871,12 +915,61 @@ impl Engine {
             self.play_recommendation(&contrast.recommendation, Some(&contrast.rationale))
         });
         let scope_notice = match request.scope {
-            PlayScope::Device => "On-device uses resolved eligible canonical works from committed scanner evidence; filenames do not prove ownership.".into(),
+            PlayScope::Device => {
+                if let Some(device) = &self.device {
+                    let entries: Vec<_> = device
+                        .entries
+                        .iter()
+                        .filter(|entry| {
+                            request
+                                .platform
+                                .as_ref()
+                                .is_none_or(|platform| &entry.system == platform)
+                        })
+                        .collect();
+                    let public_matches = entries
+                        .iter()
+                        .filter(|entry| entry.catalogue_work_id.is_some())
+                        .count();
+                    let unknown = entries
+                        .iter()
+                        .filter(|entry| entry.canonical_work_id.is_none())
+                        .count();
+                    let eligible: BTreeSet<_> = entries
+                        .iter()
+                        .filter(|entry| entry.recommendation_eligible)
+                        .filter_map(|entry| entry.catalogue_work_id.as_deref())
+                        .collect();
+                    let platform = request.platform.as_ref().map_or("handheld", |id| {
+                        self.catalogue()
+                            .platforms
+                            .get(id)
+                            .map(|platform| platform.name.as_str())
+                            .unwrap_or(id)
+                    });
+                    format!(
+                        "{} {} files: {} public catalogue joins; {} metadata-only/modified identities remain feature-free; {} unknown. {} unique curated eligible works can be recommended in this view. Unknown files receive no invented genres or scores; filename evidence does not prove content or ownership.",
+                        entries.len(),
+                        platform,
+                        public_matches,
+                        entries.len().saturating_sub(public_matches + unknown),
+                        unknown,
+                        eligible.len()
+                    )
+                } else {
+                    "No handheld library is saved yet. Choose Update Library and select retro-library.csv. Discover remains available without a device import.".into()
+                }
+            }
             PlayScope::Owned => "Owned elsewhere includes only your explicit ownership assertions.".into(),
             PlayScope::Discover => "Discovery uses curated works and Rust work-level exclusion against committed presence tokens.".into(),
         };
+        let empty_message = if request.scope == PlayScope::Device && self.device.is_none() {
+            "No valid handheld library is saved. Choose Update Library; a failed or cancelled import leaves this lane and your previous library unchanged.".to_owned()
+        } else {
+            "No eligible canonical works remain after this platform/session/saved-state filter. Unknown files stay unranked; broaden the filters or restore a game individually. Session skips were not saved as dismissals.".to_owned()
+        };
         Ok(PlayResponse {
-            empty_message: top.is_none().then_some("No eligible canonical works remain in this scope. Session skips were not saved as dismissals.".into()),
+            empty_message: top.is_none().then_some(empty_message),
             top,
             contenders,
             opposite,
@@ -1213,8 +1306,18 @@ impl Engine {
     }
 
     pub fn preview_steam_import(&mut self, wide_csv: &str, hours_csv: &str) -> ImportPreview {
+        self.preview_steam_import_named(wide_csv, hours_csv, None, None)
+    }
+
+    pub fn preview_steam_import_named(
+        &mut self,
+        wide_csv: &str,
+        hours_csv: &str,
+        wide_filename: Option<&str>,
+        hours_filename: Option<&str>,
+    ) -> ImportPreview {
         let id = self.next_import_id(ImportKind::Steam);
-        match merge_steam_csv(hours_csv, wide_csv) {
+        match merge_steam_csv_named(hours_csv, wide_csv, hours_filename, wide_filename) {
             Ok(library) => {
                 let raw = steam_preview(&library, &self.state.taste_anchors);
                 let previous: BTreeMap<&str, &TasteAnchor> = self
@@ -1295,6 +1398,9 @@ impl Engine {
                         updated: raw.updated,
                         removed: raw.removed,
                         unchanged: raw.unchanged,
+                        accepted: None,
+                        resolved: None,
+                        unknown: None,
                     },
                     changes,
                     warnings: raw.warnings,
@@ -1319,11 +1425,32 @@ impl Engine {
         }
     }
 
-    pub fn preview_device_import(&mut self, json: &str) -> ImportPreview {
+    /// Preserve the original native API while transparently accepting JSON or CSV.
+    pub fn preview_device_import(&mut self, input: &str) -> ImportPreview {
+        self.preview_device_import_bytes(input.as_bytes(), None)
+    }
+
+    pub fn preview_device_import_named(
+        &mut self,
+        input: &str,
+        filename: Option<&str>,
+    ) -> ImportPreview {
+        self.preview_device_import_bytes(input.as_bytes(), filename)
+    }
+
+    /// Raw bytes let Rust reject malformed UTF-8 instead of relying on the
+    /// browser's normally lossy File.text() decoding.
+    pub fn preview_device_import_bytes(
+        &mut self,
+        input: &[u8],
+        filename: Option<&str>,
+    ) -> ImportPreview {
         let id = self.next_import_id(ImportKind::Device);
         let result = (|| -> Result<DeviceResolution> {
-            let snapshot: DeviceSnapshot = serde_json::from_str(json)?;
-            let resolution = resolve_snapshot(self.catalogue(), &snapshot)?;
+            let resolution = match device_input_from_bytes(input, filename)? {
+                DeviceInput::Snapshot(snapshot) => resolve_snapshot(self.catalogue(), &snapshot)?,
+                DeviceInput::Resolution(resolution) => resolution,
+            };
             crate::validate::device_for_catalogue(&resolution, self.catalogue())?;
             Ok(resolution)
         })();
@@ -1363,6 +1490,21 @@ impl Engine {
                         updated: 0,
                         removed: removed.len(),
                         unchanged,
+                        accepted: Some(resolution.entries.len()),
+                        resolved: Some(
+                            resolution
+                                .entries
+                                .iter()
+                                .filter(|entry| entry.canonical_work_id.is_some())
+                                .count(),
+                        ),
+                        unknown: Some(
+                            resolution
+                                .entries
+                                .iter()
+                                .filter(|entry| entry.canonical_work_id.is_none())
+                                .count(),
+                        ),
                     },
                     changes,
                     warnings: resolution.limitations.clone(),
@@ -1432,18 +1574,28 @@ impl Engine {
                 kind: preview.kind,
                 title: match preview.kind {
                     ImportKind::Steam => "Steam evidence import",
-                    ImportKind::Device => "Device scanner import",
+                    ImportKind::Device => "Handheld library import",
                 }
                 .into(),
                 status: status.into(),
                 completed_at: "Local session".into(),
-                summary_text: format!(
-                    "{} incoming; {} added; {} updated; {} removed",
-                    preview.summary.incoming,
-                    preview.summary.added,
-                    preview.summary.updated,
-                    preview.summary.removed
-                ),
+                summary_text: match preview.kind {
+                    ImportKind::Steam => format!(
+                        "{} incoming; {} added; {} updated; {} removed",
+                        preview.summary.incoming,
+                        preview.summary.added,
+                        preview.summary.updated,
+                        preview.summary.removed
+                    ),
+                    ImportKind::Device => format!(
+                        "{} accepted; {} resolved; {} unknown; {} works added; {} works removed",
+                        preview.summary.accepted.unwrap_or(preview.summary.incoming),
+                        preview.summary.resolved.unwrap_or(0),
+                        preview.summary.unknown.unwrap_or(0),
+                        preview.summary.added,
+                        preview.summary.removed
+                    ),
+                },
                 error: error.clone(),
             },
         );

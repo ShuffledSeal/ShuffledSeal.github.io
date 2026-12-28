@@ -133,6 +133,49 @@ fn resolve_title(
     None
 }
 
+struct ExplicitWork {
+    id: String,
+    work_index: Option<usize>,
+}
+
+fn explicit_work(catalogue: &Catalogue, title: &DeviceTitle) -> Result<Option<ExplicitWork>> {
+    let Some(value) = title.metadata.get("work_id") else {
+        return Ok(None);
+    };
+    if value.is_null() {
+        return Ok(None);
+    }
+    let work_id = value.as_str().ok_or_else(|| {
+        CoreError::new(format!(
+            "device title {} work_id must be a string",
+            title.id
+        ))
+    })?;
+    let work_id = work_id.trim();
+    if work_id.is_empty() {
+        return Ok(None);
+    }
+    if work_id.len() > 160
+        || work_id.split('-').any(|part| part.is_empty())
+        || !work_id
+            .bytes()
+            .all(|byte| byte.is_ascii_lowercase() || byte.is_ascii_digit() || byte == b'-')
+    {
+        return Err(CoreError::new(format!(
+            "device title {} has invalid work_id {work_id:?}; use a lowercase canonical slug such as final-fantasy-type-0 or leave it empty",
+            title.id
+        )));
+    }
+    // A valid slug may identify a metadata-only work absent from the public
+    // catalogue. Preserve that identity without inventing a public Work, genre,
+    // release, or recommendation eligibility.
+    let work_index = catalogue.works.iter().position(|work| work.id == work_id);
+    Ok(Some(ExplicitWork {
+        id: work_id.to_owned(),
+        work_index,
+    }))
+}
+
 fn alias_tables(catalogue: &Catalogue) -> (GlobalAliases, ScopedAliases) {
     let mut global: BTreeMap<String, Vec<AliasOwner>> = BTreeMap::new();
     let mut scoped: BTreeMap<(String, String), Vec<AliasOwner>> = BTreeMap::new();
@@ -195,7 +238,11 @@ pub fn resolve_snapshot(
     let mut titles: Vec<_> = snapshot.titles.iter().collect();
     titles.sort_by(|a, b| a.id.cmp(&b.id));
     for title in titles {
-        let matched = resolve_title(&global, &scoped, title);
+        let explicit = explicit_work(catalogue, title)?;
+        let matched = match explicit.as_ref() {
+            Some(explicit) => explicit.work_index,
+            None => resolve_title(&global, &scoped, title),
+        };
         let work = matched.map(|index| &catalogue.works[index]);
         let metadata = &title.metadata;
         let modified = !string_values(metadata, "modifications").is_empty()
@@ -244,10 +291,14 @@ pub fn resolve_snapshot(
                     year_basis: "public-curation-after-exact-scanner-title-join".into(),
                 })
         });
-        let canonical = work.map(|work| work.id.clone());
+        let canonical = work
+            .map(|work| work.id.clone())
+            .or_else(|| explicit.as_ref().map(|explicit| explicit.id.clone()));
         if let Some(work) = work {
             present_work_ids.insert(work.id.clone());
             present_work_ids.extend(work.included_work_ids.iter().cloned());
+        } else if let Some(explicit) = &explicit {
+            present_work_ids.insert(explicit.id.clone());
         }
         let recommendation_eligible = status == DeviceStatus::ResolvedCatalogue
             && work.is_some_and(|work| work.kind == WorkKind::Game && work.recommendation_eligible);
@@ -273,7 +324,18 @@ pub fn resolve_snapshot(
             },
             release,
             match_evidence: MatchEvidence {
-                method: work.map(|_| "scanner-exact-normalized-catalogue-title".into()),
+                method: if explicit.is_some() {
+                    Some(
+                        if work.is_some() {
+                            "scanner-explicit-catalogue-work-id"
+                        } else {
+                            "scanner-explicit-metadata-work-id"
+                        }
+                        .into(),
+                    )
+                } else {
+                    work.map(|_| "scanner-exact-normalized-catalogue-title".into())
+                },
                 confidence: if work.is_some() { "high" } else { "none" }.into(),
                 source_ids: work
                     .map(|work| {
@@ -285,7 +347,12 @@ pub fn resolve_snapshot(
                             .collect()
                     })
                     .unwrap_or_default(),
-                reason: if work.is_some() {
+                reason: if explicit.is_some() && work.is_some() {
+                    "Exact public work ID supplied by the import; no file contents were read."
+                        .into()
+                } else if explicit.is_some() {
+                    "Valid metadata work ID is absent from the public catalogue; identity is retained without genres, release evidence or eligibility.".into()
+                } else if work.is_some() {
                     "Exact whole-title/alias join with platform scope; no file contents were read."
                         .into()
                 } else {

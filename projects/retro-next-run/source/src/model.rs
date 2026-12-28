@@ -165,6 +165,9 @@ pub enum AbsenceEvidence {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct DeviceSnapshot {
     pub schema_version: String,
+    /// Informational only; an older/minimal scanner export may omit it. Empty
+    /// never represents an invented scan time.
+    #[serde(default)]
     pub generated_at: String,
     pub source: Value,
     pub id_scheme: String,
@@ -365,6 +368,23 @@ pub struct DemoAnchor {
     pub preference_tags: Vec<String>,
 }
 
+/// Public, aggregate Steam-derived preference evidence. It deliberately has no
+/// game names, app IDs, playtimes or library rows.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct PreferenceBaseline {
+    pub schema_version: String,
+    pub kind: String,
+    pub notice: String,
+    pub anchors: Vec<PreferenceBaselineAnchor>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct PreferenceBaselineAnchor {
+    pub anchor_id: String,
+    pub label: String,
+    pub preference_tags: Vec<String>,
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
 pub struct TasteAnchor {
     pub id: String,
@@ -390,6 +410,7 @@ fn enabled() -> bool {
 pub enum AnchorSource {
     Steam,
     Synthetic,
+    Baseline,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]

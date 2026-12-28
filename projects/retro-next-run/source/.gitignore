@@ -3,6 +3,7 @@ data/device-library.json
 data/steam-library.json
 private/
 *.csv
+!tests/fixtures/**/*.csv
 
 # Offline build caches may contain large third-party DAT/XML metadata.
 .cache/

@@ -39,7 +39,8 @@ from catalogue_curation import CURATED_WORKS
 
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMA_VERSION = "1.0"
-CURATION_REVISION = "2026-12-27"
+CURATION_REVISION = "2026-12-28"
+METADATA_RETRIEVED_ON = "2026-12-27"
 LIBRETRO_COMMIT = "75b018f679a938334ef4e3c4981e53ecfa6341fc"
 LIBRETRO_BASE = f"https://raw.githubusercontent.com/libretro/libretro-database/{LIBRETRO_COMMIT}/"
 ATTRIBUTION = (
@@ -232,6 +233,14 @@ TITLE_REPLACEMENTS = {
 # Reviewed display-name equivalents for translated releases and unambiguous
 # spelling variants. Values are looked up exactly in the same platform's DAT;
 # no similarity score or prefix rule is involved.
+# Filename-only evidence cannot distinguish the 2009 PSN release of PixelJunk
+# Monsters Deluxe from the 2010 UCUS-98739 UMD edition. Do not attach the UMD
+# year merely because it is the only year present in the UMD-oriented table.
+AMBIGUOUS_EDITION_YEARS = {
+    ("psp", "pixeljunk monsters deluxe"): "2009 PSN and 2010 UMD editions share a plausible filename; use the curated original PSP year, not serial-specific inference.",
+}
+
+
 DAT_TITLE_ALIASES = {
     ("snes", "dragon quest iii and into the legend"): "Dragon Quest III - Soshite Densetsu e...",
     ("snes", "fire emblem mystery of the emblem"): "Fire Emblem - Monshou no Nazo",
@@ -619,7 +628,7 @@ def source_registry(metadata: MetadataRepository) -> dict[str, Any]:
             "commit": LIBRETRO_COMMIT,
             "path": repo_path,
             "url": LIBRETRO_BASE + "/".join(urllib.parse.quote(part) for part in repo_path.split("/")),
-            "retrieved_on": CURATION_REVISION,
+            "retrieved_on": METADATA_RETRIEVED_ON,
             "sha256": metadata.source_hashes[source_id],
             "license": LICENSE,
             "license_url": LICENSE_URL,
@@ -642,6 +651,8 @@ def build_public_catalogue(metadata: MetadataRepository) -> dict[str, Any]:
             )
             evidence = metadata.metadata_evidence(platform, aliases_for_platform)
             evidence_sources = sorted({source for e in evidence for source in (e.source_id, *getattr(e, "year_source_ids", ()))})
+            if (platform, normalise_title(seed["title"])) in AMBIGUOUS_EDITION_YEARS:
+                evidence_sources = [source for source in evidence_sources if source != f"libretro-releaseyear-{platform}"]
             metadata_titles = sorted({e.clean_title for e in evidence})
             releases.append({
                 "platform": platform,
@@ -836,6 +847,10 @@ def resolve_device(metadata: MetadataRepository, aliases: AliasIndex, device: di
                 canonical_id = catalogue_id or slugify(resolved_title)
                 years = sorted({year for e in dat_entries for year in e.years})
                 source_ids = sorted({source for e in dat_entries for source in (e.source_id, *e.year_source_ids)})
+                edition_note = AMBIGUOUS_EDITION_YEARS.get((platform, normalise_title(resolved_title)))
+                if edition_note:
+                    years = []
+                    source_ids = [source for source in source_ids if source != f"libretro-releaseyear-{platform}"]
                 included: list[str] = []
                 kind = "standard"
                 if catalogue_id:
@@ -858,6 +873,8 @@ def resolve_device(metadata: MetadataRepository, aliases: AliasIndex, device: di
                     "recommendation_eligible": bool(catalogue_id and public_by_id[catalogue_id]["recommendation_eligible"]),
                     "content_verified": False,
                 }
+                if edition_note:
+                    result["match"]["reason"] += " " + edition_note
         if result["release"] and result["release"]["year"] is None and result["catalogue_work_id"]:
             curated_work = public_by_id[result["catalogue_work_id"]]
             curated_release = next(
@@ -1081,6 +1098,40 @@ def build_demo(public: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+CSV_FIELDS = ["title", "platform", "filename", "relative_path", "work_id"]
+# Preserve source display names except where a reviewed alias correction needs
+# the canonical English title for upload/display fidelity.
+CSV_CANONICAL_TITLE_WORKS = {"final-fantasy-type-0"}
+
+
+def library_csv_rows(device: dict[str, Any], resolution: dict[str, Any], public: dict[str, Any]) -> list[dict[str, str]]:
+    by_entry = {entry["device_entry_id"]: entry for entry in resolution["entries"]}
+    public_by_id = {work["id"]: work for work in public["works"]}
+    rows = []
+    for source in device["titles"]:
+        resolved = by_entry[source["id"]]
+        work_id = resolved["canonical_work_id"] or ""
+        title = source["title"]
+        if work_id in CSV_CANONICAL_TITLE_WORKS:
+            title = public_by_id[work_id]["title"]
+        rows.append({
+            "title": title,
+            "platform": source["system"],
+            "filename": source["original_filename"],
+            "relative_path": source["relative_path"],
+            "work_id": work_id,
+        })
+    return rows
+
+
+def write_library_csv(path: Path, rows: list[dict[str, str]]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=CSV_FIELDS, lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(rows)
+
+
 def validate_public(public: dict[str, Any]) -> dict[str, Any]:
     errors: list[str] = []
     works = public["works"]
@@ -1222,10 +1273,13 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--public-output", type=Path, default=ROOT / "data" / "retro-catalogue.json")
     parser.add_argument("--demo-output", type=Path, default=ROOT / "data" / "demo.json")
     parser.add_argument("--steam-output", type=Path, default=ROOT / "data" / "steam-library.json")
+    parser.add_argument("--library-csv", type=Path, help="Optional private upload CSV to regenerate from resolved canonical IDs")
     parser.add_argument("--private-dir", type=Path, default=ROOT / "private")
     args = parser.parse_args(argv)
     if bool(args.steam_hours) != bool(args.steam_tags):
         parser.error("--steam-hours and --steam-tags must be supplied together")
+    if args.library_csv and args.no_device:
+        parser.error("--library-csv requires device resolution; do not invent IDs with --no-device")
     if args.fetch_metadata:
         fetch_metadata(args.metadata_dir)
     metadata = MetadataRepository.load(args.metadata_dir)
@@ -1263,6 +1317,16 @@ def main(argv: list[str] | None = None) -> int:
         steam = build_steam(args.steam_hours, args.steam_tags)
         report["steam"] = steam["summary"]
         write_json(args.steam_output, steam)
+    if args.library_csv:
+        rows = library_csv_rows(device, resolution, public)
+        write_library_csv(args.library_csv, rows)
+        report["library_csv"] = {
+            "rows": len(rows),
+            "resolved_work_ids": sum(bool(row["work_id"]) for row in rows),
+            "intentional_blank_unresolved_work_ids": sum(not row["work_id"] for row in rows),
+            "canonical_title_corrections": sorted(CSV_CANONICAL_TITLE_WORKS),
+            "sha256": file_sha256(args.library_csv),
+        }
     report["ok"] = True
     write_json(args.private_dir / "validation-report.json", report)
 

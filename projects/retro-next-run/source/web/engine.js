@@ -16,6 +16,7 @@ const ENGINE_MODULE = "./assets/engine/retro_engine_v1.js";
 const ASSET_URLS = Object.freeze({
   catalogue: "./assets/data/retro-catalogue.json",
   demo: "./assets/data/demo.json",
+  baseline: "./assets/data/preference-baseline.json",
 });
 
 function localDayKey() {
@@ -59,14 +60,22 @@ async function readPublicAsset(name, signal) {
   return response.text();
 }
 
-/** Local File adapter. Import parsing itself belongs to the engine. */
-export async function readLocalFile(file, { maxBytes = 25 * 1024 * 1024 } = {}) {
+/** Local File adapters. Import parsing and UTF-8 validation belong to Rust. */
+function checkedLocalFile(file, maxBytes) {
   if (!(file instanceof File)) throw new Error("Choose a local file first.");
   if (file.size === 0) throw new Error(`${file.name} is empty.`);
   if (file.size > maxBytes) {
     throw new Error(`${file.name} is larger than ${Math.round(maxBytes / 1024 / 1024)} MB. Choose the CSV or scanner JSON file, not an archive or ROM.`);
   }
-  return file.text();
+  return file;
+}
+
+export async function readLocalFile(file, { maxBytes = 25 * 1024 * 1024 } = {}) {
+  return checkedLocalFile(file, maxBytes).text();
+}
+
+export async function readLocalFileBytes(file, { maxBytes = 25 * 1024 * 1024 } = {}) {
+  return new Uint8Array(await checkedLocalFile(file, maxBytes).arrayBuffer());
 }
 
 class EngineClient {
@@ -105,6 +114,7 @@ class EngineClient {
 
   previewSteamImport(input) { return this.#call("previewSteamImport", input); }
   previewDeviceImport(input) { return this.#call("previewDeviceImport", input); }
+  importDevice(input) { return this.#call("importDevice", input); }
   commitImport(previewId) { return this.#call("commitImport", previewId); }
   getImportHistory() { return this.#call("getImportHistory"); }
 

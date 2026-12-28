@@ -28,12 +28,13 @@ export async function createEngine(host) {
   }
 
   await __wbg_init({ module_or_path: new URL("retro_engine_v1_bg.wasm", import.meta.url) });
-  const [catalogue, demo] = await Promise.all([
+  const [catalogue, demo, baseline] = await Promise.all([
     host.assets.read("catalogue"),
     host.assets.read("demo"),
+    host.assets.read("baseline"),
   ]);
   const raw = new Engine(catalogue);
-  raw.load_demo(demo);
+  raw.load_preference_baseline(baseline);
 
   let storageError = null;
   let saved = null;
@@ -45,6 +46,9 @@ export async function createEngine(host) {
   if (saved !== null) {
     try {
       raw.restore_local_data(saved);
+      // Migrate a first-run synthetic-demo snapshot to the automatic public
+      // baseline; never overwrite restored private Steam evidence or device data.
+      if (retroParse(raw.health()).synthetic_demo) raw.load_preference_baseline(baseline);
     } catch (error) {
       throw retroError(error, "The saved Retro Next Run backup is invalid; it was not overwritten.");
     }
@@ -98,7 +102,7 @@ export async function createEngine(host) {
       // Another page may have performed a full deletion. Rehydrate the public
       // demo rather than resurrecting stale private state on the next save.
       raw.delete_all_local_data();
-      raw.load_demo(demo);
+      raw.load_preference_baseline(baseline);
     } else {
       raw.restore_local_data(snapshot);
     }
@@ -212,11 +216,32 @@ export async function createEngine(host) {
 
     previewSteamImport(input) {
       refreshFromStorage();
-      return read("preview_steam_import", input.wide_csv, input.hours_csv);
+      return read(
+        "preview_steam_import_named",
+        input.wide_csv,
+        input.hours_csv,
+        input.wide_filename || null,
+        input.hours_filename || null,
+      );
     },
     previewDeviceImport(input) {
       refreshFromStorage();
+      if (input.bytes) {
+        return read("preview_device_import_bytes", input.bytes, input.filename || null);
+      }
+      // Compatibility for older hosts/tests; production sends raw bytes so
+      // Rust can validate UTF-8 without File.text() replacement characters.
       return read("preview_device_import", input.json);
+    },
+    importDevice(input) {
+      // One user action, but still the same Rust validation and atomic commit.
+      // No pending confirmation or private preview maze is exposed by the UI.
+      refreshFromStorage();
+      const preview = read("preview_device_import_bytes", input.bytes, input.filename || null);
+      if (preview.status !== "ready") {
+        throw new Error((preview.errors || []).join(" ") || "The handheld CSV is invalid; your previous library is unchanged.");
+      }
+      return mutatePending("commit_import", preview.preview_id);
     },
     commitImport(previewId) { return mutatePending("commit_import", previewId); },
     getImportHistory() { return read("get_import_history"); },
@@ -232,7 +257,7 @@ export async function createEngine(host) {
         for (const key of host.storage.keys()) host.storage.removeItem(key);
         // Full deletion leaves no storage key, not even a fresh backup. The
         // public synthetic demo is in memory and is recreated on next load.
-        raw.load_demo(demo);
+        raw.load_preference_baseline(baseline);
         storageError = null;
         updateStorageHealth();
         return { message: "All Retro Next Run local data was deleted. The public synthetic demo is active again." };

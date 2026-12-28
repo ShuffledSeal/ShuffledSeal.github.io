@@ -153,6 +153,18 @@ impl Engine {
         Ok(preview)
     }
 
+    pub fn load_preference_baseline(&mut self, baseline: PreferenceBaseline) -> Result<()> {
+        crate::validate::preference_baseline(&baseline)?;
+        self.state.taste_anchors = crate::import::anchors_from_baseline(&baseline);
+        self.demo = None;
+        self.state.revision += 1;
+        Ok(())
+    }
+
+    pub fn load_preference_baseline_json(&mut self, json: &str) -> Result<()> {
+        self.load_preference_baseline(serde_json::from_str(json)?)
+    }
+
     pub fn load_demo(&mut self, demo: Demo) -> Result<()> {
         crate::validate::demo(&demo)?;
         self.state.taste_anchors = anchors_from_demo(&demo);
@@ -251,7 +263,7 @@ impl Engine {
         if state
             .taste_anchors
             .iter()
-            .any(|anchor| anchor.source == AnchorSource::Steam)
+            .any(|anchor| anchor.source != AnchorSource::Synthetic)
         {
             self.demo = None;
         }
@@ -280,6 +292,7 @@ impl Engine {
                     .strip_prefix("steam:")
                     .is_some_and(|id| id.parse::<u64>().ok().is_some_and(|id| id > 0)),
                 AnchorSource::Synthetic => anchor.id.starts_with("synthetic:"),
+                AnchorSource::Baseline => anchor.id.starts_with("baseline:"),
             };
             if !namespace_ok || !anchors.insert(&anchor.id) {
                 return Err(CoreError::new(format!(
@@ -587,9 +600,16 @@ impl Engine {
             EngineCall::PreviewSteamImport {
                 wide_csv,
                 hours_csv,
-            } => serde_json::to_value(self.preview_steam_import(&wide_csv, &hours_csv))?,
-            EngineCall::PreviewDeviceImport { json } => {
-                serde_json::to_value(self.preview_device_import(&json))?
+                wide_filename,
+                hours_filename,
+            } => serde_json::to_value(self.preview_steam_import_named(
+                &wide_csv,
+                &hours_csv,
+                wide_filename.as_deref(),
+                hours_filename.as_deref(),
+            ))?,
+            EngineCall::PreviewDeviceImport { json, filename } => {
+                serde_json::to_value(self.preview_device_import_named(&json, filename.as_deref()))?
             }
             EngineCall::CommitImport { preview_id } => {
                 serde_json::to_value(self.commit_import(&preview_id)?)?
@@ -689,9 +709,15 @@ pub enum EngineCall {
     PreviewSteamImport {
         wide_csv: String,
         hours_csv: String,
+        #[serde(default)]
+        wide_filename: Option<String>,
+        #[serde(default)]
+        hours_filename: Option<String>,
     },
     PreviewDeviceImport {
         json: String,
+        #[serde(default)]
+        filename: Option<String>,
     },
     CommitImport {
         preview_id: String,

@@ -59,7 +59,7 @@ export function renderHealth(target, health, evaluation) {
   const rows = [
     ["Engine", `API v${health.api_version} · ${health.engine_version || "version reported by shim"}`],
     ["Catalogue", `${health.catalogue_revision || "unknown"} · ${health.work_count ?? "unknown"} works`],
-    ["Input", health.synthetic_demo ? "Public synthetic demo" : "Local imported evidence"],
+    ["Input", health.preference_baseline ? "Public aggregate Steam-tag baseline" : health.synthetic_demo ? "Public synthetic demo" : "Local imported evidence"],
     ["Persistence", health.storage_available === false ? "Unavailable; changes may not survive reload" : "Namespaced local storage"],
   ];
   const list = element("dl", { class: "health-list" }, rows.flatMap(([term, value]) => [

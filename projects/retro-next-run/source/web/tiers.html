@@ -13,7 +13,7 @@
   <a class="skip-link" href="#main">Skip to tier board</a>
   <header class="shell-header">
     <div class="brand-row"><a class="brand" href="./index.html" aria-label="Retro Next Run home"><span class="brand-mark" aria-hidden="true">RN/R</span><span><span class="brand-name">Retro Next Run</span><span class="brand-tagline">Your next old favourite, thoughtfully dealt.</span></span></a><span class="local-chip">Independent retro board</span></div>
-    <nav class="primary-nav" aria-label="Primary navigation"><a href="./index.html"><span aria-hidden="true">01</span>Play</a><a href="./tiers.html" aria-current="page"><span>02</span>Retro Tiers</a><a href="./data.html"><span aria-hidden="true">03</span>Your Data</a></nav>
+    <nav class="primary-nav" aria-label="Primary navigation"><a href="./index.html"><span aria-hidden="true">01</span>Play</a><a href="./tiers.html" aria-current="page"><span>02</span>Retro Tiers</a></nav>
   </header>
   <div id="boot-status" class="boot-panel" role="status" aria-live="polite"><div class="boot-card"><span class="loader" aria-hidden="true"></span><p>Preparing an empty retro-only tier board…</p></div></div>
   <button id="retry-engine" class="button button--primary" type="button" hidden>Retry engine</button>
@@ -36,7 +36,7 @@
 
     <section class="panel" aria-labelledby="pool-heading">
       <div class="panel-heading"><div><p class="micro-label muted">02 / Unranked pool</p><h2 id="pool-heading">Find a retro work</h2></div></div>
-      <p class="section-intro">The generic pool contains the public retro catalogue. The on-device projection appears only after a local scanner import. Neither source asserts ownership or adds arbitrary modern titles.</p>
+      <p class="section-intro">Choose the public retro catalogue or, after the one-step CSV update on Play, your on-device projection. Neither source asserts ownership or adds arbitrary modern titles.</p>
       <form id="tier-filter-form" class="tier-toolbar">
         <div class="field"><label for="tier-source">Pool source</label><select id="tier-source" name="source"><option value="generic">Generic retro catalogue</option><option value="device">On-device projection</option></select></div>
         <div class="field"><label for="tier-search">Search</label><input id="tier-search" name="query" type="search" placeholder="Title or exact alias" autocomplete="off"></div>
@@ -55,7 +55,7 @@
         <div class="field"><label for="tier-restore-file">Retro Tiers JSON backup</label><input id="tier-restore-file" name="backup" type="file" accept=".json,application/json" required><small>Maximum 5 MB. Files are read locally and are never uploaded.</small></div>
         <button class="button" type="submit">Preview restore</button>
       </form>
-      <p class="small muted">Want to clear recommendation history instead? Use the separate controls on <a href="./data.html">Your Data</a>.</p>
+      <p class="small muted">Recommendation states and this tier board are independent. Changing one never clears the other.</p>
     </section>
   </main>
 
@@ -75,6 +75,6 @@
   </dialog>
 
   <div id="action-notice" class="notice" role="status" hidden></div><div id="live-region" class="sr-only" aria-live="polite" aria-atomic="true"></div>
-  <footer class="shell-footer"><p>Retro-only works supplied by the engine. Board persistence uses only the retro-next-run.* namespace.</p><p><a href="./data.html">Privacy &amp; local data controls</a></p></footer>
+  <footer class="shell-footer"><p>Retro-only works supplied by the engine. Board persistence uses only the retro-next-run.* namespace.</p><p><a href="./index.html">Return to Play</a></p></footer>
 </body>
 </html>

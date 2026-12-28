@@ -5,14 +5,17 @@
 | File | Status | Purpose |
 |---|---|---|
 | `data/retro-catalogue.json` | **Public** | Generic canonical works, releases, original editorial mechanics/descriptions, taxonomy and filtered discovery references. No device entries or Steam hours. |
-| `data/demo.json` | **Public** | Entirely fictional, synthetic taste-anchor evidence and example work IDs. |
+| `data/demo.json` | **Public** | Entirely fictional taste anchors for the reproducible synthetic evaluation, not the normal first-run baseline. |
+| `data/preference-baseline.json` | **Public** | Aggregate Steam-derived generic tag groups only. No titles, app IDs, playtimes, tiers, paths, or raw rows. |
 | `data/device-library.json` | **Private input** | Existing filename-only scan. Never publish. |
 | `data/steam-library.json` | **Private output** | Per-app playtime and rich Steam tag evidence. Never publish. |
 | `private/device-resolution.json` | **Private output** | Exact filename/DAT joins, variant information and work-level exclusion tokens. Never publish. |
 | `private/validation-report.json` | **Private output** | Inventory-derived counts and discovery exclusions. |
 | `private/validation-standalone.json` | **Private output** | Reopened-file validation result. |
+| External `retro-library.csv` | **Private upload/export** | Optional deterministic path-preserving export with reliable canonical work IDs. Never publish. |
+| `private/psp-set-audit.json`, `private/psp-metadata-audit.json`, `private/psp-corrective-diff.json` | **Private audit outputs** | Fresh membership proof, all-row PSP metadata review and exact corrective diffs. |
 
-The repository `.gitignore` excludes all personal imports, private outputs, CSVs and metadata caches. A filename match is not proof of ownership, authenticity, contents or playability; every resolved entry has `content_verified: false`.
+The repository `.gitignore` excludes personal imports, private outputs, CSVs and metadata caches; explicitly synthetic `tests/fixtures/device/*.csv` files are the only CSV exception. A filename match is not proof of ownership, authenticity, contents or playability; every resolved entry has `content_verified: false`.
 
 ## Rebuild and validate
 
@@ -35,9 +38,40 @@ python3 tools/build_catalogue.py \
 python3 tools/validate_data.py
 ```
 
+To regenerate a private upload CSV, add `--library-csv /private/path/to/retro-library.csv` to the builder and validator. Its exact columns are `title,platform,filename,relative_path,work_id`. Every source path is preserved. Resolved entries receive `canonical_work_id`; unresolved entries retain an intentionally blank ID. The Type-0 review is the sole source-title canonicalization override.
+
 The builder defaults to the private `data/device-library.json`. `--no-device` creates generic works but marks every discovery candidate `not-evaluated-no-device-input`; do not describe those candidates as absent. There are no wall-clock timestamps in generated JSON. Identical inputs produce byte-identical, sorted, indented UTF-8 JSON.
 
 The Rust runtime needs neither Python nor network access. Only the public JSON files should be embedded in a public binary.
+
+## Direct `retro-library.csv`: handheld import contract
+
+The normal web journey is **Play → Update Library → choose `retro-library.csv`**. No JSON conversion, Steam upload, preview review, or separate confirmation is exposed. Rust validates and atomically commits the replacement, then refreshes recommendations. A failed or cancelled selection leaves the previous valid library untouched.
+
+The UTF-8 RFC4180 header contains required `title,platform,filename,relative_path` fields and optional `work_id`. Header order is flexible; missing, duplicate, or unsupported headers are errors. The file limit is 25 MB and 50,000 records. Quoted commas, escaped double quotes, Unicode, CRLF/LF, and a UTF-8 BOM are valid. Empty records/required fields, malformed rows, duplicate case-sensitive `relative_path` values, invalid UTF-8, absolute/traversing paths, and excess rows are errors.
+
+Paths must use forward slashes and be relative. `.`/`..`, empty components, drive prefixes and backslashes are rejected. Scanner-compatible stable IDs are derived from the exact system and path. No file content is read.
+
+`work_id` uses a lowercase canonical slug. A public catalogue ID produces the same curated join as exact-title resolution. A valid slug absent from `works[]` is retained as metadata-only canonical identity with **no invented `genres`, `mechanics`, release or eligibility**. A malformed slug is an error. If the field is absent or empty, conservative exact whole-title/platform-scoped alias resolution is used. Unknown and unresolved rows cannot become recommendation candidates.
+
+The preview/commit API reports `accepted`, `resolved`, and `unknown` as file-row counts; `added`, `removed`, and `unchanged` are unique eligible-work diffs. The simple UI consumes the validated commit immediately rather than presenting a separate review workflow. Existing scanner `titles[]` JSON and validated `DeviceResolution` JSON remain native/core compatibility inputs, with optional missing scanner `generated_at` defaulting to an empty marker rather than an invented time. Wrong JSON documents receive guidance to choose the scanner or handheld CSV.
+
+## `preference-baseline.json`: exact public schema
+
+```text
+{
+  schema_version: "1.0",
+  kind: "retro-next-run.preference-baseline",
+  notice: string,
+  anchors: [{
+    anchor_id: string,          // unique baseline:* namespace
+    label: string,              // generic preference-group label
+    preference_tags: string[]   // generic aggregate Steam tags only
+  }]
+}
+```
+
+`anchors_from_baseline` converts these to enabled `AnchorSource::Baseline` anchors with `playtime_minutes: null` and no global median. This is automatic cross-era evidence, not private Steam history, a rating, or a retro tier. Existing restored private state is not overwritten. Synthetic `demo.json` remains isolated for evaluation.
 
 ## `retro-catalogue.json`: exact schema
 
@@ -48,7 +82,7 @@ JSON types below use `string?` for a nullable string. All object fields shown fo
 | Field | JSON type | Meaning |
 |---|---|---|
 | `schema_version` | string | Currently `"1.0"`. Reject unsupported major versions. |
-| `catalogue_revision` | string | Editorial/data revision, currently `2026-12-27`. |
+| `catalogue_revision` | string | Editorial/data revision, currently `2026-12-28`. |
 | `title` | string | Human-readable catalogue name. |
 | `deterministic` | boolean | `true`. |
 | `license` | object | `{spdx: string, url: string, attribution: string}`. |

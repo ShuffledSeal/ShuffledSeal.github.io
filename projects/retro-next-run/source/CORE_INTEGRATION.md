@@ -5,8 +5,12 @@
 - `src/model.rs`: typed catalogue, scanner snapshot, private resolution, Steam,
   demo, user-state, tier, and request schemas.
 - `src/validate.rs`: schema/version, evidence, taxonomy, and fail-closed checks.
-- `src/import.rs`: strict 10-column hours + 452-column rich CSV merge and diffs.
-- `src/scanner.rs`: exact scanner-title/alias resolution in Rust. No fuzzy match.
+- `src/import.rs`: aggregate baseline/demo anchors and legacy order-independent
+  10-column hours + 452-column rich Steam merge/diffs.
+- `src/device_import.rs`: raw UTF-8/size checks, strict handheld CSV, scanner and
+  existing resolution JSON detection, and scanner-compatible stable IDs.
+- `src/scanner.rs`: exact title/alias and explicit canonical-ID resolution in
+  Rust. Valid non-public IDs stay metadata-only; there is no fuzzy match.
 - `src/features.rs`: reviewed tag-to-canonical-mechanic mappings and vector math.
 - `src/recommend.rs`: candidate eligibility, scoring, MMR, contrast, evidence.
 - `src/engine.rs`: long-lived prepared catalogue, state transitions, native API,
@@ -25,20 +29,21 @@ use retro_next_core::{Engine, RecommendationRequest};
 let mut engine = Engine::from_catalogue_json(include_str!(
     "data/retro-catalogue.json"
 ))?;
-engine.load_demo_json(include_str!("data/demo.json"))?;
+engine.load_preference_baseline_json(include_str!("data/preference-baseline.json"))?;
 let response = engine.recommend(&RecommendationRequest {
     availability: vec![retro_next_core::AvailabilityScope::Discover],
     ..RecommendationRequest::default()
 })?;
 ```
 
-Only public catalogue/demo files should be embedded in a distributed binary.
+Only the public catalogue, aggregate baseline, and synthetic evaluation demo should be embedded in a distributed binary.
 Personal CSV, scanner, resolution, and backup data enters at runtime. The native
 example accepts explicit runtime paths:
 
 ```sh
 cargo run --example native
-cargo run --example native -- --scanner /private/path/device-library.json
+cargo run --example native -- --scanner /private/path/retro-library.csv
+# The historical --scanner flag also accepts compatible scanner JSON.
 cargo run --example native -- --device-resolution /private/path/device-resolution.json
 cargo run --example native -- --steam-json /private/path/steam-library.json
 cargo run --example native -- --steam-hours /private/hours.csv --steam-rich /private/wide.csv
@@ -74,8 +79,10 @@ strings or throw readable errors. Important methods include:
 - `get_recommendations(playRequestJson)` for `{top, contenders, opposite, ...}`;
 - `get_platforms`, `get_work`, `get_taste_profile`, `get_library`,
   `get_tier_board`, `get_tier_pool`, `tier_action`;
-- `preview_steam_import(wideCsv, hoursCsv)`, `preview_device_import(scannerJson)`,
-  `commit_import(previewId)`, `get_import_history`;
+- `load_preference_baseline(baselineJson)` for the automatic tag-only baseline;
+- `preview_steam_import(wideCsv, hoursCsv)` plus named-file compatibility,
+  `preview_device_import(scannerJson)`, `preview_device_import_bytes(bytes,
+  filename)`, `commit_import(previewId)`, `get_import_history`;
 - `export_tiers`, `preview_tier_import`, `commit_tier_import`;
 - `export_local_data`, `restore_local_data`, `reset_recommendations`,
   `delete_all_local_data`;
@@ -106,15 +113,19 @@ WASM exports. The UI mock is not copied or used by production.
 
 The shim remains thin:
 
-1. Validate `host.apiVersion === 1` and read only `catalogue` and `demo` through
-   `host.assets.read()`.
-2. Instantiate one raw WASM `Engine`, load the public demo, restore a validated
-   local backup if present, and retain the instance for the session.
+1. Validate `host.apiVersion === 1` and read only `catalogue`, `baseline`, and
+   the synthetic evaluation `demo` through `host.assets.read()`.
+2. Instantiate one raw WASM `Engine`, load the aggregate baseline, restore a
+   validated local backup if present, migrate only an old synthetic-demo snapshot,
+   and retain the instance for the session.
 3. Probe host storage and call `setStorageAvailable`; surface storage failures
    in health/actions instead of claiming a successful save.
-4. Adapt host method arguments/results to the JSON-string methods above. Inject
-   `host.clock.dayKey()` as `day_key` for daily requests. Do not score, rank,
-   resolve filenames, parse CSV, or mutate tiers in JavaScript.
+4. Adapt host method arguments/results to the JSON-string methods above. Device
+   imports pass raw bytes and the filename extension to Rust. `importDevice`
+   validates a preview and immediately consumes its handle in one user action;
+   errors never commit. Inject `host.clock.dayKey()` as `day_key` for daily
+   requests. Do not score, rank, resolve filenames, parse CSV, or mutate tiers in
+   JavaScript.
 5. Persist after mutations using `exportLocalData()`. Pending preview handles
    are intentionally not persisted and expire on restart/restore. A failed
    catalogue reload is atomic and keeps the previous prepared catalogue.
@@ -142,9 +153,10 @@ work IDs and order, not device paths.
 The scanner path performs exact whole-title/public-alias joins with scoped
 aliases and canonical region/disc grouping. Unmatched titles remain
 metadata-only and feature-free. It is not a replacement for the offline pinned
-DAT/XML resolver: scanner-only input cannot recreate exact DAT years, unknown
-canonical IDs, or private compilation memberships that are absent from the
-public catalogue. Current discovery presence tokens are rechecked, but a work
+DAT/XML resolver: title-only scanner input cannot recreate exact DAT years or
+private compilation memberships that are absent from the public catalogue.
+Direct CSV can carry an audited non-public canonical ID, but that ID remains
+metadata-only and receives no invented features or eligibility. Current discovery presence tokens are rechecked, but a work
 omitted from the public `discovery_pool` by an earlier build cannot be invented
 back into that pool. Use the offline builder when full metadata fidelity or a
 newly rebuilt discovery pool is required.

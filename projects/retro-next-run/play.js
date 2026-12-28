@@ -1,4 +1,5 @@
 import { startApp } from "./app.js";
+import { readLocalFileBytes } from "./engine.js";
 import {
   announce, byId, captureFocus, element, emptyState, gameArt, platformName,
   releaseText, replaceChildren, restoreFocus, runAction, sessionLabel,
@@ -9,6 +10,8 @@ const LIBRARY_PAGE_SIZE = 12;
 let engine;
 let platforms = {};
 let scope = "discover";
+let scopeChosen = false;
+let importInProgress = false;
 let sessionAvoid = new Set();
 let currentRecommendations;
 let recommendationSequence = 0;
@@ -72,7 +75,7 @@ function recommendationCard(recommendation, { lead = false, opposite = false, la
   const work = recommendation.work;
   const state = recommendation.state || "active";
   if (lead) {
-    return element("article", { class: "recommendation-lead", dataset: { workCard: work.id } }, [
+    return element("article", { class: "recommendation-lead", dataset: { workCard: work.id, availability: scope } }, [
       gameArt(work, platforms),
       element("div", { class: "recommendation-lead__body" }, [
         element("span", { class: "pick-label", text: "★ Daily top pick" }),
@@ -90,7 +93,7 @@ function recommendationCard(recommendation, { lead = false, opposite = false, la
     ]);
   }
 
-  return element("article", { class: `game-card ${opposite ? "opposite-card" : ""}`, dataset: { workCard: work.id } }, [
+  return element("article", { class: `game-card ${opposite ? "opposite-card" : ""}`, dataset: { workCard: work.id, availability: scope } }, [
     gameArt(work, platforms),
     element("div", { class: "game-card__body" }, [
       element("span", { class: "status-badge", text: opposite ? "Opposite lane" : label }),
@@ -147,7 +150,7 @@ async function loadRecommendations(kind = "daily") {
 }
 
 function renderTaste(profile) {
-  byId("evidence-chip").textContent = profile.synthetic ? "Public synthetic demo" : "Your local evidence";
+  byId("evidence-chip").textContent = profile.baseline ? "Public Steam-tag baseline" : profile.synthetic ? "Public synthetic demo" : "Your local evidence";
   const signals = element("ul", { class: "signal-list" }, (profile.signals || []).map((signal) => element("li", {}, [
     element("strong", { text: signal.label }),
     element("p", { text: signal.explanation }),
@@ -157,12 +160,12 @@ function renderTaste(profile) {
     element("small", { text: [anchor.preference_tags || [], anchor.synthetic_playtime_minutes != null ? `${anchor.synthetic_playtime_minutes} synthetic minutes` : anchor.hours_text].flat().filter(Boolean).join(" · ") }),
   ])));
   const left = element("div", {}, [
-    element("h3", { text: profile.synthetic ? "A fictional starting point" : "Signals from your evidence" }),
+    element("h3", { text: profile.baseline ? "Built from aggregate Steam tags" : profile.synthetic ? "A fictional starting point" : "Signals from your evidence" }),
     element("p", { class: "muted", text: profile.summary }),
     signals,
   ]);
   const right = element("div", {}, [
-    element("h3", { text: profile.synthetic ? "Synthetic taste anchors" : "Evidence anchors" }),
+    element("h3", { text: profile.baseline ? "Preference groups" : profile.synthetic ? "Synthetic taste anchors" : "Evidence anchors" }),
     anchors,
     element("p", { class: "small muted", text: profile.notice || "Playtime and tags describe evidence; they are not ratings and do not create retro tiers." }),
   ]);
@@ -336,11 +339,8 @@ async function syncWorkFromUrl() {
   }
 }
 
-function setScope(nextScope, focus = false) {
-  scope = nextScope;
-  sessionAvoid.clear();
-  const tabs = [...document.querySelectorAll("[data-scope]")];
-  for (const tab of tabs) {
+function updateScopeTabs(focus = false) {
+  for (const tab of document.querySelectorAll("[data-scope]")) {
     const selected = tab.dataset.scope === scope;
     tab.setAttribute("aria-selected", String(selected));
     tab.tabIndex = selected ? 0 : -1;
@@ -349,10 +349,84 @@ function setScope(nextScope, focus = false) {
       if (focus) tab.focus();
     }
   }
+}
+
+function setScope(nextScope, focus = false, explicit = true) {
+  scope = nextScope;
+  sessionAvoid.clear();
+  if (explicit) {
+    scopeChosen = true;
+    try { sessionStorage.setItem("retro-next-run.scope", nextScope); } catch { /* storage health is owned by the engine */ }
+  }
+  updateScopeTabs(focus);
   loadRecommendations();
 }
 
+function updateLibraryStatus(health) {
+  byId("library-status-title").textContent = health.device_loaded
+    ? `${health.device_files ?? 0} handheld files saved locally`
+    : "No handheld library saved";
+  byId("library-status-copy").textContent = health.device_loaded
+    ? `${health.device_resolved ?? 0} files have resolved identities; ${health.device_unknown ?? 0} remain unknown/unresolved. Update with retro-library.csv; unknown files never receive invented genres.`
+    : "Choose retro-library.csv once. Rust reads it locally; there is no JSON conversion, Steam upload or confirmation maze.";
+}
+
+async function importDeviceCsv(file) {
+  if (!file || importInProgress) return;
+  importInProgress = true;
+  const button = byId("update-library-button");
+  button.disabled = true;
+  button.textContent = "Reading CSV…";
+  byId("library-import-status").textContent = "Validating locally in Rust. Your current library stays active until the replacement succeeds.";
+  let result;
+  try {
+    const bytes = await readLocalFileBytes(file);
+    result = await engine.importDevice({ bytes, filename: file.name });
+  } catch (error) {
+    byId("library-import-status").textContent = `Import failed: ${error.message} Your previous valid library and recommendations are unchanged.`;
+    showNotice(`Library not changed. ${error.message}`, "error");
+    announce("Handheld import failed. The previous valid library is unchanged.");
+    button.disabled = false;
+    button.textContent = "Update Library";
+    byId("device-csv").value = "";
+    importInProgress = false;
+    return;
+  }
+
+  sessionAvoid.clear();
+  if (!scopeChosen) scope = "device";
+  updateScopeTabs();
+  const summary = result.summary || {};
+  const success = `Library updated: ${summary.accepted ?? summary.incoming ?? 0} files accepted, ${summary.resolved ?? 0} resolved, ${summary.unknown ?? 0} unknown. ${summary.added ?? 0} works added and ${summary.removed ?? 0} removed.`;
+  byId("library-import-status").textContent = `${success} ${scope === "device" ? "On-device picks are ready." : "Your chosen scope is preserved; use View on-device picks when ready."}`;
+  showNotice(success, "success");
+  try {
+    updateLibraryStatus(await engine.health());
+    await Promise.all([loadRecommendations(), loadTaste(), loadLibrary(1)]);
+    announce(`${success} Recommendations refreshed.`);
+  } catch (error) {
+    // The import already committed. Never claim it rolled back because a later
+    // health/read operation failed; each loader also has its own retry UI.
+    showNotice(`Library updated, but a view could not refresh: ${error.message}`, "error");
+  }
+  button.disabled = false;
+  button.textContent = "Update Library";
+  byId("device-csv").value = "";
+  importInProgress = false;
+}
+
 function bindEvents() {
+  byId("update-library-button").addEventListener("click", () => byId("device-csv").click());
+  byId("device-csv").addEventListener("change", (event) => importDeviceCsv(event.currentTarget.files[0]));
+  for (const id of ["session-time", "pick-platform", "pick-mood"]) {
+    byId(id).addEventListener("change", () => {
+      sessionAvoid.clear();
+      loadRecommendations();
+    });
+  }
+  for (const id of ["library-platform", "library-collection"]) {
+    byId(id).addEventListener("change", () => loadLibrary(1));
+  }
   byId("pick-form").addEventListener("submit", (event) => {
     event.preventDefault();
     sessionAvoid.clear();
@@ -389,7 +463,10 @@ function bindEvents() {
     const button = event.target.closest("button[data-action]");
     if (!button) return;
     const action = button.dataset.action;
-    if (action === "another") {
+    if (action === "view-device") {
+      setScope("device", false, true);
+      byId("recommendations").scrollIntoView({ block: "start" });
+    } else if (action === "another") {
       const top = currentRecommendations?.top?.work.id;
       if (top) sessionAvoid.add(top);
       runAction(button, () => loadRecommendations("another"), { busyLabel: "Shuffling…" });
@@ -417,7 +494,17 @@ async function mountPlay(engineClient, health) {
   platforms = Object.fromEntries(platformEntries.map((platform) => [platform.id, platform]));
   addPlatformOptions(byId("pick-platform"), platformEntries, "Any retro platform");
   addPlatformOptions(byId("library-platform"), platformEntries, "All platforms");
-  byId("evidence-chip").textContent = health.synthetic_demo ? "Public synthetic demo" : "Local evidence";
+  let savedScope = null;
+  try { savedScope = sessionStorage.getItem("retro-next-run.scope"); } catch { /* optional UI preference */ }
+  if (["device", "owned", "discover"].includes(savedScope) && (savedScope !== "device" || health.device_loaded)) {
+    scope = savedScope;
+    scopeChosen = true;
+  } else {
+    scope = health.device_loaded ? "device" : "discover";
+  }
+  updateScopeTabs();
+  updateLibraryStatus(health);
+  byId("evidence-chip").textContent = health.preference_baseline ? "Public Steam-tag baseline" : health.synthetic_demo ? "Public synthetic demo" : "Local evidence";
   bindEvents();
   await Promise.all([loadRecommendations(), loadTaste(), loadLibrary(1)]);
   await syncWorkFromUrl();

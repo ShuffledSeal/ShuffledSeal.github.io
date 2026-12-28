@@ -1,5 +1,5 @@
 {
-  "catalogue_revision": "2026-12-27",
+  "catalogue_revision": "2026-12-28",
   "deterministic": true,
   "discovery_pool": [
     {
@@ -474,7 +474,7 @@
     "original-curation-v1": {
       "license": "CC-BY-SA-4.0",
       "notes": "Original concise descriptions, mechanics, genres, aliases, series and session-fit judgments; no scraped prose.",
-      "revision": "2026-12-27",
+      "revision": "2026-12-28",
       "type": "original-editorial",
       "url": null
     }
@@ -5843,6 +5843,84 @@
       "aliases": [
         {
           "kind": "alternate-title",
+          "name": "Final Fantasy Agito XIII",
+          "platforms": [
+            "psp"
+          ]
+        },
+        {
+          "kind": "alternate-title",
+          "name": "Final Fantasy Reishiki",
+          "platforms": [
+            "psp"
+          ],
+          "regions": [
+            "Japan"
+          ]
+        }
+      ],
+      "artwork": {
+        "kind": "generated-placeholder",
+        "uri": null
+      },
+      "confidence": "high",
+      "description": "Fourteen cadets form swappable three-person parties for real-time mission combat, with separate military campaigns on the world map.",
+      "genres": [
+        "action",
+        "role-playing"
+      ],
+      "id": "final-fantasy-type-0",
+      "included_work_ids": [],
+      "kind": "game",
+      "mechanics": [
+        "action-rpg",
+        "co-op-campaign",
+        "party-rpg",
+        "real-time-strategy"
+      ],
+      "provenance": [
+        {
+          "confidence": "high",
+          "fields": [
+            "title",
+            "kind",
+            "series",
+            "aliases",
+            "genres",
+            "mechanics",
+            "description",
+            "session_fit",
+            "included_work_ids"
+          ],
+          "source_id": "original-curation-v1"
+        }
+      ],
+      "recommendation_eligible": true,
+      "releases": [
+        {
+          "confidence": "high",
+          "platform": "psp",
+          "source_ids": [
+            "original-curation-v1",
+            "libretro-redump-psp"
+          ],
+          "title": "Final Fantasy Type-0",
+          "year": 2011
+        }
+      ],
+      "series": "Final Fantasy",
+      "session_fit": {
+        "handheld_fit": "excellent",
+        "interruption_tolerance": "medium",
+        "note": "Mission boundaries suit portable play; real-time battles need attention and original ad-hoc co-op requires compatible players.",
+        "session": "missions"
+      },
+      "title": "Final Fantasy Type-0"
+    },
+    {
+      "aliases": [
+        {
+          "kind": "alternate-title",
           "name": "Final Fantasy V Advance",
           "platforms": [
             "gba"
@@ -7565,7 +7643,7 @@
             "libretro-redump-psp"
           ],
           "title": "Gurumin - A Monstrous Adventure",
-          "year": 2007
+          "year": 2006
         }
       ],
       "series": "Gurumin",
@@ -11824,7 +11902,8 @@
       "included_work_ids": [],
       "kind": "game",
       "mechanics": [
-        "local-co-op",
+        "co-op-campaign",
+        "online-co-op",
         "systemic-interaction",
         "tower-defense"
       ],
@@ -11852,8 +11931,7 @@
           "platform": "psp",
           "source_ids": [
             "original-curation-v1",
-            "libretro-no-intro-psp",
-            "libretro-releaseyear-psp"
+            "libretro-no-intro-psp"
           ],
           "title": "PixelJunk Monsters Deluxe",
           "year": 2009

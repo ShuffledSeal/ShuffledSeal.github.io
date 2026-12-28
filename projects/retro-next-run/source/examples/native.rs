@@ -11,7 +11,7 @@ fn read(path: &str) -> Result<String> {
 /// become part of the binary or evaluation fixtures.
 fn run() -> Result<()> {
     let mut engine = Engine::from_catalogue_json(include_str!("../data/retro-catalogue.json"))?;
-    engine.load_demo_json(include_str!("../data/demo.json"))?;
+    engine.load_preference_baseline_json(include_str!("../data/preference-baseline.json"))?;
     let args: Vec<String> = std::env::args().skip(1).collect();
     let mut index = 0;
     while index < args.len() {

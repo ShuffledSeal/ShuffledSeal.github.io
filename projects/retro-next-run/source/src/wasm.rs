@@ -125,6 +125,15 @@ impl WasmEngine {
             .map_err(js_error)
     }
 
+    pub fn load_preference_baseline(
+        &mut self,
+        baseline_json: &str,
+    ) -> std::result::Result<(), JsValue> {
+        self.core
+            .load_preference_baseline_json(baseline_json)
+            .map_err(js_error)
+    }
+
     pub fn load_demo(&mut self, demo_json: &str) -> std::result::Result<(), JsValue> {
         self.core.load_demo_json(demo_json).map_err(js_error)
     }
@@ -248,11 +257,38 @@ impl WasmEngine {
         to_json(&self.core.preview_steam_import(wide_csv, hours_csv))
     }
 
+    pub fn preview_steam_import_named(
+        &mut self,
+        wide_csv: &str,
+        hours_csv: &str,
+        wide_filename: Option<String>,
+        hours_filename: Option<String>,
+    ) -> std::result::Result<String, JsValue> {
+        to_json(&self.core.preview_steam_import_named(
+            wide_csv,
+            hours_csv,
+            wide_filename.as_deref(),
+            hours_filename.as_deref(),
+        ))
+    }
+
     pub fn preview_device_import(
         &mut self,
         scanner_json: &str,
     ) -> std::result::Result<String, JsValue> {
         to_json(&self.core.preview_device_import(scanner_json))
+    }
+
+    pub fn preview_device_import_bytes(
+        &mut self,
+        input: &[u8],
+        filename: Option<String>,
+    ) -> std::result::Result<String, JsValue> {
+        to_json(
+            &self
+                .core
+                .preview_device_import_bytes(input, filename.as_deref()),
+        )
     }
 
     pub fn commit_import(&mut self, preview_id: &str) -> std::result::Result<String, JsValue> {

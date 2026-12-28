@@ -10,6 +10,7 @@ performed. Personal inputs are read only to verify counts and stable entry IDs.
 from __future__ import annotations
 
 import argparse
+import csv
 import json
 import sys
 from collections import Counter
@@ -19,6 +20,7 @@ from typing import Any
 from build_catalogue import (
     CURATED_WORKS,
     ROOT,
+    library_csv_rows,
     normalise_title,
     validate_public,
     validate_resolution,
@@ -167,6 +169,66 @@ def validate_against_device(device: dict[str, Any], resolution: dict[str, Any], 
     return errors
 
 
+def validate_psp_corrections(public: dict[str, Any], resolution: dict[str, Any]) -> list[str]:
+    """Regression checks for the 2026-12-28 PSP corrective audit."""
+    errors: list[str] = []
+    works = {work["id"]: work for work in public["works"]}
+    entries = {entry["original_filename"]: entry for entry in resolution["entries"] if entry["system"] == "psp"}
+    if len(entries) != 114:
+        errors.append(f"PSP regression expected 114 unique filenames, got {len(entries)}")
+    for filename, entry in entries.items():
+        if entry["status"] == "unresolved" or not entry["canonical_work_id"]:
+            errors.append(f"PSP entry unexpectedly unresolved: {filename}")
+        if entry["release"] and entry["release"]["platform"] != "psp":
+            errors.append(f"PSP entry has wrong release platform: {filename}")
+        if entry["catalogue_work_id"] and entry["catalogue_work_id"] not in works:
+            errors.append(f"PSP public join missing: {filename}")
+
+    type0_name = "Final Fantasy Reishiki (Japan) [T-En by SkyBladeCloud v2].cso"
+    type0_entry = entries.get(type0_name)
+    type0_work = works.get("final-fantasy-type-0")
+    if not type0_entry or not type0_work:
+        errors.append("Final Fantasy Type-0 regression record missing")
+    else:
+        if (type0_entry["canonical_work_id"], type0_entry["catalogue_work_id"], type0_entry["status"]) != (
+            "final-fantasy-type-0", "final-fantasy-type-0", "resolved_catalogue"
+        ):
+            errors.append("Final Fantasy Reishiki no longer joins Final Fantasy Type-0")
+        if type0_entry["variant"]["fan_translations"] != ["T-En by SkyBladeCloud v2"]:
+            errors.append("Type-0 fan-translation evidence was lost")
+        if type0_entry["release"]["year"] != 2011 or type0_entry["release"]["platform"] != "psp":
+            errors.append("Type-0 release must remain PSP 2011")
+        if {a["name"] for a in type0_work["aliases"]} != {"Final Fantasy Reishiki", "Final Fantasy Agito XIII"}:
+            errors.append("Type-0 aliases are incomplete or ambiguous")
+        if set(type0_work["genres"]) != {"action", "role-playing"}:
+            errors.append("Type-0 genres changed from action RPG")
+        if not {"action-rpg", "party-rpg", "real-time-strategy", "co-op-campaign"} <= set(type0_work["mechanics"]):
+            errors.append("Type-0 mechanics are incomplete")
+        if type0_work["session_fit"] != {
+            "session": "missions", "interruption_tolerance": "medium", "handheld_fit": "excellent",
+            "note": "Mission boundaries suit portable play; real-time battles need attention and original ad-hoc co-op requires compatible players.",
+        }:
+            errors.append("Type-0 session fit changed unexpectedly")
+
+    gurumin = works.get("gurumin-a-monstrous-adventure")
+    if not gurumin or next(r for r in gurumin["releases"] if r["platform"] == "psp")["year"] != 2006:
+        errors.append("Gurumin original PSP release year must be 2006")
+    pixeljunk = works.get("pixeljunk-monsters-deluxe")
+    pixeljunk_entry = entries.get("PixelJunk Monsters - Deluxe (USA).cso")
+    if not pixeljunk or not pixeljunk_entry:
+        errors.append("PixelJunk regression record missing")
+    else:
+        if not {"co-op-campaign", "online-co-op", "tower-defense"} <= set(pixeljunk["mechanics"]):
+            errors.append("PixelJunk Deluxe online/campaign co-op or tower-defense tags missing")
+        if "local-co-op" in pixeljunk["mechanics"]:
+            errors.append("PixelJunk Deluxe has unverified local-co-op tag")
+        if pixeljunk_entry["release"]["year"] != 2009 or pixeljunk_entry["release"]["year_basis"] != "original-curation-v1-after-exact-work-join":
+            errors.append("PixelJunk filename ambiguity must use labelled 2009 original-year fallback")
+        if "2009 PSN and 2010 UMD" not in pixeljunk_entry["match"]["reason"]:
+            errors.append("PixelJunk PSN/UMD ambiguity note missing")
+    return errors
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--catalogue", type=Path, default=ROOT / "data" / "retro-catalogue.json")
@@ -174,6 +236,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--device", type=Path, default=ROOT / "data" / "device-library.json")
     parser.add_argument("--steam", type=Path, default=ROOT / "data" / "steam-library.json")
     parser.add_argument("--demo", type=Path, default=ROOT / "data" / "demo.json")
+    parser.add_argument("--library-csv", type=Path, help="Optional private upload CSV to compare exactly with resolved IDs")
     parser.add_argument("--report", type=Path)
     args = parser.parse_args(argv)
 
@@ -194,8 +257,10 @@ def main(argv: list[str] | None = None) -> int:
     }
     report.update(validate_resolution(public, resolution, discovery))
     device_errors = validate_against_device(device, resolution, public)
+    psp_errors = validate_psp_corrections(public, resolution)
     demo_errors = validate_demo(demo, public)
     report["errors"].extend(device_errors)
+    report["errors"].extend(psp_errors)
     report["errors"].extend(demo_errors)
     if args.steam.is_file():
         steam = load(args.steam)
@@ -205,11 +270,30 @@ def main(argv: list[str] | None = None) -> int:
     else:
         steam_errors = [f"Expected private Steam output missing: {args.steam}"]
         report["errors"].extend(steam_errors)
+    csv_errors: list[str] = []
+    if args.library_csv:
+        with args.library_csv.open("r", encoding="utf-8-sig", newline="") as handle:
+            reader = csv.DictReader(handle)
+            actual_csv = list(reader)
+            fieldnames = reader.fieldnames
+        expected_csv = library_csv_rows(device, resolution, public)
+        if fieldnames != ["title", "platform", "filename", "relative_path", "work_id"]:
+            csv_errors.append(f"Unexpected library CSV header: {fieldnames}")
+        if actual_csv != expected_csv:
+            csv_errors.append("Library CSV rows differ from deterministic resolved-ID export")
+        report["library_csv"] = {
+            "rows": len(actual_csv),
+            "resolved_work_ids": sum(bool(row["work_id"]) for row in actual_csv),
+            "intentional_blank_unresolved_work_ids": sum(not row["work_id"] for row in actual_csv),
+        }
+    report["errors"].extend(csv_errors)
     report["standalone_checks"] = {
         "source_entry_ids_and_content_flags": not device_errors,
         "demo_namespaces_and_schema": not demo_errors,
         "steam_merge_shape_and_summary": not steam_errors,
         "discovery_title_alias_collision_check": not any("Discovery title collides" in error for error in device_errors),
+        "psp_corrective_regressions": not psp_errors,
+        "library_csv_fidelity": not csv_errors,
     }
     report["ok"] = not report["errors"]
     if args.report:

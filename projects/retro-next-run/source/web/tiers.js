@@ -96,7 +96,7 @@ async function loadPool({ append = false } = {}) {
     poolNextOffset = result.next_offset;
     replaceChildren(target, poolItems.length ? poolItems.map(poolCard) : emptyState(
       byId("tier-source").value === "device" ? "No unranked on-device works" : "No unranked works match",
-      byId("tier-source").value === "device" ? "Import a scanner JSON on Your Data, broaden the filters, or unrank a work. Filename matches remain unverified." : "Try a shorter title search or all platforms. Ranked works intentionally leave this pool.",
+      byId("tier-source").value === "device" ? "Update retro-library.csv on Play, broaden the filters, or unrank a work. Filename matches remain unverified." : "Try a shorter title search or all platforms. Ranked works intentionally leave this pool.",
     ));
     byId("tier-pool-summary").textContent = `${poolTotal} unranked ${poolTotal === 1 ? "work" : "works"} in this projection. Showing ${poolItems.length}.`;
     byId("tier-pool-position").textContent = poolItems.length ? `Showing ${poolItems.length} of ${poolTotal}` : "0 shown";
@@ -247,8 +247,9 @@ function bindEvents() {
   });
 }
 
-async function mountTiers(engineClient) {
+async function mountTiers(engineClient, health) {
   engine = engineClient;
+  if (health.device_loaded) byId("tier-source").value = "device";
   addPlatforms(await engine.getPlatforms());
   bindEvents();
   await Promise.all([loadBoard(), loadPool()]);

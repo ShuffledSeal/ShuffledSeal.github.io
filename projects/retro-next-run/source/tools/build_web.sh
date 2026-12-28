@@ -52,7 +52,9 @@ if [[ "$MODE" == production ]]; then
     ENGINE_DIR="$TARGET_DIR/web-engine-v1"
     rm -rf -- "$ENGINE_DIR"
     mkdir -p "$ENGINE_DIR"
-    cargo build --manifest-path "$ROOT/Cargo.toml" --target-dir "$TARGET_DIR" --release --target wasm32-unknown-unknown
+    # Keep local checkout paths out of the public WASM binary's diagnostics.
+    RUSTFLAGS="${RUSTFLAGS:+${RUSTFLAGS} }--remap-path-prefix=$ROOT=/retro-next-run --remap-path-prefix=$HOME/.cargo=/cargo --remap-path-prefix=$HOME/.rustup=/rustup" \
+      cargo build --manifest-path "$ROOT/Cargo.toml" --target-dir "$TARGET_DIR" --release --target wasm32-unknown-unknown
     wasm-bindgen "$TARGET_DIR/wasm32-unknown-unknown/release/retro_next_core.wasm" \
       --target web --out-dir "$ENGINE_DIR" --out-name retro_engine_v1
     cat -- "$ROOT/web/engine-shim.js" >> "$ENGINE_DIR/retro_engine_v1.js"
@@ -70,9 +72,9 @@ rm -rf -- "$OUTPUT"
 mkdir -p "$OUTPUT/assets/data" "$OUTPUT/assets/engine"
 
 cp -- "$ROOT"/web/index.html "$ROOT"/web/tiers.html "$ROOT"/web/data.html "$OUTPUT"/
-cp -- "$ROOT"/web/app.js "$ROOT"/web/engine.js "$ROOT"/web/ui.js "$ROOT"/web/play.js "$ROOT"/web/tiers.js "$ROOT"/web/data.js "$OUTPUT"/
+cp -- "$ROOT"/web/app.js "$ROOT"/web/engine.js "$ROOT"/web/ui.js "$ROOT"/web/play.js "$ROOT"/web/tiers.js "$OUTPUT"/
 cp -R -- "$ROOT/static/." "$OUTPUT/assets/"
-cp -- "$ROOT/data/retro-catalogue.json" "$ROOT/data/demo.json" "$OUTPUT/assets/data/"
+cp -- "$ROOT/data/retro-catalogue.json" "$ROOT/data/demo.json" "$ROOT/data/preference-baseline.json" "$OUTPUT/assets/data/"
 : > "$OUTPUT/.nojekyll"
 
 if [[ "$MODE" == production ]]; then
@@ -93,6 +95,7 @@ grep -q 'ENGINE_API_VERSION = 1' "$OUTPUT/engine.js"
 grep -q 'retro-next-run.' "$OUTPUT/engine.js"
 jq -e '.schema_version == "1.0" and (.works | length > 0)' "$OUTPUT/assets/data/retro-catalogue.json" >/dev/null
 jq -e '.schema_version == "1.0" and .synthetic == true and .anonymised == true' "$OUTPUT/assets/data/demo.json" >/dev/null
+jq -e '.schema_version == "1.0" and .kind == "retro-next-run.preference-baseline" and (.anchors | length > 0) and ([.anchors[].anchor_id | startswith("baseline:")] | all)' "$OUTPUT/assets/data/preference-baseline.json" >/dev/null
 
 if grep -Eiq "<(script|img|iframe|source|link)[^>]+(src|href)=['\"]https?://" "$OUTPUT"/*.html; then
   echo "External executable/image/style hotlink found in HTML" >&2
@@ -116,11 +119,15 @@ if [[ "$MODE" == production ]]; then
   test -s "$OUTPUT/assets/engine/retro_engine_v1_bg.wasm"
   grep -q 'export const ENGINE_API_VERSION = 1' "$OUTPUT/assets/engine/retro_engine_v1.js"
   grep -q 'export async function createEngine(host)' "$OUTPUT/assets/engine/retro_engine_v1.js"
+  if grep -R -a -q -F -- "$HOME/" "$OUTPUT"; then
+    echo "Local home-directory path found in public output; rebuild with path remapping" >&2
+    exit 4
+  fi
 fi
 test -f "$OUTPUT/.nojekyll"
 
 printf 'Built %s (%s)\n' "$OUTPUT" "$MODE"
-printf 'Public data: %s works; synthetic demo only.\n' "$(jq '.works | length' "$OUTPUT/assets/data/retro-catalogue.json")"
+printf 'Public data: %s works; aggregate baseline plus synthetic evaluation demo.\n' "$(jq '.works | length' "$OUTPUT/assets/data/retro-catalogue.json")"
 if [[ "$MODE" == ui-test ]]; then
   echo 'UI-test output has no engine and no mock; intercept retro_engine_v1.js in the test runner.'
 fi
