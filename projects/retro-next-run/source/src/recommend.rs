@@ -519,10 +519,7 @@ fn candidates(
     let mut selected: BTreeMap<String, Candidate> = BTreeMap::new();
     for work_index in 0..prepared.catalogue.works.len() {
         let work = &prepared.catalogue.works[work_index];
-        if work.kind != WorkKind::Game
-            || !work.recommendation_eligible
-            || prepared.features[work_index].is_empty()
-        {
+        if !work.recommendation_eligible || prepared.features[work_index].is_empty() {
             continue;
         }
         let device_group = device_groups.get(&work.id);
@@ -601,6 +598,15 @@ fn eligibility(
     // and its tier still contributes to the local preference profile.
     if direct_tier(state, &work.id).is_some() {
         return Err("ranked");
+    }
+    if request.lightweight_only
+        && work
+            .requirements
+            .as_ref()
+            .and_then(|requirements| requirements.lightweight)
+            != Some(true)
+    {
+        return Err("lightweight_requirements_unknown_or_demanding");
     }
     match state
         .work_states

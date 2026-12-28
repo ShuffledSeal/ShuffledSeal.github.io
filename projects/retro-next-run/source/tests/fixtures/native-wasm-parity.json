@@ -1584,7 +1584,8 @@
     "minutes": 0,
     "request_kind": "another",
     "avoid_work_ids": [],
-    "day_key": null
+    "day_key": null,
+    "lightweight_only": false
   },
   "expected": {
     "algorithm_version": "retro-next-algorithm-1.0",

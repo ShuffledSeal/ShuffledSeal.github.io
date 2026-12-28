@@ -3,8 +3,8 @@
 
 The runtime never executes this script. Public outputs contain no device entry
 IDs, paths, filenames, ownership claims, Steam app IDs or playtime. With a
-device input, private/device-resolution.json is written separately and used to
-filter the public discovery pool by canonical work, across every platform.
+device input, private/device-resolution.json is written separately. Public
+discovery remains generic; device exclusions are applied locally at runtime.
 
 Examples:
   python3 tools/build_catalogue.py --metadata-dir /path/to/pinned-cache
@@ -49,7 +49,7 @@ ATTRIBUTION = (
 )
 LICENSE = "CC-BY-SA-4.0"
 LICENSE_URL = "https://creativecommons.org/licenses/by-sa/4.0/"
-MAX_ORIGINAL_YEAR = 2011
+MAX_ORIGINAL_YEAR = 2026
 MIN_ORIGINAL_YEAR = 1975
 
 # file name in the cache, repository path, expected digest
@@ -100,6 +100,7 @@ SOURCE_IDS = {
 PLATFORMS = {
     "arcade": {"name": "Arcade", "kind": "arcade"},
     "dreamcast": {"name": "Sega Dreamcast", "kind": "console"},
+    "doom": {"name": "Doom engine / source ports", "kind": "computer"},
     "gb": {"name": "Nintendo Game Boy", "kind": "handheld"},
     "gba": {"name": "Nintendo Game Boy Advance", "kind": "handheld"},
     "gbc": {"name": "Nintendo Game Boy Color", "kind": "handheld"},
@@ -692,7 +693,7 @@ def build_public_catalogue(metadata: MetadataRepository) -> dict[str, Any]:
         "scope": {
             "minimum_original_year": MIN_ORIGINAL_YEAR,
             "maximum_original_year": MAX_ORIGINAL_YEAR,
-            "rule": "Original platform releases from 1975 through 2011 on the declared legacy platforms; this is a catalogue boundary, not a claim about emulation support.",
+            "rule": "Original classic releases from 1975 onward on declared legacy platforms, plus documented later mods and homebrew for those platforms; this is not a claim about emulation support.",
             "recommendation_rule": "Only kind=game and recommendation_eligible=true; compilations and modified works never multiply recommendations.",
             "ownership_rule": "Catalogue membership never asserts ownership. Filename-only device joins are separate private evidence.",
         },

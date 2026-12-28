@@ -45,7 +45,7 @@ fn platforms_for_system(system: &str) -> Option<&'static [&'static str]> {
         "psp" => Some(&["psp"]),
         "psx" => Some(&["psx"]),
         "gc" => Some(&["gc"]),
-        "doom" => Some(&["ms-dos", "windows"]),
+        "doom" => Some(&["doom", "ms-dos", "windows"]),
         "mame2003plus" => Some(&["arcade"]),
         _ => None,
     }
@@ -361,7 +361,7 @@ fn resolve_snapshot_with_policy(
             present_work_ids.insert(explicit.id.clone());
         }
         let recommendation_eligible = status == DeviceStatus::ResolvedCatalogue
-            && work.is_some_and(|work| work.kind == WorkKind::Game && work.recommendation_eligible);
+            && work.is_some_and(|work| work.recommendation_eligible);
         entries.push(DeviceEntry {
             device_entry_id: title.id.clone(),
             system: title.system.clone(),

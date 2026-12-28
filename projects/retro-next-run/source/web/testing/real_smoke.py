@@ -36,6 +36,7 @@ BASE_URL = os.environ.get("RETRO_TEST_BASE_URL", "").rstrip("/")
 CSV_PATH = Path(os.environ["RETRO_TEST_DEVICE_CSV"]) if os.environ.get("RETRO_TEST_DEVICE_CSV") else None
 JSON_PATH = Path(os.environ["RETRO_TEST_DEVICE_JSON"]) if os.environ.get("RETRO_TEST_DEVICE_JSON") else None
 ACTUAL = CSV_PATH is not None
+BASELINE_CATALOGUE = Path(os.environ["RETRO_TEST_BASELINE_CATALOGUE"]) if os.environ.get("RETRO_TEST_BASELINE_CATALOGUE") else None
 
 
 class QuietHandler(SimpleHTTPRequestHandler):
@@ -172,6 +173,59 @@ def assert_psp(page, works, actual):
     expect(cards.first.locator(".shot.ready").first).to_be_visible()
 
 
+def assert_device_platform(page, works, platform):
+    expect(page.locator("#scope-device")).to_have_attribute("aria-selected", "true")
+    page.locator("#session-time").select_option("0")
+    page.locator("#pick-platform").select_option(platform)
+    settled(page)
+    expect(page.locator(".recommendation-lead")).to_have_count(1)
+    cards = page.locator("#recommendation-content [data-work-card]")
+    assert cards.count() >= 1
+    card_ids = cards.evaluate_all("nodes => nodes.map(node => node.dataset.workCard)")
+    assert len(card_ids) == len(set(card_ids)) and all(card_ids)
+    for work_id in card_ids:
+        assert any(release["platform"] == platform for release in works[work_id]["releases"])
+
+
+def validate_new_gallery(page, work_ids):
+    result = page.evaluate("""async ids => {
+      const gallery = await import('./gallery.js');
+      await gallery.loadGuide();
+      const data = await fetch('./assets/data/retro-catalogue.json').then(response => response.json());
+      let ready = 0, fallback = 0, coveredWorks = 0;
+      for (const work of data.works.filter(work => ids.includes(work.id))) {
+        const kinds = ['play', 'cover', 'title', 'gba_play', 'gba_cover', 'gba_title'].filter(type => gallery.details(work)[type]);
+        for (const kind of kinds.length ? kinds : ['play']) {
+          const host = document.createElement('div');
+          const art = gallery.gameArt(work, kind, true);
+          host.append(art);
+          host.hidden = true;
+          document.body.append(host);
+          await new Promise((resolve, reject) => {
+            const timeout = setTimeout(() => { observer.disconnect(); reject(new Error('Artwork decode timeout')); }, 20000);
+            const done = () => art.classList.contains('ready') || art.classList.contains('missing');
+            const finish = () => { if (!done()) return; clearTimeout(timeout); observer.disconnect(); resolve(); };
+            const observer = new MutationObserver(finish);
+            observer.observe(art, {attributes: true, subtree: true, attributeFilter: ['class']});
+            finish();
+          });
+          if (kinds.length) {
+            if (!art.classList.contains('ready')) throw new Error('New packed artwork failed to decode');
+            ready += 1;
+          } else {
+            if (!art.classList.contains('typographic-fallback')) throw new Error('Missing authored title fallback');
+            fallback += 1;
+          }
+          host.remove();
+        }
+        coveredWorks += 1;
+      }
+      return {ready, fallback, coveredWorks, total: ids.length};
+    }""", sorted(work_ids))
+    assert result["total"] == result["coveredWorks"]
+    return result
+
+
 def restore_state(page, work_id, state):
     search_library(page, "Final Fantasy Type-0")
     card = page.locator(f"#library-results [data-work-card='{work_id}']")
@@ -206,6 +260,14 @@ def run_suite(browser, base):
     leak_terms = set()
     data = catalogue()
     works = {work["id"]: work for work in data["works"]}
+    new_work_ids = set()
+    if BASELINE_CATALOGUE:
+        before = json.loads(BASELINE_CATALOGUE.read_text())
+        new_work_ids = set(works) - {work["id"] for work in before["works"]}
+        assert new_work_ids
+        gallery_index = json.loads((DIST / "art/index.json").read_text())
+        if any(key.startswith("gba_") for key in gallery_index.get("super-mario-world", {})):
+            new_work_ids.add("super-mario-world")
     synthetic_csv, synthetic_json, synthetic_resolved = synthetic_inputs()
 
     def watch(page):
@@ -265,14 +327,25 @@ def run_suite(browser, base):
     expect(play.locator(".recommendation-lead")).to_have_count(1)
     expect(play.locator(".primary-nav a")).to_have_count(4)
     expect(play.locator("#open-import")).to_be_visible()
-    expect(play.locator(".lead .shot-play.ready")).to_be_visible()
-    play.locator(".lead .art-tab").nth(1).click()
-    expect(play.locator(".lead .shot-cover.ready")).to_be_visible()
+    expect(play.locator(".lead .shot.ready, .lead .typographic-fallback").first).to_be_visible()
+    if play.locator(".lead .art-tab").count() > 1:
+        play.locator(".lead .art-tab").nth(1).click()
+        expect(play.locator(".lead .shot.ready")).to_be_visible()
     play.locator(".lead .expand").click()
-    expect(play.locator(".zoom .shot.ready")).to_be_visible()
+    expect(play.locator(".zoom .shot.ready, .zoom .typographic-fallback").first).to_be_visible()
     play.keyboard.press("Escape")
     expect(play.locator(".zoom")).to_have_count(0)
     checks.append("local gameplay and second image, zoom and keyboard exit")
+    expect(play.locator("#lightweight-only")).to_be_visible()
+    play.locator("#lightweight-only").check()
+    settled(play)
+    lightweight_ids = play.locator("#recommendation-content [data-work-card]").evaluate_all("nodes => nodes.map(node => node.dataset.workCard)")
+    assert lightweight_ids
+    assert all(works[work_id].get("requirements", {}).get("lightweight") is True for work_id in lightweight_ids)
+    expect(play.locator("#recommendation-content .requirement-yes").first).to_contain_text("untested")
+    play.locator("#lightweight-only").uncheck()
+    settled(play)
+    checks.append("requirements-backed lightweight filter excludes unknown/demanding works and explains untested performance")
     engine_assets = play.evaluate("performance.getEntriesByType('resource').map(entry => entry.name).filter(name => name.includes('/assets/engine/'))")
     assert any(name.endswith("retro_engine_v3_bg.wasm") for name in engine_assets)
     assert not any("retro_engine_v1" in name or "retro_engine_v2" in name for name in engine_assets)
@@ -308,6 +381,12 @@ def run_suite(browser, base):
     assert play.evaluate("(() => { const a = window.__retroPrivacyAudit; return a.xhr.length + a.beacon.length + a.websocket.length + a.eventsource.length + a.serviceWorker.length; })()") == 0
     assert_psp(play, works, ACTUAL)
     if ACTUAL:
+        actual_rows = list(csv.DictReader(io.StringIO(raw_csv.decode("utf-8-sig"))))
+        actual_public_ids = {row["work_id"].strip() for row in actual_rows if row.get("work_id", "").strip() in works}
+        represented_platforms = {release["platform"] for work_id in actual_public_ids for release in works[work_id]["releases"]}
+        for platform in sorted(represented_platforms):
+            assert_device_platform(play, works, platform)
+        assert_psp(play, works, ACTUAL)
         expect(play.locator("#library-status-copy")).to_contain_text(f"{catalogue_matches:,} catalogue matches")
         search_library(play, "", "device")
         expect(play.locator("#library-summary")).to_contain_text(f"{catalogue_matches:,} results")
@@ -353,6 +432,24 @@ def run_suite(browser, base):
     assert_external_links(play)
     play.get_by_role("button", name="Close details").click()
     checks.append("reload persistence, library pagination, and corrected canonical work details")
+
+    for work_id in ["pirate-doom-ii", "fire-emblem-vision-quest", "sma2-super-mario-world-color-restoration"]:
+        search_library(play, works[work_id]["title"])
+        play.locator(f"#library-results [data-work-card='{work_id}'] h3 a").click()
+        expect(play.locator("#work-dialog")).to_be_visible()
+        expect(play.locator("#work-dialog .requirements-panel")).to_be_visible()
+        expect(play.locator("#work-dialog .requirements-panel")).to_contain_text("Base / patch target")
+        expect(play.locator("#work-dialog .requirements-panel")).to_contain_text("legally obtained")
+        expect(play.locator("#work-dialog .shot.ready").first).to_be_visible()
+        assert_external_links(play)
+        play.get_by_role("button", name="Close details").click()
+    search_library(play, "Super Mario World")
+    play.locator("#library-results [data-work-card='super-mario-world'] h3 a").click()
+    expect(play.locator("#work-dialog .art-tab", has_text="GBA gameplay")).to_be_visible()
+    play.locator("#work-dialog .art-tab", has_text="GBA gameplay").click()
+    expect(play.locator("#work-dialog .shot.ready").first).to_be_visible()
+    play.get_by_role("button", name="Close details").click()
+    checks.append("representative Doom/GBA/SMA2 details expose requirements, real local art and protected user-initiated project links")
 
     tiers = context.new_page()
     watch(tiers)
@@ -550,6 +647,15 @@ def run_suite(browser, base):
     assert play.evaluate("localStorage.getItem('roguelite.tiers')") == "keep"
     assert not play.evaluate("Object.keys(localStorage).some(key => key.startsWith('roguelite-next-run'))")
     checks.append("320/390 Play layouts and no roguelite storage reads/writes")
+
+    if new_work_ids:
+        art_page = context.new_page()
+        watch(art_page)
+        art_page.goto(base + "/index.html")
+        ready(art_page)
+        art_result = validate_new_gallery(art_page, new_work_ids)
+        art_page.close()
+        checks.append(f"all {art_result['total']} new/variant works decode every packed image or use an authored title fallback ({art_result['ready']} images; {art_result['fallback']} fallbacks)")
 
     play.evaluate("localStorage.setItem('retro-next-run.legacy-check', 'delete'); sessionStorage.setItem('retro-next-run.future-session-check', 'delete'); sessionStorage.setItem('unrelated.session', 'keep'); sessionStorage.setItem('roguelite.scope', 'keep')")
     tiers.evaluate("sessionStorage.setItem('retro-next-run.other-tab-check', 'delete'); sessionStorage.setItem('unrelated.other-tab', 'keep')")

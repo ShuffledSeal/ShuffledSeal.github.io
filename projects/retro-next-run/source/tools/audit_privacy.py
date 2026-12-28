@@ -24,7 +24,7 @@ PROJECT = SOURCE.parent
 ART = PROJECT / "art"
 EXCLUDED = {".git", ".cache", "private", "target", "dist", "__pycache__"}
 TEXT_SUFFIXES = {".html", ".css", ".js", ".json", ".md", ".rs", ".py", ".sh", ".toml", ".lock", ".txt", ".svg", ".gitignore"}
-PRIVATE_ABSOLUTE = re.compile(r"/(?:home|Users|mnt|media|Volumes)/")
+PRIVATE_ABSOLUTE = re.compile("/(?:" + "|".join(["home", "Users", "mnt", "media", "Volumes"]) + ")/")
 PRIVATE_JSON_KEYS = {
     "absence_evidence", "present_work_ids", "device_entry_id", "original_filename",
     "relative_path", "owned_elsewhere", "work_states", "taste_anchors", "app_id",
@@ -73,9 +73,10 @@ def check_public_json(path: Path, errors: list[str]):
     if path.name == "retro-catalogue.json":
         works = data["works"]
         discovery = data["discovery_pool"]
-        eligible = sorted(work["id"] for work in works if work["recommendation_eligible"])
-        if sorted(item["work_id"] for item in discovery) != eligible:
-            errors.append(f"{path}: discovery is not the generic eligible pool")
+        eligible = sorted(work["id"] for work in works if work["recommendation_eligible"] and work["kind"] == "game")
+        discovery_ids = [item["work_id"] for item in discovery]
+        if not set(discovery_ids) <= set(eligible) or len(discovery_ids) != len(set(discovery_ids)):
+            errors.append(f"{path}: Discover must be a unique generic eligible-game subset")
         if PRIVATE_JSON_KEYS.intersection(set(walk_keys(data))):
             errors.append(f"{path}: private/personal field entered public catalogue")
     elif path.name == "preference-baseline.json":
@@ -107,7 +108,10 @@ def main() -> int:
         data = file.read_bytes()
         if file.suffix.lower() in TEXT_SUFFIXES or file.name == ".gitignore":
             text = data.decode("utf-8")
-            if PRIVATE_ABSOLUTE.search(text):
+            # Public HTTPS media URLs legitimately use similar path segments;
+            # evaluate non-URL text for filesystem paths separately.
+            non_urls = re.sub(r"https?://[^\s\"'<>]+", "", text)
+            if PRIVATE_ABSOLUTE.search(non_urls):
                 errors.append(f"{rel}: private absolute path pattern")
             for match in re.finditer(re.escape("mtp:" + "/") + r"[^\s'\"]+", text):
                 if match.group(0) != "mtp:/your-private-device-root":

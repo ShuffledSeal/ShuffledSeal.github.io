@@ -2,12 +2,20 @@
 
 ## Gallery edition, 28 December 2026
 
-The gallery extends the 304 original entries to 1,115 titles across 20 systems. It includes 1,103 rankable games and 12 collections. Device exclusions are evaluated locally at runtime against the full game pool. The original catalogue methodology and historic validation figures follow below.
+The gallery extends the 304 original entries to 1,209 titles across 21 platform classifications, including Doom engine/source ports. It contains 1,197 games and 12 playable collections; 1,186 ordinary games are independently selected for Discover. The completion expansion adds 55 Doom mods and 35 GBA works, with 24 new uninstalled GBA editorial selections. Device exclusions are evaluated locally at runtime against the generic pool. The original catalogue methodology and historic validation figures follow below.
 
 - [Libretro Thumbnails](https://github.com/libretro-thumbnails/libretro-thumbnails) and the [LaunchBox Games Database](https://gamesdb.launchbox-app.com/) supplied game images. See [the image manifest](../art/credits.json) for each original URL. Local images are size-optimised. Cover variants can depict another region, and arcade entries can use flyers. NetHack has a title image in place of a cover.
 - Platform records from the [LaunchBox database export](https://gamesdb.launchbox-app.com/Metadata.zip) supplied additional release, studio, publisher, player, community rating and external link data. The 27 December 2026 snapshot is static. Database IDs in [the gallery index](../art/index.json) resolve via `https://gamesdb.launchbox-app.com/games/dbid/{id}/`. Some games have multiple editions. Studio, artwork and ratings describe the reference edition.
 - Descriptions, playing advice and session guidance are editorial. Ratings use a five-point scale. Player counts can include alternating players and linked handhelds. Video availability depends on the host.
 - Artwork, screenshots, game names and logos remain with their respective owners. The catalogue text licence does not extend to those images. Fonts are covered separately in [OFL.txt](static/fonts/OFL.txt).
+
+## Completion and Discover additions
+
+The repeatable public pipeline is `tools/completion_curation.py` plus `tools/build_completion.py`; source/quality references are generated in [COMPLETION_SOURCES.md](COMPLETION_SOURCES.md). Artwork is fetched only by an explicit build-time flag, decoded locally, size-bounded and stored in the existing packs with per-image HTTPS credits. No ROM, mod payload, prepatched image or automatic download is included.
+
+Super Mario World retains its SNES art and canonical ID. Super Mario Advance 2 remains the 2001 GBA release of that work, with a short GBA alias and separately labelled GBA gameplay/title/cover art from [commit-pinned Libretro thumbnails](https://github.com/libretro-thumbnails/Nintendo_-_Game_Boy_Advance/commit/a529df102e5d86724c112b0056cc9a81b60a2f58). Accepted SMA2 patches link their public RHDN project/review evidence and explicitly reference `super-mario-world` as their base work.
+
+New uninstalled GBA editorial additions require complete/stable meaningful releases, reliable provenance and specific quality evidence (reviews, sustained reception, established reputation, awards or contest recognition). Mixed evidence, unstable/incomplete releases and count-padding are rejected. Local catalogue support for a user-supplied work is independent of this editorial gate and never publishes ownership, presence or absence. Expected-lightweight labels are requirements-based and performance remains untested.
 
 ## Original catalogue source policy
 
@@ -107,7 +115,7 @@ The mechanics taxonomy deliberately distinguishes:
 - co-op campaign, local co-op and online co-op without implying current service availability;
 - arcade difficulty and genuine permadeath/procedural dungeons.
 
-A game is not tagged as a deckbuilder merely because cards appear in it. Compilations have `recommendation_eligible: false`; included-work IDs support exclusion without creating extra recommendations.
+A game is not tagged as a deckbuilder merely because cards appear in it. Compilations are excluded from generic Discover to avoid package/component multiplication, but their stable works can be ranked and recommended from explicit local device/owned evidence; included-work IDs support local exclusion.
 
 ## Transformations
 

@@ -24,15 +24,19 @@ def verify():
     index = load(ART / "index.json")
     credits = load(ART / "credits.json")
     assert works.keys() == index.keys() == credits.keys(), "Missing gallery or source records"
-    assert {w["work_id"] for w in catalogue["discovery_pool"]} == {
-        k for k, w in works.items() if w["recommendation_eligible"]
-    }
+    discovery_ids = {w["work_id"] for w in catalogue["discovery_pool"]}
+    assert len(discovery_ids) == len(catalogue["discovery_pool"])
+    assert all(works[work_id]["recommendation_eligible"] and works[work_id]["kind"] == "game" for work_id in discovery_ids)
     packs = defaultdict(list)
     for key, entry in index.items():
-        assert entry["studio"] and 0 < entry["rating"] <= 5 and entry["votes"] > 0, key
+        for field in ("studio", "publisher"):
+            assert field not in entry or entry[field], (key, field)
+        if "rating" in entry or "votes" in entry:
+            assert 0 < entry["rating"] <= 5 and entry["votes"] > 0, key
         assert works[key]["artwork"]["uri"] == "./art/index.json#" + key, key
-        assert {"play", "cover"}.issubset(entry), key
-        media = set(entry).intersection({"play", "cover", "title"})
+        if not entry.get("limited"):
+            assert {"play", "cover"}.issubset(entry), key
+        media = set(entry).intersection({"play", "cover", "title", "gba_play", "gba_cover", "gba_title"})
         assert media == set(credits[key]), key
         for kind in media:
             url = urlsplit(credits[key][kind])

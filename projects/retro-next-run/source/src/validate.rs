@@ -26,11 +26,36 @@ pub fn catalogue(catalogue: &Catalogue) -> Result<()> {
                 work.id
             )));
         }
-        if work.recommendation_eligible && work.kind != WorkKind::Game {
-            return Err(CoreError::new(format!(
-                "non-game {} cannot be recommendation eligible",
-                work.id
-            )));
+        if let Some(requirements) = &work.requirements {
+            if !matches!(requirements.project_type.as_str(), "mod" | "rom-hack")
+                || requirements.base.trim().is_empty()
+                || requirements.setup.trim().is_empty()
+                || requirements.performance_note.trim().is_empty()
+            {
+                return Err(CoreError::new(format!(
+                    "{} has incomplete public project requirements",
+                    work.id
+                )));
+            }
+            if requirements.lightweight == Some(true)
+                && requirements
+                    .engine
+                    .as_deref()
+                    .is_none_or(|engine| engine.trim().is_empty())
+            {
+                return Err(CoreError::new(format!(
+                    "{} claims expected lightweight behavior without an engine requirement",
+                    work.id
+                )));
+            }
+            if requirements.lightweight.is_some()
+                && !requirements.performance_note.contains("untested")
+            {
+                return Err(CoreError::new(format!(
+                    "{} lacks an untested-performance disclosure",
+                    work.id
+                )));
+            }
         }
         for genre in &work.genres {
             if !genres.contains(genre) {
@@ -95,6 +120,20 @@ pub fn catalogue(catalogue: &Catalogue) -> Result<()> {
                 return Err(CoreError::new(format!(
                     "{} references unknown provenance source {}",
                     work.id, provenance.source_id
+                )));
+            }
+        }
+    }
+    for work in &catalogue.works {
+        if let Some(base_work_id) = work
+            .requirements
+            .as_ref()
+            .and_then(|requirements| requirements.base_work_id.as_deref())
+        {
+            if base_work_id == work.id || !ids.contains(base_work_id) {
+                return Err(CoreError::new(format!(
+                    "{} has an unknown or self-referential base work",
+                    work.id
                 )));
             }
         }
@@ -196,8 +235,9 @@ pub fn device_resolution(resolution: &DeviceResolution) -> Result<()> {
             )));
         }
         // Compilation variants may be evidence for an ordinary canonical work.
-        // Canonical deduplication prevents multiplication; public compilation
-        // Works remain recommendation-ineligible.
+        // Canonical deduplication prevents multiplication. A public compilation
+        // can be picked only from explicit local device/owned evidence, never
+        // from the generic ordinary-game Discover pool.
     }
     let declared: BTreeSet<_> = resolution.unresolved_entry_ids.iter().collect();
     if declared != unresolved {

@@ -7,8 +7,9 @@ score, emulator benchmark, or personal rating is consulted.
 
 ## 1. Evidence boundaries and canonical candidates
 
-Candidates come only from public `Work` records with `kind=game`,
-`recommendation_eligible=true`, and at least one curated mechanic. Device files,
+Candidates come only from public `Work` records with `recommendation_eligible=true`
+and at least one curated mechanic. Compilations require explicit local device/owned
+evidence and never enter generic Discover. Device files,
 metadata-only titles, unresolved names, modified works, Steam app IDs, and
 arbitrary browser strings cannot become candidates.
 
@@ -36,6 +37,22 @@ Any work assigned a Retro Tier S–F is then excluded from top picks, contenders
 and contrast before scoring. This does not change its library/device membership,
 completed/shortlist/dismissed state, ownership assertion or history. Unranking or
 undoing the rank restores eligibility subject to the other rules.
+
+Catalogue support and editorial Discover selection are separate. A user-supplied
+known work can be used from explicit local device/owned evidence without meeting
+an editorial popularity or quality threshold. New uninstalled GBA ROM-hack
+Discover entries instead require a complete or demonstrably stable meaningful
+release, reliable project provenance, substantial polished content or an
+exceptionally regarded focused improvement, and specific reception/review/
+reputation/award evidence. Demos, abandoned/WIP projects, broken or mixed-evidence
+releases and count-padding are excluded conservatively. No public field records
+whether a work is installed; local exclusion remains runtime-only.
+
+The optional `lightweight_only` request accepts only `requirements.lightweight =
+Some(true)`. Unknown or demanding requirements are excluded. This is a
+requirements-based expectation, never an FPS measurement, device certification
+or guarantee; every such entry discloses that performance is untested and that
+source-port, emulator and map choices matter.
 
 Explicitly imported Steam games and previously saved local `baseline:*` anchors
 are taste anchors only. The current public baseline has no anchors and is not

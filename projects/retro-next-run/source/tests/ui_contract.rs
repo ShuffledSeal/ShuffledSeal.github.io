@@ -183,6 +183,7 @@ fn play_projection_supports_platform_mood_minutes_daily_and_ephemeral_skips() {
         mood: Mood::Any,
         avoid_work_ids: vec![],
         day_key: Some("2026-12-28".into()),
+        lightweight_only: false,
     };
     let first = engine.get_recommendations(&play).unwrap();
     let second = engine.get_recommendations(&play).unwrap();

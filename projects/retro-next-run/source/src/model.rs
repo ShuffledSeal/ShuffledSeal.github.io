@@ -95,6 +95,34 @@ pub struct Work {
     pub confidence: String,
     pub provenance: Vec<Provenance>,
     pub artwork: Artwork,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub requirements: Option<TechnicalRequirements>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct TechnicalRequirements {
+    pub project_type: String,
+    pub base: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub base_work_id: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub engine: Option<String>,
+    /// Only Some(true) enters the lightweight filter. None is unknown, not a
+    /// positive claim, and Some(false) denotes known higher requirements.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub lightweight: Option<bool>,
+    pub setup: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub status: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub language: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub maps: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub multiplayer: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub content_notes: Option<String>,
+    pub performance_note: String,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -625,6 +653,9 @@ pub struct RecommendationRequest {
     /// Host-supplied local YYYY-MM-DD key for a stable daily selection.
     #[serde(default)]
     pub day_key: Option<String>,
+    /// Conservative requirement facet: unknown and demanding entries fail.
+    #[serde(default)]
+    pub lightweight_only: bool,
 }
 
 fn default_limit() -> usize {
@@ -651,6 +682,7 @@ impl Default for RecommendationRequest {
             request_kind: RequestKind::Another,
             avoid_work_ids: Vec::new(),
             day_key: None,
+            lightweight_only: false,
         }
     }
 }

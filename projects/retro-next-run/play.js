@@ -1,7 +1,7 @@
 import { startApp } from "./app.js";
-import { readLocalFileBytes, editions } from "./engine.js";
+import { readLocalFileBytes } from "./engine.js";
 import { byId as $, element as el, announce, captureFocus, emptyState, replaceChildren, restoreFocus, runAction, showNotice, stateLabel, workLink } from "./ui.js";
-import { icon, action, external, human, tags, fold, details, loadGuide, gallery, gameArt, picLink, rating, shortPlatform, platformLabels } from "./gallery.js";
+import { icon, action, external, human, tags, fold, details, loadGuide, gallery, gameArt, picLink, rating, shortPlatform, platformLabels, requirementBadge } from "./gallery.js";
 
 const size=12, avoid=new Set(), library=new Map(), rank=new Map();
 let deviceIds=new Set(),deviceTotal=0,explicitScope=false,tierLabels=[];
@@ -19,7 +19,7 @@ const infoLine=(w,full=false)=>{
   const r=full?releaseFor(w,"pick-platform"):w.releases[0],g=details(w);
   return el("div",{class:"meta"},[el("span",{text:platformLabels[r.platform]}),el("span",{text:r.year}),full&&g.studio&&el("span",{text:g.studio})]);
 };
-const chips=(w,n=4)=>el("div",{class:"chips"},tags(w).slice(0,n).map(t=>chip(t)));
+const chips=(w,n=4)=>el("div",{class:"chips"},[...tags(w).slice(0,n).map(t=>chip(t)),requirementBadge(w)]);
 const row=w=>library.get(w.id)||{work:w,state:"active"};
 const firstYear=w=>Math.min(...w.releases.map(r=>r.year));
 const workState=(id,state,label,name,cls="button")=>{
@@ -28,7 +28,7 @@ const workState=(id,state,label,name,cls="button")=>{
 };
 function bookmark(w,mini=false){
   const state=row(w).state;
-  if(w.kind!=="game")return null;
+  if(!w.recommendation_eligible)return null;
   const saved=state==="shortlist",other=state==="dismissed"||state==="completed";
   const b=workState(w.id,state==="active"?"shortlist":"active",other?"Restore":saved?"Shortlisted":"Shortlist",saved?"check":other?"reset":"bookmark",(mini?"icon-button pin":"button secondary")+(saved?" saved":""));
   b.title=(other?"Restore ":saved?"Remove from shortlist · ":"Shortlist ")+w.title;
@@ -70,7 +70,7 @@ function card(w,{pick=false,contrast=false,kind="play"}={}){
   ]);
   const lines=el("div",{class:"card-info"},[
     el("div",{class:"card-data"},[el("span",{text:r.year+" · "+human(w.genres[0])}),rating(w)]),
-    title(w),el("p",{class:"card-blurb",text:w.description}),
+    title(w),el("p",{class:"card-blurb",text:w.description}),requirementBadge(w),
     w.kind==="compilation"?chip("Collection"):state!=="active"?chip(stateLabel(state),"state-"+state):null,
   ]);
   return el("article",{class:"game-card",dataset:{workCard:w.id,availability:pick?scope:"library"}},[top,lines]);
@@ -101,7 +101,7 @@ async function refresh(another=false){
   else if(current?.top)avoid.add(current.top.work.id);
   const content=$("recommendation-content");content.setAttribute("aria-busy","true");
   try{
-    const r=await engine.getRecommendations({scope,request_kind:another?"another":"daily",platform:$("pick-platform").value||null,mood:$("pick-mood").value,minutes:Number($("session-time").value),avoid_work_ids:[...avoid]});
+    const r=await engine.getRecommendations({scope,request_kind:another?"another":"daily",platform:$("pick-platform").value||null,mood:$("pick-mood").value,minutes:Number($("session-time").value),avoid_work_ids:[...avoid],lightweight_only:$("lightweight-only").checked});
     if(seq!==sequence)return;
     renderPicks(r);
     announce(r.top?"Top pick, "+r.top.work.title:"No matches");
@@ -143,7 +143,6 @@ async function readLibrary(){
     result=await engine.getLibrary({page:numPage++,page_size:100,collection:"all",query:"",platform:null});
     for(const item of result.items)library.set(item.work.id,item);
   }while(result.has_next);
-  for(const work of editions)library.set(work.id,{work,state:"active"});
   for(const item of library.values()){
     const w=item.work,g=details(w);
     item.search=fold([w.title,w.series,w.id,g.studio,g.publisher,...w.aliases.map(a=>a.name),...tags(w),...w.releases.map(r=>r.title)].filter(Boolean).join(" "));
@@ -194,6 +193,16 @@ function similar(w){
     const a=workLink(item.id,"");a.className="related";a.append(gameArt(item),el("strong",{text:item.title}),el("small",{text:shortPlatform(item.releases[0].platform)+" · "+item.releases[0].year}));return a;
   });
 }
+function requirementsView(w){
+  const req=w.requirements;
+  if(!req)return null;
+  const facts=[["Base / patch target",req.base],["Engine / source port",req.engine],["Release status",req.status],["Language",req.language],["Maps / content",req.maps],["Multiplayer / controls",req.multiplayer],["Content notes",req.content_notes]].filter(([,value])=>value);
+  return el("aside",{class:"requirements-panel"},[
+    el("h3",{text:"Project requirements"}),requirementBadge(w),
+    el("dl",{class:"facts"},facts.flatMap(([key,value])=>[el("dt",{text:key}),el("dd",{text:value})])),
+    el("p",{class:"setup-copy",text:req.setup}),el("p",{class:"small muted",text:req.performance_note}),
+  ]);
+}
 function quickRank(w){
   const select=el("select",{"aria-label":"Your tier for "+w.title},[
     new Option("Unranked",""),...tierLabels.map(t=>new Option(t.label,t.id))
@@ -221,17 +230,17 @@ function showDetail(w){
   const close=action("Close details","x","icon-button close",closeWork);
   const rec=[current?.top,...(current?.contenders||[]),current?.opposite].find(rec=>rec?.work.id===w.id);
   const facts=[
-    ["Developer",g.studio],["Publisher",g.publisher],["Players",g.players?(g.players===1?"1 player":"Up to "+g.players)+(g.coop?" · Co-op":""):g.coop?"Co-op":""],
+    ["Developer",g.studio||(g.limited?"Not listed":null)],["Publisher",g.publisher||(g.limited?"Not listed":null)],["Players",g.players?(g.players===1?"1 player":"Up to "+g.players)+(g.coop?" · Co-op":""):g.coop?"Co-op":g.limited?"Not listed":""],
     ["Series",w.series&&w.series!==w.title?w.series:null],["Structure",human(fit.session)],["Handheld fit",human(fit.handheld_fit)],
     ["Easy to pause",({low:"Less forgiving",medium:"Between sections",high:"Yes"})[fit.interruption_tolerance]]
   ].filter(([,val])=>val);
   const links=[
     g.video&&external("Watch video","https://www.youtube.com/watch?v="+g.video,"film"),
-    g.wiki&&external("Wikipedia",g.wiki),
+    g.wiki&&external(w.requirements?"Get project / learn more":(g.wiki_label||"Wikipedia"),g.wiki),
     g.id&&external("LaunchBox","https://gamesdb.launchbox-app.com/games/dbid/"+g.id+"/"),
   ];
   const saved=data.state;
-  const actions=w.kind==="game"?el("div",{class:"detail-actions"},[
+  const actions=w.recommendation_eligible?el("div",{class:"detail-actions"},[
     bookmark(w),
     saved!=="completed"&&workState(w.id,"completed","Mark completed","check"),
     saved!=="dismissed"&&workState(w.id,"dismissed","Dismiss","x","button button--quiet"),
@@ -251,8 +260,8 @@ function showDetail(w){
     ])
   ]),
   el("div",{class:"detail-body"},[
-    el("div",{class:"detail-status"},[saved!=="active"&&chip(stateLabel(saved)),deviceIds.has(w.id)&&chip("On device"),w.kind==="compilation"&&chip("Collection · Guide only")]),
-    actions,w.kind==="game"&&quickRank(w),
+    el("div",{class:"detail-status"},[saved!=="active"&&chip(stateLabel(saved)),deviceIds.has(w.id)&&chip("On device"),!deviceIds.has(w.id)&&chip("Not installed"),w.kind==="compilation"&&chip("Collection"),g.limited&&chip("Limited metadata")]),
+    actions,w.recommendation_eligible&&quickRank(w),requirementsView(w),
     g.tip&&el("aside",{class:"play-tip"},[el("strong",{},[icon("bolt"),"First move"]),el("p",{text:g.tip})]),
     el("div",{class:"facts-grid"},[
       el("div",{},[el("h3",{text:"Game info"}),el("dl",{class:"facts"},facts.flatMap(([k,v])=>[el("dt",{text:k}),el("dd",{text:v})]))]),

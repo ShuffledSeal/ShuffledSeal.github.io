@@ -42,10 +42,17 @@ export function action(label, name, cls, onClick) {
   btn.addEventListener("click",onClick);
   return btn;
 }
-export const platformLabels={arcade:"Arcade",snes:"SNES",gba:"Game Boy Advance",gbc:"Game Boy Color",gc:"GameCube",psp:"PSP",psx:"PlayStation",ps2:"PlayStation 2",n64:"Nintendo 64",genesis:"Mega Drive",neogeo:"Neo Geo",gb:"Game Boy",ngpc:"Neo Geo Pocket Color",saturn:"Saturn",dreamcast:"Dreamcast",nes:"NES",jaguar:"Jaguar","ms-dos":"MS-DOS","pcengine-cd":"PC Engine CD",windows:"Windows"};
+export const platformLabels={arcade:"Arcade",snes:"SNES",gba:"Game Boy Advance",gbc:"Game Boy Color",gc:"GameCube",psp:"PSP",psx:"PlayStation",ps2:"PlayStation 2",n64:"Nintendo 64",genesis:"Mega Drive",neogeo:"Neo Geo",gb:"Game Boy",ngpc:"Neo Geo Pocket Color",saturn:"Saturn",dreamcast:"Dreamcast",nes:"NES",jaguar:"Jaguar","ms-dos":"MS-DOS","pcengine-cd":"PC Engine CD",windows:"Windows",doom:"Doom engine"};
 export const shortPlatform = p=>({gba:"GBA",gbc:"GBC",n64:"N64",gc:"GC",ps2:"PS2",psx:"PS1",ngpc:"NGPC"})[p]||platformLabels[p]||p;
 export const human = word=>({"role-playing":"RPG","action-rpg":"Action RPG","turn-based-rpg":"Turn-based RPG","party-rpg":"Party RPG","fps":"First-person shooter","shmup":"Shoot ’em up","beat-em-up":"Beat ’em up","local-co-op":"Local co-op","online-co-op":"Online co-op","co-op-campaign":"Co-op campaign","score-chasing":"Score attack","grid-tactics":"Grid tactics","turn-based-strategy":"Turn-based strategy","run-and-gun":"Run and gun","life-simulation":"Life simulation","levels":"Stages","freeform":"Open play","party-game":"Party game","folder-construction":"Chip folders"})[word]||String(word||"").replaceAll("-"," ").replace(/^./,c=>c.toUpperCase());
 export const tags = w=>[...new Set([...w.genres,...w.mechanics].map(human))];
+export function requirementBadge(work){
+  const req=work.requirements;
+  if(!req)return null;
+  const tone=req.lightweight===true?"yes":req.lightweight===false?"no":"unknown";
+  const text=req.lightweight===true?"Expected lightweight · untested":req.lightweight===false?"Higher requirements":"Performance untested";
+  return el("span",{class:"chip requirement-badge requirement-"+tone,title:req.performance_note,text});
+}
 export const fold = s=>s.normalize("NFKD").toLowerCase().replace(/[\u0300-\u036f]/g,"").replace(/&/g,"and").replace(/[^a-z0-9]+/g,"");
 const index=new Map();
 export const details = w=>index.get(w.id)||{};
@@ -101,10 +108,10 @@ const pending = new WeakMap();
 const lazy = new IntersectionObserver(entries=>entries.forEach(entry=>{
   if(entry.isIntersecting){ lazy.unobserve(entry.target);pending.get(entry.target)?.();pending.delete(entry.target); }
 }),{rootMargin:"120px"});
-const names={play:"Gameplay",cover:"Cover art",title:"Title screen"};
+const names={play:"Gameplay",cover:"Cover art",title:"Title screen",gba_play:"GBA gameplay",gba_cover:"GBA cover art",gba_title:"GBA title screen"};
 export const labelFor=(w,t)=>t==="cover" && w.id==="nethack" ? "Title screen" : names[t];
 export function gameArt(work,type="play",priority=false) {
-  const box=el("div",{class:"shot shot-"+type});
+  const box=el("div",{class:"shot shot-"+type.replace(/^gba_/,"")});
   const meta=details(work);
   const img=el("img",{alt:labelFor(work,type)+" · "+work.title,decoding:"async",draggable:"false"});
   box.append(img);
@@ -129,8 +136,9 @@ export function gameArt(work,type="play",priority=false) {
       }finally{URL.revokeObjectURL(url);}
     }catch{
       if(t===type && meta[type==="play"?"cover":"play"])return load(type==="play"?"cover":"play");
-      box.classList.add("missing");
-      box.replaceChildren(icon("gamepad"),el("small",{text:work.title}));
+      box.classList.add("missing","typographic-fallback");
+      const initials=work.title.split(/\s+/).filter(Boolean).slice(0,2).map(word=>word[0]).join("").toUpperCase();
+      box.replaceChildren(el("span",{class:"fallback-mark","aria-hidden":"true",text:initials}),el("strong",{text:work.title}),el("small",{text:shortPlatform(work.releases[0]?.platform)+" · "+work.releases[0]?.year}),el("small",{class:"fallback-note",text:"Artwork not listed · title fallback"}));
     }
   }
   if(priority)load(type);
@@ -142,7 +150,7 @@ export function rating(w,full=false){
   return el("span",{class:"rating",title:"LaunchBox community average · "+g.votes.toLocaleString()+" ratings","aria-label":g.rating.toFixed(2)+" out of 5 from "+g.votes+" LaunchBox ratings"},[icon("star"),g.rating.toFixed(1),full&&el("small",{text:" / 5 · "+g.votes.toLocaleString()+" ratings"})]);
 }
 export function gallery(work,{zoom=false,initial="play"}={}){
-  const list=["play","cover","title"].filter(t=>details(work)[t]);
+  const list=["play","cover","title","gba_play","gba_cover","gba_title"].filter(t=>details(work)[t]);
   if(!list.length)list.push("play");
   let current=Math.max(0,list.indexOf(initial));
   const view=el("div",{class:"gallery",role:"group","aria-label":"Images of "+work.title});

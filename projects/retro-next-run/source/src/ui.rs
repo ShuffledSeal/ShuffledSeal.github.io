@@ -186,6 +186,8 @@ pub struct PlayRequest {
     /// Injected by the host adapter from clock.dayKey().
     #[serde(default)]
     pub day_key: Option<String>,
+    #[serde(default)]
+    pub lightweight_only: bool,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -688,7 +690,6 @@ impl Engine {
             .catalogue()
             .works
             .iter()
-            .filter(|work| work.kind == WorkKind::Game)
             .filter(|work| matches_query(work, &request.query))
             .filter(|work| {
                 request.platform.as_ref().is_none_or(|platform| {
@@ -949,6 +950,7 @@ impl Engine {
             request_kind: request.request_kind,
             avoid_work_ids: request.avoid_work_ids.clone(),
             day_key: request.day_key.clone(),
+            lightweight_only: request.lightweight_only,
             ..RecommendationRequest::default()
         };
         let response = self.recommend(&core_request)?;

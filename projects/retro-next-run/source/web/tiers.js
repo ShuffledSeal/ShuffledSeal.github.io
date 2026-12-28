@@ -1,4 +1,4 @@
-import {loadGuide, gameArt, picLink, details, rating, platformLabels, shortPlatform, human} from "./gallery.js";
+import {loadGuide, gameArt, picLink, details, rating, platformLabels, shortPlatform, human, requirementBadge} from "./gallery.js";
 import {workLink} from "./ui.js";
 import { startApp } from "./app.js";
 import { readLocalFile } from "./engine.js";
@@ -81,7 +81,7 @@ function poolCard(work) {
     element("div",{class:"art-top"},[picLink(work),element("span",{class:"system-badge",text:shortPlatform(r.platform)})]),
     element("div",{class:"card-info"},[
       element("div",{class:"card-data"},[r.year+" · "+human(work.genres[0]),rating(work)]),
-      element("h3",{},workLink(work.id,work.title)),
+      element("h3",{},workLink(work.id,work.title)),requirementBadge(work),
       element("button",{class:"button button--small",type:"button",dataset:{action:"rank",workId:work.id,focusKey:"pool-"+work.id+"-rank"},"aria-label":"Rank "+work.title,text:"Rank +"})
     ])
   ]);

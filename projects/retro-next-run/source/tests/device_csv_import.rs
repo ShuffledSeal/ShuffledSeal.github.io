@@ -6,6 +6,7 @@ use retro_next_core::evaluation::{synthetic_catalogue, synthetic_device};
 use retro_next_core::scanner::resolve_snapshot;
 use retro_next_core::ui::{ImportStatus, PlayRequest, PlayScope};
 use retro_next_core::{DeviceStatus, Engine, Tier};
+use std::collections::BTreeSet;
 use std::path::Path;
 
 const VALID_CSV: &str = include_str!("fixtures/device/valid-quoted.csv");
@@ -390,6 +391,288 @@ fn old_2026_resolution_migrates_atomically_with_exact_alias_and_state_parity() {
     invalid["device"]["entries"][0]["content_verified"] = serde_json::json!(true);
     assert!(original.restore_local_data(&invalid.to_string()).is_err());
     assert_eq!(original.export_local_data().unwrap().json, original_backup);
+}
+
+#[test]
+fn local_compilation_is_visible_recommendable_and_rankable_without_entering_discover() {
+    let catalogue_json = include_str!("../data/retro-catalogue.json");
+    let catalogue: retro_next_core::Catalogue = serde_json::from_str(catalogue_json).unwrap();
+    let collection = catalogue
+        .works
+        .iter()
+        .find(|work| work.kind == retro_next_core::WorkKind::Compilation)
+        .cloned()
+        .unwrap();
+    assert!(collection.recommendation_eligible);
+    assert!(!catalogue
+        .discovery_pool
+        .iter()
+        .any(|entry| entry.work_id == collection.id));
+    let csv = format!(
+        "title,platform,filename,relative_path,work_id\n{},psp,synthetic.chd,synthetic/collection.chd,{}\n",
+        collection.title, collection.id
+    );
+    let mut engine = Engine::from_catalogue(catalogue).unwrap();
+    let preview = engine.preview_device_import_bytes(csv.as_bytes(), Some("synthetic.csv"));
+    assert_eq!(preview.status, ImportStatus::Ready);
+    engine.commit_import(&preview.preview_id).unwrap();
+    let picks = engine
+        .get_recommendations(&PlayRequest {
+            scope: PlayScope::Device,
+            platform: Some("psp".into()),
+            minutes: 0,
+            ..PlayRequest::default()
+        })
+        .unwrap();
+    assert_eq!(picks.top.unwrap().work.id, collection.id);
+    engine
+        .tier_action(retro_next_core::ui::TierAction::Rank {
+            work_id: collection.id.clone(),
+            tier_id: Tier::A,
+        })
+        .unwrap();
+    assert!(engine
+        .get_recommendations(&PlayRequest {
+            scope: PlayScope::Device,
+            platform: Some("psp".into()),
+            minutes: 0,
+            ..PlayRequest::default()
+        })
+        .unwrap()
+        .top
+        .is_none());
+    engine
+        .tier_action(retro_next_core::ui::TierAction::Unrank {
+            work_id: collection.id.clone(),
+        })
+        .unwrap();
+    assert_eq!(
+        engine
+            .get_recommendations(&PlayRequest {
+                scope: PlayScope::Device,
+                platform: Some("psp".into()),
+                minutes: 0,
+                ..PlayRequest::default()
+            })
+            .unwrap()
+            .top
+            .unwrap()
+            .work
+            .id,
+        collection.id
+    );
+}
+
+#[test]
+fn uninstalled_mods_hacks_lightweight_filter_and_sma2_share_shared_semantics() {
+    let mut catalogue: retro_next_core::Catalogue =
+        serde_json::from_str(include_str!("../data/retro-catalogue.json")).unwrap();
+    let selected = [
+        "ashes-2063",
+        "pirate-doom-ii",
+        "fire-emblem-vision-quest",
+        "super-mario-world",
+    ];
+    catalogue
+        .works
+        .retain(|work| selected.contains(&work.id.as_str()));
+    catalogue
+        .discovery_pool
+        .retain(|entry| selected.contains(&entry.work_id.as_str()));
+    let mut engine = Engine::from_catalogue(catalogue).unwrap();
+
+    let ids = |response: &retro_next_core::ui::PlayResponse| {
+        response
+            .top
+            .iter()
+            .chain(&response.contenders)
+            .chain(&response.opposite)
+            .map(|pick| pick.work.id.clone())
+            .collect::<BTreeSet<_>>()
+    };
+    let discover = engine
+        .get_recommendations(&PlayRequest {
+            scope: PlayScope::Discover,
+            minutes: 0,
+            ..PlayRequest::default()
+        })
+        .unwrap();
+    let discover_ids = ids(&discover);
+    assert!(discover_ids.contains("ashes-2063"));
+    assert!(discover_ids.contains("fire-emblem-vision-quest"));
+    assert!(discover_ids.contains("super-mario-world"));
+
+    let lightweight = engine
+        .get_recommendations(&PlayRequest {
+            scope: PlayScope::Discover,
+            minutes: 0,
+            lightweight_only: true,
+            ..PlayRequest::default()
+        })
+        .unwrap();
+    let lightweight_ids = ids(&lightweight);
+    assert!(lightweight_ids.contains("pirate-doom-ii"));
+    assert!(lightweight_ids.contains("fire-emblem-vision-quest"));
+    assert!(!lightweight_ids.contains("ashes-2063"));
+    assert!(!lightweight_ids.contains("super-mario-world"));
+
+    let mario = engine.get_work("super-mario-world").unwrap().work;
+    assert!(mario.releases.iter().any(|release| {
+        release.platform == "snes" && release.year == 1990 && release.title == "Super Mario World"
+    }));
+    assert!(mario.releases.iter().any(|release| {
+        release.platform == "gba"
+            && release.year == 2001
+            && release.title == "Super Mario Advance 2 - Super Mario World"
+    }));
+    assert!(mario.aliases.iter().any(|alias| {
+        alias.name == "Super Mario Advance 2" && alias.platforms.as_deref() == Some(&["gba".into()])
+    }));
+    let hack = engine.get_work("fire-emblem-vision-quest").unwrap().work;
+    let requirements = hack.requirements.unwrap();
+    assert!(requirements.base.contains("Sacred Stones"));
+    assert!(requirements.base.contains("A47246AE"));
+    assert_eq!(requirements.engine.as_deref(), Some("GBA emulator"));
+    assert!(requirements.setup.contains("legally obtained"));
+
+    let csv = "title,platform,filename,relative_path,work_id\nFire Emblem: Vision Quest,gba,synthetic.gba,synthetic/vision.gba,fire-emblem-vision-quest\n";
+    let preview = engine.preview_device_import_bytes(csv.as_bytes(), Some("synthetic.csv"));
+    assert_eq!(preview.status, ImportStatus::Ready);
+    engine.commit_import(&preview.preview_id).unwrap();
+    let device = engine
+        .get_recommendations(&PlayRequest {
+            scope: PlayScope::Device,
+            minutes: 0,
+            ..PlayRequest::default()
+        })
+        .unwrap();
+    assert!(ids(&device).contains("fire-emblem-vision-quest"));
+    let discover_after = engine
+        .get_recommendations(&PlayRequest {
+            scope: PlayScope::Discover,
+            minutes: 0,
+            ..PlayRequest::default()
+        })
+        .unwrap();
+    assert!(!ids(&discover_after).contains("fire-emblem-vision-quest"));
+
+    engine
+        .tier_action(retro_next_core::ui::TierAction::Rank {
+            work_id: "fire-emblem-vision-quest".into(),
+            tier_id: Tier::S,
+        })
+        .unwrap();
+    let saved = engine.export_local_data().unwrap().json;
+    let mut restored =
+        Engine::from_catalogue_json(include_str!("../data/retro-catalogue.json")).unwrap();
+    restored.restore_local_data(&saved).unwrap();
+    let ranked = restored
+        .get_recommendations(&PlayRequest {
+            scope: PlayScope::Device,
+            minutes: 0,
+            ..PlayRequest::default()
+        })
+        .unwrap();
+    assert!(!ids(&ranked).contains("fire-emblem-vision-quest"));
+    restored
+        .tier_action(retro_next_core::ui::TierAction::Unrank {
+            work_id: "fire-emblem-vision-quest".into(),
+        })
+        .unwrap();
+    assert!(ids(&restored
+        .get_recommendations(&PlayRequest {
+            scope: PlayScope::Device,
+            minutes: 0,
+            ..PlayRequest::default()
+        })
+        .unwrap())
+    .contains("fire-emblem-vision-quest"));
+}
+
+#[test]
+fn every_source_reviewed_completion_work_is_playable_and_rankable() {
+    let catalogue: retro_next_core::Catalogue =
+        serde_json::from_str(include_str!("../data/retro-catalogue.json")).unwrap();
+    let additions: Vec<_> = catalogue
+        .works
+        .iter()
+        .filter(|work| {
+            work.provenance
+                .iter()
+                .any(|source| source.source_id.starts_with("completion-"))
+        })
+        .cloned()
+        .collect();
+    assert!(!additions.is_empty());
+    let mut writer = csv::WriterBuilder::new().from_writer(Vec::new());
+    writer
+        .write_record(["title", "platform", "filename", "relative_path", "work_id"])
+        .unwrap();
+    for (index, work) in additions.iter().enumerate() {
+        writer
+            .write_record([
+                work.title.as_str(),
+                work.releases[0].platform.as_str(),
+                "synthetic.gba",
+                &format!("synthetic/{index}.gba"),
+                work.id.as_str(),
+            ])
+            .unwrap();
+    }
+    let bytes = writer.into_inner().unwrap();
+    let mut engine = Engine::from_catalogue(catalogue).unwrap();
+    let preview = engine.preview_device_import_bytes(&bytes, Some("synthetic.csv"));
+    assert_eq!(preview.status, ImportStatus::Ready);
+    assert_eq!(preview.summary.unknown, Some(0));
+    engine.commit_import(&preview.preview_id).unwrap();
+    assert_eq!(engine.device().unwrap().entries.len(), additions.len());
+    assert!(engine.device().unwrap().entries.iter().all(|entry| {
+        entry.status == DeviceStatus::ResolvedCatalogue && entry.recommendation_eligible
+    }));
+
+    for work in &additions {
+        assert!(!work.description.is_empty() && !work.mechanics.is_empty());
+        assert_eq!(engine.get_work(&work.id).unwrap().work.id, work.id);
+        for state in [
+            retro_next_core::ui::UiWorkState::Shortlist,
+            retro_next_core::ui::UiWorkState::Completed,
+            retro_next_core::ui::UiWorkState::Dismissed,
+            retro_next_core::ui::UiWorkState::Active,
+        ] {
+            engine.set_work_state(&work.id, state).unwrap();
+        }
+        engine
+            .tier_action(retro_next_core::ui::TierAction::Rank {
+                work_id: work.id.clone(),
+                tier_id: Tier::A,
+            })
+            .unwrap();
+    }
+    assert!(engine
+        .get_recommendations(&PlayRequest {
+            scope: PlayScope::Device,
+            minutes: 0,
+            ..PlayRequest::default()
+        })
+        .unwrap()
+        .top
+        .is_none());
+    for work in &additions {
+        engine
+            .tier_action(retro_next_core::ui::TierAction::Unrank {
+                work_id: work.id.clone(),
+            })
+            .unwrap();
+    }
+    assert!(engine
+        .get_recommendations(&PlayRequest {
+            scope: PlayScope::Device,
+            minutes: 0,
+            ..PlayRequest::default()
+        })
+        .unwrap()
+        .top
+        .is_some());
 }
 
 /// Opt-in local-only verification. No private path, row, digest or inventory

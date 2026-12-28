@@ -83,7 +83,7 @@ If migration cannot validate, bootstrap still succeeds with `restore_unaffected_
 
 ## `retro-catalogue.json`: exact schema
 
-JSON types below use `string?` for a nullable string. All object fields shown for `Work`, `Release`, `SessionFit`, `Alias`, `Provenance`, `Artwork` and `Discovery` are required except the explicitly marked optional alias scopes and discovery `language_note`.
+JSON types below use `string?` for a nullable string. All object fields shown for `Work`, `Release`, `SessionFit`, `Alias`, `Provenance`, `Artwork` and `Discovery` are required except the explicitly marked optional alias scopes, discovery `language_note`, and optional `requirements` object. Within `TechnicalRequirements`, only `project_type`, `base`, `setup` and `performance_note` are required; its other fields are optional.
 
 ### Top level
 
@@ -157,10 +157,13 @@ JSON types below use `string?` for a nullable string. All object fields shown fo
 | `description` | string | Original concise editorial description, not scraped prose. |
 | `session_fit` | `SessionFit` | Editorial fit, not emulator benchmark or minute estimate. |
 | `included_work_ids` | string[] | Compilation/exclusion component tokens. Some components intentionally have no standalone `Work`; do not assume this list joins back to `works`. |
-| `recommendation_eligible` | boolean | True only for ordinary curated games. Compilations are false. |
+| `recommendation_eligible` | boolean | Known-feature works can be ranked and used from explicit local device/owned evidence. Generic Discover remains a curated ordinary-game subset. |
 | `confidence` | string | Current curated works use `high`; not a numeric probability. |
 | `provenance` | `Provenance[]` | Editorial provenance; release-specific evidence is on each release. |
 | `artwork` | `Artwork` | Gallery entries use `{kind: "local-gallery", uri: "./art/index.json#<id>"}`. |
+| `requirements` | `TechnicalRequirements?` | Optional public project/base/setup/compatibility metadata; no downloads or personal evidence. |
+
+`TechnicalRequirements` contains `project_type` (`mod` or `rom-hack`), `base`, `setup`, `performance_note`, optional `base_work_id`, `engine`, `lightweight`, `status`, `language`, `maps`, `multiplayer` and `content_notes`. `lightweight: null`/omitted means unknown, `false` means demanding, and only `true` enters the lightweight facet. A positive entry requires an engine and an explicit untested-performance disclosure. `base_work_id`, when present, must reference a different public work; it is used for relationships such as Super Mario Advance 2 patches.
 
 `Alias`:
 

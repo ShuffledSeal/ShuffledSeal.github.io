@@ -109,7 +109,7 @@ grep -q 'retro-next-run.' "$OUTPUT/engine.js"
 jq -e '.schema_version == "1.0" and (.works | length > 0)' "$OUTPUT/assets/data/retro-catalogue.json" >/dev/null
 jq -e '.schema_version == "1.0" and .synthetic == true and .anonymised == true' "$OUTPUT/assets/data/demo.json" >/dev/null
 jq -e '.schema_version == "1.0" and .kind == "retro-next-run.preference-baseline" and .anchors == []' "$OUTPUT/assets/data/preference-baseline.json" >/dev/null
-jq -e '([.discovery_pool[] | has("absence_evidence")] | all | not) and (([.discovery_pool[].work_id] | sort) == ([.works[] | select(.recommendation_eligible == true) | .id] | sort))' "$OUTPUT/assets/data/retro-catalogue.json" >/dev/null
+jq -e '([.discovery_pool[] | has("absence_evidence")] | all | not) and (([.works[] | select(.recommendation_eligible == true and .kind == "game") | .id] | unique) as $eligible | ([.discovery_pool[].work_id] | unique) as $discovery | (($discovery - $eligible) | length == 0))' "$OUTPUT/assets/data/retro-catalogue.json" >/dev/null
 
 if grep -Eiq "<(script|img|iframe|source|link)[^>]+(src|href)=['\"]https?://" "$OUTPUT"/*.html; then
   echo "External executable/image/style hotlink found in HTML" >&2

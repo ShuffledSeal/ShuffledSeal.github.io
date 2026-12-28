@@ -21,7 +21,7 @@ The public site never includes a personal CSV, scanner inventory, private resolu
 
 The production build contains only:
 
-- `data/retro-catalogue.json`: 1,103 games and 12 guide-only collections with original notes and curated metadata,
+- `data/retro-catalogue.json`: 1,197 games and 12 playable collections, with 1,186 independently curated Discover works and source-backed public metadata,
 - `../art/` with local gameplay, cover and title images, studio credits, community scores and per-image sources,
 - `data/preference-baseline.json`: an explicitly neutral empty-anchor configuration, not derived from any person’s Steam history, device, ownership or playtime;
 - `data/demo.json`: fictional anchors used only by the reproducible synthetic evaluation;
@@ -29,7 +29,11 @@ The production build contains only:
 
 New and fully deleted profiles have no built-in preference anchors. Initial picks use the existing cold-start formula with public game metadata and selected session filters; explicit Retro tiers can personalise later picks. Existing valid saved anchors and other state are preserved on upgrade rather than silently erased. Roguelite tier rankings are never read or reused as Retro Tiers.
 
-Every recommendation-eligible public game is in the generic discovery pool. Public data has no ownership, presence or absence evidence. Device filenames/paths, compilation membership and explicit owned-elsewhere exclusions are evaluated locally by Rust for each request. See [PRIVACY.md](PRIVACY.md) for the storage inventory and network boundary.
+Generic Discover is editorially curated and has no ownership, presence or absence evidence. Device filenames/paths, compilation membership and explicit owned-elsewhere exclusions are evaluated locally by Rust for each request. A user-imported known work remains fully functional on device even when it is not independently selected for Discover.
+
+New uninstalled GBA ROM-hack Discover additions require stable meaningful releases, reliable provenance, substantial polished content or an exceptionally regarded focused improvement, and specific reception/review/reputation/award evidence. Demos, abandoned/WIP, broken, joke/filler and mixed-evidence candidates are excluded conservatively. This editorial gate never removes or hides user-provided library works.
+
+The **Lightweight / modest hardware** facet accepts only source-backed expected-lightweight requirements and excludes unknown/demanding work. It supplies no FPS claim, benchmark, device certification or guarantee; performance is untested and source-port/emulator/map choices still matter. See [PRIVACY.md](PRIVACY.md) for the storage inventory and network boundary.
 
 ## Handheld CSV contract
 
@@ -79,6 +83,8 @@ Retro Tiers start empty and use only `retro-next-run.*`. They never read rogueli
 The checked-in `data/retro-catalogue.json` is the source of truth for the current catalogue. Each stable ID maps to one entry in `../art/index.json`. Keep the existing IDs when adding aliases so personal tiers and device imports continue to work. The additional text, player counts and links are display data. Scoring still uses the Rust engine.
 
 Each image reference is a triple of pack number, byte offset and length. For example, a gameplay triple starting with 2 points into `../art/play2.bin`. Packs concatenate independent WebP and PNG images without a container header. To add an image, append its bytes to the corresponding pack, record the triple under its game ID, and add its original URL in `../art/credits.json`. Run `python3 tools/verify_gallery.py` before building. The web build copies this folder and the checked-in catalogue into the release. The old DAT importer reconstructs the reference set in `.cache/reference/` for historical comparisons.
+
+For the source-reviewed completion/Discover pipeline, edit `tools/completion_curation.py` and run `python3 tools/build_completion.py --fetch-art`. The tool accepts no private input; artwork downloads occur only through that explicit flag and are cached under ignored `.cache/`. Source/packed hashes, gallery joins, editorial quality evidence, requirements and generated `COMPLETION_SOURCES.md` are checked before release. Existing SNES artwork for Super Mario World is preserved, with separate `gba_play`, `gba_cover` and `gba_title` records for Super Mario Advance 2.
 
 ## Run the production build
 
@@ -149,6 +155,7 @@ cargo build --release --bin retro-next-run
 cargo run --example evaluation -- --check
 python3 tools/verify_gallery.py
 python3 tools/audit_privacy.py
+python3 tools/test_completion.py
 ./tools/build_web.sh
 RETRO_TEST_BROWSER=chromium python3 web/testing/real_smoke.py
 RETRO_TEST_BROWSER=firefox python3 web/testing/real_smoke.py
@@ -182,7 +189,7 @@ Public application: <https://shuffledseal.github.io/projects/retro-next-run/>.
 
 ## Known limitations
 
-- The curated catalogue has 1,115 titles and is not a complete retro database. Valid metadata-only IDs cannot become recommendations until curated.
+- The curated catalogue has 1,209 titles and is not a complete retro database. Valid metadata-only IDs cannot become recommendations until curated; locally supplied known works are not subject to the uninstalled editorial quality gate.
 - Filename joins do not verify content or ownership. Public discovery contains no ownership/absence signal; all exclusions are local runtime state.
 - Session/minute labels are editorial heuristics, not completion promises, compatibility benchmarks, ratings, or probabilities.
 - The native launcher requires the separately built static `dist/` and does not launch games.

@@ -189,6 +189,7 @@ fn synthetic_work(
             kind: "generated-placeholder".into(),
             uri: None,
         },
+        requirements: None,
     }
 }
 
