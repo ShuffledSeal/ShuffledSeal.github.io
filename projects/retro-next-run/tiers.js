@@ -1,3 +1,5 @@
+import {loadGuide, gameArt, picLink, details, rating, platformLabels, shortPlatform, human} from "./gallery.js";
+import {workLink} from "./ui.js";
 import { startApp } from "./app.js";
 import { readLocalFile } from "./engine.js";
 import {
@@ -16,7 +18,7 @@ let poolSequence = 0;
 let pendingRestoreId = null;
 
 function addPlatforms(entries) {
-  byId("tier-platform").replaceChildren(new Option("All platforms", ""), ...entries.map((platform) => new Option(platform.name, platform.id)));
+  byId("tier-platform").replaceChildren(new Option("All platforms", ""), ...entries.map((platform) => new Option(platformLabels[platform.id], platform.id)));
   platforms = Object.fromEntries(entries.map((platform) => [platform.id, platform]));
 }
 
@@ -39,23 +41,23 @@ function renderBoard(nextBoard) {
   const columns = board.tiers.map((tier) => {
     const items = tier.items.length ? tier.items.map((work, index) => {
       const currentTier = tier.id;
-      return element("li", { class: "tier-item", dataset: { workId: work.id } }, [
-        element("h3", { text: work.title }),
-        element("p", { text: `${index + 1} of ${tier.items.length} · ${releaseText(work, platforms)}` }),
-        element("div", { class: "tier-item__actions" }, [
-          element("button", { class: "button button--small button--quiet", type: "button", disabled: index === 0, dataset: { action: "tier-move", workId: work.id, direction: "earlier", focusKey: `tier-${work.id}-earlier` }, "aria-label": `Move ${work.title} earlier in ${tier.label}`, text: "← Earlier" }),
-          element("button", { class: "button button--small button--quiet", type: "button", disabled: index === tier.items.length - 1, dataset: { action: "tier-move", workId: work.id, direction: "later", focusKey: `tier-${work.id}-later` }, "aria-label": `Move ${work.title} later in ${tier.label}`, text: "Later →" }),
-          element("button", { class: "button button--small button--quiet", type: "button", dataset: { action: "rank", workId: work.id, currentTier, focusKey: `tier-${work.id}-change` }, text: "Change tier" }),
-          element("button", { class: "button button--small button--quiet", type: "button", dataset: { action: "unrank", workId: work.id, focusKey: `tier-${work.id}-unrank` }, text: "Unrank" }),
+      const title = work.title;
+      return element("li", { class: "tier-item", draggable: "true", dataset: { workId: work.id } }, [
+        element("button", { type: "button", class: "ranked", title: "Change tier · "+title, dataset: { action: "rank", workId: work.id, currentTier, focusKey: "tier-"+work.id+"-change" } },[
+          gameArt(work),element("strong",{text:title})
         ]),
+        element("div", { class: "tier-item__actions" }, [
+          ...["earlier","later"].map((direction,i)=>element("button", {type:"button",
+            disabled:i===0?index===0:index===tier.items.length-1,
+            dataset:{action:"tier-move",workId:work.id,direction,focusKey:"tier-"+work.id+"-"+direction},
+            "aria-label":"Move "+title+" "+direction+" in "+tier.id, text:i===0?"←":"→"})),
+          element("button", {type:"button",dataset:{action:"unrank",workId:work.id,focusKey:"tier-"+work.id+"-unrank"}, "aria-label":"Unrank "+title,title:"Unrank",text:"×"})
+        ])
       ]);
-    }) : element("li", { class: "tier-empty", text: "Empty — choose Rank in the pool." });
-    return element("section", { class: "tier-column", "aria-labelledby": `tier-${tier.id}-heading` }, [
-      element("div", { class: "tier-column__heading" }, [
-        element("span", { class: "tier-letter", "aria-hidden": "true", text: tier.id }),
-        element("div", {}, [element("h2", { id: `tier-${tier.id}-heading`, text: tier.label }), element("small", { text: `${tier.items.length} ${tier.items.length === 1 ? "work" : "works"}` })]),
-      ]),
-      element("ol", { class: "tier-items" }, items),
+    }) : element("li", { class: "tier-empty", text:"Drag here" });
+    return element("section",{class:"tier-column",dataset:{tier:tier.id},"aria-label":tier.label},[
+      element("h3",{class:"tier-letter",title:tier.label},[tier.id,element("small",{text:tier.label.split(" · ")[1]})]),
+      element("ol",{class:"tier-items"},items)
     ]);
   });
   replaceChildren(byId("tiers-board"), columns);
@@ -74,11 +76,14 @@ async function loadBoard() {
 }
 
 function poolCard(work) {
-  return element("article", { class: "pool-card" }, [
-    element("h3", { text: work.title }),
-    element("p", { text: releaseText(work, platforms) }),
-    element("p", { text: work.session_fit?.note || "Curated retro work; add it only if you want to rank it." }),
-    element("button", { class: "button button--small", type: "button", dataset: { action: "rank", workId: work.id, focusKey: `pool-${work.id}-rank` }, "aria-label": `Rank ${work.title}`, text: "Rank…" }),
+  const r=work.releases.find(r=>r.platform===byId("tier-platform").value)||work.releases[0];
+  return element("article",{class:"pool-card",draggable:"true",dataset:{workId:work.id}},[
+    element("div",{class:"art-top"},[picLink(work),element("span",{class:"system-badge",text:shortPlatform(r.platform)})]),
+    element("div",{class:"card-info"},[
+      element("div",{class:"card-data"},[r.year+" · "+human(work.genres[0]),rating(work)]),
+      element("h3",{},workLink(work.id,work.title)),
+      element("button",{class:"button button--small",type:"button",dataset:{action:"rank",workId:work.id,focusKey:"pool-"+work.id+"-rank"},"aria-label":"Rank "+work.title,text:"Rank +"})
+    ])
   ]);
 }
 
@@ -95,10 +100,10 @@ async function loadPool({ append = false } = {}) {
     poolTotal = result.total;
     poolNextOffset = result.next_offset;
     replaceChildren(target, poolItems.length ? poolItems.map(poolCard) : emptyState(
-      byId("tier-source").value === "device" ? "No unranked on-device works" : "No unranked works match",
+      byId("tier-source").value === "device" ? "No unranked games on device" : "No unranked games match",
       byId("tier-source").value === "device" ? "Update retro-library.csv on Play, broaden the filters, or unrank a work. Filename matches remain unverified." : "Try a shorter title search or all platforms. Ranked works intentionally leave this pool.",
     ));
-    byId("tier-pool-summary").textContent = `${poolTotal} unranked ${poolTotal === 1 ? "work" : "works"} in this projection. Showing ${poolItems.length}.`;
+    byId("tier-pool-summary").textContent = `${poolTotal.toLocaleString()} games available`;
     byId("tier-pool-position").textContent = poolItems.length ? `Showing ${poolItems.length} of ${poolTotal}` : "0 shown";
     byId("tier-more").hidden = poolNextOffset === null || poolNextOffset === undefined;
     byId("tier-more").disabled = poolNextOffset === null || poolNextOffset === undefined;
@@ -125,9 +130,10 @@ function openRankDialog(workId, currentTier) {
     showNotice("That work is no longer in this projection. Refresh the pool and try again.", "error");
     return;
   }
+  byId("rank-image").replaceChildren(gameArt(work,"cover",true));
   byId("rank-work-id").value = work.id;
   byId("rank-dialog-title").textContent = currentTier ? `Change tier: ${work.title}` : `Rank: ${work.title}`;
-  byId("rank-dialog-description").textContent = `${releaseText(work, platforms)}. ${work.session_fit?.note || work.description}`;
+  byId("rank-dialog-description").textContent = `${releaseText(work, platforms)}. ${work.description}`;
   const options = board.tiers.map((tier) => element("label", { class: "radio-option" }, [
     element("input", { type: "radio", name: "tier_id", value: tier.id, required: true, checked: tier.id === currentTier }),
     element("span", { text: tier.id }),
@@ -173,8 +179,34 @@ async function previewTierRestore(form, submitter) {
 }
 
 function bindEvents() {
+  let timer,dragId=null;
+  byId("tier-search").addEventListener("input",()=>{clearTimeout(timer);timer=setTimeout(()=>loadPool(),160);});
+  for(const id of ["tier-platform","tier-source"]) byId(id).addEventListener("change",()=>loadPool());
+  const clear=()=>document.querySelectorAll(".dragover").forEach(el=>el.classList.remove("dragover"));
+  document.addEventListener("dragstart",event=>{
+    const tile=event.target.closest(".pool-card,.tier-item");
+    if(!tile)return;
+    dragId=tile.dataset.workId;
+    event.dataTransfer.setData("text/plain",dragId);
+    event.dataTransfer.effectAllowed="move";
+  });
+  document.addEventListener("dragend",()=>{dragId=null;clear();});
+  byId("tiers-board").addEventListener("dragover",event=>{
+    const target=event.target.closest("[data-tier]");
+    if(!dragId||!target)return;
+    event.preventDefault();clear();target.classList.add("dragover");
+  });
+  byId("tiers-board").addEventListener("drop",async event=>{
+    const target=event.target.closest("[data-tier]");
+    if(!dragId||!target)return;
+    event.preventDefault();
+    const id=dragId;dragId=null;clear();
+    try{await applyTierResult(await engine.tierAction({type:"rank",work_id:id,tier_id:target.dataset.tier}),{});}
+    catch(err){showNotice(err.message,"error");}
+  });
   byId("tier-filter-form").addEventListener("submit", (event) => {
     event.preventDefault();
+    clearTimeout(timer);
     runAction(event.submitter, () => loadPool(), { busyLabel: "Filtering…" });
   });
   byId("rank-form").addEventListener("submit", (event) => {
@@ -249,6 +281,9 @@ function bindEvents() {
 
 async function mountTiers(engineClient, health) {
   engine = engineClient;
+  await loadGuide();
+  const saved=await engine.getLibrary({query:"",platform:null,collection:"shortlist",page:1,page_size:1});
+  byId("short-count").textContent=saved.total;
   if (health.device_loaded) byId("tier-source").value = "device";
   addPlatforms(await engine.getPlatforms());
   bindEvents();

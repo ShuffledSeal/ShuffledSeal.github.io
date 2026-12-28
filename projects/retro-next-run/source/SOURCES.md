@@ -1,11 +1,19 @@
 # Sources, transformations, rights and coverage
 
-## Source policy
+## Gallery edition, 28 December 2026
+
+The gallery extends the 304 original entries to 1,115 titles across 20 systems. It includes 1,103 rankable games and 12 collections. Device exclusions are evaluated locally at runtime against the full game pool. The original catalogue methodology and historic validation figures follow below.
+
+- [Libretro Thumbnails](https://github.com/libretro-thumbnails/libretro-thumbnails) and the [LaunchBox Games Database](https://gamesdb.launchbox-app.com/) supplied game images. See [the image manifest](../art/credits.json) for each original URL. Local images are size-optimised. Cover variants can depict another region, and arcade entries can use flyers. NetHack has a title image in place of a cover.
+- Platform records from the [LaunchBox database export](https://gamesdb.launchbox-app.com/Metadata.zip) supplied additional release, studio, publisher, player, community rating and external link data. The 27 December 2026 snapshot is static. Database IDs in [the gallery index](../art/index.json) resolve via `https://gamesdb.launchbox-app.com/games/dbid/{id}/`. Some games have multiple editions. Studio, artwork and ratings describe the reference edition.
+- Descriptions, playing advice and session guidance are editorial. Ratings use a five-point scale. Player counts can include alternating players and linked handhelds. Video availability depends on the host.
+- Artwork, screenshots, game names and logos remain with their respective owners. The catalogue text licence does not extend to those images. Fonts are covered separately in [OFL.txt](static/fonts/OFL.txt).
+
+## Original catalogue source policy
 
 - Metadata is used **offline at build time** from a pinned Libretro database commit: [`75b018f679a938334ef4e3c4981e53ecfa6341fc`](https://github.com/libretro/libretro-database/tree/75b018f679a938334ef4e3c4981e53ecfa6341fc), retrieved 2026-12-27.
 - The builder can fetch these exact files with `--fetch-metadata`; every file must match the SHA-256 below before it is accepted. Once cached, no network is used.
 - No ROM, ZIP, CSO, RVZ, WAD, PK3 or disc contents were read. No content hashes were calculated. Device matches are filename/metadata joins only and never prove ownership, authenticity, completeness or playability.
-- No Libretro thumbnail, screenshot, box art, logo or other game artwork is bundled or linked. `artwork.uri` is null; the UI should render neutral generated/system-styled placeholders.
 - The two Steam CSVs are user-provided private inputs. They are not copied into the repository, and no redistribution right is assumed. Their normalized output remains private and is excluded by `.gitignore`.
 - The device scan and private resolution are personal imports and are excluded from public distribution. `retro-catalogue.json` has no device paths, entry IDs, per-device availability flags or Steam playtime.
 

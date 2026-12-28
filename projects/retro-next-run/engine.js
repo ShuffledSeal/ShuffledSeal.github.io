@@ -50,6 +50,7 @@ export function createStorageAdapter(storage = window.localStorage) {
   });
 }
 
+export const editions = [];
 async function readPublicAsset(name, signal) {
   const url = ASSET_URLS[name];
   if (!url) throw new Error(`Unknown public asset: ${name}`);
@@ -57,7 +58,13 @@ async function readPublicAsset(name, signal) {
   if (!response.ok) {
     throw new Error(`Could not load ${name} (${response.status} ${response.statusText}).`);
   }
-  return response.text();
+  const text = await response.text();
+  // Compilations are readable in the guide but excluded from the engine’s game pool.
+  if (name === "catalogue") {
+    const { works } = JSON.parse(text);
+    editions.splice(0, editions.length, ...works.filter(w => w.kind === "compilation"));
+  }
+  return text;
 }
 
 /** Local File adapters. Import parsing and UTF-8 validation belong to Rust. */

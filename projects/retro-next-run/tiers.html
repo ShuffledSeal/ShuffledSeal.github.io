@@ -1,71 +1,85 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-GB">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#111923">
-  <meta name="description" content="Build an independent, keyboard-accessible tier board using only the curated retro catalogue.">
+  <meta name="theme-color" content="#100e1d">
+  <meta name="description" content="Pick a retro game for tonight. Browse gameplay, original covers, developer credits and recommendations from your handheld library.">
   <title>Retro Tiers · Retro Next Run</title>
+  <link rel="icon" href="./assets/mark.svg">
   <link rel="stylesheet" href="./assets/styles.css">
+  <link rel="preload" as="image" href="./assets/skyline.webp">
   <script type="module" src="./tiers.js"></script>
 </head>
 <body data-page="tiers">
   <a class="skip-link" href="#main">Skip to tier board</a>
-  <header class="shell-header">
-    <div class="brand-row"><a class="brand" href="./index.html" aria-label="Retro Next Run home"><span class="brand-mark" aria-hidden="true">RN/R</span><span><span class="brand-name">Retro Next Run</span><span class="brand-tagline">Your next old favourite, thoughtfully dealt.</span></span></a><span class="local-chip">Independent retro board</span></div>
-    <nav class="primary-nav" aria-label="Primary navigation"><a href="./index.html"><span aria-hidden="true">01</span>Play</a><a href="./tiers.html" aria-current="page"><span>02</span>Retro Tiers</a></nav>
+  <header class="shell-header" id="top">
+    <div class="shell mast">
+      <a class="brand" href="./index.html"><img src="./assets/mark.svg" width="42" height="36" alt="">Retro Next Run</a>
+      <nav class="primary-nav" aria-label="Main">
+        <a href="./index.html" data-nav="top"><i data-icon="compass"></i>Picks</a>
+        <a href="./index.html#library" data-nav="library"><i data-icon="library"></i>Library</a>
+        <a href="./tiers.html" aria-current="page"><i data-icon="tiers"></i>Tier list</a>
+        <a href="./index.html#shortlist" data-nav="shortlist"><i data-icon="bookmark"></i>Shortlist <b id="short-count">0</b></a>
+      </nav>
+      <a class="button import" href="./index.html#update-library"><i data-icon="upload"></i>Update CSV</a>
+    </div>
   </header>
-  <div id="boot-status" class="boot-panel" role="status" aria-live="polite"><div class="boot-card"><span class="loader" aria-hidden="true"></span><p>Preparing an empty retro-only tier board…</p></div></div>
-  <button id="retry-engine" class="button button--primary" type="button" hidden>Retry engine</button>
-  <noscript><p class="notice" data-tone="error">JavaScript is required for the local tier engine. No data has left this device.</p></noscript>
-
-  <main id="main" class="page-main" aria-busy="true" hidden>
-    <div class="page-heading"><div><p class="eyebrow">A fresh cartridge / your judgment</p><h1>Retro Tiers</h1><p>Rank only curated works from 1975–2011. This board starts empty, is separate from recommendation dismissal, and never imports modern-game or roguelite tier storage.</p></div><div class="heading-stamp" aria-hidden="true">S / A / B / C / D / F<br>NO AUTO-RANKING<br>UNDO READY</div></div>
-
-    <section class="panel panel--raised" aria-labelledby="board-heading">
-      <div class="panel-heading"><div><p class="micro-label muted">01 / Your board</p><h2 id="board-heading">Six shelves, entirely yours</h2></div><span id="tier-count" class="local-chip">0 ranked</span></div>
-      <p class="section-intro">Use <strong>Rank</strong> in the pool to choose a shelf. Ranked items have Earlier, Later, Unrank and Change tier buttons, so every action works by keyboard or tap. No dragging is required.</p>
-      <div class="button-row">
-        <button id="tier-undo" class="button button--small" type="button" data-action="undo">↶ Undo</button>
-        <button id="tier-redo" class="button button--small" type="button" data-action="redo">↷ Redo</button>
-        <button class="button button--small" type="button" data-action="export-tiers">Export board JSON</button>
-        <button class="button button--small button--quiet" type="button" data-action="clear-tiers">Clear board…</button>
-      </div>
-      <div id="tiers-board" class="tiers-board" aria-label="Retro tier rankings" aria-busy="true"></div>
-    </section>
-
-    <section class="panel" aria-labelledby="pool-heading">
-      <div class="panel-heading"><div><p class="micro-label muted">02 / Unranked pool</p><h2 id="pool-heading">Find a retro work</h2></div></div>
-      <p class="section-intro">Choose the public retro catalogue or, after the one-step CSV update on Play, your on-device projection. Neither source asserts ownership or adds arbitrary modern titles.</p>
-      <form id="tier-filter-form" class="tier-toolbar">
-        <div class="field"><label for="tier-source">Pool source</label><select id="tier-source" name="source"><option value="generic">Generic retro catalogue</option><option value="device">On-device projection</option></select></div>
-        <div class="field"><label for="tier-search">Search</label><input id="tier-search" name="query" type="search" placeholder="Title or exact alias" autocomplete="off"></div>
-        <div class="field"><label for="tier-platform">Platform</label><select id="tier-platform" name="platform"><option value="">All platforms</option></select></div>
-        <button class="button button--primary" type="submit" data-focus-key="tier-filter-submit">Filter pool</button>
-      </form>
-      <p id="tier-pool-summary" class="section-intro" aria-live="polite" style="margin-top:18px"></p>
-      <div id="tier-pool" class="pool-grid" aria-busy="true"></div>
-      <div class="tier-pool-footer"><button id="tier-more" class="button" type="button" data-action="more-pool">Load more</button><span id="tier-pool-position" class="small muted"></span></div>
-    </section>
-
-    <section class="panel" aria-labelledby="tier-backup-heading">
-      <div class="panel-heading"><div><p class="micro-label muted">Portable / inspectable</p><h2 id="tier-backup-heading">Restore a board backup</h2></div></div>
-      <p class="section-intro">Choose a Retro Tiers JSON export. The engine validates work IDs and shows a replacement summary before anything changes. Restore is not a merge.</p>
-      <form id="tier-restore-form" class="tier-toolbar">
-        <div class="field"><label for="tier-restore-file">Retro Tiers JSON backup</label><input id="tier-restore-file" name="backup" type="file" accept=".json,application/json" required><small>Maximum 5 MB. Files are read locally and are never uploaded.</small></div>
-        <button class="button" type="submit">Preview restore</button>
-      </form>
-      <p class="small muted">Recommendation states and this tier board are independent. Changing one never clears the other.</p>
-    </section>
+  <div class="boot-panel" id="boot-status" role="status">Loading your games…</div>
+  <button id="retry-engine" class="button button--primary" type="button" hidden>Try again</button>
+  <noscript>Enable JavaScript to run the recommendation engine.</noscript>
+  <main id="main" hidden aria-busy="true">
+    <div class="sky"><div class="shell intro">
+      <h1>Retro <em>tier list</em></h1>
+      <p><span id="tier-count">0 ranked</span><span>Saved locally</span></p>
+    </div></div>
+    <div class="shell play-view">
+      <section class="panel board" aria-labelledby="board-heading">
+        <div class="panel-heading">
+          <h2 id="board-heading" tabindex="-1">Your rankings</h2>
+          <div class="button-row">
+            <button id="tier-undo" class="button button--small" type="button" data-action="undo">↶ Undo</button>
+            <button id="tier-redo" class="button button--small" type="button" data-action="redo">↷ Redo</button>
+            <button class="button button--small" type="button" data-action="export-tiers">Export</button>
+            <a href="#backup" class="button button--small">Restore</a>
+            <button class="button button--small button--quiet" type="button" data-action="clear-tiers">Clear</button>
+          </div>
+        </div>
+        <p class="section-intro">Drag a game onto a row or choose Rank below. Select a ranked game to move it or undo your last change with Ctrl + Z.</p>
+        <div id="tiers-board" class="tiers-board" aria-label="Retro tier rankings" aria-busy="true"></div>
+        <a class="button button--primary" href="#pool-heading"><i data-icon="search"></i>Find a game</a>
+      </section>
+      <section aria-labelledby="pool-heading">
+        <div class="panel-heading"><h2 id="pool-heading">Unranked games</h2></div>
+        <form id="tier-filter-form" class="tier-toolbar">
+          <label class="search"><i data-icon="search"></i><input id="tier-search" name="query" type="search" placeholder="Search games…" aria-label="Search unranked games" autocomplete="off"></label>
+          <label class="select"><select id="tier-source" name="source" aria-label="Choose a collection"><option value="generic">All games</option><option value="device">On device</option></select></label>
+          <label class="select"><select id="tier-platform" name="platform" aria-label="Platform"><option value="">All platforms</option></select></label>
+          <button class="button button--primary" type="submit" data-focus-key="tier-filter-submit">Search</button>
+        </form>
+        <p id="tier-pool-summary" class="section-intro" aria-live="polite"></p>
+        <div id="tier-pool" class="pool-grid" aria-busy="true"></div>
+        <div class="tier-pool-footer">
+          <button id="tier-more" class="button" type="button" data-action="more-pool">Load more</button><span id="tier-pool-position" class="small muted"></span>
+        </div>
+      </section>
+      <section id="backup" class="panel" aria-labelledby="tier-backup-heading">
+        <h2 id="tier-backup-heading">Restore a backup</h2>
+        <p class="section-intro">Choose your Retro Tiers JSON file. You can review the changes before replacing the board.</p>
+        <form id="tier-restore-form" class="tier-toolbar">
+          <input id="tier-restore-file" type="file" name="backup" accept=".json,application/json" aria-label="Tier board file" required>
+          <button class="button" type="submit">Preview restore</button>
+        </form>
+      </section>
+    </div>
   </main>
-
   <dialog id="rank-dialog" class="dialog" aria-labelledby="rank-dialog-title">
     <form id="rank-form">
-      <p class="eyebrow">Place a cartridge</p><h2 id="rank-dialog-title">Rank game</h2>
+      <div id="rank-image"></div><p class="eyebrow">Your ranking</p><h2 id="rank-dialog-title">Rank game</h2>
       <p id="rank-dialog-description" class="dialog__copy"></p>
       <input id="rank-work-id" name="work_id" type="hidden">
       <fieldset id="rank-tier-options" class="radio-grid"><legend>Choose a tier</legend></fieldset>
-      <p class="small muted">The work is added at the end of the chosen tier. Use Earlier and Later on the board for exact ordering.</p>
+      <p class="small muted">Use the arrows under a ranked game to change its position.</p>
       <div class="button-row dialog__actions"><button class="button button--quiet" type="button" data-action="close-rank">Cancel</button><button class="button button--primary" type="submit">Place in tier</button></div>
     </form>
   </dialog>
@@ -75,6 +89,6 @@
   </dialog>
 
   <div id="action-notice" class="notice" role="status" hidden></div><div id="live-region" class="sr-only" aria-live="polite" aria-atomic="true"></div>
-  <footer class="shell-footer"><p>Retro-only works supplied by the engine. Board persistence uses only the retro-next-run.* namespace.</p><p><a href="./index.html">Return to Play</a></p></footer>
+  <footer class="shell shell-footer"><p>Retro Next Run · Saved in this browser</p><a class="text-link" href="../roguelite/">Roguelite Next Run <i data-icon="external"></i></a><button class="text-link" data-credits type="button">Art &amp; data credits</button><a href="#top">Back to top ↑</a></footer>
 </body>
 </html>

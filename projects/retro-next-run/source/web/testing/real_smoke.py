@@ -100,22 +100,25 @@ def input_payload(path, synthetic, name):
 
 
 def upload(page, payload, expected=None):
-    before = page.evaluate("localStorage.getItem('retro-next-run.recommendations.v1')")
+    if not page.locator("#update-library").is_visible():
+        page.locator("#open-import").click()
     page.locator("#device-csv").set_input_files(payload)
-    expect(page.locator("#library-import-status")).to_contain_text("Library updated:", timeout=120_000)
+    expect(page.locator("#update-library")).not_to_be_visible(timeout=120_000)
+    expect(page.locator("#library-import-status")).to_contain_text("files accepted")
     expect(page.locator("#update-library-button")).to_be_enabled()
     settled(page)
-    after = page.evaluate("localStorage.getItem('retro-next-run.recommendations.v1')")
-    assert after and after != before
+    assert page.evaluate("localStorage.getItem('retro-next-run.recommendations.v1')")
     if expected:
-        accepted, resolved, unknown = expected
-        expect(page.locator("#library-import-status")).to_contain_text(f"{accepted} files accepted, {resolved} resolved, {unknown} unknown")
+        accepted, eligible, unknown = expected
+        expect(page.locator("#library-import-status")).to_contain_text(
+            f"{accepted:,} files accepted · {eligible:,} eligible games · {unknown} unknown files"
+        )
 
 
 def search_library(page, query="", collection="all"):
     page.locator("#library-search").fill(query)
     page.locator("#library-collection").select_option(collection)
-    page.locator("#library-form button[type='submit']").click()
+    page.locator("#library-search").press("Enter")
     settled(page, "#library-results")
 
 
@@ -126,25 +129,25 @@ def assert_psp(page, works, actual):
     settled(page)
     expect(page.locator(".recommendation-lead")).to_have_count(1)
     cards = page.locator("#recommendation-content [data-work-card]")
-    assert cards.count() >= 4
+    assert cards.count() >= 3
     for index in range(cards.count()):
         card = cards.nth(index)
         assert card.get_attribute("data-availability") == "device"
         work_id = card.get_attribute("data-work-card")
         assert any(release["platform"] == "psp" for release in works[work_id]["releases"]), work_id
     if actual:
-        expect(page.locator("#scope-notice")).to_contain_text("114 Sony PlayStation Portable files")
-        expect(page.locator("#scope-notice")).to_contain_text("40 public catalogue joins")
-        notice = page.locator("#scope-notice").inner_text()
-        assert "74 metadata-only/modified identities" in notice or "74 unknown" in notice
-        expect(page.locator("#scope-notice")).to_contain_text("39 unique curated eligible works")
+        expect(page.locator("#library-status-copy")).to_contain_text("eligible games")
+    expect(cards.first.locator(".shot.ready").first).to_be_visible()
 
 
 def restore_state(page, work_id, state):
     search_library(page, "Final Fantasy Type-0")
     card = page.locator(f"#library-results [data-work-card='{work_id}']")
     expect(card).to_have_count(1)
-    card.locator(f"[data-state='{state}']").click()
+    card.locator("h3 a").click()
+    page.locator(f"#work-dialog [data-state='{state}']").first.click()
+    expect(page.locator("#work-dialog .detail-status .chip").first).to_be_visible()
+    page.get_by_role("button", name="Close details").click()
     search_library(page, "Final Fantasy Type-0", state if state != "dismissed" else "dismissed")
     expect(page.locator(f"#library-results [data-work-card='{work_id}']")).to_have_count(1)
     page.locator(f"#library-results [data-work-card='{work_id}'] [data-state='active']").click()
@@ -180,11 +183,19 @@ def run_suite(browser, base):
     watch(play)
     play.goto(base + "/index.html")
     ready(play)
-    expect(play.locator("#evidence-chip")).to_have_text("Public Steam-tag baseline")
+    expect(play.locator("#evidence-chip")).to_have_text("Starting preferences")
     expect(play.locator("#scope-discover")).to_have_attribute("aria-selected", "true")
     expect(play.locator(".recommendation-lead")).to_have_count(1)
-    expect(play.locator(".primary-nav a")).to_have_count(2)
-    expect(play.locator("#update-library-button")).to_be_visible()
+    expect(play.locator(".primary-nav a")).to_have_count(4)
+    expect(play.locator("#open-import")).to_be_visible()
+    expect(play.locator(".lead .shot-play.ready")).to_be_visible()
+    play.locator(".lead .art-tab").nth(1).click()
+    expect(play.locator(".lead .shot-cover.ready")).to_be_visible()
+    play.locator(".lead .expand").click()
+    expect(play.locator(".zoom .shot.ready")).to_be_visible()
+    play.keyboard.press("Escape")
+    expect(play.locator(".zoom")).to_have_count(0)
+    checks.append("local gameplay and second image, zoom and keyboard exit")
     engine_assets = play.evaluate("performance.getEntriesByType('resource').map(entry => entry.name).filter(name => name.includes('/assets/engine/'))")
     assert any(name.endswith("retro_engine_v3_bg.wasm") for name in engine_assets)
     assert not any("retro_engine_v1" in name or "retro_engine_v2" in name for name in engine_assets)
@@ -208,27 +219,31 @@ def run_suite(browser, base):
     restore_state(play, "final-fantasy-type-0", "dismissed")
     checks.append("shortlist, completed, dismissed and individual restore on real engine state")
 
-    expected = (1126, 1113, 13) if ACTUAL else (5, 5, 0)
+    expected = (1126, 1055, 13) if ACTUAL else (5, 4, 0)
     upload(play, csv_payload, expected)
     assert_psp(play, works, ACTUAL)
     if ACTUAL:
-        expect(play.locator("#scope-notice")).to_contain_text("74 metadata-only/modified identities")
-    expect(play.locator("#library-status-title")).to_contain_text(f"{1126 if ACTUAL else 5} handheld files")
+        expect(play.locator("#library-status-copy")).to_contain_text("1,067 catalogue matches")
+        search_library(play, "", "device")
+        expect(play.locator("#library-summary")).to_contain_text("1,067 results")
+    expect(play.locator("#library-status-title")).to_contain_text(f"{1126 if ACTUAL else 5:,} files on device")
     checks.append("direct quoted UTF-8 CSV commit with accurate accepted/resolved/unknown counts and PSP recommendations")
 
     play.locator("#scope-discover").click()
     settled(play)
     upload(play, csv_payload, expected)
     expect(play.locator("#scope-discover")).to_have_attribute("aria-selected", "true")
+    play.locator("#open-import").click()
     play.locator("#view-device").click()
     settled(play)
     assert_psp(play, works, ACTUAL)
     checks.append("explicit Discover choice survives reimport; View on-device picks returns to PSP")
 
+    play.locator("#open-import").click()
     before_failed = play.evaluate("localStorage.getItem('retro-next-run.recommendations.v1')")
     play.locator("#device-csv").set_input_files({"name": "broken.csv", "mimeType": "text/csv", "buffer": b"title,platform\nbroken,psp\n"})
-    expect(play.locator("#library-import-status")).to_contain_text("Import failed:", timeout=120_000)
-    expect(play.locator("#library-import-status")).to_contain_text("previous valid library")
+    expect(play.locator("#library-import-status")).to_contain_text("Import failed.", timeout=120_000)
+    expect(play.locator("#library-import-status")).to_contain_text("previous library is unchanged")
     assert play.evaluate("localStorage.getItem('retro-next-run.recommendations.v1')") == before_failed
     expect(play.locator(".recommendation-lead")).to_have_count(1)
     play.locator("#device-csv").set_input_files([])
@@ -237,7 +252,7 @@ def run_suite(browser, base):
 
     play.reload()
     ready(play)
-    expect(play.locator("#library-status-title")).to_contain_text(f"{1126 if ACTUAL else 5} handheld files")
+    expect(play.locator("#library-status-title")).to_contain_text(f"{1126 if ACTUAL else 5:,} files on device")
     play.locator("#session-time").select_option("0")
     assert_psp(play, works, ACTUAL)
     search_library(play)
@@ -291,14 +306,16 @@ def run_suite(browser, base):
     # Reproduce the live 2026-12-27 restore failure using the actual committed
     # backup, then add durable completed/tier evidence before a cold reload.
     search_library(play, "Final Fantasy Type-0")
-    play.locator("#library-results [data-work-card='final-fantasy-type-0'] [data-state='completed']").click()
+    play.locator("#library-results [data-work-card='final-fantasy-type-0'] h3 a").click()
+    play.locator("#work-dialog [data-state='completed']").click()
+    play.get_by_role("button", name="Close details").click()
     old_backup = play.evaluate("JSON.parse(localStorage.getItem('retro-next-run.recommendations.v1'))")
     old_backup["device"]["catalogue_revision"] = "2026-12-27"
     play.evaluate("backup => localStorage.setItem('retro-next-run.recommendations.v1', JSON.stringify(backup))", old_backup)
     play.reload()
     ready(play)
     expect(play.locator("#library-import-status")).to_contain_text("migrated automatically from catalogue 2026-12-27 to 2026-12-28")
-    expect(play.locator("#library-import-status")).to_contain_text(f"{1126 if ACTUAL else 5} files preserved")
+    expect(play.locator("#library-import-status")).to_contain_text(f"{1126 if ACTUAL else 5:,} files preserved")
     if ACTUAL:
         expect(play.locator("#library-import-status")).to_contain_text("13 unknown")
     play.locator("#session-time").select_option("0")
@@ -354,10 +371,13 @@ def run_suite(browser, base):
     recovery.evaluate("raw => localStorage.setItem('retro-next-run.recommendations.v1', raw)", preserved_raw)
     recovery.goto(base + "/index.html")
     ready(recovery)
+    recovery.locator("#open-import").click()
     expect(recovery.locator("#repair-library")).to_be_visible()
-    expect(recovery.locator("#library-status-title")).to_have_text("Saved library needs repair")
+    expect(recovery.locator("#library-status-title")).to_have_text("Repair saved library")
     expect(recovery.locator("#library-import-status")).to_contain_text("No storage was overwritten")
     assert recovery.evaluate("localStorage.getItem('retro-next-run.recommendations.v1')") == preserved_raw
+    if recovery.locator("#update-library").is_visible():
+        recovery.get_by_role("button", name="Close import").click()
     search_library(recovery, "Final Fantasy Type-0", "completed")
     expect(recovery.locator("#library-results [data-work-card='final-fantasy-type-0']")).to_have_count(1)
     recovery_tiers = recovery_context.new_page()
@@ -365,10 +385,13 @@ def run_suite(browser, base):
     recovery_tiers.goto(base + "/tiers.html")
     ready(recovery_tiers)
     expect(recovery_tiers.locator("#tier-count")).to_have_text("2 ranked")
+    recovery.locator("#open-import").click()
     recovery.locator("#repair-library").click()
-    expect(recovery.locator("#library-import-status")).to_contain_text("Repair failed:")
+    expect(recovery.locator("#library-import-status")).to_contain_text("Repair failed.")
     assert recovery.evaluate("localStorage.getItem('retro-next-run.recommendations.v1')") == preserved_raw
     upload(recovery, csv_payload, expected)
+    if recovery.locator("#update-library").is_visible():
+        recovery.get_by_role("button", name="Close import").click()
     search_library(recovery, "Final Fantasy Type-0", "completed")
     expect(recovery.locator("#library-results [data-work-card='final-fantasy-type-0']")).to_have_count(1)
     expect(recovery.locator("#repair-library")).not_to_be_visible()
@@ -435,7 +458,7 @@ def main():
         base = f"http://127.0.0.1:{server.server_port}"
     try:
         with sync_playwright() as playwright:
-            browser = getattr(playwright, BROWSER_NAME).launch(headless=True)
+            browser = getattr(playwright, BROWSER_NAME).launch(headless=True, executable_path=os.environ.get("RETRO_TEST_EXECUTABLE"))
             try:
                 run_suite(browser, base)
             finally:

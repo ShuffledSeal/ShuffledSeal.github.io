@@ -1,80 +1,98 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-GB">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#111923">
-  <meta name="description" content="A local-first retro recommendation deck for choosing your next game.">
-  <title>Play · Retro Next Run</title>
+  <meta name="theme-color" content="#100e1d">
+  <meta name="description" content="Pick a retro game for tonight. Browse gameplay, original covers, developer credits and recommendations from your handheld library.">
+  <title>Retro Next Run</title>
+  <link rel="icon" href="./assets/mark.svg">
   <link rel="stylesheet" href="./assets/styles.css">
+  <link rel="preload" as="image" href="./assets/skyline.webp">
   <script type="module" src="./play.js"></script>
 </head>
 <body data-page="play">
   <a class="skip-link" href="#main">Skip to recommendations</a>
-  <header class="shell-header">
-    <div class="brand-row">
-      <a class="brand" href="./index.html" aria-label="Retro Next Run home"><span class="brand-mark" aria-hidden="true">RN/R</span><span><span class="brand-name">Retro Next Run</span><span class="brand-tagline">Your next old favourite, thoughtfully dealt.</span></span></a>
-      <span class="local-chip">Local first · no account</span>
+  <header class="shell-header" id="top">
+    <div class="shell mast">
+      <a class="brand" href="./index.html"><img src="./assets/mark.svg" width="42" height="36" alt="">Retro Next Run</a>
+      <nav class="primary-nav" aria-label="Main">
+        <a href="#top" aria-current="page" data-nav="top"><i data-icon="compass"></i>Picks</a>
+        <a href="#library" data-nav="library"><i data-icon="library"></i>Library</a>
+        <a href="./tiers.html"><i data-icon="tiers"></i>Tier list</a>
+        <a href="#shortlist" data-nav="shortlist"><i data-icon="bookmark"></i>Shortlist <b id="short-count">0</b></a>
+      </nav>
+      <button class="button import" id="open-import" type="button"><i data-icon="upload"></i><span id="import-caption">Import CSV</span></button>
     </div>
-    <nav class="primary-nav" aria-label="Primary navigation"><a href="./index.html" aria-current="page"><span aria-hidden="true">01</span>Play</a><a href="./tiers.html"><span aria-hidden="true">02</span>Retro Tiers</a></nav>
   </header>
-
-  <div id="boot-status" class="boot-panel" role="status" aria-live="polite"><div class="boot-card"><span class="loader" aria-hidden="true"></span><p>Starting the local recommendation engine…</p></div></div>
-  <button id="retry-engine" class="button button--primary" type="button" hidden>Retry engine</button>
-  <noscript><p class="notice" data-tone="error">JavaScript is required to run the local Rust/WASM engine. No data has left this device.</p></noscript>
-
-  <main id="main" class="page-main" aria-busy="true" hidden>
-    <section class="library-status" id="update-library" aria-labelledby="library-status-title">
-      <div><p class="micro-label muted">Your handheld / one CSV</p><h2 id="library-status-title">No handheld library saved</h2><p id="library-status-copy">Choose retro-library.csv once. Rust reads it locally; there is no JSON conversion, Steam upload or confirmation maze.</p><p id="library-import-status" class="small" role="status" aria-live="polite"></p></div>
-      <div class="library-status-actions"><button id="update-library-button" class="button button--primary" type="button" data-file-target="device-csv">Update Library</button><button id="repair-library" class="button button--danger" type="button" data-action="repair-library" hidden>Repair Library</button><button id="view-device" class="button" type="button" data-action="view-device">View on-device picks</button><input id="device-csv" class="file-input" type="file" accept=".csv,text/csv" tabindex="-1" aria-label="Choose retro-library.csv"></div>
-    </section>
-
-    <div class="page-heading">
-      <div><p class="eyebrow">Pocket curator / daily deal</p><h1>What should<br>you play next?</h1><p>One top pick, three credible alternatives and one useful change of pace. Search, filter and save states without leaving this page.</p></div>
-      <div class="heading-stamp" aria-hidden="true">1975—2011<br>RETRO WORKS ONLY<br>REV / LOCAL</div>
-    </div>
-
-    <section class="panel panel--raised control-panel" aria-labelledby="session-heading">
-      <div class="panel-heading"><div><p class="micro-label muted">01 / Set the moment</p><h2 id="session-heading">Tune this hand</h2></div><span class="local-chip" id="evidence-chip">Public preference baseline</span></div>
-      <div class="scope-tabs" role="tablist" aria-label="Recommendation scope">
-        <button id="scope-device" class="scope-tab" type="button" role="tab" data-scope="device" aria-selected="false" aria-controls="recommendations" tabindex="-1">On device<span>Curated CSV matches</span></button>
-        <button id="scope-owned" class="scope-tab" type="button" role="tab" data-scope="owned" aria-selected="false" aria-controls="recommendations" tabindex="-1">Owned elsewhere<span>Your explicit marks</span></button>
-        <button id="scope-discover" class="scope-tab" type="button" role="tab" data-scope="discover" aria-selected="true" aria-controls="recommendations" tabindex="0">Discover<span>Beyond your library</span></button>
-      </div>
-      <form id="pick-form">
-        <div class="control-grid">
-          <div class="field"><label for="session-time">Session time</label><select id="session-time" name="minutes"><option value="15">About 15 minutes</option><option value="30" selected>About 30 minutes</option><option value="60">About an hour</option><option value="120">A longer session</option><option value="0">Flexible / no preference</option></select><small>Editorial session fit, not a promised completion time.</small></div>
-          <div class="field"><label for="pick-platform">Platform</label><select id="pick-platform" name="platform"><option value="">Any retro platform</option></select><small>PSP and other IDs join directly to the curated catalogue.</small></div>
-          <div class="field"><label for="pick-mood">Mood</label><select id="pick-mood" name="mood"><option value="any">Surprise me</option><option value="focused">Focused &amp; demanding</option><option value="relaxed">Easy to pause</option><option value="social">Play together</option><option value="adventurous">Explore somewhere new</option></select><small>Mood adjusts fit; it does not invent genres.</small></div>
+  <div class="boot-panel" id="boot-status" role="status">Loading your games…</div>
+  <button id="retry-engine" class="button button--primary" type="button" hidden>Try again</button>
+  <noscript>Enable JavaScript to run the recommendation engine.</noscript>
+  <main id="main" aria-busy="true" hidden>
+    <div class="sky"><div class="shell intro">
+      <h1>What are we <em>playing?</em></h1>
+      <p><span id="game-count"></span><span id="system-count"></span><button type="button" id="profile"><i data-icon="sliders"></i> Taste profile</button></p>
+    </div></div>
+    <div class="shell play-view">
+      <section class="filter-panel" aria-label="Choose your next game">
+        <div class="scope-tabs" role="tablist" aria-label="Game source">
+          <button id="scope-discover" role="tab" aria-controls="recommendations" aria-selected="true" data-scope="discover"><i data-icon="spark"></i>Discover</button>
+          <button id="scope-device" role="tab" aria-controls="recommendations" aria-selected="false" data-scope="device" tabindex="-1"><i data-icon="device"></i>On device</button>
+          <button id="scope-owned" role="tab" aria-controls="recommendations" aria-selected="false" data-scope="owned" tabindex="-1"><i data-icon="check"></i>Owned</button>
         </div>
-        <div class="button-row form-actions"><button class="button button--primary" type="submit" data-focus-key="deal-picks">Deal my picks</button><button class="button" id="another-pick" type="button" data-action="another">Another pick <span class="sr-only">for this session only</span></button><p class="inline-status">Another pick skips the current top choice for this page session only. It never dismisses a game.</p></div>
-      </form>
-    </section>
-
-    <section id="recommendations" class="panel" role="tabpanel" aria-labelledby="scope-discover" aria-live="off">
-      <div class="panel-heading"><div><p class="micro-label muted">02 / Today’s hand</p><h2>Your next run</h2></div><span id="pick-context" class="micro-label muted"></span></div>
-      <p id="scope-notice" class="section-intro"></p>
-      <div id="recommendation-content" aria-busy="true"><p class="muted">Preparing a daily pick and alternatives…</p></div>
-    </section>
-
-    <section class="panel" aria-labelledby="taste-heading"><div class="panel-heading"><div><p class="micro-label muted">Automatic / privacy-safe</p><h2 id="taste-heading">Cross-era preference baseline</h2></div></div><div id="taste-profile"><p class="muted">Reading aggregate preference groups…</p></div></section>
-
-    <section class="panel" aria-labelledby="library-heading">
-      <div class="panel-heading"><div><p class="micro-label muted">Catalogue / saved states</p><h2 id="library-heading">Explore the library</h2></div><a class="text-link" href="#update-library">Update handheld CSV ↑</a></div>
-      <p class="section-intro">Search canonical titles and aliases. Shortlist, complete or dismiss individually; use a saved-state filter to restore any item without clearing the rest. <strong>Own elsewhere</strong> is explicit and never inferred from Steam evidence.</p>
-      <form id="library-form" class="library-tools">
-        <div class="field"><label for="library-search">Search library</label><input id="library-search" name="query" type="search" autocomplete="off" placeholder="Title or exact alias"></div>
-        <div class="field"><label for="library-platform">Platform</label><select id="library-platform" name="platform"><option value="">All platforms</option></select></div>
-        <div class="field"><label for="library-collection">Saved state</label><select id="library-collection" name="collection"><option value="all">All games</option><option value="shortlist">Shortlisted</option><option value="completed">Completed</option><option value="dismissed">Dismissed</option></select></div>
-        <button class="button button--primary" type="submit" data-focus-key="library-search-submit">Search</button>
-      </form>
-      <div id="library-summary" class="library-summary" aria-live="polite"></div><div id="library-results" class="card-grid library-grid" aria-busy="true"></div>
-      <nav class="pagination" aria-label="Library pages"><button id="library-previous" class="button button--small" type="button" data-action="library-previous">← Previous</button><p id="library-page">Page 1</p><button id="library-next" class="button button--small" type="button" data-action="library-next">Next →</button></nav>
-    </section>
+        <form id="pick-form">
+          <label class="select"><i data-icon="clock"></i><select id="session-time" aria-label="Session time"><option value="15">15 min</option><option value="30" selected>30 min</option><option value="60">1 hour</option><option value="120">2 hours</option><option value="0">Any time</option></select></label>
+          <label class="select"><i data-icon="gamepad"></i><select id="pick-platform" aria-label="Pick platform"><option value="">All platforms</option></select></label>
+          <label class="select"><i data-icon="smile"></i><select id="pick-mood" aria-label="Mood"><option value="any">Any mood</option><option value="focused">Focused</option><option value="relaxed">Relaxed</option><option value="social">Social</option><option value="adventurous">Adventurous</option></select></label>
+          <button id="another-pick" class="button button--primary" type="submit" data-focus-key="deal-picks" title="Skip this game for this session"><i data-icon="shuffle"></i>Shuffle</button>
+        </form>
+      </section>
+      <section id="recommendations" role="tabpanel" aria-labelledby="scope-discover">
+        <div id="recommendation-content" aria-busy="true"></div>
+      </section>
+      <section id="library" aria-labelledby="library-heading">
+        <div class="panel-heading"><h2 id="library-heading" tabindex="-1">Game library</h2><button class="text-link" type="button" id="clear-search"><i data-icon="reset"></i>Reset filters</button></div>
+        <form id="library-form" class="library-tools">
+          <label class="search"><i data-icon="search"></i><input id="library-search" type="search" name="query" placeholder="Search title, studio, mechanic…" aria-label="Search library" autocomplete="off"><kbd>/</kbd></label>
+          <label class="select"><select id="library-platform" aria-label="Library platform"></select></label>
+          <label class="select"><select id="library-genre" aria-label="Genre"><option value="">All genres</option></select></label>
+          <label class="select"><select id="library-collection" aria-label="Saved state"><option value="all">All games</option><option value="device" hidden disabled>On device</option><option value="shortlist">Shortlisted</option><option value="completed">Completed</option><option value="dismissed">Dismissed</option><option value="owned">Owned elsewhere</option><option value="coop">Co-op</option></select></label>
+          <label class="select"><select id="library-sort" aria-label="Sort games"><option value="title">Title A–Z</option><option value="rating">Top rated</option><option value="votes">Most rated</option><option value="new">Newest</option><option value="old">Oldest</option></select></label>
+          <button type="submit" class="sr-only" data-focus-key="library-search-submit">Search</button>
+        </form>
+        <div class="library-bar"><p id="library-summary" class="muted" aria-live="polite"></p><div id="display-mode" class="seg" role="group" aria-label="Library artwork">
+          <button type="button" data-view="play" aria-pressed="true">Gameplay</button><button type="button" data-view="cover" aria-pressed="false">Covers</button>
+        </div></div>
+        <div id="library-results" class="card-grid" aria-busy="true"></div>
+        <nav class="pagination" aria-label="Library pages">
+          <button class="button" id="library-previous" data-action="library-previous"><i data-icon="left"></i> Previous</button>
+          <p id="library-page"></p><button class="button" id="library-next" data-action="library-next">Next <i data-icon="right"></i></button>
+        </nav>
+      </section>
+    </div>
   </main>
-
-  <dialog id="work-dialog" class="dialog" aria-labelledby="work-dialog-title"><div id="work-dialog-content" class="dialog__inner"><h2 id="work-dialog-title">Game details</h2><p>Loading game details…</p></div></dialog>
-  <div id="action-notice" class="notice" role="status" hidden></div><div id="live-region" class="sr-only" aria-live="polite" aria-atomic="true"></div>
-  <footer class="shell-footer"><p>Public catalogue + aggregate tag-only baseline. Your personal CSV stays in local browser storage and never enters the site build.</p><p>No ROMs · no boxart downloads · no tracking</p></footer>
+  <dialog id="work-dialog" class="dialog game-dialog" aria-labelledby="work-dialog-title"><div id="work-dialog-content"></div></dialog>
+  <dialog id="update-library" class="dialog utility" aria-labelledby="library-status-title">
+    <button class="icon-button close" aria-label="Close import" data-close><i data-icon="x"></i></button>
+    <p class="eyebrow"><i data-icon="device"></i> On device</p>
+    <h2 id="library-status-title">Import your library</h2>
+    <p id="library-status-copy"></p>
+    <label id="dropzone" for="device-csv"><i data-icon="upload"></i>Drop your CSV here <span>or choose a file below</span></label>
+    <p id="library-import-status" role="status" aria-live="polite"></p>
+    <div class="button-row">
+      <button id="update-library-button" class="button button--primary" type="button">Choose CSV</button>
+      <button id="repair-library" class="button button--danger" type="button" data-action="repair-library" hidden>Repair library</button>
+      <button id="view-device" class="button" type="button" data-action="view-device">View on-device picks</button>
+      <input id="device-csv" type="file" accept=".csv,text/csv" hidden aria-label="Choose retro-library.csv">
+    </div>
+    <details><summary>What goes in the CSV?</summary><p>Include title, platform, filename and relative_path. Add work_id for an exact catalogue match. Use one line per file, up to 25 MB. A valid import replaces this browser’s current device list. Your tiers and shortlist stay intact.</p></details>
+  </dialog>
+  <dialog id="taste-dialog" class="dialog utility" aria-labelledby="taste-heading">
+    <button class="icon-button close" aria-label="Close profile" data-close><i data-icon="x"></i></button>
+    <p class="eyebrow" id="evidence-chip"></p><h2 id="taste-heading">Taste profile</h2><div id="taste-profile"></div>
+  </dialog>
+  <div id="action-notice" class="notice" role="status" hidden></div>
+  <div id="live-region" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+  <footer class="shell shell-footer"><p>Retro Next Run · Saved in this browser</p><a class="text-link" href="../roguelite/">Roguelite Next Run <i data-icon="external"></i></a><button class="text-link" data-credits type="button">Art &amp; data credits</button><a href="#top">Back to top ↑</a></footer>
 </body>
 </html>

@@ -4,8 +4,8 @@ A local-first retro recommendation page with a top pick, three contenders, a del
 
 ## Use the app
 
-1. Open **Play**.
-2. Choose **Update Library** and select **`retro-library.csv`** directly.
+1. Open **Picks**.
+2. Choose **Import CSV** or **Update CSV** and select **`retro-library.csv`** directly.
 3. Wait for the local success count. Recommendations refresh immediately and **On device** becomes the default after the first import. Choose **PSP** or another platform to filter the hand immediately.
 4. Use **View on-device picks** at any time. If you explicitly selected **Discover** or **Owned elsewhere**, a later import preserves that choice instead of switching it behind your back.
 
@@ -21,7 +21,8 @@ The public site never includes a personal CSV, scanner inventory, private resolu
 
 The production build contains only:
 
-- `data/retro-catalogue.json`: 304 generic canonical works and curated metadata;
+- `data/retro-catalogue.json`: 1,103 games and 12 guide-only collections with original notes and curated metadata,
+- `../art/` with local gameplay, cover and title images, studio credits, community scores and per-image sources,
 - `data/preference-baseline.json`: eight aggregate Steam-derived preference groups containing only generic tag names;
 - `data/demo.json`: fictional anchors used by the reproducible synthetic evaluation;
 - the HTML/CSS/JavaScript UI and exactly one current wasm-bindgen JS/WASM pair.
@@ -54,7 +55,7 @@ Unknown, metadata-only, modified, and unresolved files stay in local evidence bu
 - **On device** uses only resolved, eligible, curated canonical works. It is the default when device evidence exists and after a successful import unless the user explicitly chose another scope.
 - **Owned elsewhere** contains only explicit user assertions.
 - **Discover** preserves the existing curated discovery and canonical work-level exclusion behavior.
-- Platform, session, and mood changes refresh the hand immediately. Daily selection is stable for the local day; **Another pick** uses request-local skips and never saves a dismissal.
+- Platform, session, and mood changes refresh the hand immediately. Daily selection is stable for the local day; **Shuffle** uses request-local skips and never saves a dismissal.
 - Shortlist, completed, and dismissed states are individually restorable through the library filters. They do not erase independent tier judgments.
 
 The preference baseline changes evidence, not the scoring formula. See [`ALGORITHM.md`](ALGORITHM.md) and [`EVALUATION.md`](EVALUATION.md). No game-specific scoring or runtime network metadata was added.
@@ -69,6 +70,12 @@ The board follows the simple standalone roguelite tier-list interaction model wi
 4. Undo/redo, export a path-free JSON board, clear, or restore a validated board backup.
 
 Retro Tiers start empty and use only `retro-next-run.*`. They never read roguelite keys and are never auto-populated from Steam or device presence. The on-device pool is selected automatically when a handheld library exists.
+
+## Gallery and catalogue maintenance
+
+The checked-in `data/retro-catalogue.json` is the source of truth for the current catalogue. Each stable ID maps to one entry in `../art/index.json`. Keep the existing IDs when adding aliases so personal tiers and device imports continue to work. The additional text, player counts and links are display data. Scoring still uses the Rust engine.
+
+Each image reference is a triple of pack number, byte offset and length. For example, a gameplay triple starting with 2 points into `../art/play2.bin`. Packs concatenate independent WebP and PNG images without a container header. To add an image, append its bytes to the corresponding pack, record the triple under its game ID, and add its original URL in `../art/credits.json`. Run `python3 tools/verify_gallery.py` before building. The web build copies this folder and the checked-in catalogue into the release. The old DAT importer reconstructs the reference set in `.cache/reference/` for historical comparisons.
 
 ## Run the production build
 
@@ -167,7 +174,7 @@ Public application: <https://shuffledseal.github.io/projects/retro-next-run/>.
 
 ## Known limitations
 
-- The curated catalogue has 304 works and is not a complete retro database. Valid metadata-only IDs cannot become recommendations until curated.
+- The curated catalogue has 1,115 titles and is not a complete retro database. Valid metadata-only IDs cannot become recommendations until curated.
 - Filename joins do not verify content or ownership. Discovery absence remains filename/work evidence and preserves the existing discovery pool behavior.
 - Session/minute labels are editorial heuristics, not completion promises, compatibility benchmarks, ratings, or probabilities.
 - The native launcher requires the separately built static `dist/` and does not launch games.

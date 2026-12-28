@@ -17,7 +17,11 @@
 
 The repository `.gitignore` excludes personal imports, private outputs, CSVs and metadata caches; explicitly synthetic `tests/fixtures/device/*.csv` files are the only CSV exception. A filename match is not proof of ownership, authenticity, contents or playability; every resolved entry has `content_verified: false`.
 
-## Rebuild and validate
+## Current gallery
+
+Use the checked-in catalogue for web builds and run `python3 tools/verify_gallery.py` from the source directory. See [gallery maintenance](../README.md#gallery-and-catalogue-maintenance) for image and index changes. The historical importer below writes the pre-gallery reference files to `.cache/reference/` by default.
+
+## Rebuild and validate the historical reference
 
 Python 3.10+ and only the standard library are needed **at build time**:
 
@@ -156,7 +160,7 @@ JSON types below use `string?` for a nullable string. All object fields shown fo
 | `recommendation_eligible` | boolean | True only for ordinary curated games. Compilations are false. |
 | `confidence` | string | Current curated works use `high`; not a numeric probability. |
 | `provenance` | `Provenance[]` | Editorial provenance; release-specific evidence is on each release. |
-| `artwork` | `Artwork` | Always `{kind: "generated-placeholder", uri: null}` in this revision. |
+| `artwork` | `Artwork` | Gallery entries use `{kind: "local-gallery", uri: "./art/index.json#<id>"}`. |
 
 `Alias`:
 
@@ -459,6 +463,6 @@ For a private handheld build, read `private/device-resolution.json` from a user-
 5. Join discovery entries through `works[work_id]`; do not re-run fuzzy matching in Rust. Rebuild after a device scan changes so absence evidence remains current.
 6. Use `present_work_ids` as opaque exclusion tokens. Component IDs may intentionally lack public works.
 7. Treat Steam rows as evidence only: null playtime is not zero, tags are not ratings, and no retro tier should be inferred automatically.
-8. For `artwork.uri == null`, render a neutral generated/system-styled placeholder keyed by work ID. Do not download or bundle Libretro thumbnail artwork.
+8. Read the local image index by work ID. Use the title if artwork is unavailable.
 
 A `OnceLock<Catalogue>` is sufficient for a native runtime; the same JSON can be deserialized directly in WASM. No build script, HTTP client or Python invocation belongs in the runtime engine.

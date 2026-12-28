@@ -30,12 +30,15 @@ export function announce(message) {
   window.setTimeout(() => { region.textContent = message; }, 30);
 }
 
+let timer;
 export function showNotice(message, tone = "info") {
   const region = byId("action-notice");
   if (!region) return;
   region.textContent = message;
   region.dataset.tone = tone;
   region.hidden = false;
+  clearTimeout(timer);
+  timer = setTimeout(clearNotice, tone === "error" ? 7000 : 3500);
   announce(message);
 }
 
@@ -51,7 +54,7 @@ export function friendlyError(error) {
 
 export async function runAction(button, action, { busyLabel = "Working…" } = {}) {
   if (!button || button.disabled) return;
-  const oldLabel = button.textContent;
+  const oldLabel = [...button.childNodes];
   button.disabled = true;
   button.setAttribute("aria-busy", "true");
   if (busyLabel) button.textContent = busyLabel;
@@ -64,7 +67,7 @@ export async function runAction(button, action, { busyLabel = "Working…" } = {
   } finally {
     button.disabled = false;
     button.removeAttribute("aria-busy");
-    button.textContent = oldLabel;
+    button.replaceChildren(...oldLabel);
   }
 }
 
@@ -92,33 +95,6 @@ export function releaseText(work, platforms) {
   const releases = work?.releases || [];
   if (!releases.length) return "Release details unavailable";
   return releases.map((release) => `${release.year} · ${platforms?.[release.platform]?.name || release.platform}`).join(" / ");
-}
-
-function initials(title) {
-  const ignored = new Set(["the", "a", "an", "of"]);
-  const words = String(title || "?").match(/[\p{L}\p{N}]+/gu) || ["?"];
-  const useful = words.filter((word) => !ignored.has(word.toLowerCase()));
-  return (useful.length > 1 ? useful.slice(0, 2) : words.slice(0, 2)).map((word) => word[0]).join("").toUpperCase();
-}
-
-function toneFor(id) {
-  let total = 0;
-  for (const character of String(id || "")) total = (total + character.codePointAt(0)) % 4;
-  return total;
-}
-
-/** Neutral CSS artwork: deliberately no thumbnail requests or external assets. */
-export function gameArt(work, platforms) {
-  const art = element("div", {
-    class: `game-art tone-${toneFor(work?.id)}`,
-    "aria-hidden": "true",
-  }, [
-    element("span", { class: "game-art__grid" }),
-    element("strong", { class: "game-art__initials", text: initials(work?.title) }),
-    element("span", { class: "game-art__platform", text: work?.releases?.[0]?.platform || "retro" }),
-  ]);
-  art.style.setProperty("--art-shift", `${(String(work?.id || "").length % 5) * 8}px`);
-  return art;
 }
 
 export function stateLabel(state) {

@@ -31,7 +31,7 @@ if command -v realpath >/dev/null 2>&1; then
   OUTPUT=$(realpath -m -- "$OUTPUT")
 fi
 case "$OUTPUT" in
-  /|"$HOME"|"$ROOT"|"$ROOT/data"|"$ROOT/private"|"$ROOT/web"|"$ROOT/static"|"$ROOT/tools")
+  /|"$HOME"|"$ROOT"|"$ROOT/.."|"$(dirname "$ROOT")"|"$(dirname "$ROOT")/art"|"$ROOT/data"|"$ROOT/private"|"$ROOT/web"|"$ROOT/static"|"$ROOT/tools")
     echo "Refusing unsafe output directory: $OUTPUT" >&2
     exit 2
     ;;
@@ -68,11 +68,15 @@ if [[ "$MODE" == production ]]; then
   done
 fi
 
+# Artwork is also served directly by Pages. Keep one canonical copy in the project.
+ART="$ROOT/../art"
+test -s "$ART/index.json" && test -s "$ART/credits.json" || { echo "Gallery missing from $ART" >&2; exit 4; }
 rm -rf -- "$OUTPUT"
 mkdir -p "$OUTPUT/assets/data" "$OUTPUT/assets/engine"
 
 cp -- "$ROOT"/web/index.html "$ROOT"/web/tiers.html "$ROOT"/web/data.html "$OUTPUT"/
-cp -- "$ROOT"/web/app.js "$ROOT"/web/engine.js "$ROOT"/web/ui.js "$ROOT"/web/play.js "$ROOT"/web/tiers.js "$OUTPUT"/
+cp -- "$ROOT"/web/app.js "$ROOT"/web/engine.js "$ROOT"/web/ui.js "$ROOT"/web/play.js "$ROOT"/web/tiers.js "$ROOT"/web/gallery.js "$OUTPUT"/
+cp -R -- "$ART" "$OUTPUT/art"
 cp -R -- "$ROOT/static/." "$OUTPUT/assets/"
 cp -- "$ROOT/data/retro-catalogue.json" "$ROOT/data/demo.json" "$ROOT/data/preference-baseline.json" "$OUTPUT/assets/data/"
 : > "$OUTPUT/.nojekyll"

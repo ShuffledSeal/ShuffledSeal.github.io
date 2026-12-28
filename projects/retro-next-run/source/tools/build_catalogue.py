@@ -1145,13 +1145,14 @@ def validate_public(public: dict[str, Any]) -> dict[str, Any]:
     if len(ids) != len(set(ids)):
         errors.append("Duplicate canonical work IDs")
     for work in works:
-        if work["id"] != slugify(work["id"]):
+        # Keep stable imported slugs, including leading articles such as the-legend-of-zelda.
+        if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", work["id"]):
             errors.append(f"Unstable/non-slug work ID: {work['id']}")
         if not work["description"] or len(work["description"]) > 320:
             errors.append(f"Missing or overlong original description: {work['id']}")
         if not work["genres"] and work["kind"] == "game":
             errors.append(f"Curated game without genre: {work['id']}")
-        unknown_mechanics = set(work["mechanics"]) - set(MECHANICS)
+        unknown_mechanics = set(work["mechanics"]) - set(public["taxonomy"]["mechanics"])
         unknown_genres = set(work["genres"]) - GENRES
         if unknown_mechanics or unknown_genres:
             errors.append(f"Unknown taxonomy values on {work['id']}: {unknown_mechanics | unknown_genres}")
@@ -1270,8 +1271,10 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--no-device", action="store_true", help="Build public works without evaluating discovery absence")
     parser.add_argument("--steam-hours", type=Path)
     parser.add_argument("--steam-tags", type=Path)
-    parser.add_argument("--public-output", type=Path, default=ROOT / "data" / "retro-catalogue.json")
-    parser.add_argument("--demo-output", type=Path, default=ROOT / "data" / "demo.json")
+    # The original DAT importer reconstructs the pre-gallery reference dataset.
+    # Its outputs must stay separate from the curated gallery and current demo.
+    parser.add_argument("--public-output", type=Path, default=ROOT / ".cache" / "reference" / "retro-catalogue.json")
+    parser.add_argument("--demo-output", type=Path, default=ROOT / ".cache" / "reference" / "demo.json")
     parser.add_argument("--steam-output", type=Path, default=ROOT / "data" / "steam-library.json")
     parser.add_argument("--library-csv", type=Path, help="Optional private upload CSV to regenerate from resolved canonical IDs")
     parser.add_argument("--private-dir", type=Path, default=ROOT / "private")
